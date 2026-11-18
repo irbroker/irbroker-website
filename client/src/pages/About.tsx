@@ -1,6 +1,7 @@
 import { Breadcrumb } from '../components/SiteLayout';
 import AnimatedHeading from '../components/AnimatedHeading';
 import ProcessDiagram from '../components/ProcessDiagram';
+import MethodSteps from '../components/MethodSteps';
 import { media } from '../data/media';
 import { verticals } from '../data/content';
 
@@ -28,7 +29,8 @@ export default function About() {
     <section className="section wrap about-intro">
       <h2 className="about-title">Quem somos</h2>
       <div className="about-intro-body">
-        <p className="large-body">A irbroker é uma corretora de seguros para empresas, com profissionais de mais de 20 anos de mercado e mais de 20 seguradoras e resseguradoras parceiras. O Grupo irbroker reúne a irbroker, com as unidades Riscos Corporativos e Real Estate, e as empresas Comex Broker e WellCare Broker:</p>
+        <p className="large-body">A irbroker é uma corretora de seguros para empresas, com mais de 20 seguradoras e resseguradoras parceiras. Nossa estrutura técnica é formada por profissionais com mais de 20 anos de vivência no mercado segurador, e cada unidade e empresa do grupo conta com especialistas para estruturar a solução no seu campo de atuação.</p>
+        <p className="large-body">Cada operação tem o seu endereço no nosso ecossistema. O Grupo irbroker reúne a irbroker, com as unidades Riscos Corporativos e Real Estate, e as empresas Comex Broker e WellCare Broker:</p>
         {grupos.map(grupo => <div key={grupo.rotulo} className="about-grupo">
           <p className="about-grupo-rotulo">{grupo.rotulo}</p>
           <ul className="about-areas" aria-label={grupo.rotulo}>
@@ -52,6 +54,7 @@ export default function About() {
         <ProcessDiagram steps={process} />
       </div>
     </section>
+    <MethodSteps titulo="Nossa metodologia." />
   </>;
 }
 

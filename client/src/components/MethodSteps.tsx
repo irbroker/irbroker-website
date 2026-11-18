@@ -3,19 +3,11 @@ import { animate, motion, useInView, useMotionValue, useReducedMotion } from "mo
 import { Editorial } from "./SiteLayout";
 import AnimatedHeading from "./AnimatedHeading";
 
+// Metodologia do grupo nas palavras do Denys (17/11): vale para a Home e para Quem somos.
 const method = [
-  [
-    "Entender",
-    "Mapeamos a atividade, os contratos e as responsabilidades da empresa antes de falar em produto.",
-  ],
-  [
-    "Comparar",
-    "Buscamos alternativas junto às seguradoras e explicamos cada cobertura, para uma decisão informada.",
-  ],
-  [
-    "Acompanhar",
-    "Seguimos com o cliente na renovação e em cada mudança da operação.",
-  ],
+  ["Conhecer", "Mapeamos a operação do cliente e entendemos as particularidades de cada negócio."],
+  ["Estruturar", "Mitigamos os riscos identificados e estruturamos a solução junto ao mercado segurador e ressegurador."],
+  ["Acompanhar", "Damos suporte na implantação, na dinâmica da operação, no sinistro e na renovação."],
 ];
 
 const DURACAO = 2.4; // segundos para a linha atravessar os três passos (12/11: mais lento, para ser percebido)
@@ -23,7 +15,7 @@ const DURACAO = 2.4; // segundos para a linha atravessar os três passos (12/11:
 // Momento autoral do site: quando a seção entra na tela, a linha do método se desenha uma vez
 // e acende cada passo ao alcançar o seu nó. Não fixa a rolagem. Sem JS ou com movimento
 // reduzido, os três passos aparecem estáticos e plenos.
-export default function MethodSteps() {
+export default function MethodSteps({ titulo = "Entender antes de cotar." }: { titulo?: string }) {
   const line = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const inView = useInView(line, { once: true, amount: 0.5 });
@@ -54,7 +46,7 @@ export default function MethodSteps() {
     <section className={`section method-section${animated ? " method-animated" : ""}`}>
       <div className="wrap">
         <Editorial>
-          <AnimatedHeading>Entender antes de cotar.</AnimatedHeading>
+          <AnimatedHeading>{titulo}</AnimatedHeading>
         </Editorial>
         <div ref={line} className="method-line">
           {animated && (
