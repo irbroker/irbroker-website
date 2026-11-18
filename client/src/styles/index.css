@@ -1,4 +1,5 @@
 /* Ponto único de entrada do CSS do site (carregado por client/index.html). A ordem importa. */
+@import './fonts.css';
 @import './tokens.css';
 @import './base.css';
 @import './header.css';

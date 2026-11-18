@@ -1,6 +1,6 @@
 export const media = {
   hero: {
-    src: "/media/hero-v2-poster_85d370a2.webp",
+    src: "/media/hero-v3-poster_5f517fa9.webp",
     ogSrc: "/media/og/hero.jpg",
     alt: "Vista aérea do Parque Ibirapuera e do Obelisco, em São Paulo.",
     width: 1920,
@@ -89,7 +89,7 @@ export const media = {
 } as const;
 
 export const heroVideo = {
-  src: "/media/hero-v3-loop_5f517fa9.mp4",
+  src: "/media/hero-v3-loop-1280_089ac05d.mp4",
   poster: "/media/hero-v3-poster_5f517fa9.webp",
   width: 1920,
   height: 1080,

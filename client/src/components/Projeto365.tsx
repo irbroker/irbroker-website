@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { media } from '../data/media';
+import { srcset } from '../data/variantes';
 
 // Projeto 365 (12/11): faixa verde-floresta, frase curta em destaque e foto com zoom lento ligado à rolagem.
 // Confirmado ativo em 10/11; sem número de árvores e sem falar em compensação de carbono.
@@ -12,7 +13,7 @@ export default function Projeto365() {
   const y = useTransform(scrollYProgress, [0, 1], ['-6%', '6%']);
   return <section ref={secao} className="project-section">
     <div className="project-photo">
-      <motion.img src={media.forest.src} alt={media.forest.alt} width={media.forest.width} height={media.forest.height} loading="lazy" style={reduzido ? undefined : { scale: escala, y }} />
+      <motion.img src={media.forest.src} srcSet={srcset(media.forest.src)} sizes="(max-width: 767px) 100vw, 50vw" alt={media.forest.alt} width={media.forest.width} height={media.forest.height} loading="lazy" style={reduzido ? undefined : { scale: escala, y }} />
       <span aria-hidden="true" />
     </div>
     <div className="project-copy">

@@ -5,6 +5,7 @@ import { guides } from "../data/guides";
 import { orderedRadar } from "../data/radar";
 import { RadarList } from "../components/Radar";
 import { media } from "../data/media";
+import { srcset } from "../data/variantes";
 import Newsletter from "../components/Newsletter";
 
 // "09/11/2026" -> 20261109, para ordenar do mais recente ao mais antigo.
@@ -73,6 +74,8 @@ export default function Contents({ search = "" }: { search?: string }) {
         <img
           className="hero-photo"
           src={media.contents.src}
+          srcSet={srcset(media.contents.src)}
+          sizes="100vw"
           alt=""
           aria-hidden="true"
           width={media.contents.width}
@@ -110,7 +113,7 @@ export default function Contents({ search = "" }: { search?: string }) {
       <div className="wrap content-feed" aria-live="polite" aria-atomic="false">
         {featured && (
           <article className="guide-featured">
-            <a className="guide-featured-photo" href={featured.slug} tabIndex={-1} aria-hidden="true"><img src={featured.imagem.src} alt="" width="1280" height="800" /></a>
+            <a className="guide-featured-photo" href={featured.slug} tabIndex={-1} aria-hidden="true"><img src={featured.imagem.src} srcSet={srcset(featured.imagem.src, 1280)} sizes="(max-width: 767px) 100vw, 60vw" alt="" width="1280" height="800" /></a>
             <div className="guide-featured-copy">
               <p className="content-meta">{featured.frente} · {featured.tempoLeitura}</p>
               <h2>{featured.titulo}</h2>
@@ -127,7 +130,7 @@ export default function Contents({ search = "" }: { search?: string }) {
             <div className="guide-list">
               {rest.map(guide => (
                 <article className="guide-list-item guide-card" key={guide.slug}>
-                  <div className="guide-card-photo"><img src={guide.imagem.src} alt="" width="1280" height="800" loading="lazy" /></div>
+                  <div className="guide-card-photo"><img src={guide.imagem.src} srcSet={srcset(guide.imagem.src, 1280)} sizes="(max-width: 767px) 100vw, 33vw" alt="" width="1280" height="800" loading="lazy" /></div>
                   <p className="content-meta">{guide.frente}</p>
                   <h3>
                     <a href={guide.slug}>{guide.titulo}</a>

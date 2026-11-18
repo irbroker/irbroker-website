@@ -23,7 +23,8 @@ function LogoGrid({ logos, label, gridClass }: LogoGridProps) {
             /* Sem loading="lazy": 31 logos de ~3 KB; a carga preguiçosa podia deixar a grade vazia. */
             decoding="async"
           />
-          {logo.cor && <img className="partner-logo-cor" src={logo.cor} alt="" aria-hidden="true" width={logo.width} height={logo.height} decoding="async" />}
+          {/* Versão colorida só aparece no hover (computador): carga preguiçosa para não pesar no celular (18/11). */}
+          {logo.cor && <img className="partner-logo-cor" src={logo.cor} alt="" aria-hidden="true" width={logo.width} height={logo.height} decoding="async" loading="lazy" />}
         </div>
       ))}
     </div>

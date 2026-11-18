@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Button } from '../components/SiteLayout';
 import { Hero, Verticals } from '../components/Photography';
 import { media } from '../data/media';
+import { srcset } from '../data/variantes';
 import PartnerLogos from '../components/PartnerLogos';
 import ProofBand from '../components/ProofBand';
 import AnimatedHeading from '../components/AnimatedHeading';
@@ -51,7 +52,7 @@ export default function Home() {
     <MethodSteps />
     <section className={`triggers-split${swap && !pausado ? ' is-slide' : ''}`} style={{ '--slide-ms': `${SLIDE_MS}ms` } as React.CSSProperties} onMouseEnter={() => setPausado(true)} onMouseLeave={() => setPausado(false)} onFocus={() => setPausado(true)} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPausado(false); }}>
       <div className="trigger-photo-column"><div className="trigger-photo-sticky"><img src={media.triggers.src} alt={swap ? '' : media.triggers.alt} width={media.triggers.width} height={media.triggers.height} loading="lazy" />
-        {swap && triggers.map(([title, , , , key], index) => <img key={key} className={`trigger-photo-swap foto-${key} ${active === index ? 'is-active' : previous === index ? 'is-previous' : ''}`} src={media[key].src} alt="" aria-hidden="true" width={media[key].width} height={media[key].height} />)}
+        {swap && triggers.map(([title, , , , key], index) => <img key={key} className={`trigger-photo-swap foto-${key} ${active === index ? 'is-active' : previous === index ? 'is-previous' : ''}`} src={media[key].src} srcSet={srcset(media[key].src)} sizes="(max-width: 767px) 100vw, 50vw" alt="" aria-hidden="true" width={media[key].width} height={media[key].height} />)}
       </div></div>
       <div className="trigger-copy">
         <AnimatedHeading>Quando a operação evolui, a apólice precisa se adequar ao novo cenário.</AnimatedHeading>
