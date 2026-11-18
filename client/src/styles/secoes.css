@@ -1504,3 +1504,69 @@ p {
 .about-diferenciais-grid .diferencial {
   border-top: 3px solid var(--teal);
 }
+
+/* Diagrama: um parágrafo único no lugar dos três textos curtos (18/11). */
+.process-resumo {
+  max-width: 62ch;
+  margin: 40px auto 0;
+  color: var(--body);
+  font-size: var(--t-texto, 18px);
+  line-height: 1.65;
+  text-align: center;
+}
+.process-flow .process-resumo {
+  grid-column: 1 / -1;
+  order: 99; /* sempre depois do diagrama (no celular a grade reordena os itens) */
+}
+
+/* Seção do diagrama na Home (18/11): título centrado sobre o diagrama, legenda em cada ponta, parágrafo legível. */
+.process-section .process-heading {
+  justify-content: center;
+  text-align: center;
+}
+.process-section .process-heading h2 {
+  max-width: 22ch;
+  margin-inline: auto;
+}
+.process-legenda {
+  margin: 8px 0 0;
+  color: var(--body);
+  font-size: var(--t-rotulo, 14px);
+  letter-spacing: .02em;
+}
+.process-symbol {
+  position: relative;
+}
+.process-legenda-centro {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 6px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.process-flow .process-resumo {
+  max-width: 58ch;
+  margin-top: 64px;
+  color: var(--ink-soft, var(--graphite));
+  font-size: 20px;
+  line-height: 1.6;
+}
+@media (max-width: 767px) {
+  .process-legenda-centro {
+    position: static;
+    transform: none;
+  }
+  .process-flow .process-resumo {
+    font-size: 17px;
+    margin-top: 32px;
+  }
+}
+.process-diagram .process-node:not(.process-symbol) {
+  flex-direction: column;
+  text-align: center;
+}
+@media (max-width: 767px) {
+  .process-diagram .process-symbol {
+    flex-direction: column;
+  }
+}

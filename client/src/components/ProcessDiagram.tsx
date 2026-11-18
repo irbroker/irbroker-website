@@ -40,7 +40,7 @@ export default function ProcessDiagram({ steps }: { steps: string[][] }) {
   // No celular, .process-flow intercala nome e texto (CSS order); no desktop, diagrama e textos ficam em faixas.
   return <div ref={diagram} className="process-flow">
     <div className="process-diagram" role="group" aria-label="Empresa, irbroker e seguradoras">
-    <motion.div className="process-node" style={anima ? sEmpresa : undefined}><h3>Empresa</h3></motion.div>
+    <motion.div className="process-node" style={anima ? sEmpresa : undefined}><h3>Empresa</h3><p className="process-legenda">a sua operação</p></motion.div>
     <Linha progresso={anima ? pLinha1 : um} />
     <div className="process-node process-symbol">
       {anima
@@ -49,23 +49,22 @@ export default function ProcessDiagram({ steps }: { steps: string[][] }) {
             <motion.img src={PECA_AMARELA} alt="" width="598" height="698" style={{ x: amarX, y: amarY, rotate: amarR, opacity: pPecas }} />
           </span>
         : <img src={brand.symbol} alt="irbroker" width="598" height="698" loading="lazy" />}
+      <p className="process-legenda process-legenda-centro">consultoria e negociação</p>
     </div>
     <Linha progresso={anima ? pLinha2 : um} />
-    <motion.div className="process-node" style={anima ? sFim : undefined}><h3>Seguradoras</h3></motion.div>
+    <motion.div className="process-node" style={anima ? sFim : undefined}><h3>Seguradoras</h3><p className="process-legenda">produtos e apólices</p></motion.div>
     </div>
-    <motion.div className="process-descriptions" style={anima ? { opacity: pFim } : undefined}>{steps.map(([title, text]) => <p key={title}><span className="sr-only">{title}: </span>{text}</p>)}</motion.div>
+    <motion.p className="process-resumo" style={anima ? { opacity: pFim } : undefined}>{steps[0][1]}</motion.p>
   </div>;
 }
 
-// Seção "A irbroker trabalha do seu lado" (18/11: o Denys pediu na Home, acima das quatro especialidades; saiu do Sobre para não repetir).
+// Seção do diagrama Empresa > irbroker > Seguradoras, título do usuário em 18/11 (antes "A seguradora emite a apólice. A irbroker trabalha do seu lado."; 18/11: o Denys pediu na Home, acima das quatro especialidades; saiu do Sobre para não repetir).
 const PAPEIS = [
-  ['Empresa', 'A empresa mostra como a operação funciona: atividade, contratos, frota, equipe e patrimônio.'],
-  ['irbroker', 'Leva a operação da sua empresa às seguradoras e traduz as propostas para você decidir.'],
-  ['Seguradoras', 'Oferecem os próprios produtos, analisam o risco e emitem a apólice.'],
+  ['irbroker', 'Com expertise técnica e visão consultiva, a irbroker conecta a empresa e o mercado segurador, transformando riscos complexos em soluções de proteção que sustentam a continuidade, a resiliência e o crescimento dos negócios.'],
 ];
 export function ProcessSection() {
   return <section className="section process-section">
-    <div className="wrap"><div className="process-heading"><AnimatedHeading>A seguradora emite a apólice.{" "}<br />A irbroker trabalha do seu lado.</AnimatedHeading></div>
+    <div className="wrap"><div className="process-heading"><AnimatedHeading>Transformamos a complexidade dos riscos em proteção estratégica.</AnimatedHeading></div>
       <ProcessDiagram steps={PAPEIS} />
     </div>
   </section>;
