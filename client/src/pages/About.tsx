@@ -25,6 +25,15 @@ const diferenciais = [
   ['Relacionamento de longo prazo', 'A taxa de renovação de 95% reflete o compromisso com o atendimento e a confiança construída com cada cliente.'],
 ];
 
+// Valores do documento institucional do Denys (17/11), resumidos para caber na página.
+const valores = [
+  ['Inovação', 'Novas soluções e tecnologias para o que o mercado precisa.'],
+  ['Integridade', 'Transparência, honestidade e ética em todas as relações.'],
+  ['Excelência', 'Melhoria contínua em produtos, serviços e processos.'],
+  ['Colaboração', 'Trabalho em equipe, com respeito e diversidade.'],
+  ['Compromisso com o cliente', 'As necessidades do cliente em primeiro lugar.'],
+];
+
 const process = [
   ['Empresa', 'A empresa mostra como a operação funciona: atividade, contratos, frota, equipe e patrimônio.'],
   ['irbroker', 'Leva a operação da sua empresa às seguradoras e traduz as propostas para você decidir.'],
@@ -52,10 +61,20 @@ export default function About() {
         </ul>
       </div>
     </section>
+    {/* História do grupo, nas palavras do Denys (17/11). */}
+    <section className="section wrap about-intro about-historia">
+      <h2 className="about-title">Nossa história</h2>
+      <div className="about-intro-body">
+        <p className="large-body">A irbroker nasceu para atender o mercado imobiliário. Com a nossa forma consultiva, ética e transparente de fazer negócio, identificamos lacunas que o mercado corporativo, o transporte internacional e a área de saúde e benefícios tinham.</p>
+        <p className="large-body">Assim, tradição e solidez se uniram à tecnologia: a irbroker constituiu as unidades Real Estate e Riscos Corporativos, criou a Comex Broker para atender às necessidades do transporte internacional e, depois, a WellCare Broker.</p>
+        <p className="large-body">Tecnologia e inovação nos movem, sem perder a solidez e a tradição. Isso é o Grupo irbroker.</p>
+      </div>
+    </section>
     {/* Missão e visão em faixa escura, frase grande, sem ícones (12/11). Texto refeito em 12/11 a partir do conteúdo do site, sem citar sinistro (pedido do usuário). */}
     <section className="about-values"><div className="wrap about-values-grid">
-      <article><h2 className="about-values-label">Missão</h2><p className="about-values-text">Entender a operação de cada empresa antes de propor um seguro e acompanhá-la em todas as etapas da relação, protegendo patrimônio, operações e pessoas.</p></article>
-      <article><h2 className="about-values-label">Visão</h2><p className="about-values-text">Ser a referência das empresas que buscam um especialista em cada frente: transporte de cargas, benefícios, riscos corporativos e mercado imobiliário.</p></article>
+      <article><h2 className="about-values-label">Missão</h2><p className="about-values-text">Proteger o patrimônio e a continuidade dos negócios dos nossos clientes com soluções personalizadas em gestão de riscos e seguros corporativos.</p></article>
+      <article><h2 className="about-values-label">Visão</h2><p className="about-values-text">Ser referência nacional em corretagem de seguros corporativos, reconhecida pela excelência técnica e pelo relacionamento consultivo de longo prazo.</p></article>
+      <article className="about-valores"><h2 className="about-values-label">Valores</h2><ul>{valores.map(([nome, texto]) => <li key={nome}><strong>{nome}</strong><span>{texto}</span></li>)}</ul></article>
     </div></section>
     <section className="section wrap about-diferenciais">
       <AnimatedHeading>Nossos diferenciais.</AnimatedHeading>
