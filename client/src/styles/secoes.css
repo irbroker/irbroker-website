@@ -922,3 +922,8 @@ p {
   }
 }
 
+
+/* Riscos Corporativos no slide: enquadra o rosto da executiva, não a mesa (17/11). */
+.trigger-photo-sticky .foto-corporateCase {
+  object-position: 12% 30%;
+}

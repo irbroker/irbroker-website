@@ -72,6 +72,13 @@ export const media = {
     width: 1920,
     height: 1080,
   },
+  corporateCase: {
+    src: "/media/diretoria-reuniao_6db99c88.webp", // Pexels 6949494, slide 'Quando a operação muda' (Denys: mais real e executivo, 17/11)
+    ogSrc: "/media/og/corporate-v2.jpg",
+    alt: "Executivos numa reunião de diretoria em mesa de conselho.",
+    width: 1920,
+    height: 1280,
+  },
   triggers: {
     src: "/media/porto-distante_ba1a3e00.webp",
     ogSrc: "/media/og/triggers.jpg",
