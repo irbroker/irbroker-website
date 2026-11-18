@@ -192,7 +192,7 @@ export default function Contact() {
                 }}
               />
               <p className="contact-form__required">
-                Todos os campos são obrigatórios.
+                Todos os campos são obrigatórios, exceto o canal de contato e a newsletter.
               </p>
               <div className="form-grid">
                 <label>
