@@ -52,7 +52,7 @@ export default function Home() {
         {swap && triggers.map(([title, , , , key], index) => <img key={key} className={`trigger-photo-swap foto-${key} ${active === index ? 'is-active' : previous === index ? 'is-previous' : ''}`} src={media[key].src} alt="" aria-hidden="true" width={media[key].width} height={media[key].height} />)}
       </div></div>
       <div className="trigger-copy">
-        <AnimatedHeading>Quando a operação muda, a apólice precisa mudar junto.</AnimatedHeading>
+        <AnimatedHeading>Quando a operação evolui, a apólice precisa se adequar ao novo cenário.</AnimatedHeading>
         <div className="trigger-list">{triggers.map(([title, text, href], index) => <article key={title} className={swap && active === index ? 'is-active' : undefined} onMouseEnter={() => setActive(index)} onFocus={() => setActive(index)}>{swap && active === index && <span key={`tempo-${active}`} className="trigger-tempo" aria-hidden="true" />}<h3><a className="trigger-link" href={href}>{title}</a></h3><p>{text}</p></article>)}</div>
       </div>
     </section>
