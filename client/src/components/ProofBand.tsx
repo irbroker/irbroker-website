@@ -16,23 +16,23 @@ const apoio: Numero[] = [
   ['+', '', 20, '', 'anos de mercado dos profissionais'],
 ];
 
-// Conta até o valor sempre que a faixa entra na tela (12/11, pedido do usuário). Começa em ~60% do valor
-// para nunca mostrar um número "zerado" a quem volta para reler. O HTML gerado já traz o valor final:
-// sem JS ou com movimento reduzido, nada se mexe.
+// Conta de 0 até o valor sempre que a faixa entra na tela (pedido do usuário, 12/11). Fora da tela o número
+// fica no valor final (18/11): print, rolagem rápida ou quem passa sem parar nunca veem "0%" ou "57%".
+// A contagem começa no primeiro pixel visível, então a volta a 0 acontece na borda da tela.
+// O HTML gerado já traz o valor final: sem JS ou com movimento reduzido, nada se mexe.
 function Contador({ valor }: { valor: number }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const visivel = useInView(ref, { amount: 0.6 });
+  const visivel = useInView(ref, { amount: 0 });
   const reduzido = useReducedMotion();
-  const inicio = 0; // 18/11: de 0 (antes 60%, que parava em valores falsos como "57%" ao rolar rápido)
   const [mostrado, setMostrado] = useState(valor);
   const [armado, setArmado] = useState(false);
   useEffect(() => { if (!reduzido) setArmado(true); }, [reduzido]);
   useEffect(() => {
     if (!armado) return;
-    if (!visivel) { setMostrado(inicio); return; } // fora da tela: prepara a próxima entrada
-    const controle = animate(inicio, valor, { duration: 1.3, ease: [0.33, 1, 0.68, 1], onUpdate: v => setMostrado(Math.round(v)) });
+    if (!visivel) { setMostrado(valor); return; }
+    const controle = animate(0, valor, { duration: 1.3, ease: [0.33, 1, 0.68, 1], onUpdate: v => setMostrado(Math.round(v)) });
     return () => controle.stop();
-  }, [armado, visivel, valor, inicio]);
+  }, [armado, visivel, valor]);
   return <span ref={ref}>{mostrado.toLocaleString('pt-BR')}</span>;
 }
 

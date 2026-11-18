@@ -7,7 +7,6 @@ import PartnerLogos from '../components/PartnerLogos';
 import ProofBand from '../components/ProofBand';
 import AnimatedHeading from '../components/AnimatedHeading';
 import { HomeRadar } from '../components/Radar';
-import MethodSteps from '../components/MethodSteps';
 import Projeto365 from '../components/Projeto365';
 import { ProcessSection } from '../components/ProcessDiagram';
 
@@ -49,7 +48,6 @@ export default function Home() {
     {/* Ordem testada em 12/11: áreas logo após o topo, Método separa as duas faixas de fotos, números + seguradoras + clientes juntos como prova. */}
     <ProcessSection />
     <Verticals />
-    <MethodSteps />
     <section className={`triggers-split${swap && !pausado ? ' is-slide' : ''}`} style={{ '--slide-ms': `${SLIDE_MS}ms` } as React.CSSProperties} onMouseEnter={() => setPausado(true)} onMouseLeave={() => setPausado(false)} onFocus={() => setPausado(true)} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPausado(false); }}>
       <div className="trigger-photo-column"><div className="trigger-photo-sticky"><img src={media.triggers.src} alt={swap ? '' : media.triggers.alt} width={media.triggers.width} height={media.triggers.height} loading="lazy" />
         {swap && triggers.map(([title, , , , key], index) => <img key={key} className={`trigger-photo-swap foto-${key} ${active === index ? 'is-active' : previous === index ? 'is-previous' : ''}`} src={media[key].src} srcSet={srcset(media[key].src)} sizes="(max-width: 767px) 100vw, 50vw" alt="" aria-hidden="true" width={media[key].width} height={media[key].height} />)}

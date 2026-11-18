@@ -36,7 +36,7 @@ const verticalData: Vertical[] = [
     tagline: "Mercado imobiliário: do terreno ao ativo em operação.",
     title: "Seguros para o mercado imobiliário.",
     intro:
-      "A irbroker Real Estate atende o mercado imobiliário: garantias e proteção patrimonial para quem investe, incorpora, constrói e opera imóveis.",
+      "A unidade Real Estate da irbroker atende o mercado imobiliário: garantias e proteção patrimonial para quem investe, incorpora, constrói e opera imóveis.",
     audience: [
       "Fundos imobiliários e investidores",
       "Incorporadoras e construtoras",
@@ -45,10 +45,10 @@ const verticalData: Vertical[] = [
       "Escritórios de advocacia (demandas patrimoniais e tributárias)",
     ],
     solutions: [
+      // Mesma lista do Sobre, a do Denys (17/11): garantias, property e RC (E&O e D&O entram em RC).
       ["Garantias contratuais", "Seguro garantia, fiança locatícia e título de capitalização.", "chave"],
-      ["Seguros patrimoniais", "Grandes riscos (property), condomínios e risco de engenharia.", "predio"],
-      ["Linhas financeiras", "Soluções para riscos financeiros de fundos e empreendimentos.", "financeiro"],
-      ["RC Profissional (E&O) e D&O", "Responsabilidade dos profissionais e dos gestores.", "balanca"],
+      ["Property e lajes comerciais", "Grandes riscos (property), lajes comerciais, condomínios e risco de engenharia.", "predio"],
+      ["Responsabilidade civil", "Danos a terceiros, responsabilidade dos profissionais (E&O) e dos gestores (D&O).", "balanca"],
     ],
     signals: [
       "Contrato de obra ou de locação exigindo garantia",
@@ -119,8 +119,8 @@ const verticalData: Vertical[] = [
       ["Certificado na hora", "Certificado do embarque emitido assim que as informações chegam.", "certificado"],
     ],
     signals: [
-      "Novas origens, destinos ou mercadorias",
-      "Nova rota, novo tipo de carga ou frota maior",
+      "Nova rota, origem, destino ou mercadoria",
+      "Frota maior ou novo tipo de carga",
       "Compra em CIF sem saber o que o seguro do fornecedor cobre",
       "Dúvida se toda carga está averbada, com limite acima da carga mais cara",
     ],

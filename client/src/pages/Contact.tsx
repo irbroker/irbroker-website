@@ -5,8 +5,11 @@ import { srcset } from "../data/variantes";
 
 const CONTACT_ENDPOINT =
   "https://n8n.syravel.com/webhook/irb-site-contato-8b76e2cd";
-const SUCCESS_MESSAGE =
-  "Recebemos seu contato. A equipe da irbroker vai retornar pelo telefone ou e-mail informado.";
+// Mensagem de sucesso com a empresa escolhida (18/11): Comex e WellCare respondem com o próprio nome.
+function mensagemSucesso(frente: string) {
+  const empresa = frente === "Comex Broker" || frente === "WellCare Broker" ? frente : "irbroker";
+  return `Recebemos seu contato. A equipe da ${empresa} retorna pelo canal que você escolheu.`;
+}
 const UNEXPECTED_ERROR_MESSAGE =
   "Não foi possível enviar agora. Fale com a gente pelo WhatsApp ou pelo comercial@irbroker.com.br.";
 
@@ -168,7 +171,7 @@ export default function Contact() {
               aria-live="polite"
               tabIndex={-1}
             >
-              {SUCCESS_MESSAGE}
+              {mensagemSucesso(front)}
             </p>
           ) : (
             <form
@@ -331,7 +334,7 @@ export default function Contact() {
                 {submitting ? "Enviando…" : "Enviar mensagem"}
               </button>
               {/* Frase do topo movida para junto do envio (Denys, 17/11: "boa, mas não no melhor lugar"). */}
-              <p className="contact-retorno">Um especialista da irbroker retorna pelo telefone ou e-mail informado.</p>
+              <p className="contact-retorno">Um especialista retorna pelo canal que você escolheu.</p>
             </form>
           )}
         </div>

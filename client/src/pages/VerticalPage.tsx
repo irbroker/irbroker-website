@@ -7,7 +7,7 @@ import IconeSolucao from '../components/IconeSolucao';
 
 export default function VerticalPage({ vertical }: { vertical: Vertical }) {
   const bridge = vertical.bridge;
-  const cta = bridge ? `Falar com a ${vertical.name}` : 'Falar com um especialista';
+  const cta = bridge ? `Falar com a ${vertical.name}` : `Falar sobre ${vertical.name}`; // mesmo rótulo do convite no fim da página (18/11)
   return <div className={`vertical-page ${bridge ? `theme-${bridge}` : ''}`}>
     <Hero image={vertical.imageKey} title={vertical.title} label={vertical.name} description={vertical.intro} className="vertical-hero" brand={bridge}><Button href={`/contato?frente=${encodeURIComponent(vertical.name)}`}>{cta}</Button></Hero>
     {vertical.audience.length > 0 && <section className="section wrap"><Editorial label="Para quem é"><ul className="audience-list">{vertical.audience.map(item => <li key={item}>{item}</li>)}</ul></Editorial></section>}
