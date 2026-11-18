@@ -300,6 +300,27 @@ p {
     grid-template-columns: 1fr;
   }
 }
+.about-grupo + .about-grupo {
+  margin-top: 8px;
+}
+.about-grupo-rotulo {
+  margin: 32px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--teal-dark, var(--body));
+}
+.about-grupo-rotulo + .about-areas {
+  margin-top: 12px;
+}
+.about-itens {
+  margin: 0 0 18px;
+  padding-left: 18px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--body);
+}
 .about-offices {
   display: grid;
   grid-template-columns: 1fr 1fr;

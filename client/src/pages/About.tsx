@@ -4,13 +4,17 @@ import ProcessDiagram from '../components/ProcessDiagram';
 import { media } from '../data/media';
 import { verticals } from '../data/content';
 
-// Quem somos (11/11): o que cada área atende, conforme a direção de 11/11/2026.
-const escopo: Record<string, string> = {
-  'real-estate': 'Mercado imobiliário: garantias, patrimônio e responsabilidades.',
-  corporate: 'Mercado corporativo: garantias, patrimônio, linhas financeiras e responsabilidade dos gestores.',
-  'comex-broker': 'Seguro de transporte de cargas, internacional e nacional.',
-  wellcare: 'Saúde e benefícios para empresas e pessoas.',
+// Quem somos: irbroker em cima (suas unidades), empresas do grupo embaixo; listas de produtos do Denys (17/11).
+const escopo: Record<string, { texto: string; itens?: string[] }> = {
+  corporate: { texto: 'Mercado corporativo: garantias, patrimônio, linhas financeiras e responsabilidade dos gestores.', itens: ['Seguro garantia', 'Patrimonial e property', 'Linhas financeiras: D&O, E&O e cyber', 'Responsabilidade civil', 'Demais produtos'] },
+  'real-estate': { texto: 'Mercado imobiliário: garantias, patrimônio e responsabilidades.', itens: ['Garantias contratuais', 'Property e lajes comerciais', 'Responsabilidade civil'] },
+  'comex-broker': { texto: 'Seguro de transporte de cargas, internacional e nacional.' },
+  wellcare: { texto: 'Saúde, odonto, vida e benefícios para empresas e pessoas.' },
 };
+const grupos = [
+  { rotulo: 'irbroker', slugs: ['corporate', 'real-estate'] },
+  { rotulo: 'Empresas do Grupo irbroker', slugs: ['comex-broker', 'wellcare'] },
+];
 
 const process = [
   ['Empresa', 'A empresa mostra como a operação funciona: atividade, contratos, frota, equipe e patrimônio.'],
@@ -25,9 +29,13 @@ export default function About() {
       <h2 className="about-title">Quem somos</h2>
       <div className="about-intro-body">
         <p className="large-body">A irbroker é uma corretora de seguros para empresas, com profissionais de mais de 20 anos de mercado e mais de 20 seguradoras e resseguradoras parceiras. O Grupo irbroker reúne a irbroker, com as unidades Riscos Corporativos e Real Estate, e as empresas Comex Broker e WellCare Broker:</p>
-        <ul className="about-areas" aria-label="Empresas e frentes do Grupo irbroker">
-          {verticals.map(v => <li key={v.slug}><a href={`/${v.slug}`}><strong>{v.name}</strong><span>{escopo[v.slug]}</span></a></li>)}
-        </ul>
+        {grupos.map(grupo => <div key={grupo.rotulo} className="about-grupo">
+          <p className="about-grupo-rotulo">{grupo.rotulo}</p>
+          <ul className="about-areas" aria-label={grupo.rotulo}>
+            {verticals.filter(v => grupo.slugs.includes(v.slug)).map(v => <li key={v.slug}><a href={`/${v.slug}`}><strong>{v.name}</strong><span>{escopo[v.slug].texto}</span></a>
+              {escopo[v.slug].itens && <ul className="about-itens">{escopo[v.slug].itens!.map(item => <li key={item}>{item}</li>)}</ul>}</li>)}
+          </ul>
+        </div>)}
         <ul className="about-offices" aria-label="Escritórios">
           <li><PinIcon /><span><strong>São Bernardo do Campo</strong>Matriz</span></li>
           <li><PinIcon /><span><strong>São Paulo</strong>Faria Lima</span></li>
