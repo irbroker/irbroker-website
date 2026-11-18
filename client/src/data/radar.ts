@@ -44,7 +44,7 @@ export const radar: RadarNote[] = [
     ]
   },
   {
-    "frente": "Corporate",
+    "frente": "Riscos Corporativos",
     "data": "19/08/2026",
     "imagem": "/media/radar-norma_6d23d579.webp",
     "titulo": "Nova norma dos seguros de danos vale para contratos formados ou renovados a partir de 5 de janeiro de 2027",
@@ -76,7 +76,7 @@ export const radar: RadarNote[] = [
     ]
   },
   {
-    "frente": "Corporate",
+    "frente": "Riscos Corporativos",
     "data": "10/06/2026",
     "imagem": "/media/radar-tcu_19f43e5a.webp",
     "titulo": "TCU aponta como indevida a exigência simultânea de garantia de execução e de seguro-garantia com cláusula de retomada",

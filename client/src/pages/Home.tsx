@@ -13,7 +13,7 @@ import Projeto365 from '../components/Projeto365';
 const triggers = [
   ['Carga em uma rota nova', 'Mudanças na rota ou na mercadoria podem mexer nas condições da apólice de transporte.', '/comex-broker', 'Comex Broker', 'port'],
   ['Equipe que cresceu', 'O benefício que servia para dez pessoas pode não servir para cinquenta.', '/wellcare', 'WellCare Broker', 'wellcare'],
-  ['Conselho ou investidor que pede D&O', 'O D&O protege o patrimônio pessoal de diretores e conselheiros.', '/corporate', 'Corporate', 'corporate'],
+  ['Conselho ou investidor que pede D&O', 'O D&O protege o patrimônio pessoal de diretores e conselheiros.', '/corporate', 'Riscos Corporativos', 'corporate'],
   ['Obra ou locação que exige garantia', 'O seguro garantia e a fiança locatícia substituem caução e fiador, no valor e prazo que o contrato pede.', '/real-estate', 'Real Estate', 'construction'],
 ] as const;
 

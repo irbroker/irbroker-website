@@ -35,11 +35,11 @@ export const media = {
     height: 1080,
   },
   corporate: {
-    src: "/media/diretoria-debate_c776f516.webp", // Pexels 8141547, quadro de 4 s (v2, 12/11)
+    src: "/media/diretoria-terno_7d1b58e0.webp", // Pexels 6950048 (Denys pediu foto mais corporativa, 17/11)
     ogSrc: "/media/og/corporate-v2.jpg",
-    alt: "Diretoria de três executivos em discussão numa sala de reunião.",
+    alt: "Executivos de terno conversando numa sala de diretoria.",
     width: 1920,
-    height: 1080,
+    height: 1280,
   },
   wellcare: {
     src: "/media/cuidado-colaboradora_770a2105.webp", // Pexels 5252456, quadro de 8 s (v2, 12/11)

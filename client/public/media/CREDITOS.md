@@ -50,3 +50,5 @@ As linhas anteriores de vídeos e fotos ficam como histórico: esses arquivos fo
 ## Conteúdos (12/11/2026)
 
 Fotos do Pexels (licença Pexels), exclusivas desta página: guias guia-cif 33675681, guia-condominio 16821468, guia-beneficios 4269274, rodovia-aerea 35371932; Radar radar-frete 12770545, radar-norma 7054502, radar-antt 37124290, radar-tcu 6077326, radar-ans 6129147. Fotos das notícias originais não são usadas (direitos dos veículos; gov.br é CC BY-ND, sem recorte).
+
+Foto de 17/11/2026 (pedido do Denys, foto mais corporativa): diretoria-terno (Pexels 6950048), card de Riscos Corporativos na Home. Licença Pexels (uso comercial livre).

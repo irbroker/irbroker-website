@@ -8,7 +8,7 @@ export const videoScenes = [
   { start: 2.2, end: 4.8, name: 'Comex Broker', href: '/comex-broker' },
   { start: 4.8, end: 7.4, name: 'WellCare Broker', href: '/wellcare' },
   { start: 7.4, end: 10, name: 'Real Estate', href: '/real-estate' },
-  { start: 10, end: 12.6, name: 'Corporate', href: '/corporate' },
+  { start: 10, end: 12.6, name: 'Riscos Corporativos', href: '/corporate' },
 ] as const;
 const FIM_DAS_CENAS = videoScenes[videoScenes.length - 1].end; // depois daqui o vídeo funde de volta na abertura
 

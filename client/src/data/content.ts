@@ -66,11 +66,11 @@ const verticalData: Vertical[] = [
   },
   {
     slug: "corporate",
-    name: "Corporate",
+    name: "Riscos Corporativos",
     tagline: "Seguros para a empresa e para quem a dirige.",
     title: "Seguros para a empresa e para quem a dirige.",
     intro:
-      "A irbroker Corporate atende o mercado corporativo, de pequenas a grandes empresas.",
+      "A unidade Riscos Corporativos da irbroker atende o mercado corporativo, de pequenas a grandes empresas.",
     audience: [
       "Empresas que fecham contratos com o poder público ou grandes clientes",
       "Sócios, diretoria e conselhos",
@@ -174,9 +174,9 @@ const verticalData: Vertical[] = [
   },
 ];
 
-/** Ordem de exibição (decisão do usuário em 12/11/2026): Comex Broker, WellCare Broker, Corporate e Real Estate.
+/** Ordem de exibição (Denys, 17/11/2026): as unidades da irbroker primeiro (Riscos Corporativos, Real Estate), depois Comex Broker e WellCare Broker.
  *  Vale para os cards da Home, o menu, o rodapé, o formulário de contato e os filtros de Conteúdos. */
-const ORDEM = ["comex-broker", "wellcare", "corporate", "real-estate"];
+const ORDEM = ["corporate", "real-estate", "comex-broker", "wellcare"];
 export const verticals: Vertical[] = ORDEM.map(slug => {
   const vertical = verticalData.find(item => item.slug === slug);
   if (!vertical) throw new Error(`Especialidade sem dados: ${slug}`);
@@ -227,7 +227,7 @@ const metadata: Record<string, PageMeta> = {
   "/": {
     title: "Corretora de seguros corporativos em São Paulo | irbroker",
     description:
-      "Corretora de seguros para empresas em São Paulo (Faria Lima) e São Bernardo do Campo: transporte de cargas, benefícios, corporate e mercado imobiliário.",
+      "Corretora de seguros para empresas em São Paulo (Faria Lima) e São Bernardo do Campo: riscos corporativos, mercado imobiliário, transporte de cargas e benefícios.",
     imageKey: "hero",
   },
   "/comex-broker": {
@@ -263,7 +263,7 @@ const metadata: Record<string, PageMeta> = {
   "/conteudos": {
     title: "Radar do mercado e guias de seguros para empresas | irbroker",
     description:
-      "Notícias do mercado segurador e guias de seguros para empresas, por especialidade do Grupo irbroker: transporte de cargas, benefícios, corporate e mercado imobiliário.",
+      "Notícias do mercado segurador e guias de seguros para empresas, por especialidade do Grupo irbroker: riscos corporativos, mercado imobiliário, transporte de cargas e benefícios.",
     imageKey: "contents",
   },
   "/contato": {

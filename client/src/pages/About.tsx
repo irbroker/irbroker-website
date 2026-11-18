@@ -24,7 +24,7 @@ export default function About() {
     <section className="section wrap about-intro">
       <h2 className="about-title">Quem somos</h2>
       <div className="about-intro-body">
-        <p className="large-body">A irbroker é uma corretora de seguros para empresas, com profissionais de mais de 20 anos de mercado e mais de 20 seguradoras e resseguradoras parceiras. O Grupo irbroker reúne a irbroker, com as frentes Real Estate e Corporate, e as empresas Comex Broker e WellCare Broker:</p>
+        <p className="large-body">A irbroker é uma corretora de seguros para empresas, com profissionais de mais de 20 anos de mercado e mais de 20 seguradoras e resseguradoras parceiras. O Grupo irbroker reúne a irbroker, com as unidades Riscos Corporativos e Real Estate, e as empresas Comex Broker e WellCare Broker:</p>
         <ul className="about-areas" aria-label="Empresas e frentes do Grupo irbroker">
           {verticals.map(v => <li key={v.slug}><a href={`/${v.slug}`}><strong>{v.name}</strong><span>{escopo[v.slug]}</span></a></li>)}
         </ul>
