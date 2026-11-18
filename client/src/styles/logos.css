@@ -191,15 +191,18 @@
   padding: 4px 32px 0;
   border-left: 1px solid var(--graphite-a18);
 }
-.proof-number:first-child {
+.proof-number:nth-child(4n+1) {
   padding-left: 0;
   border-left: 0;
+}
+.proof-number-row {
+  row-gap: 44px; /* 7 números em duas linhas (18/11) */
 }
 .proof-number strong {
   display: block;
   font-variant-numeric: tabular-nums;
   font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
-  font-size: clamp(56px, 5.2vw, 80px);
+  font-size: clamp(40px, 3.9vw, 60px);
   line-height: 1;
   font-weight: 300;
   letter-spacing: -.02em;
@@ -246,7 +249,7 @@
     border-left: 0;
   }
   .proof-number strong {
-    font-size: 52px;
+    font-size: 32px; /* cabe "+500 mil m²" em meia coluna (18/11) */
   }
   .proof-number p {
     font-size: 15px;
@@ -254,3 +257,9 @@
   }
 }
 
+
+/* Unidades (R$, bi, mi, mil m²) menores que o número para caber na coluna (18/11); "+" e "%" seguem no tamanho cheio. */
+.proof-unidade {
+  font-size: .5em;
+  letter-spacing: 0;
+}
