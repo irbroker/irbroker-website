@@ -153,8 +153,7 @@ export default function Contact() {
       <div className="hero-shade" aria-hidden="true" />
       <div className="wrap hero-content">
         <Breadcrumb className="hero-kicker" items={[{ label: "Contato" }]} />
-        <h1>Conte como a sua empresa opera.</h1>
-        <p className="hero-description">Um especialista da irbroker retorna pelo telefone ou e-mail informado.</p>
+        <h1>Conte como podemos ajudar.</h1>
       </div>
     </section>
     <section className="contact-page">
@@ -310,6 +309,8 @@ export default function Contact() {
               >
                 {submitting ? "Enviando…" : "Enviar mensagem"}
               </button>
+              {/* Frase do topo movida para junto do envio (Denys, 17/11: "boa, mas não no melhor lugar"). */}
+              <p className="contact-retorno">Um especialista da irbroker retorna pelo telefone ou e-mail informado.</p>
             </form>
           )}
         </div>

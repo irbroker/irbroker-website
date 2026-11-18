@@ -792,3 +792,9 @@
   }
 }
 
+
+.contact-retorno {
+  margin: 14px 0 0;
+  font-size: 15px;
+  color: var(--body);
+}
