@@ -106,7 +106,10 @@ export function Header({ light = true, path = '/' }: { light?: boolean; path?: s
         <div className="solutions-nav" onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setSolutionsOpen(false); }}>
           <button className="nav-link solutions-toggle" aria-expanded={solutionsOpen} aria-controls="solutions-navigation" onClick={() => setSolutionsOpen(!solutionsOpen)}>Soluções<span className="chevron" aria-hidden="true" /></button>
           {solutionsOpen && <div id="solutions-navigation" className="solutions-dropdown">
-            {verticals.map(vertical => <a key={vertical.slug} href={`/${vertical.slug}`} aria-current={path === `/${vertical.slug}` ? 'page' : undefined}>{vertical.name}</a>)}
+            {/* Agrupado por empresa (Denys, 17/11): "tem que estar claro qual a vertical que atende o quê". */}
+            <p className="solutions-grupo">irbroker</p>
+            {verticals.filter(vertical => !vertical.bridge).map(vertical => <a key={vertical.slug} className="solutions-sub" href={`/${vertical.slug}`} aria-current={path === `/${vertical.slug}` ? 'page' : undefined}>{vertical.name}</a>)}
+            {verticals.filter(vertical => vertical.bridge).map(vertical => <a key={vertical.slug} className="solutions-empresa" href={`/${vertical.slug}`} aria-current={path === `/${vertical.slug}` ? 'page' : undefined}>{vertical.name}<span>{MENU_ESPECIALIDADE[vertical.slug]}</span></a>)}
           </div>}
         </div>
         <a className="nav-link" href="/sobre" aria-current={path === '/sobre' ? 'page' : undefined}>Sobre</a>
@@ -339,3 +342,8 @@ function Marca() {
     <span className="marca-texto" aria-hidden="true"><span className="marca-nome">irbroker</span><span className="marca-linha">Corretora de seguros</span></span>
   </>;
 }
+
+const MENU_ESPECIALIDADE: Record<string, string> = {
+  'comex-broker': 'Especialista em transporte',
+  wellcare: 'Especialista em saúde e benefícios',
+};

@@ -89,6 +89,26 @@
   text-decoration-color: var(--accent);
   text-underline-offset: 5px;
 }
+.solutions-grupo {
+  margin: 8px 0 2px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.solutions-dropdown a.solutions-sub {
+  padding-left: 16px;
+}
+.solutions-dropdown a.solutions-sub + a.solutions-empresa {
+  border-top: 1px solid var(--white-a12);
+}
+.solutions-dropdown a.solutions-empresa span {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  opacity: .7;
+}
 .menu-toggle {
   display: none;
 }
