@@ -2,6 +2,7 @@ import { Breadcrumb } from '../components/SiteLayout';
 import AnimatedHeading from '../components/AnimatedHeading';
 import MethodSteps from '../components/MethodSteps';
 import Projeto365 from '../components/Projeto365';
+import LinhaTempo from '../components/LinhaTempo';
 import { media } from '../data/media';
 import { srcset } from '../data/variantes';
 import { verticals } from '../data/content';
@@ -29,11 +30,11 @@ const NUMEROS = [
 
 // História em etapas, do texto do Denys (17/11); sem datas, que não foram informadas.
 const HISTORIA = [
-  ['O começo', 'Real Estate', 'A irbroker nasce para atender o mercado imobiliário, com uma forma consultiva, ética e transparente de fazer negócio.'],
-  ['Depois', 'Riscos Corporativos', 'Identificamos as lacunas do mercado corporativo e constituímos a unidade Riscos Corporativos.'],
-  ['Depois', 'Comex Broker', 'Criamos a Comex Broker para atender às necessidades do transporte de cargas, internacional e nacional.'],
-  ['Hoje', 'WellCare Broker', 'Com a WellCare Broker, o grupo passa a cuidar também de saúde e benefícios.'],
-];
+  { quando: 'O começo', nome: 'Real Estate', texto: 'A irbroker nasce para atender o mercado imobiliário, com uma forma consultiva, ética e transparente de fazer negócio.', icone: 'predio', cor: 'var(--teal)' },
+  { quando: 'Depois', nome: 'Riscos Corporativos', texto: 'Identificamos as lacunas do mercado corporativo e constituímos a unidade Riscos Corporativos.', icone: 'balanca', cor: 'var(--teal)' },
+  { quando: 'Depois', nome: 'Comex Broker', texto: 'Criamos a Comex Broker para atender às necessidades do transporte de cargas, internacional e nacional.', icone: 'navio', cor: 'var(--comex-gold)' },
+  { quando: 'Hoje', nome: 'WellCare Broker', texto: 'Com a WellCare Broker, o grupo passa a cuidar também de saúde e benefícios.', icone: 'saude', cor: 'var(--wellcare-blue)' },
+] as const;
 
 // Diferenciais (Denys, 17/11), adaptados do texto do imobiliário para o grupo todo.
 const diferenciais = [
@@ -65,7 +66,7 @@ export default function About() {
     </section>
     <section id="historia" className="section wrap about-historia">
       <h2 className="about-title">Nossa história</h2>
-      <ol className="linha-tempo">{HISTORIA.map(([etapa, titulo, texto]) => <li key={titulo}><span className="linha-tempo-etapa">{etapa}</span><h3>{titulo}</h3><p>{texto}</p></li>)}</ol>
+      <LinhaTempo etapas={[...HISTORIA]} />
       <p className="linha-tempo-fecho">Tecnologia e inovação nos movem, sem perder a solidez e a tradição. Isso é o Grupo irbroker.</p>
     </section>
     <section className="section wrap about-estrutura">
