@@ -38,7 +38,9 @@ function Contador({ valor }: { valor: number }) {
 
 function Linha({ itens, classe }: { itens: Numero[]; classe: string }) {
   return <div className={`proof-number-row ${classe}`}>{itens.map(([mais, antes, valor, depois, label]) => <div className="proof-number" key={label}>
-    <strong aria-label={`${mais}${antes ? antes + ' ' : ''}${valor.toLocaleString('pt-BR')}${depois === '%' ? '%' : depois ? ' ' + depois : ''}`}>
+    <strong>
+      {/* Leitor de tela lê o valor final; o número animado fica oculto para ele (18/11, axe). */}
+      <span className="sr-only">{`${mais}${antes ? antes + ' ' : ''}${valor.toLocaleString('pt-BR')}${depois === '%' ? '%' : depois ? ' ' + depois : ''}`}</span>
       {mais && <span className="proof-sinal" aria-hidden="true">{mais}</span>}
       {antes && <span className="proof-sinal proof-unidade" aria-hidden="true">{antes}&nbsp;</span>}
       <span aria-hidden="true"><Contador valor={valor} /></span>

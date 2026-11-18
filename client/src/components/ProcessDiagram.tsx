@@ -65,7 +65,7 @@ const PAPEIS = [
 ];
 export function ProcessSection() {
   return <section className="section process-section">
-    <div className="wrap"><div className="process-heading"><AnimatedHeading>A seguradora emite a apólice.<br />A irbroker trabalha do seu lado.</AnimatedHeading></div>
+    <div className="wrap"><div className="process-heading"><AnimatedHeading>A seguradora emite a apólice.{" "}<br />A irbroker trabalha do seu lado.</AnimatedHeading></div>
       <ProcessDiagram steps={PAPEIS} />
     </div>
   </section>;

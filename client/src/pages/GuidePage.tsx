@@ -92,11 +92,11 @@ export default function GuidePage({ guide }: { guide: Guia }) {
         <div className="guide-body">
           <MarkdownBody markdown={guide.corpo} />
         </div>
-        <aside className="guide-informative">
+        <div className="guide-informative">
           <p>
             <em>{guide.nota}</em>
           </p>
-        </aside>
+        </div>
         <section className="guide-sources">
           <h2>Fontes</h2>
           <ul>

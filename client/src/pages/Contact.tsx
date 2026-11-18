@@ -173,6 +173,7 @@ export default function Contact() {
           ) : (
             <form
               className="contact-form"
+              method="post"
               onSubmit={handleSubmit}
               aria-busy={submitting}
             >
