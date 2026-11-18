@@ -84,7 +84,7 @@
   }
 }
 
-/* 13 seguradoras: linhas centralizadas (7 + 6 no desktop, a última sozinha no centro no celular). */
+/* 25 seguradoras (17/11): 5 por linha no desktop, linhas centralizadas. */
 .grid-insurers {
   display: flex;
   flex-wrap: wrap;

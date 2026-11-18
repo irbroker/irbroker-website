@@ -54,3 +54,4 @@ Fotos do Pexels (licença Pexels), exclusivas desta página: guias guia-cif 3367
 Foto de 17/11/2026 (pedido do Denys, foto mais corporativa): diretoria-terno (Pexels 6950048), card de Riscos Corporativos na Home. Licença Pexels (uso comercial livre).
 Foto de 17/11/2026: diretoria-reuniao (Pexels 6949494), slide "Quando a operação muda" (Riscos Corporativos). Licença Pexels.
 Foto de 17/11/2026: floresta-sol (Pexels vídeo 7645660, mesmo quadro dos vídeos institucionais), faixa do Projeto 365, no lugar de luvas-plantio. Licença Pexels.
+Logos de 17/11/2026 (pedido do Denys): 13 seguradoras (Newe, Berkley, Swiss Re, AVLA, FF Seguros/Fairfax, Starr, Daycoval, Austral, Allianz, Mitsui Sumitomo, Pottencial, Junto, Tokio Marine) e clientes Fulgex, Agibank, Brados, a partir dos arquivos oficiais dos sites das empresas e do Wikimedia Commons; padronizados por normalizar_logos.py e logos_coloridos.py.
