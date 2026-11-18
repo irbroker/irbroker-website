@@ -49,7 +49,7 @@ export function errorField(error: string) {
   return ERROR_FIELDS.find(([, pattern]) => pattern.test(error))?.[0];
 }
 
-// Linha curta sob cada opção de "Com quem você quer falar" (12/11).
+// Linha curta sob cada opção de "Com qual empresa você quer falar" (12/11; rótulo do Denys em 17/11).
 const RESUMO: Record<string, string> = {
   "comex-broker": "Seguro de transporte de cargas",
   wellcare: "Saúde e benefícios da equipe",
@@ -243,7 +243,7 @@ export default function Contact() {
                 </label>
               </div>
               <fieldset className="contact-form__fieldset">
-                <legend>Com quem você quer falar</legend>
+                <legend>Com qual empresa você quer falar</legend>
                 <div className="contact-form__options">
                   {verticals.map(vertical => (
                     <label
@@ -264,10 +264,29 @@ export default function Contact() {
                   ))}
                 </div>
               </fieldset>
+              {/* Canal de retorno e newsletter (Denys, 17/11). Seguem no envio como "contato" e "newsletter". */}
+              <fieldset className="contact-form__fieldset contact-form__inline">
+                <legend>Como gostaria de ser contatado?</legend>
+                {["E-mail", "WhatsApp", "Ligação"].map(canal => (
+                  <label key={canal} className="contact-check">
+                    <input type="checkbox" name="contato" value={canal} defaultChecked={canal === "WhatsApp"} />
+                    <span>{canal}</span>
+                  </label>
+                ))}
+              </fieldset>
               <label className="contact-form__message">
                 Mensagem
                 <textarea name="mensagem" required rows={4} maxLength={4000} />
               </label>
+              <fieldset className="contact-form__fieldset contact-form__inline">
+                <legend>Gostaria de receber a nossa newsletter?</legend>
+                {["Sim", "Não"].map(opcao => (
+                  <label key={opcao} className="contact-check">
+                    <input type="radio" name="newsletter" value={opcao} />
+                    <span>{opcao}</span>
+                  </label>
+                ))}
+              </fieldset>
               <label className="privacy-checkbox">
                 <input
                   name="aceite"
