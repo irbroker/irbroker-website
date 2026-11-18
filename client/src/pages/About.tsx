@@ -66,7 +66,7 @@ export default function About() {
     <section id="historia" className="section wrap about-intro about-historia">
       <h2 className="about-title">Nossa história</h2>
       <div className="about-intro-body">
-        <p className="large-body">A irbroker nasceu para atender o mercado imobiliário. Com a nossa forma consultiva, ética e transparente de fazer negócio, identificamos lacunas que o mercado corporativo, o transporte internacional e a área de saúde e benefícios tinham.</p>
+        <p className="large-body">A irbroker nasceu para atender o mercado imobiliário. Com a nossa forma consultiva, ética e transparente de fazer negócio, identificamos lacunas que o mercado corporativo, o transporte internacional e o mercado de saúde e benefícios tinham.</p>
         <p className="large-body">Assim, tradição e solidez se uniram à tecnologia: a irbroker constituiu as unidades Real Estate e Riscos Corporativos, criou a Comex Broker para atender às necessidades do transporte internacional e, depois, a WellCare Broker.</p>
         <p className="large-body">Tecnologia e inovação nos movem, sem perder a solidez e a tradição. Isso é o Grupo irbroker.</p>
       </div>

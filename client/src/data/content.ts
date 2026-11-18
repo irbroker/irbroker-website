@@ -75,14 +75,15 @@ const verticalData: Vertical[] = [
       "Empresas que fecham contratos com o poder público ou grandes clientes",
       "Sócios, diretoria e conselhos",
       "Empresas de serviços profissionais",
-      "Indústrias e operações com risco ambiental",
+      "Indústrias e operações com exposição a terceiros",
     ],
     solutions: [
+      // Lista do Denys (16/11 e 17/11): ambiental fica dentro de RC, sem destaque separado.
       ["Seguro garantia", "Garantia contratual e judicial, no lugar de caução e depósito.", "garantia"],
-      ["Patrimonial e empresarial", "Proteção do patrimônio e da operação, inclusive para PMEs.", "predio"],
-      ["Linhas financeiras", "Soluções para riscos financeiros da empresa.", "financeiro"],
-      ["RC, E&O e D&O", "Responsabilidade civil da empresa, dos profissionais e dos gestores.", "balanca"],
-      ["Cyber, ambiental e engenharia", "Riscos cibernéticos, ambientais e de obras.", "cadeado"],
+      ["Patrimonial e property", "Proteção do patrimônio e da operação, de pequenas a grandes empresas.", "predio"],
+      ["Linhas financeiras: D&O, E&O e cyber", "Proteção dos gestores, dos serviços profissionais e contra riscos cibernéticos.", "financeiro"],
+      ["Responsabilidade civil", "Danos a terceiros causados pela atividade da empresa, inclusive ambientais.", "balanca"],
+      ["Demais produtos", "Outras linhas para a operação, como engenharia, conforme a análise de cada caso.", "chave"],
     ],
     signals: [
       "Conselho, investidor ou novo sócio pedindo D&O",

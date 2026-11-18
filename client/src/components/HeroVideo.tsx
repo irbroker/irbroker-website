@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue } from 'motion/react';
 import { heroVideo, comexVideo } from '../data/media';
 
-// Cenas do vídeo da Home na ordem do montar_loop.py ("hero-v2", 12/11): uma por área, 2,6 s cada.
+// Cenas do vídeo da Home na ordem do montar_loop.py ("hero-v3", 18/11: Riscos Corporativos = executivos de terno): uma por área, 2,6 s cada.
 export const videoScenes = [
   { start: 0, end: 2.2, name: 'São Paulo', href: '/' },
   { start: 2.2, end: 4.8, name: 'Comex Broker', href: '/comex-broker' },

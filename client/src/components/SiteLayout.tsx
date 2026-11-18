@@ -104,7 +104,7 @@ export function Header({ light = true, path = '/' }: { light?: boolean; path?: s
         <span /><span />
       </button>
       <nav id="main-navigation" aria-label="Navegação principal" className={mobileOpen ? 'nav-open' : ''}>
-        <div className="solutions-nav" onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setMenuAberto(null); }}>
+        <div className="solutions-nav" onBlur={event => { if (!event.currentTarget.parentElement?.contains(event.relatedTarget as Node | null)) setMenuAberto(null); }}>
           <button className="nav-link solutions-toggle" aria-expanded={menuAberto === 'solucoes'} aria-controls="solutions-navigation" onClick={() => setMenuAberto(menuAberto === 'solucoes' ? null : 'solucoes')}>Soluções<span className="chevron" aria-hidden="true" /></button>
           {menuAberto === 'solucoes' && <div id="solutions-navigation" className="solutions-dropdown">
             {/* Agrupado por empresa (Denys, 17/11): "tem que estar claro qual a vertical que atende o quê". */}
@@ -114,7 +114,7 @@ export function Header({ light = true, path = '/' }: { light?: boolean; path?: s
           </div>}
         </div>
         {/* Sobre com subtópicos, no modelo da WTW (Denys, 17/11). */}
-        <div className="solutions-nav" onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setMenuAberto(null); }}>
+        <div className="solutions-nav" onBlur={event => { if (!event.currentTarget.parentElement?.contains(event.relatedTarget as Node | null)) setMenuAberto(null); }}>
           <button className="nav-link solutions-toggle" aria-expanded={menuAberto === 'sobre'} aria-controls="sobre-navigation" aria-current={path === '/sobre' ? 'page' : undefined} onClick={() => setMenuAberto(menuAberto === 'sobre' ? null : 'sobre')}>Sobre<span className="chevron" aria-hidden="true" /></button>
           {menuAberto === 'sobre' && <div id="sobre-navigation" className="solutions-dropdown">
             {SOBRE_LINKS.map(([rotulo, href]) => <a key={href} href={href}>{rotulo}</a>)}

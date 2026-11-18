@@ -36,7 +36,7 @@ export const media = {
   },
   corporate: {
     src: "/media/diretoria-terno_7d1b58e0.webp", // Pexels 6950048 (Denys pediu foto mais corporativa, 17/11)
-    ogSrc: "/media/og/corporate-v2.jpg",
+    ogSrc: "/media/og/corporate-v3.jpg",
     alt: "Executivos de terno conversando numa sala de diretoria.",
     width: 1920,
     height: 1280,
@@ -74,7 +74,7 @@ export const media = {
   },
   corporateCase: {
     src: "/media/diretoria-reuniao_6db99c88.webp", // Pexels 6949494, slide 'Quando a operação muda' (Denys: mais real e executivo, 17/11)
-    ogSrc: "/media/og/corporate-v2.jpg",
+    ogSrc: "/media/og/corporate-v3.jpg",
     alt: "Executivos numa reunião de diretoria em mesa de conselho.",
     width: 1920,
     height: 1280,
@@ -89,8 +89,8 @@ export const media = {
 } as const;
 
 export const heroVideo = {
-  src: "/media/hero-v2-loop_85d370a2.mp4",
-  poster: "/media/hero-v2-poster_85d370a2.webp",
+  src: "/media/hero-v3-loop_5f517fa9.mp4",
+  poster: "/media/hero-v3-poster_5f517fa9.webp",
   width: 1920,
   height: 1080,
 } as const;
@@ -105,7 +105,7 @@ export const comexVideo = {
 // Topo de cada área: cena própria, sem repetir a home nem a Comex (ver media/CREDITOS.md).
 export const areaVideos = {
   construction: { src: "/media/real-estate-v2-loop_53bc82d6.mp4", poster: "/media/real-estate-v2-poster_53bc82d6.webp", width: 1920, height: 1080 },
-  corporate: { src: "/media/corporate-v2-loop_80671d50.mp4", poster: "/media/corporate-v2-poster_80671d50.webp", width: 1920, height: 1080 },
+  corporate: { src: "/media/corporate-v3-loop_fa91ced0.mp4", poster: "/media/corporate-v3-poster_fa91ced0.webp", width: 1920, height: 1080 },
   wellcare: { src: "/media/wellcare-v2-loop_21b895ca.mp4", poster: "/media/wellcare-v2-poster_21b895ca.webp", width: 1920, height: 1080 },
 } as const;
 
