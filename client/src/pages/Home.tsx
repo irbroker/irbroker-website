@@ -41,7 +41,7 @@ export default function Home() {
     return () => window.clearInterval(id);
   }, [swap, pausado]);
   return <>
-    <Hero title="Seguros corporativos começam pela sua operação." description="Corretora consultiva para empresas que precisam proteger patrimônio, operações e pessoas." className="home-hero">
+    <Hero title="Todo negócio relevante carrega risco. A estratégia faz a diferença." description="Corretora consultiva para empresas que precisam proteger patrimônio, operações e pessoas." className="home-hero">
       <Button>Falar com um especialista</Button><Button href="https://wa.me/5541963491818" secondary>Falar no WhatsApp</Button>
     </Hero>
     {/* Ordem testada em 12/11: áreas logo após o topo, Método separa as duas faixas de fotos, números + seguradoras + clientes juntos como prova. */}

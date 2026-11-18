@@ -94,12 +94,11 @@ export function Header({ light = true, path = '/' }: { light?: boolean; path?: s
     return () => document.removeEventListener('keydown', escape);
   }, [mobileOpen, solutionsOpen]);
 
-  const logo = mobileOpen ? brand.light : (headerScrolled ? brand.dark : (light ? brand.light : brand.dark));
   const headerTone = headerScrolled ? 'header-dark' : (light ? 'header-light' : 'header-dark');
 
   return <header ref={header} className={`site-header ${headerTone} ${headerScrolled ? 'header-scrolled' : ''} ${mobileOpen ? 'menu-open' : ''}`}>
     <div className="header-inner">
-      <a className="wordmark" href="/" aria-label="irbroker"><img src={logo} alt="irbroker" width="1594" height="400" /></a>
+      <a className="wordmark" href="/" aria-label="irbroker"><Marca /></a>
       <button className="menu-toggle" aria-label="Menu" aria-expanded={mobileOpen} aria-controls="main-navigation" onClick={() => setMobileOpen(!mobileOpen)}>
         <span /><span />
       </button>
@@ -316,7 +315,7 @@ export function Footer({ path = '/' }: { path?: string }) {
         </div>
 
         <div className="footer-legal">
-          <a href="/" className="footer-editorial-legal-brand" aria-label="irbroker"><img src={brand.light} alt="irbroker" width="1594" height="400" loading="lazy" /></a>
+          <a href="/" className="footer-editorial-legal-brand wordmark" aria-label="irbroker"><Marca /></a>
           {/* TODO: acrescentar " · Registro SUSEP <número>" quando o cliente fornecer o número. */}
           <p>© 2026 irbroker · <span className="footer-nowrap">CNPJ 54.769.677/0001-18</span></p>
         </div>
@@ -332,3 +331,11 @@ export function Footer({ path = '/' }: { path?: string }) {
 }
 
 export default Footer;
+
+/* Logo: símbolo oficial + "irbroker" em Cinzel espaçado, mesma estrutura do logo da Comex (pedido do Denys, 17/11). */
+function Marca() {
+  return <>
+    <img className="marca-simbolo" src={brand.symbol} alt="" width="598" height="698" />
+    <span className="marca-texto" aria-hidden="true"><span className="marca-nome">irbroker</span><span className="marca-linha">Corretora de seguros</span></span>
+  </>;
+}
