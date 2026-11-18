@@ -337,19 +337,22 @@ export default function Contact() {
     </section>
     {/* Contato por empresa e escritórios (Denys, 17/11): sai o bloco do WhatsApp/Lia; e-mail de cada empresa do grupo.
         Telefones fixos da matriz e da filial entram quando forem informados. */}
-    <section className="contact-strip" aria-label="Contato por empresa e escritórios">
-      <div className="wrap contact-strip-grid">
-        {EMAILS.map(([empresa, frentes, email]) => <div key={email}>
-          <h2>{empresa}</h2>
-          <p>{frentes}</p>
-          <a href={`mailto:${email}`}>{email.split("@")[0]}@<wbr />{email.split("@")[1].replace("-", "‑")}</a>
-        </div>)}
-        <div>
-          <h2>Escritórios</h2>
-          <p><strong>Matriz:</strong> Rua José Versolato, 101, 12º andar, Torre A, Centro, São Bernardo do Campo/SP</p>
-          <a href="https://www.google.com/maps/search/?api=1&query=Rua+Jos%C3%A9+Versolato+101+S%C3%A3o+Bernardo+do+Campo+SP" target="_blank" rel="noopener">Matriz no mapa<span className="sr-only"> (abre em nova aba)</span></a>
-          <p><strong>Filial:</strong> Av. Presidente Juscelino Kubitschek, 1455, 4º andar, Faria Lima, São Paulo/SP</p>
-          <a href="https://www.google.com/maps/search/?api=1&query=Av.+Presidente+Juscelino+Kubitschek+1455+S%C3%A3o+Paulo+SP" target="_blank" rel="noopener">Filial no mapa<span className="sr-only"> (abre em nova aba)</span></a>
+    <section className="contact-strip" aria-labelledby="contato-direto">
+      <div className="wrap">
+        <h2 id="contato-direto" className="contact-strip-title">Fale direto com cada empresa</h2>
+        <div className="contact-strip-grid">
+          {EMAILS.map(([empresa, frentes, email]) => <div key={email} className="contact-card">
+            <h3>{empresa}</h3>
+            <p>{frentes}</p>
+            <a href={`mailto:${email}`}>{email.split("@")[0]}@<wbr />{email.split("@")[1].replace("-", "‑")}</a>
+          </div>)}
+        </div>
+        <div className="contact-offices">
+          {ESCRITORIOS.map(([nome, endereco, mapa]) => <div key={nome} className="contact-card">
+            <h3>{nome}</h3>
+            <p>{endereco}</p>
+            <a href={mapa} target="_blank" rel="noopener">Ver no mapa<span className="sr-only"> (abre em nova aba)</span></a>
+          </div>)}
         </div>
       </div>
     </section>
@@ -361,4 +364,9 @@ const EMAILS = [
   ['irbroker', 'Riscos Corporativos e Real Estate.', 'comercial@irbroker.com.br'],
   ['Comex Broker', 'Seguro de transporte de cargas.', 'comercial@comexbroker.com.br'],
   ['WellCare Broker', 'Saúde e benefícios.', 'comercial@wellcare-broker.com.br'],
+] as const;
+
+const ESCRITORIOS = [
+  ['Matriz · São Bernardo do Campo', 'Rua José Versolato, 101, 12º andar, Torre A, Centro, São Bernardo do Campo/SP, 09750-730', 'https://www.google.com/maps/search/?api=1&query=Rua+Jos%C3%A9+Versolato+101+S%C3%A3o+Bernardo+do+Campo+SP'],
+  ['Filial · Faria Lima, São Paulo', 'Av. Presidente Juscelino Kubitschek, 1455, 4º andar, Faria Lima, São Paulo/SP, 04543-011', 'https://www.google.com/maps/search/?api=1&query=Av.+Presidente+Juscelino+Kubitschek+1455+S%C3%A3o+Paulo+SP'],
 ] as const;

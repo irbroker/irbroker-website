@@ -1,17 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
 import { animate, useInView, useReducedMotion } from 'motion/react';
 
-// [prefixo, valor, sufixo, legenda]. Linha de cima: números do Denys de 16/11 (aprovados para o site em 18/11);
-// linha de baixo: números confirmados pelo usuário em 11/11.
-const numbers = [
-  ['+R$ ', 15, ' bi', 'em patrimônio segurado'],
-  ['+', 500, ' mil m²', 'de área segurável'],
-  ['+R$ ', 700, ' mi', 'em garantias'],
-  ['', 95, '%', 'taxa de renovação dos clientes'],
-  ['+', 50, '', 'contratos de benefícios em vida e saúde'],
-  ['+', 20, '', 'seguradoras e resseguradoras parceiras'],
-  ['+', 20, '', 'anos de mercado dos profissionais'],
-] as const;
+// [mais, unidade antes, valor, unidade depois, legenda].
+// Linha de cima: números de escala do Denys (16/11, aprovados para o site em 18/11). Linha de baixo: confirmados em 11/11.
+type Numero = readonly [string, string, number, string, string];
+const escala: Numero[] = [
+  ['+', 'R$', 15, 'bi', 'em patrimônio segurado'],
+  ['+', '', 500, 'mil m²', 'de área segurável'],
+  ['+', 'R$', 700, 'mi', 'em garantias'],
+];
+const apoio: Numero[] = [
+  ['', '', 95, '%', 'taxa de renovação dos clientes'],
+  ['+', '', 50, '', 'contratos de benefícios em vida e saúde'],
+  ['+', '', 20, '', 'seguradoras e resseguradoras parceiras'],
+  ['+', '', 20, '', 'anos de mercado dos profissionais'],
+];
 
 // Conta até o valor sempre que a faixa entra na tela (12/11, pedido do usuário). Começa em ~60% do valor
 // para nunca mostrar um número "zerado" a quem volta para reler. O HTML gerado já traz o valor final:
@@ -33,14 +36,24 @@ function Contador({ valor }: { valor: number }) {
   return <span ref={ref}>{mostrado.toLocaleString('pt-BR')}</span>;
 }
 
+function Linha({ itens, classe }: { itens: Numero[]; classe: string }) {
+  return <div className={`proof-number-row ${classe}`}>{itens.map(([mais, antes, valor, depois, label]) => <div className="proof-number" key={label}>
+    <strong aria-label={`${mais}${antes ? antes + ' ' : ''}${valor.toLocaleString('pt-BR')}${depois === '%' ? '%' : depois ? ' ' + depois : ''}`}>
+      {mais && <span className="proof-sinal" aria-hidden="true">{mais}</span>}
+      {antes && <span className="proof-sinal proof-unidade" aria-hidden="true">{antes}&nbsp;</span>}
+      <span aria-hidden="true"><Contador valor={valor} /></span>
+      {depois && <span className={`proof-sinal${depois === '%' ? '' : ' proof-unidade'}`} aria-hidden="true">{depois === '%' ? '%' : <>&nbsp;{depois}</>}</span>}
+    </strong>
+    <p>{label}</p>
+  </div>)}</div>;
+}
+
 export default function ProofBand() {
+  // Sem a nota "dados declarados" (pedido do usuário, 18/11).
   return <section className="proof-band proof-numbers">
     <div className="wrap">
-      <div className="proof-number-row">{numbers.map(([pre, valor, suf, label]) => <div className="proof-number" key={label}>
-        <strong aria-label={`${pre}${valor.toLocaleString('pt-BR')}${suf}`}>{pre && <span className={`proof-sinal${pre.length > 1 ? ' proof-unidade' : ''}`} aria-hidden="true">{pre}</span>}<span aria-hidden="true"><Contador valor={valor} /></span>{suf && <span className={`proof-sinal${suf.length > 1 ? ' proof-unidade' : ''}`} aria-hidden="true">{suf}</span>}</strong>
-        <p>{label}</p>
-      </div>)}</div>
-      <p className="proof-data-note">Dados declarados pela irbroker, consolidados de todo o grupo.</p>
+      <Linha itens={escala} classe="proof-escala" />
+      <Linha itens={apoio} classe="proof-apoio" />
     </div>
   </section>;
 }

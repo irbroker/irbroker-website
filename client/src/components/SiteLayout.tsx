@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform } from 'motion/react';
 import { verticals } from '../data/content';
 import { guides } from '../data/guides';
 import { brand } from '../data/media';
+import Newsletter from './Newsletter';
 
 export function Header({ light = true, path = '/' }: { light?: boolean; path?: string }) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -95,7 +96,8 @@ export function Header({ light = true, path = '/' }: { light?: boolean; path?: s
     return () => document.removeEventListener('keydown', escape);
   }, [mobileOpen, solutionsOpen]);
 
-  const headerTone = headerScrolled ? 'header-dark' : (light ? 'header-light' : 'header-dark');
+  // Ao rolar, cabeçalho escuro (o Denys não gostou do branco, 18/11): texto e logo claros.
+  const headerTone = headerScrolled ? 'header-light' : (light ? 'header-light' : 'header-dark');
 
   return <header ref={header} className={`site-header ${headerTone} ${headerScrolled ? 'header-scrolled' : ''} ${mobileOpen ? 'menu-open' : ''}`}>
     <div className="header-inner">
@@ -302,6 +304,8 @@ export function Footer({ path = '/' }: { path?: string }) {
             <WhatsAppLink />
           </div>
         </div>}
+
+        <Newsletter origem="rodapé" />
 
         {/* Rodapé em linha (12/11, auditoria Hallmark): escritórios à esquerda; links e redes à direita, sem colunas com títulos. */}
         <div className="footer-cols">

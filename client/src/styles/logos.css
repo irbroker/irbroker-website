@@ -263,3 +263,56 @@
   font-size: .5em;
   letter-spacing: 0;
 }
+
+/* Faixa de números em dois níveis (18/11): escala em 3 colunas, maior; apoio em 4 colunas, menor. */
+.proof-numbers .proof-escala {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.proof-numbers .proof-escala strong {
+  font-size: clamp(48px, 4.6vw, 72px);
+}
+.proof-numbers .proof-apoio {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 48px;
+  padding-top: 40px;
+  border-top: 1px solid var(--graphite-a18);
+}
+.proof-numbers .proof-apoio strong {
+  font-size: clamp(34px, 2.9vw, 44px);
+}
+.proof-numbers .proof-number:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.proof-numbers .proof-number:nth-child(n+2) {
+  padding-left: 32px;
+  border-left: 1px solid var(--graphite-a18);
+}
+@media (max-width: 767px) {
+  .proof-numbers .proof-escala,
+  .proof-numbers .proof-apoio {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 28px;
+  }
+  .proof-numbers .proof-escala .proof-number:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+  .proof-numbers .proof-number:nth-child(n+2) {
+    padding-left: 16px;
+  }
+  .proof-numbers .proof-escala .proof-number:nth-child(3),
+  .proof-numbers .proof-apoio .proof-number:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .proof-numbers .proof-escala strong {
+    font-size: 36px;
+  }
+  .proof-numbers .proof-apoio strong {
+    font-size: 30px;
+  }
+  .proof-numbers .proof-apoio {
+    margin-top: 28px;
+    padding-top: 28px;
+  }
+}

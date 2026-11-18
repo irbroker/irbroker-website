@@ -733,50 +733,9 @@
 .contact-page .contact-form-wrap .contact-form__options {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
-.contact-strip {
-  background: var(--graphite);
-  color: var(--paper);
-  padding-block: 72px;
-}
-.contact-strip-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.5fr); /* 3 e-mails por empresa + escritórios (17/11) */
-  gap: 40px;
-}
-.contact-strip a + p {
-  margin-top: 20px;
-}
-.contact-strip a[href^="mailto"] {
-  white-space: normal;
-}
-.contact-strip h2 {
-  margin: 0 0 12px;
-  color: var(--accent);
-  font-family: 'Source Sans 3', sans-serif;
-  font-size: 17px;
-  font-weight: 600;
-}
-.contact-strip p {
-  margin: 0 0 14px;
-  color: var(--on-dark-muted);
-  font-size: 16px;
-  line-height: 1.55;
-  max-width: 34ch;
-}
-.contact-strip a {
-  color: var(--paper);
-  text-decoration: underline;
-  text-decoration-color: var(--accent);
-  text-underline-offset: 4px;
-  white-space: nowrap;
-}
 @media (max-width: 959px) {
   .contact-page .contact-form-wrap .contact-form__options {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .contact-strip-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
   }
 }
 @media (max-width: 767px) {
@@ -792,9 +751,6 @@
   .contact-page .contact-form-wrap .form-grid,
   .contact-page .contact-form-wrap .contact-form__options {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .contact-strip {
-    padding-block: 48px;
   }
 }
 
@@ -837,8 +793,63 @@
   gap: 8px;
   margin: 0;
 }
-@media (min-width: 960px) and (max-width: 1199px) {
-  .contact-strip-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+/* Faixa "Fale direto com cada empresa" (18/11): clara, em cartões, separada do rodapé escuro. */
+.contact-strip {
+  padding-block: 8px 96px;
+  background: var(--paper);
+  color: var(--graphite);
+}
+.contact-strip-title {
+  margin: 0 0 28px;
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  font-size: clamp(26px, 2.4vw, 34px);
+  font-weight: 400;
+}
+.contact-strip-grid,
+.contact-offices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.contact-offices {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 20px;
+}
+.contact-card {
+  padding: 26px 28px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+.contact-card h3 {
+  margin: 0 0 8px;
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 19px;
+  font-weight: 500;
+}
+.contact-card p {
+  margin: 0 0 16px;
+  color: var(--body);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.contact-card a {
+  color: var(--teal-dark);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+.contact-card a:hover {
+  color: var(--graphite);
+}
+@media (max-width: 959px) {
+  .contact-strip-grid,
+  .contact-offices {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 767px) {
+  .contact-strip {
+    padding-block: 0 56px;
   }
 }

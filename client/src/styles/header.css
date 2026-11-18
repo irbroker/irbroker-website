@@ -301,13 +301,17 @@
   min-height: var(--header-height);
   transition: min-height 200ms ease, border-color 200ms ease;
 }
+/* Rolagem (18/11): grafite translúcido com desfoque, no lugar do branco que o Denys não aprovou. */
 .site-header.header-scrolled {
-  background-color: var(--paper);
-  color: var(--graphite);
+  background-color: color-mix(in srgb, var(--graphite) 90%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  color: var(--paper);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .06);
 }
 .site-header.header-scrolled .header-inner {
   min-height: 64px;
-  border-bottom-color: var(--line);
+  border-bottom-color: transparent;
 }
 .site-header.menu-open {
   background-color: var(--graphite);

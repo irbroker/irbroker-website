@@ -401,3 +401,77 @@
 .footer-cols:not(:has(.footer-offices)) .footer-social {
   margin: -6px 0 0 -12px;
 }
+
+/* Newsletter no rodapé (18/11). */
+.newsletter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 24px 48px;
+  align-items: start;
+  padding-block: 40px;
+  border-top: 1px solid var(--footer-rule);
+}
+.newsletter h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--footer-paper);
+}
+.newsletter-texto p {
+  margin: 8px 0 0;
+  color: var(--footer-soft);
+  font-size: 15px;
+}
+.newsletter-linha {
+  display: flex;
+  gap: 12px;
+}
+.newsletter-linha input {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--footer-rule);
+  background: rgba(255, 255, 255, .06);
+  color: var(--footer-paper);
+  font: inherit;
+}
+.newsletter-linha input::placeholder {
+  color: var(--footer-muted);
+}
+.newsletter-aceite {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 12px;
+  color: var(--footer-soft);
+  font-size: 14px;
+  line-height: 1.45;
+  cursor: pointer;
+}
+.newsletter-aceite input {
+  margin: 2px 0 0;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+}
+.newsletter-ok,
+.newsletter-erro {
+  margin: 12px 0 0;
+  font-size: 15px;
+}
+.newsletter-ok {
+  color: var(--footer-paper);
+}
+.newsletter-erro {
+  color: #ffb4a8;
+}
+@media (max-width: 767px) {
+  .newsletter {
+    grid-template-columns: 1fr;
+  }
+  .newsletter-linha {
+    flex-direction: column;
+  }
+}

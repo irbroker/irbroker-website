@@ -33,6 +33,15 @@ function LogoGrid({ logos, label, gridClass }: LogoGridProps) {
 export default function PartnerLogos() {
   return (
     <section className="partners-section wrap">
+      {/* Clientes antes das seguradoras (pedido do usuário, 18/11). */}
+      <Editorial className="logo-band">
+        <AnimatedHeading>Empresas que confiam na irbroker.</AnimatedHeading>
+        <LogoGrid
+          logos={clientLogos}
+          label="Clientes"
+          gridClass="grid-clients"
+        />
+      </Editorial>
       <Editorial className="logo-band">
         <AnimatedHeading>
           Alternativas entre as principais seguradoras.
@@ -41,14 +50,6 @@ export default function PartnerLogos() {
           logos={insurerLogos}
           label="Seguradoras parceiras"
           gridClass="grid-insurers"
-        />
-      </Editorial>
-      <Editorial className="logo-band">
-        <AnimatedHeading>Empresas que confiam na irbroker.</AnimatedHeading>
-        <LogoGrid
-          logos={clientLogos}
-          label="Clientes"
-          gridClass="grid-clients"
         />
       </Editorial>
     </section>
