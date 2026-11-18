@@ -18,9 +18,25 @@ const grupos = [
   { rotulo: 'Empresas do Grupo irbroker', slugs: ['comex-broker', 'wellcare'] },
 ];
 
+// Números já aprovados no site (Denys, 16/11; usuário, 11/11).
+// 18/11: cada número aparece uma vez na página (os 95% ficam em Diferenciais; seguradoras e anos saíram do texto).
+const NUMEROS = [
+  ['+R$ 15 bi', 'em patrimônio segurado'],
+  ['+R$ 700 mi', 'em garantias'],
+  ['+20', 'seguradoras e resseguradoras parceiras'],
+  ['+20 anos', 'de mercado dos profissionais'],
+];
+
+// História em etapas, do texto do Denys (17/11); sem datas, que não foram informadas.
+const HISTORIA = [
+  ['O começo', 'Real Estate', 'A irbroker nasce para atender o mercado imobiliário, com uma forma consultiva, ética e transparente de fazer negócio.'],
+  ['Depois', 'Riscos Corporativos', 'Identificamos as lacunas do mercado corporativo e constituímos a unidade Riscos Corporativos.'],
+  ['Depois', 'Comex Broker', 'Criamos a Comex Broker para atender às necessidades do transporte de cargas, internacional e nacional.'],
+  ['Hoje', 'WellCare Broker', 'Com a WellCare Broker, o grupo passa a cuidar também de saúde e benefícios.'],
+];
+
 // Diferenciais (Denys, 17/11), adaptados do texto do imobiliário para o grupo todo.
 const diferenciais = [
-  ['Especialidade por atuação', 'Cada unidade de negócio e cada empresa do grupo tem profundo conhecimento das necessidades do seu setor.'],
   ['Consultoria transparente', 'Nosso foco vai além da venda de apólices: explicamos cada cobertura e comparamos as opções para você decidir com segurança.'],
   ['Presença estratégica', 'Com escritórios em São Bernardo do Campo e na Faria Lima, estamos perto dos principais polos empresariais de São Paulo.'],
   ['Relacionamento de longo prazo', 'A taxa de renovação de 95% reflete o compromisso com o atendimento e a confiança construída com cada cliente.'],
@@ -39,32 +55,37 @@ const valores = [
 export default function About() {
   return <>
     <section className="photo-hero vertical-hero about-hero photo-about"><img className="hero-photo" src={media.about.src} srcSet={srcset(media.about.src)} sizes="100vw" alt="" aria-hidden="true" width={media.about.width} height={media.about.height} fetchPriority="high" /><div className="hero-shade" aria-hidden="true" /><p className="photo-credit">Foto: <a href="https://commons.wikimedia.org/wiki/File:Avenida_Brigadeiro_Faria_Lima6.jpg" target="_blank" rel="noopener noreferrer">Agent010</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></p><div className="wrap hero-content"><Breadcrumb className="hero-kicker" items={[{ label: 'Sobre' }]} /><h1>Corretora consultiva de seguros e benefícios para empresas.</h1></div></section>
+    {/* 18/11: Quem somos enxuto + números; história em linha do tempo; especialidades numa seção própria, em cartões. Textos do Denys mantidos. */}
     <section className="section wrap about-intro">
       <h2 className="about-title">Quem somos</h2>
       <div className="about-intro-body">
-        <p className="large-body">A irbroker é uma corretora de seguros para empresas, com mais de 20 seguradoras e resseguradoras parceiras. Nossa estrutura técnica é formada por profissionais com mais de 20 anos de vivência no mercado segurador, e cada unidade e empresa do grupo conta com especialistas para estruturar a solução no seu campo de atuação.</p>
-        <p className="large-body">Cada operação tem o seu endereço no nosso ecossistema. O Grupo irbroker reúne a irbroker, com as unidades Riscos Corporativos e Real Estate, e as empresas Comex Broker e WellCare Broker:</p>
-        {grupos.map(grupo => <div key={grupo.rotulo} className="about-grupo">
-          <p className="about-grupo-rotulo">{grupo.rotulo}</p>
-          <ul className="about-areas" aria-label={grupo.rotulo}>
-            {verticals.filter(v => grupo.slugs.includes(v.slug)).map(v => <li key={v.slug}><a href={`/${v.slug}`}><strong>{v.name}</strong><span>{escopo[v.slug].texto}</span></a>
-              {escopo[v.slug].itens && <ul className="about-itens">{escopo[v.slug].itens!.map(item => <li key={item}>{item}</li>)}</ul>}</li>)}
-          </ul>
-        </div>)}
-        <ul className="about-offices" aria-label="Escritórios">
-          <li><PinIcon /><span><strong>São Bernardo do Campo</strong>Matriz</span></li>
-          <li><PinIcon /><span><strong>São Paulo</strong>Faria Lima</span></li>
-        </ul>
+        <p className="large-body">A irbroker é uma corretora de seguros para empresas. Nossa estrutura técnica é formada por profissionais com vivência no mercado segurador, e cada unidade e empresa do grupo conta com especialistas para estruturar a solução no seu campo de atuação.</p>
+        <dl className="about-numeros">{NUMEROS.map(([valor, legenda]) => <div key={legenda}><dt>{valor}</dt><dd>{legenda}</dd></div>)}</dl>
       </div>
     </section>
-    {/* História do grupo, nas palavras do Denys (17/11). */}
-    <section id="historia" className="section wrap about-intro about-historia">
+    <section id="historia" className="section wrap about-historia">
       <h2 className="about-title">Nossa história</h2>
-      <div className="about-intro-body">
-        <p className="large-body">A irbroker nasceu para atender o mercado imobiliário. Com a nossa forma consultiva, ética e transparente de fazer negócio, identificamos lacunas que o mercado corporativo, o transporte internacional e o mercado de saúde e benefícios tinham.</p>
-        <p className="large-body">Assim, tradição e solidez se uniram à tecnologia: a irbroker constituiu as unidades Real Estate e Riscos Corporativos, criou a Comex Broker para atender às necessidades do transporte internacional e, depois, a WellCare Broker.</p>
-        <p className="large-body">Tecnologia e inovação nos movem, sem perder a solidez e a tradição. Isso é o Grupo irbroker.</p>
-      </div>
+      <ol className="linha-tempo">{HISTORIA.map(([etapa, titulo, texto]) => <li key={titulo}><span className="linha-tempo-etapa">{etapa}</span><h3>{titulo}</h3><p>{texto}</p></li>)}</ol>
+      <p className="linha-tempo-fecho">Tecnologia e inovação nos movem, sem perder a solidez e a tradição. Isso é o Grupo irbroker.</p>
+    </section>
+    <section className="section wrap about-estrutura">
+      <h2 className="about-title">Como o grupo se organiza</h2>
+      <p className="about-estrutura-intro">Cada operação tem o seu endereço no nosso ecossistema.</p>
+      {grupos.map(grupo => <div key={grupo.rotulo} className="about-grupo">
+        <p className="about-grupo-rotulo">{grupo.rotulo}</p>
+        <ul className="about-cartoes" aria-label={grupo.rotulo}>
+          {verticals.filter(v => grupo.slugs.includes(v.slug)).map(v => <li key={v.slug}><a href={`/${v.slug}`}>
+            <strong>{v.name}</strong><span>{escopo[v.slug].texto}</span>
+            {escopo[v.slug].itens && <ul className="about-itens">{escopo[v.slug].itens!.map(item => <li key={item}>{item}</li>)}</ul>}
+            <em className="about-cartao-link">Conhecer</em>
+          </a></li>)}
+        </ul>
+      </div>)}
+    </section>
+    <MethodSteps titulo="Nossa metodologia." />
+    <section className="section wrap about-diferenciais">
+      <AnimatedHeading>Nossos diferenciais.</AnimatedHeading>
+      <div className="about-diferenciais-grid">{diferenciais.map(([titulo, texto]) => <article key={titulo}><h3>{titulo}</h3><p>{texto}</p></article>)}</div>
     </section>
     {/* Missão e visão em faixa escura, frase grande, sem ícones (12/11). Texto refeito em 12/11 a partir do conteúdo do site, sem citar sinistro (pedido do usuário). */}
     <section id="valores" className="about-values"><div className="wrap about-values-grid">
@@ -73,15 +94,5 @@ export default function About() {
       <article className="about-valores"><h2 className="about-values-label">Valores</h2><ul>{valores.map(([nome, texto]) => <li key={nome}><strong>{nome}</strong><span>{texto}</span></li>)}</ul></article>
     </div></section>
     <div id="sustentabilidade"><Projeto365 /></div>
-    <section className="section wrap about-diferenciais">
-      <AnimatedHeading>Nossos diferenciais.</AnimatedHeading>
-      <div className="about-diferenciais-grid">{diferenciais.map(([titulo, texto]) => <article key={titulo}><h3>{titulo}</h3><p>{texto}</p></article>)}</div>
-    </section>
-    <MethodSteps titulo="Nossa metodologia." />
   </>;
-}
-
-const iconProps = { className: 'about-icon', viewBox: '0 0 48 48', fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, 'aria-hidden': true, focusable: false } as const;
-function PinIcon() {
-  return <svg {...iconProps}><path d="M24 43s13-12.4 13-23a13 13 0 0 0-26 0c0 10.6 13 23 13 23Z" /><circle cx="24" cy="20" r="4.5" /></svg>;
 }
