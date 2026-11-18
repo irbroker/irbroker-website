@@ -1,19 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 import { animate, useInView, useReducedMotion } from 'motion/react';
 
-// [mais, unidade antes, valor, unidade depois, legenda].
-// Linha de cima: números de escala do Denys (16/11, aprovados para o site em 18/11). Linha de baixo: confirmados em 11/11.
-type Numero = readonly [string, string, number, string, string];
+// [mais, unidade antes, valor, unidade depois, título, descrição]. Textos do usuário (18/11).
+type Numero = readonly [string, string, number, string, string, string];
 const escala: Numero[] = [
-  ['+', 'R$', 15, 'bi', 'em patrimônio segurado'],
-  ['+', '', 500, 'mil m²', 'de área segurável'],
-  ['+', 'R$', 700, 'mi', 'em garantias'],
+  ['+', 'R$', 15, 'bi', 'Em patrimônio segurado', 'Volume total de ativos protegidos pela nossa plataforma consultiva.'],
+  ['+', '', 500, 'mil', 'm² de área segurável', 'Cobertura sobre grandes complexos industriais, comerciais e logísticos.'],
+  ['+', 'R$', 700, 'mi', 'Em garantias', 'Portfólio robusto de seguros garantia estruturados para operações críticas.'],
 ];
 const apoio: Numero[] = [
-  ['', '', 95, '%', 'taxa de renovação dos clientes'],
-  ['+', '', 50, '', 'contratos de benefícios em vida e saúde'],
-  ['+', '', 20, '', 'seguradoras e resseguradoras parceiras'],
-  ['+', '', 20, '', 'anos de mercado dos profissionais'],
+  ['', '', 95, '%', 'Taxa de renovação', 'Clientes que renovam seus contratos, confirmando a confiança na nossa gestão.'],
+  ['+', '', 50, '', 'Contratos ativos', 'Contratos de benefícios em vida e saúde sob gestão consultiva irbroker.'],
+  ['+', '', 20, '', 'Parceiras estratégicas', 'Seguradoras e resseguradoras do mais alto nível conectadas à nossa plataforma.'],
+  ['+', '', 20, '', 'Anos de mercado', 'Experiência acumulada pelos profissionais que compõem nosso time técnico.'],
 ];
 
 // Conta de 0 até o valor sempre que a faixa entra na tela (pedido do usuário, 12/11). Fora da tela o número
@@ -37,25 +36,34 @@ function Contador({ valor }: { valor: number }) {
 }
 
 function Linha({ itens, classe }: { itens: Numero[]; classe: string }) {
-  return <div className={`proof-number-row ${classe}`}>{itens.map(([mais, antes, valor, depois, label]) => <div className="proof-number" key={label}>
+  return <div className={`proof-number-row ${classe}`}>{itens.map(([mais, antes, valor, depois, titulo, texto]) => <div className="proof-number" key={titulo}>
     <strong>
-      {/* Leitor de tela lê o valor final; o número animado fica oculto para ele (18/11, axe). */}
+      {/* Leitor de tela lê o valor final; o número animado fica oculto para ele. */}
       <span className="sr-only">{`${mais}${antes ? antes + ' ' : ''}${valor.toLocaleString('pt-BR')}${depois === '%' ? '%' : depois ? ' ' + depois : ''}`}</span>
       {mais && <span className="proof-sinal" aria-hidden="true">{mais}</span>}
       {antes && <span className="proof-sinal proof-unidade" aria-hidden="true">{antes}&nbsp;</span>}
       <span aria-hidden="true"><Contador valor={valor} /></span>
       {depois && <span className={`proof-sinal${depois === '%' ? '' : ' proof-unidade'}`} aria-hidden="true">{depois === '%' ? '%' : <>&nbsp;{depois}</>}</span>}
     </strong>
-    <p>{label}</p>
+    <h3>{titulo}</h3>
+    <p>{texto}</p>
   </div>)}</div>;
 }
 
 export default function ProofBand() {
-  // Sem a nota "dados declarados" (pedido do usuário, 18/11).
+  // 18/11: dois blocos com título e texto do usuário (escala; excelência).
   return <section className="proof-band proof-numbers">
     <div className="wrap">
-      <Linha itens={escala} classe="proof-escala" />
-      <Linha itens={apoio} classe="proof-apoio" />
+      <div className="proof-bloco">
+        <h2>Números que traduzem confiança e escala.</h2>
+        <p className="proof-intro">A solidez da irbroker é construída sobre décadas de expertise, parcerias estratégicas com as principais seguradoras do mercado e um portfólio que reflete a confiança de empresas que fazem escolhas relevantes.</p>
+        <Linha itens={escala} classe="proof-escala" />
+      </div>
+      <div className="proof-bloco">
+        <h2>Excelência que se mede na prática.</h2>
+        <p className="proof-intro">Cada indicador abaixo é fruto de uma relação construída com rigor técnico, atendimento consultivo e resultados concretos, do primeiro contrato à renovação contínua.</p>
+        <Linha itens={apoio} classe="proof-apoio" />
+      </div>
     </div>
   </section>;
 }
