@@ -335,23 +335,20 @@ export default function Contact() {
         </div>
       </div>
     </section>
-    <section className="contact-strip" aria-label="Outros caminhos">
+    {/* Contato por empresa e escritórios (Denys, 17/11): sai o bloco do WhatsApp/Lia; e-mail de cada empresa do grupo.
+        Telefones fixos da matriz e da filial entram quando forem informados. */}
+    <section className="contact-strip" aria-label="Contato por empresa e escritórios">
       <div className="wrap contact-strip-grid">
-        <div>
-          <h2>WhatsApp</h2>
-          <p>O primeiro atendimento é da Lia, a assistente virtual da irbroker, que passa o seu caso para uma consultora.</p>
-          <a href="https://wa.me/5541963491818" target="_blank" rel="noopener noreferrer">Falar no WhatsApp<span className="sr-only"> (abre em nova aba)</span></a>
-        </div>
-        <div>
-          <h2>E-mail</h2>
-          <p>Para enviar documentos ou falar direto com o comercial.</p>
-          <a href="mailto:comercial@irbroker.com.br">comercial@irbroker.com.br</a>
-        </div>
+        {EMAILS.map(([empresa, frentes, email]) => <div key={email}>
+          <h2>{empresa}</h2>
+          <p>{frentes}</p>
+          <a href={`mailto:${email}`}>{email.split("@")[0]}@<wbr />{email.split("@")[1].replace("-", "‑")}</a>
+        </div>)}
         <div>
           <h2>Escritórios</h2>
-          <p>Matriz em São Bernardo do Campo e filial na Faria Lima, em São Paulo.</p>
+          <p><strong>Matriz:</strong> Rua José Versolato, 101, 12º andar, Torre A, Centro, São Bernardo do Campo/SP</p>
           <a href="https://www.google.com/maps/search/?api=1&query=Rua+Jos%C3%A9+Versolato+101+S%C3%A3o+Bernardo+do+Campo+SP" target="_blank" rel="noopener">Matriz no mapa<span className="sr-only"> (abre em nova aba)</span></a>
-          {" · "}
+          <p><strong>Filial:</strong> Av. Presidente Juscelino Kubitschek, 1455, 4º andar, Faria Lima, São Paulo/SP</p>
           <a href="https://www.google.com/maps/search/?api=1&query=Av.+Presidente+Juscelino+Kubitschek+1455+S%C3%A3o+Paulo+SP" target="_blank" rel="noopener">Filial no mapa<span className="sr-only"> (abre em nova aba)</span></a>
         </div>
       </div>
@@ -359,3 +356,9 @@ export default function Contact() {
     </>
   );
 }
+
+const EMAILS = [
+  ['irbroker', 'Riscos Corporativos e Real Estate.', 'comercial@irbroker.com.br'],
+  ['Comex Broker', 'Seguro de transporte de cargas.', 'comercial@comexbroker.com.br'],
+  ['WellCare Broker', 'Saúde e benefícios.', 'comercial@wellcare-broker.com.br'],
+] as const;
