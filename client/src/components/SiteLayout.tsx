@@ -108,9 +108,8 @@ export function Header({ light = true, path = '/' }: { light?: boolean; path?: s
         <div className="solutions-nav">
           <button className="nav-link solutions-toggle" aria-expanded={menuAberto === 'solucoes'} aria-controls="solutions-navigation" onClick={() => setMenuAberto(menuAberto === 'solucoes' ? null : 'solucoes')}>Soluções<span className="chevron" aria-hidden="true" /></button>
           {menuAberto === 'solucoes' && <div id="solutions-navigation" className="solutions-dropdown">
-            {/* Agrupado por empresa (Denys, 17/11): "tem que estar claro qual a vertical que atende o quê". */}
-            <p className="solutions-grupo">irbroker</p>
-            {verticals.filter(vertical => !vertical.bridge).map(vertical => <a key={vertical.slug} className="solutions-sub solutions-empresa" href={`/${vertical.slug}`} aria-current={path === `/${vertical.slug}` ? 'page' : undefined}>{vertical.name}<span>{MENU_ESPECIALIDADE[vertical.slug]}</span></a>)}
+            {/* Cada especialidade com uma linha do que atende (Denys, 17/11: "tem que estar claro qual a vertical que atende o quê"); sem o rótulo "irbroker" (18/11). */}
+            {verticals.filter(vertical => !vertical.bridge).map(vertical => <a key={vertical.slug} className="solutions-empresa" href={`/${vertical.slug}`} aria-current={path === `/${vertical.slug}` ? 'page' : undefined}>{vertical.name}<span>{MENU_ESPECIALIDADE[vertical.slug]}</span></a>)}
             {verticals.filter(vertical => vertical.bridge).map(vertical => <a key={vertical.slug} className="solutions-empresa" href={`/${vertical.slug}`} aria-current={path === `/${vertical.slug}` ? 'page' : undefined}>{vertical.name}<span>{MENU_ESPECIALIDADE[vertical.slug]}</span></a>)}
           </div>}
         </div>
