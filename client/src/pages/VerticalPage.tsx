@@ -1,4 +1,5 @@
 import { Hero } from '../components/Photography';
+import { guides } from '../data/guides';
 import { Button, Editorial } from '../components/SiteLayout';
 import { acceptanceNote, type Vertical } from '../data/content';
 import { FrontRadar } from '../components/Radar';
@@ -13,6 +14,7 @@ export default function VerticalPage({ vertical }: { vertical: Vertical }) {
     {vertical.solutions.length > 0 && <section className="section solutions-section"><div className="wrap"><Editorial label="Soluções"><ul className="solution-grid">{vertical.solutions.map(([titulo, texto, icone]) => <li key={titulo}><IconeSolucao nome={icone} /><h3>{titulo}</h3><p>{texto}</p></li>)}</ul></Editorial></div></section>}
     <section className="section wrap signals-section"><Editorial label="Sinais de que é hora de revisar"><ul className="signals-list">{vertical.signals.map(signal => <li key={signal}>{signal}</li>)}</ul></Editorial><p className="acceptance-note">{vertical.acceptance ?? acceptanceNote}</p></section>
     {vertical.faq && <section className="section wrap faq-section"><Editorial label="Perguntas frequentes"><div className="faq-list">{vertical.faq.map(([pergunta, resposta]) => <details key={pergunta}><summary>{pergunta}</summary><p>{resposta}</p></details>)}</div></Editorial></section>}
+    {guides.some(guia => guia.frente === vertical.name) && <section className="section wrap guias-tema"><Editorial label="Guias sobre o tema"><ul>{guides.filter(guia => guia.frente === vertical.name).map(guia => <li key={guia.slug}><a href={guia.slug}><strong>{guia.titulo}</strong><span>{guia.linhaFina}</span></a></li>)}</ul></Editorial></section>}
     <FrontRadar front={vertical.name} />
   </div>;
 }

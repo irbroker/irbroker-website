@@ -228,11 +228,11 @@ const metadata: Record<string, PageMeta> = {
   "/": {
     title: "Corretora de seguros corporativos em São Paulo | irbroker",
     description:
-      "Corretora de seguros para empresas em São Paulo (Faria Lima) e São Bernardo do Campo: riscos corporativos, mercado imobiliário, transporte de cargas e benefícios.",
+      "Corretora de seguros para empresas em São Paulo e São Bernardo do Campo: riscos corporativos, mercado imobiliário, transporte de cargas e benefícios.",
     imageKey: "hero",
   },
   "/comex-broker": {
-    title: "Seguro de transporte de cargas internacional e nacional | Comex Broker",
+    title: "Seguro de carga internacional e nacional | Comex Broker",
     description:
       "Seguro e gestão de riscos para o transporte de cargas, internacional e nacional, de importadores e exportadores a transportadoras. RCTR-C, RC-DC e RC-V.",
     imageKey: "comexHero",
@@ -240,19 +240,19 @@ const metadata: Record<string, PageMeta> = {
   "/wellcare": {
     title: "Plano de saúde e benefícios empresariais | WellCare Broker",
     description:
-      "Plano de saúde, odonto, vida em grupo, acidentes pessoais e previdência para empresas, da escolha à renovação. A WellCare Broker é a empresa de benefícios do Grupo irbroker.",
+      "Plano de saúde empresarial, odonto, vida em grupo e previdência, da escolha à renovação. WellCare Broker, empresa de benefícios do Grupo irbroker.",
     imageKey: "wellcare",
   },
   "/real-estate": {
-    title: "Seguros para o mercado imobiliário: Real Estate | irbroker",
+    title: "Seguros para fundos imobiliários e incorporadoras | irbroker",
     description:
       "Garantias, seguros patrimoniais, linhas financeiras, RC Profissional e D&O para fundos imobiliários, incorporadoras, construtoras e condomínios.",
     imageKey: "construction",
   },
   "/corporate": {
-    title: "Seguro empresarial, D&O e responsabilidade civil | irbroker",
+    title: "Seguro empresarial, garantia e D&O em São Paulo | irbroker",
     description:
-      "Seguro garantia, patrimonial e empresarial, linhas financeiras, RC, D&O, cyber, ambiental e engenharia para pequenas, médias e grandes empresas e para os seus gestores.",
+      "Seguro garantia, patrimonial, D&O, E&O, cyber e responsabilidade civil para empresas de todos os portes e seus gestores. Fale com a irbroker.",
     imageKey: "corporate",
   },
   "/sobre": {
@@ -264,7 +264,7 @@ const metadata: Record<string, PageMeta> = {
   "/conteudos": {
     title: "Radar do mercado e guias de seguros para empresas | irbroker",
     description:
-      "Notícias do mercado segurador e guias de seguros para empresas, por especialidade do Grupo irbroker: riscos corporativos, mercado imobiliário, transporte de cargas e benefícios.",
+      "Guias e notícias de seguros para empresas: riscos corporativos, mercado imobiliário, transporte de cargas e benefícios, por especialidade do Grupo irbroker.",
     imageKey: "contents",
   },
   "/contato": {

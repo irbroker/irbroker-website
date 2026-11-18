@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 import { guides, type Guia } from "../data/guides";
+import { verticals } from "../data/content";
 import { Breadcrumb } from "../components/SiteLayout";
 
 function inline(text: string) {
@@ -83,6 +84,7 @@ export default function GuidePage({ guide }: { guide: Guia }) {
           />
           <h1>{guide.titulo}</h1>
           <p className="guide-subtitle">{guide.linhaFina}</p>
+          {(() => { const area = verticals.find(vertical => vertical.name === guide.frente); return area && <p className="guide-area">Especialidade: <a href={`/${area.slug}`}>{area.name}</a></p>; })()}
           <p className="content-meta">
             <time dateTime="2026-11-09">{guide.data}</time>
             <span aria-hidden="true">·</span>
