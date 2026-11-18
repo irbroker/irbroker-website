@@ -3,7 +3,6 @@ import { motion, useScroll, useTransform } from 'motion/react';
 import { verticals } from '../data/content';
 import { guides } from '../data/guides';
 import { brand } from '../data/media';
-import Newsletter from './Newsletter';
 
 export function Header({ light = true, path = '/' }: { light?: boolean; path?: string }) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -305,32 +304,32 @@ export function Footer({ path = '/' }: { path?: string }) {
           </div>
         </div>}
 
-        <Newsletter origem="rodapé" />
-
-        {/* Rodapé em linha (12/11, auditoria Hallmark): escritórios à esquerda; links e redes à direita, sem colunas com títulos. */}
-        <div className="footer-cols">
-          {/* No Contato os escritórios já estão na faixa da página, com mapa: o rodapé não repete (decisão de 18/11). */}
-          {!contactPage && <div className="footer-offices">
-            <div className="footer-editorial-address footer-office"><strong>Matriz</strong><p>Rua José Versolato, 101, 12º andar, Torre A, Centro, São Bernardo do Campo/SP, <span className="footer-nowrap">09750-730</span></p></div>
-            <div className="footer-editorial-address footer-office"><strong>Filial</strong><p>Av. Presidente Juscelino Kubitschek, 1455, 4º andar, Faria Lima, São Paulo/SP, <span className="footer-nowrap">04543-011</span></p></div>
-          </div>}
-          <div className="footer-links">
-            <nav aria-label="Especialidades do Grupo irbroker"><ul className="footer-inline">{verticals.map(vertical => <li key={vertical.slug}><a className="footer-editorial-link" href={`/${vertical.slug}`}>{vertical.name}</a></li>)}</ul></nav>
-            <nav aria-label="A irbroker"><ul className="footer-inline">
-              <li><a className="footer-editorial-link" href="/sobre">Sobre</a></li>
-              <li><a className="footer-editorial-link" href="/conteudos">Conteúdos</a></li>
-              <li><a className="footer-editorial-link" href="/contato">Contato</a></li>
-              <li><button className="footer-editorial-link footer-policy" type="button" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>Política de privacidade</button></li>
-            </ul></nav>
+        {/* Rodapé em colunas com títulos (18/11: o anterior estava "muito poluído"). Newsletter foi para Conteúdos. */}
+        <div className="footer-colunas">
+          <div className="footer-marca">
+            <a href="/" className="footer-editorial-legal-brand wordmark" aria-label="irbroker"><Marca /></a>
             <div className="footer-social" role="group" aria-label="Redes sociais">
               <a className="footer-social-link" href={redes.instagram} target="_blank" rel="noopener" aria-label={`${redes.nome} no Instagram (abre em nova aba)`}><InstagramIcon /></a>
               <a className="footer-social-link" href={redes.linkedin} target="_blank" rel="noopener" aria-label={`${redes.nome} no LinkedIn (abre em nova aba)`}><LinkedInIcon /></a>
             </div>
           </div>
+          <nav aria-labelledby="rodape-solucoes"><p id="rodape-solucoes" className="footer-titulo">Soluções</p>
+            <ul>{verticals.map(vertical => <li key={vertical.slug}><a className="footer-editorial-link" href={`/${vertical.slug}`}>{vertical.name}</a></li>)}</ul></nav>
+          <nav aria-labelledby="rodape-institucional"><p id="rodape-institucional" className="footer-titulo">Institucional</p>
+            <ul>
+              <li><a className="footer-editorial-link" href="/sobre">Sobre</a></li>
+              <li><a className="footer-editorial-link" href="/conteudos">Conteúdos</a></li>
+              <li><a className="footer-editorial-link" href="/contato">Contato</a></li>
+              <li><button className="footer-editorial-link footer-policy" type="button" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>Política de privacidade</button></li>
+            </ul></nav>
+          {/* No Contato os escritórios já estão na página, com mapa: o rodapé não repete (decisão de 18/11). */}
+          {!contactPage && <div><p className="footer-titulo">Escritórios</p>
+            <address className="footer-endereco"><strong>São Bernardo do Campo</strong>Rua José Versolato, 101, 12º andar</address>
+            <address className="footer-endereco"><strong>Faria Lima, São Paulo</strong>Av. Pres. Juscelino Kubitschek, 1455, 4º andar</address>
+          </div>}
         </div>
 
         <div className="footer-legal">
-          <a href="/" className="footer-editorial-legal-brand wordmark" aria-label="irbroker"><Marca /></a>
           {/* TODO: acrescentar " · Registro SUSEP <número>" quando o cliente fornecer o número. */}
           <p>© 2026 irbroker · <span className="footer-nowrap">CNPJ 54.769.677/0001-18</span></p>
         </div>

@@ -388,19 +388,6 @@
   }
 }
 
-/* Sem a coluna de escritórios (Contato), os links ocupam a linha toda. */
-.footer-cols:not(:has(.footer-offices)) {
-  grid-template-columns: minmax(0, 1fr);
-}
-.footer-cols:not(:has(.footer-offices)) .footer-links {
-  justify-items: start;
-}
-.footer-cols:not(:has(.footer-offices)) .footer-inline {
-  justify-content: flex-start;
-}
-.footer-cols:not(:has(.footer-offices)) .footer-social {
-  margin: -6px 0 0 -12px;
-}
 
 /* Newsletter no rodapé (18/11). */
 .newsletter {
@@ -474,4 +461,84 @@
   .newsletter-linha {
     flex-direction: column;
   }
+}
+
+/* Rodapé em colunas (18/11): marca + redes | Soluções | Institucional | Escritórios; títulos pequenos, endereço curto. */
+.footer-colunas {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1.3fr;
+  gap: 40px;
+  padding-block: 48px 40px;
+  border-top: 1px solid var(--footer-rule);
+}
+.footer-closure + .footer-colunas,
+.footer-grid + .footer-colunas {
+  margin-top: 0;
+}
+.footer-marca .footer-social {
+  margin: 20px 0 0 -12px;
+}
+.footer-titulo {
+  margin: 0 0 16px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.footer-colunas ul {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.footer-colunas .footer-editorial-link {
+  color: var(--footer-soft);
+  font-size: 15px;
+}
+.footer-colunas .footer-editorial-link:hover {
+  color: var(--footer-paper);
+}
+.footer-endereco {
+  display: grid;
+  gap: 2px;
+  margin: 0 0 16px;
+  color: var(--footer-soft);
+  font-size: 14px;
+  font-style: normal;
+  line-height: 1.5;
+}
+.footer-endereco strong {
+  color: var(--footer-paper);
+  font-weight: 600;
+}
+.footer-legal {
+  border-top: 1px solid var(--footer-rule);
+  font-size: 13px;
+}
+@media (max-width: 959px) {
+  .footer-colunas {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 559px) {
+  .footer-colunas {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+/* Faixa escura da newsletter em Conteúdos: reaproveita as cores do rodapé. */
+.newsletter-faixa {
+  --footer-paper: var(--paper);
+  --footer-muted: var(--muted-cool);
+  --footer-soft: rgba(245, 244, 241, .78);
+  --footer-rule: rgba(255, 255, 255, .12);
+  margin-top: 96px;
+  background: var(--graphite);
+}
+.newsletter-faixa .newsletter {
+  padding-block: 56px;
+  border-top: 0;
 }
