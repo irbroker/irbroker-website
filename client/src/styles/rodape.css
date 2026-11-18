@@ -535,7 +535,6 @@
   --footer-muted: var(--muted-cool);
   --footer-soft: rgba(245, 244, 241, .78);
   --footer-rule: rgba(255, 255, 255, .12);
-  margin-top: 96px;
   background: var(--graphite);
 }
 .newsletter-faixa .newsletter {

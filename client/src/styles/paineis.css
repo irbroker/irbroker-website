@@ -332,3 +332,10 @@
   }
 }
 
+
+/* Celular: base do card mais escura para o texto branco ler sobre fotos claras (contraste, 18/11). */
+@media (max-width: 767px) {
+  .panel-shade {
+    background: linear-gradient(180deg, rgba(var(--veu), .78) 0%, rgba(var(--veu), .3) 30%, rgba(var(--veu), .35) 48%, rgba(var(--veu), .9) 78%, rgba(var(--veu), .94) 100%);
+  }
+}

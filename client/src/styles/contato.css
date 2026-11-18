@@ -664,6 +664,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
+  margin: 14px 0 0; /* 18/11: sem o -10px da versão antiga, as caixas alinham com os campos */
 }
 .contact-form-column .contact-option {
   display: flex !important;
@@ -852,4 +853,9 @@
   .contact-strip {
     padding-block: 0 56px;
   }
+}
+.contact-form-column .contact-check input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
 }

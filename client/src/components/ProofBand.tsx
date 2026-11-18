@@ -23,7 +23,7 @@ function Contador({ valor }: { valor: number }) {
   const ref = useRef<HTMLSpanElement>(null);
   const visivel = useInView(ref, { amount: 0.6 });
   const reduzido = useReducedMotion();
-  const inicio = Math.round(valor * 0.6);
+  const inicio = 0; // 18/11: de 0 (antes 60%, que parava em valores falsos como "57%" ao rolar rápido)
   const [mostrado, setMostrado] = useState(valor);
   const [armado, setArmado] = useState(false);
   useEffect(() => { if (!reduzido) setArmado(true); }, [reduzido]);
