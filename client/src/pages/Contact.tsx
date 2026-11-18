@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { frontName, verticals } from "../data/content";
 import { Breadcrumb } from "../components/SiteLayout";
 import { srcset } from "../data/variantes";
+import IconeSolucao from "../components/IconeSolucao";
 
 const CONTACT_ENDPOINT =
   "https://n8n.syravel.com/webhook/irb-site-contato-8b76e2cd";
@@ -345,19 +346,28 @@ export default function Contact() {
     <section className="contact-strip" aria-labelledby="contato-direto">
       <div className="wrap">
         <h2 id="contato-direto" className="contact-strip-title">Fale direto com cada empresa</h2>
-        <div className="contact-strip-grid">
-          {EMAILS.map(([empresa, frentes, email]) => <div key={email} className="contact-card">
-            <h3>{empresa}</h3>
-            <p>{frentes}</p>
-            <a href={`mailto:${email}`}>{email.split("@")[0]}@<wbr />{email.split("@")[1].replace("-", "‑")}</a>
-          </div>)}
-        </div>
-        <div className="contact-offices">
-          {ESCRITORIOS.map(([nome, endereco, mapa]) => <div key={nome} className="contact-card">
-            <h3>{nome}</h3>
-            <p>{endereco}</p>
-            <a href={mapa} target="_blank" rel="noopener">Ver no mapa<span className="sr-only"> (abre em nova aba)</span></a>
-          </div>)}
+        {/* 18/11: duas colunas (e-mail por empresa | escritórios), ícone e cor de cada marca, endereço em linhas. */}
+        <div className="contato-direto">
+          <div>
+            <p className="contato-direto-rotulo">Por e-mail</p>
+            <ul className="contato-empresas">{EMAILS.map(([empresa, frentes, email, icone, cor]) => <li key={email} style={{ "--marca": cor } as React.CSSProperties}>
+              <span className="contato-empresa-icone" aria-hidden="true"><IconeSolucao nome={icone} /></span>
+              <div>
+                <h3>{empresa}</h3>
+                <p>{frentes}</p>
+                <a href={`mailto:${email}`}><EnvelopeIcone />{email.split("@")[0]}@<wbr />{email.split("@")[1].replace("-", "‑")}</a>
+              </div>
+            </li>)}</ul>
+          </div>
+          <div>
+            <p className="contato-direto-rotulo">Escritórios</p>
+            <div className="contato-escritorios">{ESCRITORIOS.map(([tipo, cidade, linhas, mapa]) => <div key={cidade} className="contato-escritorio">
+              <span className="contato-escritorio-tipo">{tipo}</span>
+              <h3>{cidade}</h3>
+              <address>{linhas.map(linha => <span key={linha}>{linha}</span>)}</address>
+              <a href={mapa} target="_blank" rel="noopener"><PinoIcone />Como chegar<span className="sr-only"> (abre o mapa em nova aba)</span></a>
+            </div>)}</div>
+          </div>
         </div>
       </div>
     </section>
@@ -366,12 +376,19 @@ export default function Contact() {
 }
 
 const EMAILS = [
-  ['irbroker', 'Riscos Corporativos e Real Estate.', 'comercial@irbroker.com.br'],
-  ['Comex Broker', 'Seguro de transporte de cargas.', 'comercial@comexbroker.com.br'],
-  ['WellCare Broker', 'Saúde e benefícios.', 'comercial@wellcare-broker.com.br'],
+  ['irbroker', 'Riscos Corporativos e Real Estate', 'comercial@irbroker.com.br', 'garantia', 'var(--teal)'],
+  ['Comex Broker', 'Seguro de transporte de cargas, internacional e nacional', 'comercial@comexbroker.com.br', 'navio', 'var(--comex-gold)'],
+  ['WellCare Broker', 'Saúde, odonto, vida e benefícios', 'comercial@wellcare-broker.com.br', 'saude', 'var(--wellcare-blue)'],
 ] as const;
 
 const ESCRITORIOS = [
-  ['Matriz · São Bernardo do Campo', 'Rua José Versolato, 101, 12º andar, Torre A, Centro, São Bernardo do Campo/SP, 09750-730', 'https://www.google.com/maps/search/?api=1&query=Rua+Jos%C3%A9+Versolato+101+S%C3%A3o+Bernardo+do+Campo+SP'],
-  ['Filial · Faria Lima, São Paulo', 'Av. Presidente Juscelino Kubitschek, 1455, 4º andar, Faria Lima, São Paulo/SP, 04543-011', 'https://www.google.com/maps/search/?api=1&query=Av.+Presidente+Juscelino+Kubitschek+1455+S%C3%A3o+Paulo+SP'],
+  ['Matriz', 'São Bernardo do Campo', ['Rua José Versolato, 101, 12º andar, Torre A', 'Centro, São Bernardo do Campo/SP', 'CEP 09750-730'], 'https://www.google.com/maps/search/?api=1&query=Rua+Jos%C3%A9+Versolato+101+S%C3%A3o+Bernardo+do+Campo+SP'],
+  ['Filial', 'Faria Lima, São Paulo', ['Av. Presidente Juscelino Kubitschek, 1455, 4º andar', 'São Paulo/SP', 'CEP 04543-011'], 'https://www.google.com/maps/search/?api=1&query=Av.+Presidente+Juscelino+Kubitschek+1455+S%C3%A3o+Paulo+SP'],
 ] as const;
+
+function EnvelopeIcone() {
+  return <svg className="contato-mini-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="1.5" /><path d="m3.5 6.5 8.5 6.5 8.5-6.5" /></svg>;
+}
+function PinoIcone() {
+  return <svg className="contato-mini-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true" focusable="false"><path d="M12 21.5s7-6.7 7-12.2a7 7 0 0 0-14 0c0 5.5 7 12.2 7 12.2Z" /><circle cx="12" cy="9.3" r="2.4" /></svg>;
+}
