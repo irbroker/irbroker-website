@@ -6,7 +6,8 @@ import { brand } from '../data/media';
 
 export function Header({ light = true, path = '/' }: { light?: boolean; path?: string }) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [solutionsOpen, setSolutionsOpen] = useState(false);
+  const [menuAberto, setMenuAberto] = useState<'solucoes' | 'sobre' | null>(null);
+  const solutionsOpen = menuAberto !== null;
   const [headerScrolled, setHeaderScrolled] = useState(false);
   const header = useRef<HTMLElement>(null);
   const guide = path.startsWith('/conteudos/');
@@ -72,7 +73,7 @@ export function Header({ light = true, path = '/' }: { light?: boolean; path?: s
     function dismiss(event: MouseEvent) {
       if (!header.current?.contains(event.target as Node)) {
         setMobileOpen(false);
-        setSolutionsOpen(false);
+        setMenuAberto(null);
       }
     }
     document.addEventListener('click', dismiss);
@@ -85,10 +86,10 @@ export function Header({ light = true, path = '/' }: { light?: boolean; path?: s
       if (event.key !== 'Escape') return;
       // O toggle do menu só aparece no celular; no desktop o foco volta para "Soluções".
       const toggle = header.current?.querySelector<HTMLElement>('.menu-toggle');
-      const target = mobileOpen && toggle && toggle.getClientRects().length > 0 ? toggle : header.current?.querySelector<HTMLElement>('.solutions-toggle');
+      const target = mobileOpen && toggle && toggle.getClientRects().length > 0 ? toggle : header.current?.querySelector<HTMLElement>('.solutions-toggle[aria-expanded="true"]');
       if (header.current?.contains(document.activeElement)) target?.focus();
       setMobileOpen(false);
-      setSolutionsOpen(false);
+      setMenuAberto(null);
     }
     document.addEventListener('keydown', escape);
     return () => document.removeEventListener('keydown', escape);
@@ -103,16 +104,22 @@ export function Header({ light = true, path = '/' }: { light?: boolean; path?: s
         <span /><span />
       </button>
       <nav id="main-navigation" aria-label="Navegação principal" className={mobileOpen ? 'nav-open' : ''}>
-        <div className="solutions-nav" onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setSolutionsOpen(false); }}>
-          <button className="nav-link solutions-toggle" aria-expanded={solutionsOpen} aria-controls="solutions-navigation" onClick={() => setSolutionsOpen(!solutionsOpen)}>Soluções<span className="chevron" aria-hidden="true" /></button>
-          {solutionsOpen && <div id="solutions-navigation" className="solutions-dropdown">
+        <div className="solutions-nav" onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setMenuAberto(null); }}>
+          <button className="nav-link solutions-toggle" aria-expanded={menuAberto === 'solucoes'} aria-controls="solutions-navigation" onClick={() => setMenuAberto(menuAberto === 'solucoes' ? null : 'solucoes')}>Soluções<span className="chevron" aria-hidden="true" /></button>
+          {menuAberto === 'solucoes' && <div id="solutions-navigation" className="solutions-dropdown">
             {/* Agrupado por empresa (Denys, 17/11): "tem que estar claro qual a vertical que atende o quê". */}
             <p className="solutions-grupo">irbroker</p>
             {verticals.filter(vertical => !vertical.bridge).map(vertical => <a key={vertical.slug} className="solutions-sub" href={`/${vertical.slug}`} aria-current={path === `/${vertical.slug}` ? 'page' : undefined}>{vertical.name}</a>)}
             {verticals.filter(vertical => vertical.bridge).map(vertical => <a key={vertical.slug} className="solutions-empresa" href={`/${vertical.slug}`} aria-current={path === `/${vertical.slug}` ? 'page' : undefined}>{vertical.name}<span>{MENU_ESPECIALIDADE[vertical.slug]}</span></a>)}
           </div>}
         </div>
-        <a className="nav-link" href="/sobre" aria-current={path === '/sobre' ? 'page' : undefined}>Sobre</a>
+        {/* Sobre com subtópicos, no modelo da WTW (Denys, 17/11). */}
+        <div className="solutions-nav" onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setMenuAberto(null); }}>
+          <button className="nav-link solutions-toggle" aria-expanded={menuAberto === 'sobre'} aria-controls="sobre-navigation" aria-current={path === '/sobre' ? 'page' : undefined} onClick={() => setMenuAberto(menuAberto === 'sobre' ? null : 'sobre')}>Sobre<span className="chevron" aria-hidden="true" /></button>
+          {menuAberto === 'sobre' && <div id="sobre-navigation" className="solutions-dropdown">
+            {SOBRE_LINKS.map(([rotulo, href]) => <a key={href} href={href}>{rotulo}</a>)}
+          </div>}
+        </div>
         <a className="nav-link" href="/conteudos" aria-current={path === '/conteudos' || path.startsWith('/conteudos/') ? 'page' : undefined}>Conteúdos</a>
         {/* Contato: link no topo (o botão grande do hero já está visível, sem CTA duplicado, decisão de 11/11);
             vira botão quando o cabeçalho encolhe na rolagem e o botão do topo sai de vista (auditoria Hallmark, 12/11). */}
@@ -347,3 +354,10 @@ const MENU_ESPECIALIDADE: Record<string, string> = {
   'comex-broker': 'Especialista em transporte',
   wellcare: 'Especialista em saúde e benefícios',
 };
+
+const SOBRE_LINKS = [
+  ['Visão geral', '/sobre'],
+  ['Nossa história', '/sobre#historia'],
+  ['Missão, visão e valores', '/sobre#valores'],
+  ['Sustentabilidade: Projeto 365', '/sobre#sustentabilidade'],
+] as const;

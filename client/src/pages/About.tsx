@@ -2,6 +2,7 @@ import { Breadcrumb } from '../components/SiteLayout';
 import AnimatedHeading from '../components/AnimatedHeading';
 import ProcessDiagram from '../components/ProcessDiagram';
 import MethodSteps from '../components/MethodSteps';
+import Projeto365 from '../components/Projeto365';
 import { media } from '../data/media';
 import { verticals } from '../data/content';
 
@@ -62,7 +63,7 @@ export default function About() {
       </div>
     </section>
     {/* História do grupo, nas palavras do Denys (17/11). */}
-    <section className="section wrap about-intro about-historia">
+    <section id="historia" className="section wrap about-intro about-historia">
       <h2 className="about-title">Nossa história</h2>
       <div className="about-intro-body">
         <p className="large-body">A irbroker nasceu para atender o mercado imobiliário. Com a nossa forma consultiva, ética e transparente de fazer negócio, identificamos lacunas que o mercado corporativo, o transporte internacional e a área de saúde e benefícios tinham.</p>
@@ -71,11 +72,12 @@ export default function About() {
       </div>
     </section>
     {/* Missão e visão em faixa escura, frase grande, sem ícones (12/11). Texto refeito em 12/11 a partir do conteúdo do site, sem citar sinistro (pedido do usuário). */}
-    <section className="about-values"><div className="wrap about-values-grid">
+    <section id="valores" className="about-values"><div className="wrap about-values-grid">
       <article><h2 className="about-values-label">Missão</h2><p className="about-values-text">Proteger o patrimônio e a continuidade dos negócios dos nossos clientes com soluções personalizadas em gestão de riscos e seguros corporativos.</p></article>
       <article><h2 className="about-values-label">Visão</h2><p className="about-values-text">Ser referência nacional em corretagem de seguros corporativos, reconhecida pela excelência técnica e pelo relacionamento consultivo de longo prazo.</p></article>
       <article className="about-valores"><h2 className="about-values-label">Valores</h2><ul>{valores.map(([nome, texto]) => <li key={nome}><strong>{nome}</strong><span>{texto}</span></li>)}</ul></article>
     </div></section>
+    <div id="sustentabilidade"><Projeto365 /></div>
     <section className="section wrap about-diferenciais">
       <AnimatedHeading>Nossos diferenciais.</AnimatedHeading>
       <div className="about-diferenciais-grid">{diferenciais.map(([titulo, texto]) => <article key={titulo}><h3>{titulo}</h3><p>{texto}</p></article>)}</div>
