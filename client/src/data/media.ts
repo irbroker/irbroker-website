@@ -49,12 +49,12 @@ export const media = {
     height: 1080,
   },
   forest: {
-    // Unsplash CbZh3kaPxrE (Jonathan Kemper), estampa da luva atenuada; ver media/CREDITOS.md.
-    src: "/media/luvas-plantio_7271ced6.webp",
+    // Pexels 7645660 (quadro do vídeo floresta-sol), a mesma cena do Projeto 365 nos vídeos institucionais (Denys, 17/11).
+    src: "/media/floresta-sol_9f28641d.webp",
     ogSrc: "/media/og/forest.jpg",
-    alt: "Mãos com luvas de jardinagem plantando uma muda na terra.",
-    width: 1600,
-    height: 1067,
+    alt: "Floresta com o sol entrando entre os troncos.",
+    width: 1920,
+    height: 1080,
   },
   about: {
     // Wikimedia Commons, "Avenida Brigadeiro Faria Lima6", Agent010, CC BY-SA 4.0 (crédito obrigatório: legenda no topo do Sobre e CREDITOS.md)
