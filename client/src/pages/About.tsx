@@ -5,19 +5,6 @@ import Projeto365 from '../components/Projeto365';
 import LinhaTempo from '../components/LinhaTempo';
 import { media } from '../data/media';
 import { srcset } from '../data/variantes';
-import { verticals } from '../data/content';
-
-// Quem somos: irbroker em cima (suas unidades), empresas do grupo embaixo; listas de produtos do Denys (17/11).
-const escopo: Record<string, { texto: string; itens?: string[] }> = {
-  corporate: { texto: 'Mercado corporativo: garantias, patrimônio, linhas financeiras e responsabilidade dos gestores.', itens: ['Seguro garantia', 'Patrimonial e property', 'Linhas financeiras: D&O, E&O e cyber', 'Responsabilidade civil', 'Demais produtos'] },
-  'real-estate': { texto: 'Mercado imobiliário: garantias, patrimônio e responsabilidades.', itens: ['Garantias contratuais', 'Property e lajes comerciais', 'Responsabilidade civil'] },
-  'comex-broker': { texto: 'Seguro de transporte de cargas, internacional e nacional.' },
-  wellcare: { texto: 'Saúde, odonto, vida e benefícios para empresas e pessoas.' },
-};
-const grupos = [
-  { rotulo: 'irbroker', slugs: ['corporate', 'real-estate'] },
-  { rotulo: 'Empresas do Grupo irbroker', slugs: ['comex-broker', 'wellcare'] },
-];
 
 // Números já aprovados no site (Denys, 16/11; usuário, 11/11).
 // 18/11: cada número aparece uma vez na página (os 95% ficam em Diferenciais; seguradoras e anos saíram do texto).
@@ -30,10 +17,10 @@ const NUMEROS = [
 
 // História em etapas, do texto do Denys (17/11); sem datas, que não foram informadas.
 const HISTORIA = [
-  { quando: 'O começo', nome: 'Real Estate', texto: 'A irbroker nasce para atender o mercado imobiliário, com uma forma consultiva, ética e transparente de fazer negócio.', icone: 'predio', cor: 'var(--teal)' },
-  { quando: 'Depois', nome: 'Riscos Corporativos', texto: 'Identificamos as lacunas do mercado corporativo e constituímos a unidade Riscos Corporativos.', icone: 'balanca', cor: 'var(--teal)' },
-  { quando: 'Depois', nome: 'Comex Broker', texto: 'Criamos a Comex Broker para atender às necessidades do transporte de cargas, internacional e nacional.', icone: 'navio', cor: 'var(--comex-gold)' },
-  { quando: 'Hoje', nome: 'WellCare Broker', texto: 'Com a WellCare Broker, o grupo passa a cuidar também de saúde e benefícios.', icone: 'saude', cor: 'var(--wellcare-blue)' },
+  { quando: 'O começo', nome: 'Real Estate', texto: 'A irbroker nasce para atender o mercado imobiliário, com uma forma consultiva, ética e transparente de fazer negócio.', icone: 'predio', cor: 'var(--teal)', tipo: 'irbroker', href: '/real-estate', itens: ['Garantias contratuais', 'Property e lajes comerciais', 'Responsabilidade civil'] },
+  { quando: 'Depois', nome: 'Riscos Corporativos', texto: 'Identificamos as lacunas do mercado corporativo e constituímos a unidade Riscos Corporativos.', icone: 'balanca', cor: 'var(--teal)', tipo: 'irbroker', href: '/corporate', itens: ['Seguro garantia', 'Patrimonial e property', 'Linhas financeiras: D&O, E&O e cyber', 'Responsabilidade civil', 'Demais produtos'] },
+  { quando: 'Depois', nome: 'Comex Broker', texto: 'Criamos a Comex Broker para atender às necessidades do transporte de cargas, internacional e nacional.', icone: 'navio', cor: 'var(--comex-gold)', tipo: 'Empresa do grupo', href: '/comex-broker' },
+  { quando: 'Hoje', nome: 'WellCare Broker', texto: 'Com a WellCare Broker, o grupo passa a cuidar também de saúde e benefícios.', icone: 'saude', cor: 'var(--wellcare-blue)', tipo: 'Empresa do grupo', href: '/wellcare' },
 ] as const;
 
 // Diferenciais (Denys, 17/11), adaptados do texto do imobiliário para o grupo todo.
@@ -68,20 +55,6 @@ export default function About() {
       <h2 className="about-title">Nossa história</h2>
       <LinhaTempo etapas={[...HISTORIA]} />
       <p className="linha-tempo-fecho">Tecnologia e inovação nos movem, sem perder a solidez e a tradição. Isso é o Grupo irbroker.</p>
-    </section>
-    <section className="section wrap about-estrutura">
-      <h2 className="about-title">Como o grupo se organiza</h2>
-      <p className="about-estrutura-intro">Cada operação tem o seu endereço no nosso ecossistema.</p>
-      {grupos.map(grupo => <div key={grupo.rotulo} className="about-grupo">
-        <p className="about-grupo-rotulo">{grupo.rotulo}</p>
-        <ul className="about-cartoes" aria-label={grupo.rotulo}>
-          {verticals.filter(v => grupo.slugs.includes(v.slug)).map(v => <li key={v.slug}><a href={`/${v.slug}`}>
-            <strong>{v.name}</strong><span>{escopo[v.slug].texto}</span>
-            {escopo[v.slug].itens && <ul className="about-itens">{escopo[v.slug].itens!.map(item => <li key={item}>{item}</li>)}</ul>}
-            <em className="about-cartao-link">Conhecer</em>
-          </a></li>)}
-        </ul>
-      </div>)}
     </section>
     <MethodSteps titulo="Nossa metodologia." />
     <section className="section wrap about-diferenciais">
