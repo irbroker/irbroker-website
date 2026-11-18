@@ -110,7 +110,7 @@ export function Header({ light = true, path = '/' }: { light?: boolean; path?: s
           {menuAberto === 'solucoes' && <div id="solutions-navigation" className="solutions-dropdown">
             {/* Agrupado por empresa (Denys, 17/11): "tem que estar claro qual a vertical que atende o quê". */}
             <p className="solutions-grupo">irbroker</p>
-            {verticals.filter(vertical => !vertical.bridge).map(vertical => <a key={vertical.slug} className="solutions-sub" href={`/${vertical.slug}`} aria-current={path === `/${vertical.slug}` ? 'page' : undefined}>{vertical.name}</a>)}
+            {verticals.filter(vertical => !vertical.bridge).map(vertical => <a key={vertical.slug} className="solutions-sub solutions-empresa" href={`/${vertical.slug}`} aria-current={path === `/${vertical.slug}` ? 'page' : undefined}>{vertical.name}<span>{MENU_ESPECIALIDADE[vertical.slug]}</span></a>)}
             {verticals.filter(vertical => vertical.bridge).map(vertical => <a key={vertical.slug} className="solutions-empresa" href={`/${vertical.slug}`} aria-current={path === `/${vertical.slug}` ? 'page' : undefined}>{vertical.name}<span>{MENU_ESPECIALIDADE[vertical.slug]}</span></a>)}
           </div>}
         </div>
@@ -354,7 +354,10 @@ function Marca() {
   </>;
 }
 
+// Linha de descrição sob cada item do menu Soluções (18/11: as quatro no mesmo padrão).
 const MENU_ESPECIALIDADE: Record<string, string> = {
+  corporate: 'Especialista em riscos corporativos',
+  'real-estate': 'Especialista no mercado imobiliário',
   'comex-broker': 'Especialista em transporte',
   wellcare: 'Especialista em saúde e benefícios',
 };

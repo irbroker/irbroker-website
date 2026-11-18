@@ -69,7 +69,7 @@
   position: absolute;
   top: calc(100% + 24px);
   left: -24px;
-  min-width: 256px;
+  min-width: 320px; /* 18/11: descrições das quatro especialidades numa linha */
   padding: 13px 24px;
   color: var(--paper);
   background: var(--graphite);
@@ -100,7 +100,7 @@
 .solutions-dropdown a.solutions-sub {
   padding-left: 16px;
 }
-.solutions-dropdown a.solutions-sub + a.solutions-empresa {
+.solutions-dropdown a.solutions-sub + a.solutions-empresa:not(.solutions-sub) {
   border-top: 1px solid var(--white-a12);
 }
 .solutions-dropdown a.solutions-empresa span {
