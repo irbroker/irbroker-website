@@ -89,7 +89,7 @@ export const media = {
 } as const;
 
 export const heroVideo = {
-  src: "/media/hero-v3-loop-1280_089ac05d.mp4",
+  src: "/media/hero-v4-loop-1280_6cfcbaa5.mp4",
   poster: "/media/hero-v3-poster_5f517fa9.webp",
   width: 1920,
   height: 1080,
