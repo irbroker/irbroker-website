@@ -3,6 +3,8 @@ import AnimatedHeading from '../components/AnimatedHeading';
 import MethodSteps from '../components/MethodSteps';
 import Projeto365 from '../components/Projeto365';
 import LinhaTempo from '../components/LinhaTempo';
+import Revelar from '../components/Revelar';
+import IconeSolucao from '../components/IconeSolucao';
 import { media } from '../data/media';
 import { srcset } from '../data/variantes';
 
@@ -23,12 +25,12 @@ const HISTORIA = [
   { quando: 'Hoje', nome: 'WellCare Broker', texto: 'Com a WellCare Broker, o grupo passa a cuidar também de saúde e benefícios.', icone: 'saude', cor: 'var(--wellcare-blue)', tipo: 'Empresa do grupo', href: '/wellcare' },
 ] as const;
 
-// Diferenciais (Denys, 17/11), adaptados do texto do imobiliário para o grupo todo.
+// Diferenciais (Denys, 17/11), cada um com um elemento visual ligado ao que diz (18/11).
 const diferenciais = [
-  ['Consultoria transparente', 'Nosso foco vai além da venda de apólices: explicamos cada cobertura e comparamos as opções para você decidir com segurança.'],
-  ['Presença estratégica', 'Com escritórios em São Bernardo do Campo e na Faria Lima, estamos perto dos principais polos empresariais de São Paulo.'],
-  ['Relacionamento de longo prazo', 'A taxa de renovação de 95% reflete o compromisso com o atendimento e a confiança construída com cada cliente.'],
-];
+  { titulo: 'Consultoria transparente', texto: 'Nosso foco vai além da venda de apólices: explicamos cada cobertura e comparamos as opções para você decidir com segurança.', icone: 'certificado' },
+  { titulo: 'Presença estratégica', texto: 'Com escritórios em São Bernardo do Campo e na Faria Lima, estamos perto dos principais polos empresariais de São Paulo.', icone: 'predio', locais: ['São Bernardo do Campo', 'Faria Lima, São Paulo'] },
+  { titulo: 'Relacionamento de longo prazo', texto: 'A taxa de renovação reflete o compromisso com o atendimento e a confiança construída com cada cliente.', destaque: '95%', legenda: 'de renovação' },
+] as const;
 
 // Valores do documento institucional do Denys (17/11), resumidos para caber na página.
 const valores = [
@@ -59,7 +61,14 @@ export default function About() {
     <MethodSteps titulo="Nossa metodologia." />
     <section className="section wrap about-diferenciais">
       <AnimatedHeading>Nossos diferenciais.</AnimatedHeading>
-      <div className="about-diferenciais-grid">{diferenciais.map(([titulo, texto]) => <article key={titulo}><h3>{titulo}</h3><p>{texto}</p></article>)}</div>
+      <Revelar className="about-diferenciais-grid">{diferenciais.map(d => <article key={d.titulo} className="diferencial">
+        <div className="diferencial-visual" aria-hidden={'destaque' in d ? undefined : true}>
+          {'destaque' in d ? <p className="diferencial-numero"><strong>{d.destaque}</strong><span>{d.legenda}</span></p> : <IconeSolucao nome={d.icone} />}
+        </div>
+        <h3>{d.titulo}</h3>
+        <p>{d.texto}</p>
+        {'locais' in d && <ul className="diferencial-locais">{d.locais.map(local => <li key={local}><PinoIcone />{local}</li>)}</ul>}
+      </article>)}</Revelar>
     </section>
     {/* Missão e visão em faixa escura, frase grande, sem ícones (12/11). Texto refeito em 12/11 a partir do conteúdo do site, sem citar sinistro (pedido do usuário). */}
     <section id="valores" className="about-values"><div className="wrap about-values-grid">
@@ -69,4 +78,8 @@ export default function About() {
     </div></section>
     <div id="sustentabilidade"><Projeto365 /></div>
   </>;
+}
+
+function PinoIcone() {
+  return <svg className="diferencial-pino" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true" focusable="false"><path d="M12 21.5s7-6.7 7-12.2a7 7 0 0 0-14 0c0 5.5 7 12.2 7 12.2Z" /><circle cx="12" cy="9.3" r="2.4" /></svg>;
 }

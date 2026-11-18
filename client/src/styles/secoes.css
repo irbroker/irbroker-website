@@ -1416,3 +1416,91 @@ p {
 .linha-tempo-link {
   color: var(--marca-texto);
 }
+
+/* Diferenciais em cartões com elemento visual (18/11). */
+.about-diferenciais-grid {
+  gap: 20px;
+}
+.diferencial {
+  display: flex;
+  flex-direction: column;
+  padding: 32px 30px 30px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--teal);
+}
+.about-diferenciais-grid .diferencial {
+  padding-top: 32px;
+}
+.diferencial-visual {
+  display: flex;
+  align-items: flex-end;
+  min-height: 64px;
+  margin-bottom: 22px;
+  --icone: var(--teal-dark);
+}
+.diferencial-visual .solucao-icone {
+  width: 48px;
+  height: 48px;
+}
+.diferencial-numero {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0;
+}
+.diferencial-numero strong {
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 64px;
+  font-weight: 300;
+  line-height: .9;
+  color: var(--teal-dark);
+  letter-spacing: -.02em;
+}
+.diferencial-numero span {
+  color: var(--body);
+  font-size: 15px;
+}
+.diferencial h3 {
+  margin: 0 0 10px;
+}
+.diferencial > p {
+  margin: 0;
+}
+.diferencial-locais {
+  display: grid;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+  font-size: 15px;
+  font-weight: 600;
+}
+.diferencial-locais li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.diferencial-pino {
+  width: 18px;
+  height: 18px;
+  color: var(--teal-dark);
+  flex: 0 0 auto;
+}
+/* Revelar em sequência (componente Revelar). */
+.revelar-armado > * {
+  opacity: 0;
+  transform: translateY(18px);
+}
+.revelar-visivel > * {
+  opacity: 1;
+  transform: none;
+  transition: opacity 600ms ease-out, transform 600ms ease-out;
+}
+.revelar-visivel > :nth-child(2) { transition-delay: 180ms; }
+.revelar-visivel > :nth-child(3) { transition-delay: 360ms; }
+.revelar-visivel > :nth-child(4) { transition-delay: 540ms; }
+.about-diferenciais-grid .diferencial {
+  border-top: 3px solid var(--teal);
+}
