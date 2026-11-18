@@ -33,10 +33,11 @@ const verticalData: Vertical[] = [
   {
     slug: "real-estate",
     name: "Real Estate",
-    tagline: "Mercado imobiliário: do terreno ao ativo em operação.",
-    title: "Seguros para o mercado imobiliário.",
+    // Textos do usuário (18/11).
+    tagline: "Gestão de riscos para o mercado imobiliário.",
+    title: "Proteção especializada para quem constrói, desenvolve e administra patrimônio imobiliário.",
     intro:
-      "A unidade Real Estate da irbroker atende o mercado imobiliário: garantias e proteção patrimonial para quem investe, incorpora, constrói e opera imóveis.",
+      "Soluções especializadas para incorporadoras, construtoras, administradoras, investidores e empreendimentos imobiliários, protegendo ativos, projetos e receitas ao longo de todo o ciclo de desenvolvimento e operação.",
     audience: [
       "Fundos imobiliários e investidores",
       "Incorporadoras e construtoras",
@@ -67,10 +68,11 @@ const verticalData: Vertical[] = [
   {
     slug: "corporate",
     name: "Riscos Corporativos",
-    tagline: "Seguros para a empresa e para quem a dirige.",
-    title: "Seguros para a empresa e para quem a dirige.",
+    // Textos do usuário (18/11).
+    tagline: "Patrimônio, governança e continuidade dos negócios.",
+    title: "Proteção estratégica para patrimônio, governança e desempenho empresarial.",
     intro:
-      "A unidade Riscos Corporativos da irbroker atende o mercado corporativo, de pequenas a grandes empresas.",
+      "Soluções voltadas à proteção dos ativos corporativos, responsabilidades empresariais, riscos executivos e continuidade operacional.",
     audience: [
       "Empresas que fecham contratos com o poder público ou grandes clientes",
       "Sócios, diretoria e conselhos",
@@ -103,10 +105,11 @@ const verticalData: Vertical[] = [
   {
     slug: "comex-broker",
     name: "Comex Broker",
-    tagline: "Seguro e gestão de riscos para o transporte de cargas, internacional e nacional.",
-    title: "O seguro da carga, do porto à estrada.",
+    // Textos do usuário (18/11); "internacional e nacional" na ordem da regra de 12/11.
+    tagline: "Gestão de riscos para comércio exterior e logística.",
+    title: "Proteção para operações que conectam mercados, mercadorias e negócios.",
     intro:
-      "Seguro e gestão de riscos para o transporte de cargas, internacional e nacional. Para quem importa, exporta, embarca e transporta. Empresa de seguro de transporte do Grupo irbroker.",
+      "Especializada em operações de importação, exportação, transporte internacional e nacional, armazenagem e cadeias de suprimento.",
     audience: [
       "Importadores, exportadores e tradings",
       "Agentes de carga e despachantes aduaneiros",
@@ -138,11 +141,11 @@ const verticalData: Vertical[] = [
   {
     slug: "wellcare",
     name: "WellCare Broker",
-    // Slogan da WellCare Broker aprovado pelo usuário em 12/11/2026.
-    tagline: "Por pessoas, para pessoas, através de pessoas.",
-    title: "Por pessoas, para pessoas, através de pessoas.",
+    // Textos do usuário (18/11).
+    tagline: "Saúde, vida e benefícios corporativos.",
+    title: "Soluções para proteger pessoas e fortalecer organizações.",
     intro:
-      "Saúde, odonto, vida, previdência e benefícios da equipe, da escolha à renovação. Empresa de benefícios do Grupo irbroker.",
+      "Especializada na proteção do capital humano das organizações, integrando seguros, benefícios e inteligência em saúde para promover bem-estar, produtividade e sustentabilidade dos programas corporativos.",
     audience: [
       "Empresas de todos os portes",
       "RH e gestão de benefícios",
