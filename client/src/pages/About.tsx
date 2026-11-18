@@ -17,6 +17,14 @@ const grupos = [
   { rotulo: 'Empresas do Grupo irbroker', slugs: ['comex-broker', 'wellcare'] },
 ];
 
+// Diferenciais (Denys, 17/11), adaptados do texto do imobiliário para o grupo todo.
+const diferenciais = [
+  ['Especialidade por atuação', 'Cada unidade de negócio e cada empresa do grupo tem profundo conhecimento das necessidades do seu setor.'],
+  ['Consultoria transparente', 'Nosso foco vai além da venda de apólices: explicamos cada cobertura e comparamos as opções para você decidir com segurança.'],
+  ['Presença estratégica', 'Com escritórios em São Bernardo do Campo e na Faria Lima, estamos perto dos principais polos empresariais de São Paulo.'],
+  ['Relacionamento de longo prazo', 'A taxa de renovação de 95% reflete o compromisso com o atendimento e a confiança construída com cada cliente.'],
+];
+
 const process = [
   ['Empresa', 'A empresa mostra como a operação funciona: atividade, contratos, frota, equipe e patrimônio.'],
   ['irbroker', 'Leva a operação da sua empresa às seguradoras e traduz as propostas para você decidir.'],
@@ -49,6 +57,10 @@ export default function About() {
       <article><h2 className="about-values-label">Missão</h2><p className="about-values-text">Entender a operação de cada empresa antes de propor um seguro e acompanhá-la em todas as etapas da relação, protegendo patrimônio, operações e pessoas.</p></article>
       <article><h2 className="about-values-label">Visão</h2><p className="about-values-text">Ser a referência das empresas que buscam um especialista em cada frente: transporte de cargas, benefícios, riscos corporativos e mercado imobiliário.</p></article>
     </div></section>
+    <section className="section wrap about-diferenciais">
+      <AnimatedHeading>Nossos diferenciais.</AnimatedHeading>
+      <div className="about-diferenciais-grid">{diferenciais.map(([titulo, texto]) => <article key={titulo}><h3>{titulo}</h3><p>{texto}</p></article>)}</div>
+    </section>
     <section className="section process-section">
       <div className="wrap"><div className="process-heading"><AnimatedHeading>A seguradora emite a apólice.<br />A irbroker trabalha do seu lado.</AnimatedHeading></div>
         <ProcessDiagram steps={process} />

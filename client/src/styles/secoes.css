@@ -948,3 +948,32 @@ p {
 .trigger-photo-sticky .foto-corporateCase {
   object-position: 12% 30%;
 }
+
+/* Nossos diferenciais (Sobre, 17/11): quatro colunas com fio no topo, como o método. */
+.about-diferenciais-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 48px;
+}
+.about-diferenciais-grid article {
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.about-diferenciais-grid h3 {
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.25;
+}
+.about-diferenciais-grid p {
+  margin-top: 14px;
+  color: var(--body);
+  line-height: 1.6;
+}
+@media (max-width: 1099px) {
+  .about-diferenciais-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  .about-diferenciais-grid { grid-template-columns: 1fr; gap: 8px; margin-top: 32px; }
+}
