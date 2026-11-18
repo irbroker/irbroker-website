@@ -19,7 +19,6 @@ export const insurerLogos: PartnerLogo[] = [
   { src: '/media/insurer-07-r8_1822692e.webp', cor: '/media/insurer-07-cor_b3fb6a8e.webp', alt: 'Chubb', width: 320, height: 128, escala: 0.85 },
   { src: '/media/insurer-08-r8_52d9867a.webp', cor: '/media/insurer-08-cor_c03a380e.webp', alt: 'AIG', width: 320, height: 128 },
   { src: '/media/insurer-09-r8_1f63a661.webp', cor: '/media/insurer-09-cor_162a096d.webp', alt: 'Sompo', width: 320, height: 128 },
-  { src: '/media/insurer-10-r8_18fde0c7.webp', cor: '/media/insurer-10-cor_e86c74ae.webp', alt: 'MetLife', width: 320, height: 128 },
   { src: '/media/insurer-11-r8_f28d8791.webp', cor: '/media/insurer-11-cor_52dfa415.webp', alt: 'Icatu', width: 320, height: 128 },
   { src: '/media/insurer-12-r8_c3abea74.webp', cor: '/media/insurer-12-cor_59ca1c09.webp', alt: 'Omint', width: 320, height: 128 },
   { src: '/media/insurer-13-r8_2740a3e0.webp', cor: '/media/insurer-13-cor_145a0b86.webp', alt: 'Fator', width: 320, height: 128 },
