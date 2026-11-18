@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'motion/react';
 import { brand } from '../data/media';
+import AnimatedHeading from './AnimatedHeading';
 
 // Peças do símbolo oficial separadas pela cor (mesma tela 598x698): sobrepostas formam o símbolo idêntico.
 const PECA_TEAL = '/media/simbolo-peca-teal_840b51db.webp';
@@ -54,4 +55,18 @@ export default function ProcessDiagram({ steps }: { steps: string[][] }) {
     </div>
     <motion.div className="process-descriptions" style={anima ? { opacity: pFim } : undefined}>{steps.map(([title, text]) => <p key={title}><span className="sr-only">{title}: </span>{text}</p>)}</motion.div>
   </div>;
+}
+
+// Seção "A irbroker trabalha do seu lado" (18/11: o Denys pediu na Home, acima das quatro especialidades; saiu do Sobre para não repetir).
+const PAPEIS = [
+  ['Empresa', 'A empresa mostra como a operação funciona: atividade, contratos, frota, equipe e patrimônio.'],
+  ['irbroker', 'Leva a operação da sua empresa às seguradoras e traduz as propostas para você decidir.'],
+  ['Seguradoras', 'Oferecem os próprios produtos, analisam o risco e emitem a apólice.'],
+];
+export function ProcessSection() {
+  return <section className="section process-section">
+    <div className="wrap"><div className="process-heading"><AnimatedHeading>A seguradora emite a apólice.<br />A irbroker trabalha do seu lado.</AnimatedHeading></div>
+      <ProcessDiagram steps={PAPEIS} />
+    </div>
+  </section>;
 }

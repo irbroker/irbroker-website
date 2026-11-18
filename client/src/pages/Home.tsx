@@ -8,6 +8,7 @@ import AnimatedHeading from '../components/AnimatedHeading';
 import { HomeRadar } from '../components/Radar';
 import MethodSteps from '../components/MethodSteps';
 import Projeto365 from '../components/Projeto365';
+import { ProcessSection } from '../components/ProcessDiagram';
 
 // Cada caso: título, texto, página da área e foto que entra na coluna da esquerda (desktop).
 const triggers = [
@@ -45,6 +46,7 @@ export default function Home() {
       <Button>Falar com um especialista</Button><Button href="https://wa.me/5541963491818" secondary>Falar no WhatsApp</Button>
     </Hero>
     {/* Ordem testada em 12/11: áreas logo após o topo, Método separa as duas faixas de fotos, números + seguradoras + clientes juntos como prova. */}
+    <ProcessSection />
     <Verticals />
     <MethodSteps />
     <section className={`triggers-split${swap && !pausado ? ' is-slide' : ''}`} style={{ '--slide-ms': `${SLIDE_MS}ms` } as React.CSSProperties} onMouseEnter={() => setPausado(true)} onMouseLeave={() => setPausado(false)} onFocus={() => setPausado(true)} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPausado(false); }}>

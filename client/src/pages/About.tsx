@@ -1,6 +1,5 @@
 import { Breadcrumb } from '../components/SiteLayout';
 import AnimatedHeading from '../components/AnimatedHeading';
-import ProcessDiagram from '../components/ProcessDiagram';
 import MethodSteps from '../components/MethodSteps';
 import Projeto365 from '../components/Projeto365';
 import { media } from '../data/media';
@@ -35,11 +34,6 @@ const valores = [
   ['Compromisso com o cliente', 'As necessidades do cliente em primeiro lugar.'],
 ];
 
-const process = [
-  ['Empresa', 'A empresa mostra como a operação funciona: atividade, contratos, frota, equipe e patrimônio.'],
-  ['irbroker', 'Leva a operação da sua empresa às seguradoras e traduz as propostas para você decidir.'],
-  ['Seguradoras', 'Oferecem os próprios produtos, analisam o risco e emitem a apólice.'],
-];
 
 export default function About() {
   return <>
@@ -81,11 +75,6 @@ export default function About() {
     <section className="section wrap about-diferenciais">
       <AnimatedHeading>Nossos diferenciais.</AnimatedHeading>
       <div className="about-diferenciais-grid">{diferenciais.map(([titulo, texto]) => <article key={titulo}><h3>{titulo}</h3><p>{texto}</p></article>)}</div>
-    </section>
-    <section className="section process-section">
-      <div className="wrap"><div className="process-heading"><AnimatedHeading>A seguradora emite a apólice.<br />A irbroker trabalha do seu lado.</AnimatedHeading></div>
-        <ProcessDiagram steps={process} />
-      </div>
     </section>
     <MethodSteps titulo="Nossa metodologia." />
   </>;
