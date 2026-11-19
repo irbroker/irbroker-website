@@ -349,3 +349,9 @@
   color: #fff;
   text-transform: lowercase;
 }
+
+/* Título das especialidades centrado, como o diagrama e os números (19/11). */
+.verticals-heading {
+  justify-content: center;
+  text-align: center;
+}

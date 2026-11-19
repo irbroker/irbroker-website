@@ -394,3 +394,21 @@
     padding-top: 48px;
   }
 }
+
+/* Revisão da Home (19/11): clientes em linhas centralizadas (a última não fica torta) e títulos centrados como as grades. */
+.grid-clients {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.grid-clients .partner-logo {
+  width: calc(100% / 6);
+}
+@media (max-width: 959px) {
+  .grid-clients .partner-logo {
+    width: calc(100% / 3);
+  }
+}
+.partners-section .logo-band h2 {
+  text-align: center;
+}

@@ -29,7 +29,7 @@ export default function ProcessDiagram({ steps }: { steps: string[][] }) {
     setMounted(true);
   }, []);
   const anima = mounted && !reduced;
-  const { scrollYProgress } = useScroll({ target: diagram, container: container ? { current: container } : undefined, offset: ['start 0.95', 'center 0.5'] });
+  const { scrollYProgress } = useScroll({ target: diagram, container: container ? { current: container } : undefined, offset: ['start 0.95', 'center 0.75'] }); // 18/11: termina quando o diagrama passa de 3/4 da tela, já completo com o título no topo
   const faixa = (a: number, b: number) => useTransform(scrollYProgress, [a, b], [0, 1], { clamp: true });
   const pEmpresa = faixa(0, .18), pLinha1 = faixa(.12, .38), pPecas = faixa(.3, .72), pLinha2 = faixa(.64, .86), pFim = faixa(.8, 1);
   const tealX = useTransform(pPecas, [0, 1], [-140, 0]), tealY = useTransform(pPecas, [0, 1], [-60, 0]), tealR = useTransform(pPecas, [0, 1], [-25, 0]);
