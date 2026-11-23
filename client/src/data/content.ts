@@ -16,7 +16,7 @@ export type Vertical = {
   intro?: string;
   audience: string[];
   /** [título, uma linha, ícone] (12/11: grade com ícones de traço). */
-  solutions: [string, string, NomeIcone][];
+  solutions: [string, string, NomeIcone, string?, string?][]; // 4º e 5º: público e decisores (Corporate, 23/11)
   signals: string[];
   imageKey: VerticalImageKey;
   bridge?: "comex" | "wellcare";
@@ -105,38 +105,44 @@ const verticalData: Vertical[] = [
       "Proteção estratégica para patrimônio, governança e desempenho empresarial.",
     intro:
       "Soluções voltadas à proteção dos ativos corporativos, responsabilidades empresariais, riscos executivos e continuidade operacional.",
-    audience: [
-      "Empresas que fecham contratos com o poder público ou grandes clientes",
-      "Sócios, diretoria e conselhos",
-      "Empresas de serviços profissionais",
-      "Indústrias e operações com exposição a terceiros",
-    ],
+    // 23/11: "Para quem é" unificado em Soluções (texto do usuário); cada cartão traz público e decisores, sem rótulos.
+    audience: [],
     solutions: [
       // Lista do Denys (16/11 e 17/11): ambiental fica dentro de RC, sem destaque separado.
       [
-        "Seguro garantia",
+        "Seguro Garantia",
         "Garantia contratual e judicial, no lugar de caução e depósito.",
         "garantia",
+        "Fornecedoras e prestadoras de serviços em licitações e contratos de grande porte; empresas com processos judiciais que querem liberar caixa.",
+        "CFO, jurídico, diretoria de contratos.",
       ],
       [
-        "Patrimonial e property",
+        "Patrimonial e Property",
         "Proteção do patrimônio e da operação, de pequenas a grandes empresas.",
         "predio",
+        "Indústrias, comércio, varejo, centros logísticos e imóveis corporativos.",
+        "Sócios, CFO, gestores de risco.",
       ],
       [
-        "Linhas financeiras: D&O, E&O e cyber",
+        "D&O, E&O e Cyber",
         "Proteção dos gestores, dos serviços profissionais e contra riscos cibernéticos.",
         "financeiro",
+        "Conselheiros e diretores (D&O); consultorias, escritórios, engenharia, saúde e tecnologia (E&O); fintechs, e-commerce e saúde (Cyber).",
+        "C-level, jurídico, TI e segurança da informação.",
       ],
       [
-        "Responsabilidade civil",
+        "Responsabilidade Civil",
         "Danos a terceiros causados pela atividade da empresa, inclusive ambientais.",
         "balanca",
+        "Indústria, química, energia, mineração, agro, construção e transporte.",
+        "Gestores de risco, compliance, diretoria operacional.",
       ],
       [
-        "Demais produtos",
+        "Demais Produtos",
         "Outras linhas para a operação, como engenharia, conforme a análise de cada caso.",
         "chave",
+        "Construtoras, incorporadoras e empresas de infraestrutura e montagem, além de operações com necessidades específicas.",
+        "Diretoria e gestão de projetos.",
       ],
     ],
     signals: [

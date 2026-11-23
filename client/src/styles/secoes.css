@@ -1570,3 +1570,20 @@ p {
     flex-direction: column;
   }
 }
+
+/* 23/11: Riscos Corporativos com "Para quem é" dentro de cada solução. Sem rótulos: o público vem
+   abaixo de um filete e os decisores em seguida, menores e na cor de destaque. */
+.solution-grid .solucao-publico {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  color: var(--ink-soft);
+  max-width: none; /* o filete acompanha a largura do cartão */
+}
+.solution-grid .solucao-decisores {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--teal-dark);
+}
