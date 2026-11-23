@@ -57,3 +57,5 @@ Foto de 17/11/2026: floresta-sol (Pexels vídeo 7645660, mesmo quadro dos vídeo
 Logos de 17/11/2026 (pedido do Denys): 13 seguradoras (Newe, Berkley, Swiss Re, AVLA, FF Seguros/Fairfax, Starr, Daycoval, Austral, Allianz, Mitsui Sumitomo, Pottencial, Junto, Tokio Marine) e clientes Fulgex, Agibank, Brados, a partir dos arquivos oficiais dos sites das empresas e do Wikimedia Commons; padronizados por normalizar_logos.py e logos_coloridos.py.
 Vídeos de 18/11/2026: hero-v3 (cena de Riscos Corporativos trocada) e corporate-v3, com o clipe executivos-diversos dos vídeos institucionais (Pexels, mesma sessão da foto 6950048). Saíram do site: corporate-v2-loop, diretoria-debate (8141547) e luvas-plantio.
 Vídeo de 18/11/2026 (pedido do usuário): hero-v4, cena de Riscos Corporativos trocada por diretoria-skyline (Pexels 7644023, vídeos institucionais), espelhada.
+
+Vídeo de 23/11/2026 (pedido do usuário: "terno amarrotado"): corporate-v4, sala de reunião clara com executivos (Pexels 7552425, trecho de 5 s a 12 s). Saiu do site: corporate-v3.
