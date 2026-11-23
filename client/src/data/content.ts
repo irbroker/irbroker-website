@@ -35,7 +35,8 @@ const verticalData: Vertical[] = [
     name: "Real Estate",
     // Textos do usuário (18/11).
     tagline: "Gestão de riscos para o mercado imobiliário.",
-    title: "Proteção especializada para quem constrói, desenvolve e administra patrimônio imobiliário.",
+    title:
+      "Proteção especializada para quem constrói, desenvolve e administra patrimônio imobiliário.",
     intro:
       // Relatório 22/11 (item 27): tipos de ativo citados explicitamente.
       "Seguros e garantias para cada etapa e cada ativo do mercado imobiliário: escritórios, lojas, shopping centers, galpões, centros logísticos, fábricas, terrenos, obras e empreendimentos comerciais e industriais.",
@@ -50,9 +51,21 @@ const verticalData: Vertical[] = [
     solutions: [
       // Mesma lista do Sobre, a do Denys (17/11): garantias, property e RC (E&O e D&O entram em RC).
       // Item 29 (22/11): papel das garantias nas obrigações contratuais e financeiras, sujeito à análise da seguradora.
-      ["Garantias contratuais e financeiras", "Seguro garantia, fiança locatícia e título de capitalização para obrigações contratuais e compromissos financeiros, conforme a análise da seguradora.", "chave"],
-      ["Property e lajes comerciais", "Grandes riscos (property), lajes comerciais, condomínios e risco de engenharia.", "predio"],
-      ["Responsabilidade civil", "Danos a terceiros, responsabilidade dos profissionais (E&O) e dos gestores (D&O).", "balanca"],
+      [
+        "Garantias contratuais e financeiras",
+        "Seguro garantia, fiança locatícia e título de capitalização para obrigações contratuais e compromissos financeiros, conforme a análise da seguradora.",
+        "chave",
+      ],
+      [
+        "Property e lajes comerciais",
+        "Grandes riscos (property), lajes comerciais, condomínios e risco de engenharia.",
+        "predio",
+      ],
+      [
+        "Responsabilidade civil",
+        "Danos a terceiros, responsabilidade dos profissionais (E&O) e dos gestores (D&O).",
+        "balanca",
+      ],
     ],
     signals: [
       "Contrato de obra ou de locação exigindo garantia",
@@ -60,11 +73,26 @@ const verticalData: Vertical[] = [
       "Fiador que desistiu ou caução travando o caixa",
     ],
     faq: [
-      ["A irbroker faz seguro garantia para obras e contratos imobiliários?", "Sim. Trabalhamos com garantias contratuais para obras, incorporações e contratos de locação, além de fiança locatícia e título de capitalização. A aceitação e as condições dependem da análise da seguradora sobre a empresa e o contrato."],
-      ["O que é o título de capitalização usado no aluguel?", "É um título com regras próprias que pode ser usado como garantia no contrato de locação. Em geral o valor fica aplicado durante o contrato e pode ser resgatado no final, conforme as regras do título. Não é seguro, e vale comparar com as outras garantias."],
-      ["Dá para usar seguro no lugar do fiador na locação?", "Sim. A fiança locatícia substitui o fiador ou o depósito caução e garante ao proprietário o aluguel e os encargos previstos no contrato. A aprovação depende da análise de quem aluga."],
-      ["O seguro garantia cobre danos à obra?", "Não, são proteções diferentes. A garantia de execução cobre o cumprimento do contrato; danos à própria obra são tema do seguro de riscos de engenharia, e danos a vizinhos e terceiros, da responsabilidade civil de obras."],
-      ["A irbroker atende fundos imobiliários e condomínios logísticos?", "Sim. Fundos e investidores, incorporadoras, construtoras, condomínios logísticos e torres de escritórios estão entre os perfis que atendemos, com garantias, seguro patrimonial e responsabilidades."],
+      [
+        "A irbroker faz seguro garantia para obras e contratos imobiliários?",
+        "Sim. Trabalhamos com garantias contratuais para obras, incorporações e contratos de locação, além de fiança locatícia e título de capitalização. A aceitação e as condições dependem da análise da seguradora sobre a empresa e o contrato.",
+      ],
+      [
+        "O que é o título de capitalização usado no aluguel?",
+        "É um título com regras próprias que pode ser usado como garantia no contrato de locação. Em geral o valor fica aplicado durante o contrato e pode ser resgatado no final, conforme as regras do título. Não é seguro, e vale comparar com as outras garantias.",
+      ],
+      [
+        "Dá para usar seguro no lugar do fiador na locação?",
+        "Sim. A fiança locatícia substitui o fiador ou o depósito caução e garante ao proprietário o aluguel e os encargos previstos no contrato. A aprovação depende da análise de quem aluga.",
+      ],
+      [
+        "O seguro garantia cobre danos à obra?",
+        "Não, são proteções diferentes. A garantia de execução cobre o cumprimento do contrato; danos à própria obra são tema do seguro de riscos de engenharia, e danos a vizinhos e terceiros, da responsabilidade civil de obras.",
+      ],
+      [
+        "A irbroker atende fundos imobiliários e condomínios logísticos?",
+        "Sim. Fundos e investidores, incorporadoras, construtoras, condomínios logísticos e torres de escritórios estão entre os perfis que atendemos, com garantias, seguro patrimonial e responsabilidades.",
+      ],
     ],
     imageKey: "construction",
   },
@@ -73,7 +101,8 @@ const verticalData: Vertical[] = [
     name: "Riscos Corporativos",
     // Textos do usuário (18/11).
     tagline: "Patrimônio, governança e continuidade dos negócios.",
-    title: "Proteção estratégica para patrimônio, governança e desempenho empresarial.",
+    title:
+      "Proteção estratégica para patrimônio, governança e desempenho empresarial.",
     intro:
       "Soluções voltadas à proteção dos ativos corporativos, responsabilidades empresariais, riscos executivos e continuidade operacional.",
     audience: [
@@ -84,11 +113,31 @@ const verticalData: Vertical[] = [
     ],
     solutions: [
       // Lista do Denys (16/11 e 17/11): ambiental fica dentro de RC, sem destaque separado.
-      ["Seguro garantia", "Garantia contratual e judicial, no lugar de caução e depósito.", "garantia"],
-      ["Patrimonial e property", "Proteção do patrimônio e da operação, de pequenas a grandes empresas.", "predio"],
-      ["Linhas financeiras: D&O, E&O e cyber", "Proteção dos gestores, dos serviços profissionais e contra riscos cibernéticos.", "financeiro"],
-      ["Responsabilidade civil", "Danos a terceiros causados pela atividade da empresa, inclusive ambientais.", "balanca"],
-      ["Demais produtos", "Outras linhas para a operação, como engenharia, conforme a análise de cada caso.", "chave"],
+      [
+        "Seguro garantia",
+        "Garantia contratual e judicial, no lugar de caução e depósito.",
+        "garantia",
+      ],
+      [
+        "Patrimonial e property",
+        "Proteção do patrimônio e da operação, de pequenas a grandes empresas.",
+        "predio",
+      ],
+      [
+        "Linhas financeiras: D&O, E&O e cyber",
+        "Proteção dos gestores, dos serviços profissionais e contra riscos cibernéticos.",
+        "financeiro",
+      ],
+      [
+        "Responsabilidade civil",
+        "Danos a terceiros causados pela atividade da empresa, inclusive ambientais.",
+        "balanca",
+      ],
+      [
+        "Demais produtos",
+        "Outras linhas para a operação, como engenharia, conforme a análise de cada caso.",
+        "chave",
+      ],
     ],
     signals: [
       "Conselho, investidor ou novo sócio pedindo D&O",
@@ -96,12 +145,30 @@ const verticalData: Vertical[] = [
       "Depósito judicial travando o caixa",
     ],
     faq: [
-      ["O que é o seguro D&O?", "É o seguro de responsabilidade de diretores e administradores por atos de gestão. Protege o patrimônio pessoal dos gestores, com custos de defesa e indenizações conforme a apólice."],
-      ["Qual a diferença entre RC geral e D&O?", "O RC geral responde por danos a terceiros causados pela atividade da empresa. O D&O protege os gestores por reclamações ligadas a decisões de gestão. São riscos diferentes, e um não substitui o outro."],
-      ["O que o seguro de riscos cibernéticos costuma cobrir?", "Em geral, as consequências de incidentes como vazamento de dados ou ataque: custos de resposta e recuperação e reclamações de terceiros, conforme a apólice. O desenho muda bastante de uma empresa para outra."],
-      ["Qual a diferença entre garantia de proposta e garantia de execução?", "A de proposta acompanha a participação na licitação. A de execução garante que o contrato será cumprido depois de assinado. O edital ou o contrato diz qual é exigida e em que condições."],
-      ["O seguro garantia pode substituir um depósito judicial?", "A garantia judicial existe para ser usada no processo no lugar de depósito ou penhora, conforme o que o juízo aceitar. Se cabe no seu processo depende da análise do caso."],
-      ["A irbroker atende pequenas e médias empresas?", "Sim. Trabalhamos com seguro empresarial e patrimonial para pequenas, médias e grandes empresas, além das linhas de responsabilidade e garantias."],
+      [
+        "O que é o seguro D&O?",
+        "É o seguro de responsabilidade de diretores e administradores por atos de gestão. Protege o patrimônio pessoal dos gestores, com custos de defesa e indenizações conforme a apólice.",
+      ],
+      [
+        "Qual a diferença entre RC geral e D&O?",
+        "O RC geral responde por danos a terceiros causados pela atividade da empresa. O D&O protege os gestores por reclamações ligadas a decisões de gestão. São riscos diferentes, e um não substitui o outro.",
+      ],
+      [
+        "O que o seguro de riscos cibernéticos costuma cobrir?",
+        "Em geral, as consequências de incidentes como vazamento de dados ou ataque: custos de resposta e recuperação e reclamações de terceiros, conforme a apólice. O desenho muda bastante de uma empresa para outra.",
+      ],
+      [
+        "Qual a diferença entre garantia de proposta e garantia de execução?",
+        "A de proposta acompanha a participação na licitação. A de execução garante que o contrato será cumprido depois de assinado. O edital ou o contrato diz qual é exigida e em que condições.",
+      ],
+      [
+        "O seguro garantia pode substituir um depósito judicial?",
+        "A garantia judicial existe para ser usada no processo no lugar de depósito ou penhora, conforme o que o juízo aceitar. Se cabe no seu processo depende da análise do caso.",
+      ],
+      [
+        "A irbroker atende pequenas e médias empresas?",
+        "Sim. Trabalhamos com seguro empresarial e patrimonial para pequenas, médias e grandes empresas, além das linhas de responsabilidade e garantias.",
+      ],
     ],
     imageKey: "corporate",
   },
@@ -110,7 +177,8 @@ const verticalData: Vertical[] = [
     name: "Comex Broker",
     // Textos do usuário (18/11); "internacional e nacional" na ordem da regra de 12/11.
     tagline: "Gestão de riscos para comércio exterior e logística.",
-    title: "Proteção para operações que conectam mercados, mercadorias e negócios.",
+    title:
+      "Proteção para operações que conectam mercados, mercadorias e negócios.",
     intro:
       "Especializada em operações de importação, exportação, transporte internacional e nacional, armazenagem e cadeias de suprimento.",
     audience: [
@@ -120,9 +188,21 @@ const verticalData: Vertical[] = [
       "Transportadoras e operadores logísticos",
     ],
     solutions: [
-      ["Transporte internacional e nacional", "Seguro da carga na importação, na exportação e nas rotas pelo país.", "navio"],
-      ["RCTR-C, RC-DC e RC-V", "Os três seguros obrigatórios do transportador rodoviário de cargas.", "caminhao"],
-      ["Certificado na hora", "Certificado do embarque emitido assim que as informações chegam.", "certificado"],
+      [
+        "Transporte internacional e nacional",
+        "Seguro da carga na importação, na exportação e nas rotas pelo país.",
+        "navio",
+      ],
+      [
+        "RCTR-C, RC-DC e RC-V",
+        "Os três seguros obrigatórios do transportador rodoviário de cargas.",
+        "caminhao",
+      ],
+      [
+        "Certificado na hora",
+        "Certificado do embarque emitido assim que as informações chegam.",
+        "certificado",
+      ],
     ],
     signals: [
       "Nova rota, origem, destino ou mercadoria",
@@ -131,12 +211,30 @@ const verticalData: Vertical[] = [
       "Dúvida se toda carga está averbada, com limite acima da carga mais cara",
     ],
     faq: [
-      ["A Comex Broker faz frete ou despacho aduaneiro?", "Não. A Comex Broker é corretora de seguros, empresa do Grupo irbroker, e cuida do seguro de transporte de cargas, internacional e nacional. Frete e despacho ficam com transportadoras, agentes de carga e despachantes."],
-      ["Comprei em CIF. Minha carga já está protegida?", "No CIF quem contrata o seguro é o vendedor, e a regra pede apenas uma cobertura mínima, mais restrita. Se o embarque está protegido, e em que condições, depende da apólice que foi feita."],
-      ["Comprei em FOB. Preciso contratar seguro?", "No FOB o seguro não está entre as obrigações do vendedor, e o risco passa ao comprador em um ponto da viagem. Contratar é decisão de quem compra, e muitos importadores preferem ter apólice própria."],
-      ["Quais seguros a transportadora rodoviária precisa ter?", "Desde a Lei 14.599/2023, o RCTR-C, o RC-DC e o RC-V são os três seguros obrigatórios do transportador rodoviário de cargas, cada um para um risco diferente."],
-      ["O RCTR-C cobre roubo de carga?", "Não. O RCTR-C responde por danos à carga em acidentes com o veículo, como colisão, tombamento ou incêndio. Roubo e furto são assunto do RC-DC."],
-      ["O que é averbação?", "É a comunicação de cada embarque à seguradora, com os dados da carga. Embarque não averbado, ou averbado fora do prazo, pode ficar sem proteção."],
+      [
+        "A Comex Broker faz frete ou despacho aduaneiro?",
+        "Não. A Comex Broker é corretora de seguros, empresa do Grupo irbroker, e cuida do seguro de transporte de cargas, internacional e nacional. Frete e despacho ficam com transportadoras, agentes de carga e despachantes.",
+      ],
+      [
+        "Comprei em CIF. Minha carga já está protegida?",
+        "No CIF quem contrata o seguro é o vendedor, e a regra pede apenas uma cobertura mínima, mais restrita. Se o embarque está protegido, e em que condições, depende da apólice que foi feita.",
+      ],
+      [
+        "Comprei em FOB. Preciso contratar seguro?",
+        "No FOB o seguro não está entre as obrigações do vendedor, e o risco passa ao comprador em um ponto da viagem. Contratar é decisão de quem compra, e muitos importadores preferem ter apólice própria.",
+      ],
+      [
+        "Quais seguros a transportadora rodoviária precisa ter?",
+        "Desde a Lei 14.599/2023, o RCTR-C, o RC-DC e o RC-V são os três seguros obrigatórios do transportador rodoviário de cargas, cada um para um risco diferente.",
+      ],
+      [
+        "O RCTR-C cobre roubo de carga?",
+        "Não. O RCTR-C responde por danos à carga em acidentes com o veículo, como colisão, tombamento ou incêndio. Roubo e furto são assunto do RC-DC.",
+      ],
+      [
+        "O que é averbação?",
+        "É a comunicação de cada embarque à seguradora, com os dados da carga. Embarque não averbado, ou averbado fora do prazo, pode ficar sem proteção.",
+      ],
     ],
     imageKey: "port",
     bridge: "comex",
@@ -157,11 +255,27 @@ const verticalData: Vertical[] = [
     ],
     // Direção de 11/11 (seção 4). Previdência e o nome do benefício de bem-estar seguem "a confirmar" e ficam de fora.
     solutions: [
-      ["Saúde corporativa e individual", "Planos para a equipe da empresa e para pessoas e famílias.", "saude"],
-      ["Odontologia", "Planos odontológicos para colaboradores e dependentes.", "dente"],
-      ["Vida em grupo e acidentes pessoais", "Proteção financeira para a família do colaborador.", "familia"],
+      [
+        "Saúde corporativa e individual",
+        "Planos para a equipe da empresa e para pessoas e famílias.",
+        "saude",
+      ],
+      [
+        "Odontologia",
+        "Planos odontológicos para colaboradores e dependentes.",
+        "dente",
+      ],
+      [
+        "Vida em grupo e acidentes pessoais",
+        "Proteção financeira para a família do colaborador.",
+        "familia",
+      ],
       ["Previdência", "Planos para o futuro da equipe.", "previdencia"],
-      ["Vale-refeição, vale-alimentação e bem-estar", "Benefícios do dia a dia da equipe.", "refeicao"],
+      [
+        "Vale-refeição, vale-alimentação e bem-estar",
+        "Benefícios do dia a dia da equipe.",
+        "refeicao",
+      ],
     ],
     signals: [
       "Aviso de reajuste ou aniversário do contrato",
@@ -169,15 +283,31 @@ const verticalData: Vertical[] = [
       "Pedido de odonto, dependentes ou vida em grupo",
     ],
     faq: [
-      ["A WellCare Broker é uma operadora de plano de saúde?", "Não. A WellCare Broker é corretora, empresa de benefícios do Grupo irbroker. Entende o perfil da equipe, busca alternativas junto às operadoras e seguradoras e acompanha a empresa depois da contratação."],
-      ["O que é carência?", "É o período depois da contratação em que alguns procedimentos ainda não podem ser usados. O prazo muda conforme o procedimento e o contrato."],
-      ["O que é coparticipação?", "É quando o colaborador paga uma parte da consulta ou do exame no momento em que usa. Muitas empresas adotam para equilibrar o custo do plano."],
-      ["Seguro de vida é a mesma coisa que plano de saúde?", "Não. O plano de saúde cuida das despesas com atendimento médico; o seguro de vida é uma proteção financeira para a família em caso de morte ou invalidez, conforme a apólice."],
-      ["Dá para incluir dependentes no plano da empresa?", "Em geral os planos empresariais permitem dependentes, mas quem pode entrar depende das regras de cada contrato."],
+      [
+        "A WellCare Broker é uma operadora de plano de saúde?",
+        "Não. A WellCare Broker é corretora, empresa de benefícios do Grupo irbroker. Entende o perfil da equipe, busca alternativas junto às operadoras e seguradoras e acompanha a empresa depois da contratação.",
+      ],
+      [
+        "O que é carência?",
+        "É o período depois da contratação em que alguns procedimentos ainda não podem ser usados. O prazo muda conforme o procedimento e o contrato.",
+      ],
+      [
+        "O que é coparticipação?",
+        "É quando o colaborador paga uma parte da consulta ou do exame no momento em que usa. Muitas empresas adotam para equilibrar o custo do plano.",
+      ],
+      [
+        "Seguro de vida é a mesma coisa que plano de saúde?",
+        "Não. O plano de saúde cuida das despesas com atendimento médico; o seguro de vida é uma proteção financeira para a família em caso de morte ou invalidez, conforme a apólice.",
+      ],
+      [
+        "Dá para incluir dependentes no plano da empresa?",
+        "Em geral os planos empresariais permitem dependentes, mas quem pode entrar depende das regras de cada contrato.",
+      ],
     ],
     imageKey: "wellcare",
     bridge: "wellcare",
-    acceptance: "Disponibilidade, aceitação e coberturas dependem da análise de cada seguradora ou operadora.",
+    acceptance:
+      "Disponibilidade, aceitação e coberturas dependem da análise de cada seguradora ou operadora.",
   },
 ];
 
@@ -202,7 +332,7 @@ const frontAliases: Record<string, string> = {
 };
 /** Nome da frente vindo de ?frente= (aceita os nomes antigos); "" se não for uma frente. */
 export function frontName(value: string | null): string {
-  const name = value ? frontAliases[value] ?? value : "";
+  const name = value ? (frontAliases[value] ?? value) : "";
   return verticals.some(vertical => vertical.name === name) ? name : "";
 }
 
@@ -213,14 +343,33 @@ export type SiteRoute = {
 
 export const routes: SiteRoute[] = [
   { path: "/", title: "Home" },
-  ...verticals.map(vertical => ({ path: `/${vertical.slug}`, title: vertical.name })),
+  ...verticals.map(vertical => ({
+    path: `/${vertical.slug}`,
+    title: vertical.name,
+  })),
   { path: "/sobre", title: "Sobre" },
   { path: "/conteudos", title: "Conteúdos" },
-  ...guides.map((guide) => ({ path: guide.slug, title: guide.titulo, front: guide.frente })).sort((a, b) => verticals.findIndex(item => item.name === a.front) - verticals.findIndex(item => item.name === b.front)).map(({path, title}) => ({path, title})),
+  ...guides
+    .map(guide => ({
+      path: guide.slug,
+      title: guide.titulo,
+      front: guide.frente,
+    }))
+    .sort(
+      (a, b) =>
+        verticals.findIndex(item => item.name === a.front) -
+        verticals.findIndex(item => item.name === b.front)
+    )
+    .map(({ path, title }) => ({ path, title })),
   { path: "/contato", title: "Contato" },
 ];
 
-type PageImageKey = VerticalImageKey | "hero" | "about" | "comexHero" | "contents";
+type PageImageKey =
+  | VerticalImageKey
+  | "hero"
+  | "about"
+  | "comexHero"
+  | "contents";
 
 export type PageMeta = {
   title: string;
@@ -284,7 +433,8 @@ const metadata: Record<string, PageMeta> = {
 /** Rota desconhecida: gerada como 404.html, com noindex e sem canonical. */
 export const notFoundMeta: PageMeta = {
   title: "Página não encontrada | irbroker",
-  description: "A página procurada não existe ou mudou de endereço. Acesse a home ou uma das especialidades do Grupo irbroker.",
+  description:
+    "A página procurada não existe ou mudou de endereço. Acesse a home ou uma das especialidades do Grupo irbroker.",
   imageKey: "hero",
   noindex: true,
 };

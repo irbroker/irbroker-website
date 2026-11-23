@@ -8,7 +8,10 @@ const CONTACT_ENDPOINT =
   "https://n8n.syravel.com/webhook/irb-site-contato-8b76e2cd";
 // Mensagem de sucesso com a empresa escolhida (18/11): Comex e WellCare respondem com o próprio nome.
 function mensagemSucesso(frente: string) {
-  const empresa = frente === "Comex Broker" || frente === "WellCare Broker" ? frente : "irbroker";
+  const empresa =
+    frente === "Comex Broker" || frente === "WellCare Broker"
+      ? frente
+      : "irbroker";
   return `Recebemos seu contato. A equipe da ${empresa} retorna pelo canal que você escolheu.`;
 }
 const UNEXPECTED_ERROR_MESSAGE =
@@ -62,7 +65,12 @@ const RESUMO: Record<string, string> = {
   "real-estate": "Mercado imobiliário",
 };
 // Ícone de cada empresa nos cartões (relatório de 22/11, itens 02 e 17): os mesmos da linha do tempo do Sobre.
-const ICONE = { "comex-broker": "navio", wellcare: "saude", corporate: "balanca", "real-estate": "predio" } as const;
+const ICONE = {
+  "comex-broker": "navio",
+  wellcare: "saude",
+  corporate: "balanca",
+  "real-estate": "predio",
+} as const;
 
 export default function Contact() {
   const [front, setFront] = useState("");
@@ -80,7 +88,9 @@ export default function Contact() {
     if (!pageRef.current) pageRef.current = window.location.pathname;
     if (t0Ref.current === null) t0Ref.current = Date.now();
 
-    const requested = frontName(new URLSearchParams(window.location.search).get("frente"));
+    const requested = frontName(
+      new URLSearchParams(window.location.search).get("frente")
+    );
     if (requested) setFront(requested);
     setReady(true);
   }, []);
@@ -153,246 +163,370 @@ export default function Contact() {
 
   return (
     <>
-    {/* Contato v3 (12/11): topo com foto como as outras páginas, formulário largo no centro e faixa curta no fim.
+      {/* Contato v3 (12/11): topo com foto como as outras páginas, formulário largo no centro e faixa curta no fim.
         Os endereços ficam só no rodapé (sem repetir). */}
-    <section className="photo-hero vertical-hero contact-hero">
-      <img className="hero-photo" src="/media/contato-sala-cidade_69546238.webp" srcSet={srcset("/media/contato-sala-cidade_69546238.webp")} sizes="100vw" alt="" aria-hidden="true" width="1920" height="1080" fetchPriority="high" />
-      <div className="hero-shade" aria-hidden="true" />
-      <div className="wrap hero-content">
-        <Breadcrumb className="hero-kicker" items={[{ label: "Contato" }]} />
-        {/* Item 16 do relatório (22/11): convite centrado no desafio do cliente. */}
-        <h1>Qual desafio podemos ajudar sua empresa a superar?</h1>
-      </div>
-    </section>
-    <section className="contact-page">
-      <div className="wrap contact-form-wrap">
-        <div className="contact-form-column">
-          {success ? (
-            <p
-              className="contact-success"
-              ref={successRef}
-              role="status"
-              aria-live="polite"
-              tabIndex={-1}
-            >
-              {mensagemSucesso(front)}
-            </p>
-          ) : (
-            <form
-              className="contact-form"
-              method="post"
-              onSubmit={handleSubmit}
-              aria-busy={submitting}
-            >
-              <input
-                name="site"
-                type="text"
-                className="contact-honeypot"
+      <section className="photo-hero vertical-hero contact-hero">
+        <img
+          className="hero-photo"
+          src="/media/contato-sala-cidade_69546238.webp"
+          srcSet={srcset("/media/contato-sala-cidade_69546238.webp")}
+          sizes="100vw"
+          alt=""
+          aria-hidden="true"
+          width="1920"
+          height="1080"
+          fetchPriority="high"
+        />
+        <div className="hero-shade" aria-hidden="true" />
+        <div className="wrap hero-content">
+          <Breadcrumb className="hero-kicker" items={[{ label: "Contato" }]} />
+          {/* Item 16 do relatório (22/11): convite centrado no desafio do cliente. */}
+          <h1>Qual desafio podemos ajudar sua empresa a superar?</h1>
+        </div>
+      </section>
+      <section className="contact-page">
+        <div className="wrap contact-form-wrap">
+          <div className="contact-form-column">
+            {success ? (
+              <p
+                className="contact-success"
+                ref={successRef}
+                role="status"
+                aria-live="polite"
                 tabIndex={-1}
-                autoComplete="off"
-                aria-hidden="true"
-                defaultValue=""
-                style={{
-                  position: "absolute",
-                  left: "-10000px",
-                  width: "1px",
-                  height: "1px",
-                  overflow: "hidden",
-                }}
-              />
-              <p className="contact-form__required">
-                Todos os campos são obrigatórios, exceto o canal de contato e a newsletter.
+              >
+                {mensagemSucesso(front)}
               </p>
-              <div className="form-grid">
-                <label>
-                  Nome
-                  <input
-                    name="nome"
-                    autoComplete="name"
-                    required
-                    maxLength={120}
-                    {...invalid("nome")}
-                  />
-                </label>
-                <label>
-                  Empresa
-                  <input
-                    name="empresa"
-                    autoComplete="organization"
-                    required
-                    maxLength={180}
-                  />
-                </label>
-                <label>
-                  E-mail
-                  <input
-                    name="email"
-                    type="email"
-                    autoComplete="email"
-                    required
-                    maxLength={254}
-                    {...invalid("email")}
-                  />
-                </label>
-                <label>
-                  Telefone
-                  <input
-                    name="telefone"
-                    type="tel"
-                    inputMode="tel"
-                    autoComplete="tel"
-                    required
-                    maxLength={15}
-                    pattern={"\\([0-9]{2}\\) [0-9]{5}-[0-9]{4}"}
-                    title="Formato: (11) 91234-5678"
-                    {...invalid("telefone")}
-                    value={phone}
-                    onChange={event => setPhone(maskPhone(event.target.value))}
-                  />
-                </label>
-              </div>
-              <fieldset className="contact-form__fieldset">
-                <legend>Com qual empresa você quer falar</legend>
-                <div className="contact-form__options">
-                  {verticals.map(vertical => (
-                    <label
-                      className={`contact-option${front === vertical.name ? " is-selected" : ""}`}
-                      key={vertical.slug}
-                    >
+            ) : (
+              <form
+                className="contact-form"
+                method="post"
+                onSubmit={handleSubmit}
+                aria-busy={submitting}
+              >
+                <input
+                  name="site"
+                  type="text"
+                  className="contact-honeypot"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  defaultValue=""
+                  style={{
+                    position: "absolute",
+                    left: "-10000px",
+                    width: "1px",
+                    height: "1px",
+                    overflow: "hidden",
+                  }}
+                />
+                <p className="contact-form__required">
+                  Todos os campos são obrigatórios, exceto o canal de contato e
+                  a newsletter.
+                </p>
+                <div className="form-grid">
+                  <label>
+                    Nome
+                    <input
+                      name="nome"
+                      autoComplete="name"
+                      required
+                      maxLength={120}
+                      {...invalid("nome")}
+                    />
+                  </label>
+                  <label>
+                    Empresa
+                    <input
+                      name="empresa"
+                      autoComplete="organization"
+                      required
+                      maxLength={180}
+                    />
+                  </label>
+                  <label>
+                    E-mail
+                    <input
+                      name="email"
+                      type="email"
+                      autoComplete="email"
+                      required
+                      maxLength={254}
+                      {...invalid("email")}
+                    />
+                  </label>
+                  <label>
+                    Telefone
+                    <input
+                      name="telefone"
+                      type="tel"
+                      inputMode="tel"
+                      autoComplete="tel"
+                      required
+                      maxLength={15}
+                      pattern={"\\([0-9]{2}\\) [0-9]{5}-[0-9]{4}"}
+                      title="Formato: (11) 91234-5678"
+                      {...invalid("telefone")}
+                      value={phone}
+                      onChange={event =>
+                        setPhone(maskPhone(event.target.value))
+                      }
+                    />
+                  </label>
+                </div>
+                <fieldset className="contact-form__fieldset">
+                  <legend>Com qual empresa você quer falar</legend>
+                  <div className="contact-form__options">
+                    {verticals.map(vertical => (
+                      <label
+                        className={`contact-option${front === vertical.name ? " is-selected" : ""}`}
+                        key={vertical.slug}
+                      >
+                        <input
+                          type="radio"
+                          name="frente"
+                          value={vertical.name}
+                          checked={front === vertical.name}
+                          onChange={event => setFront(event.target.value)}
+                          required
+                        />
+                        <span
+                          className="contact-option-icone"
+                          aria-hidden="true"
+                        >
+                          <IconeSolucao
+                            nome={ICONE[vertical.slug as keyof typeof ICONE]}
+                          />
+                        </span>
+                        <span>{vertical.name}</span>
+                        <small>{RESUMO[vertical.slug]}</small>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+                {/* Canal de retorno e newsletter (Denys, 17/11). Seguem no envio como "contato" e "newsletter". */}
+                <fieldset className="contact-form__fieldset contact-form__inline">
+                  <legend>Como gostaria de ser contatado?</legend>
+                  {["E-mail", "WhatsApp", "Ligação"].map(canal => (
+                    <label key={canal} className="contact-check">
                       <input
-                        type="radio"
-                        name="frente"
-                        value={vertical.name}
-                        checked={front === vertical.name}
-                        onChange={event => setFront(event.target.value)}
-                        required
+                        type="checkbox"
+                        name="contato"
+                        value={canal}
+                        defaultChecked={canal === "WhatsApp"}
                       />
-                      <span className="contact-option-icone" aria-hidden="true"><IconeSolucao nome={ICONE[vertical.slug as keyof typeof ICONE]} /></span>
-                      <span>{vertical.name}</span>
-                      <small>{RESUMO[vertical.slug]}</small>
+                      <span>{canal}</span>
                     </label>
                   ))}
+                </fieldset>
+                <label className="contact-form__message">
+                  Mensagem
+                  <textarea
+                    name="mensagem"
+                    required
+                    rows={4}
+                    maxLength={4000}
+                  />
+                </label>
+                <fieldset className="contact-form__fieldset contact-form__inline">
+                  <legend>Gostaria de receber a nossa newsletter?</legend>
+                  {["Sim", "Não"].map(opcao => (
+                    <label key={opcao} className="contact-check">
+                      <input type="radio" name="newsletter" value={opcao} />
+                      <span>{opcao}</span>
+                    </label>
+                  ))}
+                </fieldset>
+                <label className="privacy-checkbox">
+                  <input
+                    name="aceite"
+                    type="checkbox"
+                    value="on"
+                    required
+                    {...invalid("aceite")}
+                  />
+                  <span>
+                    Li e aceito a{" "}
+                    <button
+                      type="button"
+                      className="text-link"
+                      onClick={event => {
+                        event.preventDefault();
+                        const dialog = document.getElementById(
+                          "privacy-policy-dialog"
+                        ) as HTMLDialogElement | null;
+                        dialog?.showModal();
+                      }}
+                    >
+                      Política de privacidade
+                    </button>
+                    .
+                  </span>
+                </label>
+                <div id="contact-errors" aria-live="polite">
+                  {errors.map((error, index) => (
+                    <p key={`${error}-${index}`} id={`contact-error-${index}`}>
+                      {error}
+                    </p>
+                  ))}
                 </div>
-              </fieldset>
-              {/* Canal de retorno e newsletter (Denys, 17/11). Seguem no envio como "contato" e "newsletter". */}
-              <fieldset className="contact-form__fieldset contact-form__inline">
-                <legend>Como gostaria de ser contatado?</legend>
-                {["E-mail", "WhatsApp", "Ligação"].map(canal => (
-                  <label key={canal} className="contact-check">
-                    <input type="checkbox" name="contato" value={canal} defaultChecked={canal === "WhatsApp"} />
-                    <span>{canal}</span>
-                  </label>
-                ))}
-              </fieldset>
-              <label className="contact-form__message">
-                Mensagem
-                <textarea name="mensagem" required rows={4} maxLength={4000} />
-              </label>
-              <fieldset className="contact-form__fieldset contact-form__inline">
-                <legend>Gostaria de receber a nossa newsletter?</legend>
-                {["Sim", "Não"].map(opcao => (
-                  <label key={opcao} className="contact-check">
-                    <input type="radio" name="newsletter" value={opcao} />
-                    <span>{opcao}</span>
-                  </label>
-                ))}
-              </fieldset>
-              <label className="privacy-checkbox">
-                <input
-                  name="aceite"
-                  type="checkbox"
-                  value="on"
-                  required
-                  {...invalid("aceite")}
-                />
-                <span>
-                  Li e aceito a{" "}
-                  <button
-                    type="button"
-                    className="text-link"
-                    onClick={event => {
-                      event.preventDefault();
-                      const dialog = document.getElementById(
-                        "privacy-policy-dialog"
-                      ) as HTMLDialogElement | null;
-                      dialog?.showModal();
-                    }}
-                  >
-                    Política de privacidade
-                  </button>
-                  .
-                </span>
-              </label>
-              <div id="contact-errors" aria-live="polite">
-                {errors.map((error, index) => (
-                  <p key={`${error}-${index}`} id={`contact-error-${index}`}>
-                    {error}
-                  </p>
-                ))}
-              </div>
-              <button
-                className="button button-solid"
-                type="submit"
-                disabled={submitting || !ready}
-                aria-describedby="contact-errors"
-              >
-                {submitting ? "Enviando…" : "Enviar mensagem"}
-              </button>
-              {/* Frase do topo movida para junto do envio (Denys, 17/11: "boa, mas não no melhor lugar"). */}
-              <p className="contact-retorno">Um especialista retorna pelo canal que você escolheu.</p>
-            </form>
-          )}
+                <button
+                  className="button button-solid"
+                  type="submit"
+                  disabled={submitting || !ready}
+                  aria-describedby="contact-errors"
+                >
+                  {submitting ? "Enviando…" : "Enviar mensagem"}
+                </button>
+                {/* Frase do topo movida para junto do envio (Denys, 17/11: "boa, mas não no melhor lugar"). */}
+                <p className="contact-retorno">
+                  Um especialista retorna pelo canal que você escolheu.
+                </p>
+              </form>
+            )}
+          </div>
         </div>
-      </div>
-    </section>
-    {/* Contato por empresa e escritórios (Denys, 17/11): sai o bloco do WhatsApp/Lia; e-mail de cada empresa do grupo.
+      </section>
+      {/* Contato por empresa e escritórios (Denys, 17/11): sai o bloco do WhatsApp/Lia; e-mail de cada empresa do grupo.
         Telefones fixos da matriz e da filial entram quando forem informados. */}
-    <section className="contact-strip" aria-labelledby="contato-direto">
-      <div className="wrap">
-        <h2 id="contato-direto" className="contact-strip-title">Fale direto com cada empresa</h2>
-        {/* 18/11: duas colunas (e-mail por empresa | escritórios), ícone e cor de cada marca, endereço em linhas. */}
-        <div className="contato-direto">
-          <div>
-            <p className="contato-direto-rotulo">Por e-mail</p>
-            <ul className="contato-empresas">{EMAILS.map(([empresa, frentes, email, icone, cor]) => <li key={email} style={{ "--marca": cor } as React.CSSProperties}>
-              <span className="contato-empresa-icone" aria-hidden="true"><IconeSolucao nome={icone} /></span>
-              <div>
-                <h3>{empresa}</h3>
-                <p>{frentes}</p>
-                <a href={`mailto:${email}`}><EnvelopeIcone />{email.split("@")[0]}@<wbr />{email.split("@")[1].replace("-", "‑")}</a>
+      <section className="contact-strip" aria-labelledby="contato-direto">
+        <div className="wrap">
+          <h2 id="contato-direto" className="contact-strip-title">
+            Fale direto com cada empresa
+          </h2>
+          {/* 18/11: duas colunas (e-mail por empresa | escritórios), ícone e cor de cada marca, endereço em linhas. */}
+          <div className="contato-direto">
+            <div>
+              <p className="contato-direto-rotulo">Por e-mail</p>
+              <ul className="contato-empresas">
+                {EMAILS.map(([empresa, frentes, email, icone, cor]) => (
+                  <li
+                    key={email}
+                    style={{ "--marca": cor } as React.CSSProperties}
+                  >
+                    <span className="contato-empresa-icone" aria-hidden="true">
+                      <IconeSolucao nome={icone} />
+                    </span>
+                    <div>
+                      <h3>{empresa}</h3>
+                      <p>{frentes}</p>
+                      <a href={`mailto:${email}`}>
+                        <EnvelopeIcone />
+                        {email.split("@")[0]}@<wbr />
+                        {email.split("@")[1].replace("-", "‑")}
+                      </a>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <p className="contato-direto-rotulo">Escritórios</p>
+              <div className="contato-escritorios">
+                {ESCRITORIOS.map(([tipo, cidade, linhas, mapa]) => (
+                  <div key={cidade} className="contato-escritorio">
+                    <span className="contato-escritorio-tipo">{tipo}</span>
+                    <h3>{cidade}</h3>
+                    <address>
+                      {linhas.map(linha => (
+                        <span key={linha}>{linha}</span>
+                      ))}
+                    </address>
+                    <a href={mapa} target="_blank" rel="noopener">
+                      <PinoIcone />
+                      Como chegar
+                      <span className="sr-only">
+                        {" "}
+                        (abre o mapa em nova aba)
+                      </span>
+                    </a>
+                  </div>
+                ))}
               </div>
-            </li>)}</ul>
-          </div>
-          <div>
-            <p className="contato-direto-rotulo">Escritórios</p>
-            <div className="contato-escritorios">{ESCRITORIOS.map(([tipo, cidade, linhas, mapa]) => <div key={cidade} className="contato-escritorio">
-              <span className="contato-escritorio-tipo">{tipo}</span>
-              <h3>{cidade}</h3>
-              <address>{linhas.map(linha => <span key={linha}>{linha}</span>)}</address>
-              <a href={mapa} target="_blank" rel="noopener"><PinoIcone />Como chegar<span className="sr-only"> (abre o mapa em nova aba)</span></a>
-            </div>)}</div>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
     </>
   );
 }
 
 const EMAILS = [
-  ['irbroker', 'Riscos Corporativos e Real Estate', 'comercial@irbroker.com.br', 'garantia', 'var(--teal)'],
-  ['Comex Broker', 'Seguro de transporte de cargas, internacional e nacional', 'comercial@comexbroker.com.br', 'navio', 'var(--comex-gold)'],
-  ['WellCare Broker', 'Saúde, odonto, vida e benefícios', 'comercial@wellcare-broker.com.br', 'saude', 'var(--wellcare-blue)'],
+  [
+    "irbroker",
+    "Riscos Corporativos e Real Estate",
+    "comercial@irbroker.com.br",
+    "garantia",
+    "var(--teal)",
+  ],
+  [
+    "Comex Broker",
+    "Seguro de transporte de cargas, internacional e nacional",
+    "comercial@comexbroker.com.br",
+    "navio",
+    "var(--comex-gold)",
+  ],
+  [
+    "WellCare Broker",
+    "Saúde, odonto, vida e benefícios",
+    "comercial@wellcare-broker.com.br",
+    "saude",
+    "var(--wellcare-blue)",
+  ],
 ] as const;
 
 const ESCRITORIOS = [
-  ['Matriz', 'São Bernardo do Campo', ['Rua José Versolato, 101, 12º andar, Torre A', 'Centro, São Bernardo do Campo/SP', 'CEP 09750-730'], 'https://www.google.com/maps/search/?api=1&query=Rua+Jos%C3%A9+Versolato+101+S%C3%A3o+Bernardo+do+Campo+SP'],
-  ['Filial', 'Faria Lima, São Paulo', ['Av. Presidente Juscelino Kubitschek, 1455, 4º andar', 'São Paulo/SP', 'CEP 04543-011'], 'https://www.google.com/maps/search/?api=1&query=Av.+Presidente+Juscelino+Kubitschek+1455+S%C3%A3o+Paulo+SP'],
+  [
+    "Matriz",
+    "São Bernardo do Campo",
+    [
+      "Rua José Versolato, 101, 12º andar, Torre A",
+      "Centro, São Bernardo do Campo/SP",
+      "CEP 09750-730",
+    ],
+    "https://www.google.com/maps/search/?api=1&query=Rua+Jos%C3%A9+Versolato+101+S%C3%A3o+Bernardo+do+Campo+SP",
+  ],
+  [
+    "Filial",
+    "Faria Lima, São Paulo",
+    [
+      "Av. Presidente Juscelino Kubitschek, 1455, 4º andar",
+      "São Paulo/SP",
+      "CEP 04543-011",
+    ],
+    "https://www.google.com/maps/search/?api=1&query=Av.+Presidente+Juscelino+Kubitschek+1455+S%C3%A3o+Paulo+SP",
+  ],
 ] as const;
 
 function EnvelopeIcone() {
-  return <svg className="contato-mini-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="1.5" /><path d="m3.5 6.5 8.5 6.5 8.5-6.5" /></svg>;
+  return (
+    <svg
+      className="contato-mini-icone"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <rect x="3" y="5.5" width="18" height="13" rx="1.5" />
+      <path d="m3.5 6.5 8.5 6.5 8.5-6.5" />
+    </svg>
+  );
 }
 function PinoIcone() {
-  return <svg className="contato-mini-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true" focusable="false"><path d="M12 21.5s7-6.7 7-12.2a7 7 0 0 0-14 0c0 5.5 7 12.2 7 12.2Z" /><circle cx="12" cy="9.3" r="2.4" /></svg>;
+  return (
+    <svg
+      className="contato-mini-icone"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M12 21.5s7-6.7 7-12.2a7 7 0 0 0-14 0c0 5.5 7 12.2 7 12.2Z" />
+      <circle cx="12" cy="9.3" r="2.4" />
+    </svg>
+  );
 }

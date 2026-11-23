@@ -1,14 +1,29 @@
 import { useEffect, useRef, useState } from "react";
-import { animate, motion, useInView, useMotionValue, useReducedMotion } from "motion/react";
+import {
+  animate,
+  motion,
+  useInView,
+  useMotionValue,
+  useReducedMotion,
+} from "motion/react";
 import { Editorial } from "./SiteLayout";
 import AnimatedHeading from "./AnimatedHeading";
 
 // Metodologia do grupo nas palavras do Denys (17/11): vale para a Home e para Quem somos.
 const method = [
-  ["Conhecer", "Mapeamos a operação do cliente e entendemos as particularidades de cada negócio."],
-  ["Estruturar", "Mitigamos os riscos identificados e estruturamos a solução junto ao mercado segurador e ressegurador."],
+  [
+    "Conhecer",
+    "Mapeamos a operação do cliente e entendemos as particularidades de cada negócio.",
+  ],
+  [
+    "Estruturar",
+    "Mitigamos os riscos identificados e estruturamos a solução junto ao mercado segurador e ressegurador.",
+  ],
   // Item 05 do relatório (22/11): gestão contínua, não só renovação; base no texto do Denys.
-  ["Acompanhar", "A proteção não termina na emissão da apólice: acompanhamos as mudanças da operação, atualizamos as coberturas e damos suporte no sinistro e na renovação."],
+  [
+    "Acompanhar",
+    "A proteção não termina na emissão da apólice: acompanhamos as mudanças da operação, atualizamos as coberturas e damos suporte no sinistro e na renovação.",
+  ],
 ];
 
 const DURACAO = 2.4; // segundos para a linha atravessar os três passos (12/11: mais lento, para ser percebido)
@@ -16,7 +31,11 @@ const DURACAO = 2.4; // segundos para a linha atravessar os três passos (12/11:
 // Momento autoral do site: quando a seção entra na tela, a linha do método se desenha uma vez
 // e acende cada passo ao alcançar o seu nó. Não fixa a rolagem. Sem JS ou com movimento
 // reduzido, os três passos aparecem estáticos e plenos.
-export default function MethodSteps({ titulo = "Entender antes de cotar." }: { titulo?: string }) {
+export default function MethodSteps({
+  titulo = "Entender antes de cotar.",
+}: {
+  titulo?: string;
+}) {
   const line = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const inView = useInView(line, { once: true, amount: 0.5 });
@@ -37,21 +56,28 @@ export default function MethodSteps({ titulo = "Entender antes de cotar." }: { t
     const controls = animate(drawn, 1, {
       duration: DURACAO,
       ease: [0.16, 1, 0.3, 1],
-      onUpdate: value => setStep(nodes.filter(node => value >= node - 0.001).length - 1),
+      onUpdate: value =>
+        setStep(nodes.filter(node => value >= node - 0.001).length - 1),
       onComplete: () => setStep(3),
     });
     return () => controls.stop();
   }, [animated, inView, drawn]);
 
   return (
-    <section className={`section method-section${animated ? " method-animated" : ""}`}>
+    <section
+      className={`section method-section${animated ? " method-animated" : ""}`}
+    >
       <div className="wrap">
         <Editorial>
           <AnimatedHeading>{titulo}</AnimatedHeading>
         </Editorial>
         <div ref={line} className="method-line">
           {animated && (
-            <motion.span className="method-progress" aria-hidden="true" style={{ scaleX: drawn }} />
+            <motion.span
+              className="method-progress"
+              aria-hidden="true"
+              style={{ scaleX: drawn }}
+            />
           )}
           {method.map(([title, text], index) => (
             <div
