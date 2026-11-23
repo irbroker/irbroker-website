@@ -88,7 +88,8 @@ export default function Contents({ search = "" }: { search?: string }) {
             className="hero-kicker"
             items={[{ label: "Conteúdos" }]}
           />
-          <h1>O que muda no seguro da sua empresa.</h1>
+          {/* Item 12 do relatório (22/11): título com propósito editorial claro. */}
+          <h1>Inteligência e tendências para decisões mais seguras.</h1>
           <p className="hero-description">
             Guias e notícias do mercado, por especialidade do Grupo irbroker.
           </p>

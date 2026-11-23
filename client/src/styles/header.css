@@ -411,3 +411,25 @@
   }
 }
 
+
+/* Relatório 22/11 (item 31): menus suspensos claros, sem o cinza escuro que lembrava banco. */
+@media (min-width: 768px) {
+  .solutions-dropdown {
+    color: var(--graphite);
+    background: #fff;
+    border-top: 2px solid var(--teal);
+    box-shadow: 0 14px 32px rgba(16, 24, 32, .12);
+  }
+  .solutions-dropdown a {
+    border-bottom-color: var(--line);
+    transition: background-color 160ms ease-out;
+  }
+  .solutions-dropdown a:hover {
+    background: #f2f6f9;
+    text-decoration: none;
+  }
+  .solutions-dropdown a.solutions-empresa span {
+    color: var(--muted);
+    opacity: 1;
+  }
+}

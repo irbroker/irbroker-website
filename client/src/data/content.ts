@@ -37,17 +37,20 @@ const verticalData: Vertical[] = [
     tagline: "Gestão de riscos para o mercado imobiliário.",
     title: "Proteção especializada para quem constrói, desenvolve e administra patrimônio imobiliário.",
     intro:
-      "Soluções especializadas para incorporadoras, construtoras, administradoras, investidores e empreendimentos imobiliários, protegendo ativos, projetos e receitas ao longo de todo o ciclo de desenvolvimento e operação.",
+      // Relatório 22/11 (item 27): tipos de ativo citados explicitamente.
+      "Seguros e garantias para cada etapa e cada ativo do mercado imobiliário: escritórios, lojas, shopping centers, galpões, centros logísticos, fábricas, terrenos, obras e empreendimentos comerciais e industriais.",
+    // Relatório 22/11 (item 28): sai "escritórios de advocacia" (serviços profissionais já estão em Riscos Corporativos).
     audience: [
       "Fundos imobiliários e investidores",
       "Incorporadoras e construtoras",
+      "Proprietários e gestores de imóveis",
       "Condomínios logísticos e torres de escritórios",
       "Administradoras de condomínios",
-      "Escritórios de advocacia (demandas patrimoniais e tributárias)",
     ],
     solutions: [
       // Mesma lista do Sobre, a do Denys (17/11): garantias, property e RC (E&O e D&O entram em RC).
-      ["Garantias contratuais", "Seguro garantia, fiança locatícia e título de capitalização.", "chave"],
+      // Item 29 (22/11): papel das garantias nas obrigações contratuais e financeiras, sujeito à análise da seguradora.
+      ["Garantias contratuais e financeiras", "Seguro garantia, fiança locatícia e título de capitalização para obrigações contratuais e compromissos financeiros, conforme a análise da seguradora.", "chave"],
       ["Property e lajes comerciais", "Grandes riscos (property), lajes comerciais, condomínios e risco de engenharia.", "predio"],
       ["Responsabilidade civil", "Danos a terceiros, responsabilidade dos profissionais (E&O) e dos gestores (D&O).", "balanca"],
     ],

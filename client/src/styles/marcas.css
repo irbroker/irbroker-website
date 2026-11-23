@@ -196,3 +196,38 @@
   color: var(--paper);
   text-decoration-color: var(--accent);
 }
+
+/* Relatório 22/11 (itens 20 e 23): Comex e WellCare alternam faixas. Topo com vídeo, "Para quem é" claro,
+   Soluções na cor da marca, Sinais claro, Perguntas na cor da marca, Guias e Radar claros.
+   As faixas claras ocupam a largura toda (sombra + clip-path) sem mexer na grade .wrap. */
+:is(.theme-comex, .theme-wellcare) :is(.audience-section, .signals-section, .guias-tema, .front-radar) {
+  background: var(--clear-band);
+  box-shadow: 0 0 0 100vmax var(--clear-band);
+  clip-path: inset(0 -100vmax);
+  color: var(--graphite);
+  --line: var(--stone);
+  --body: var(--slate);
+  --graphite: var(--comex-navy);
+  --graphite-a18: var(--graphite-a18-root);
+  --ink-soft: var(--ink-soft-root);
+  --muted: var(--muted-root);
+}
+.theme-comex :is(.audience-section, .signals-section, .guias-tema, .front-radar) {
+  color: var(--comex-navy);
+  --accent: var(--comex-gold-dark);
+}
+.theme-wellcare :is(.audience-section, .signals-section, .guias-tema, .front-radar) {
+  color: var(--wellcare-navy);
+  --accent: var(--wellcare-blue);
+}
+:is(.theme-comex, .theme-wellcare) .front-radar a {
+  color: inherit;
+}
+:is(.theme-comex, .theme-wellcare) .solutions-section {
+  border-block: 0;
+}
+/* Relatório 22/11 (item 22): logo da WellCare um pouco menor no topo; vídeo e tipografia como estão. */
+.bridge-wordmark.wellcare .bridge-logo {
+  width: 250px;
+  max-height: 68px;
+}

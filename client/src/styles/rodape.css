@@ -541,3 +541,31 @@
   padding-block: 56px;
   border-top: 0;
 }
+
+/* Relatório 22/11 (item 32): botão flutuante só com o símbolo do WhatsApp, em círculo, também no computador.
+   O nome continua no aria-label para leitores de tela; o destino do clique não muda. */
+.whatsapp-link {
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .18);
+}
+.whatsapp-link .whatsapp-icon {
+  width: 28px;
+  height: 28px;
+  flex-basis: 28px;
+}
+.whatsapp-link .whatsapp-label {
+  display: none;
+}
+.whatsapp-link:hover {
+  background: #1ebe5b;
+}
+.whatsapp-link:focus-visible {
+  outline: 2px solid var(--graphite);
+  outline-offset: 3px;
+}

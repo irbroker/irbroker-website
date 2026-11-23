@@ -61,6 +61,8 @@ const RESUMO: Record<string, string> = {
   corporate: "Riscos da empresa e dos gestores",
   "real-estate": "Mercado imobiliário",
 };
+// Ícone de cada empresa nos cartões (relatório de 22/11, itens 02 e 17): os mesmos da linha do tempo do Sobre.
+const ICONE = { "comex-broker": "navio", wellcare: "saude", corporate: "balanca", "real-estate": "predio" } as const;
 
 export default function Contact() {
   const [front, setFront] = useState("");
@@ -158,7 +160,8 @@ export default function Contact() {
       <div className="hero-shade" aria-hidden="true" />
       <div className="wrap hero-content">
         <Breadcrumb className="hero-kicker" items={[{ label: "Contato" }]} />
-        <h1>Conte como podemos ajudar.</h1>
+        {/* Item 16 do relatório (22/11): convite centrado no desafio do cliente. */}
+        <h1>Qual desafio podemos ajudar sua empresa a superar?</h1>
       </div>
     </section>
     <section className="contact-page">
@@ -264,6 +267,7 @@ export default function Contact() {
                         onChange={event => setFront(event.target.value)}
                         required
                       />
+                      <span className="contact-option-icone" aria-hidden="true"><IconeSolucao nome={ICONE[vertical.slug as keyof typeof ICONE]} /></span>
                       <span>{vertical.name}</span>
                       <small>{RESUMO[vertical.slug]}</small>
                     </label>

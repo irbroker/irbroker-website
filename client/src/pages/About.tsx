@@ -19,7 +19,7 @@ const NUMEROS = [
 
 // História em etapas, do texto do Denys (17/11); sem datas, que não foram informadas.
 const HISTORIA = [
-  { nome: 'Real Estate', texto: 'A irbroker nasce para atender o mercado imobiliário, com uma forma consultiva, ética e transparente de fazer negócio.', icone: 'predio', cor: 'var(--teal)', href: '/real-estate', itens: ['Garantias contratuais', 'Property e lajes comerciais', 'Responsabilidade civil'] },
+  { nome: 'Real Estate', texto: 'A irbroker nasce para atender o mercado imobiliário, com uma forma consultiva, ética e transparente de fazer negócio.', icone: 'predio', cor: 'var(--teal)', href: '/real-estate', itens: ['Garantias contratuais e financeiras', 'Property e lajes comerciais', 'Responsabilidade civil'] },
   { nome: 'Riscos Corporativos', texto: 'Identificamos as lacunas do mercado corporativo e constituímos a unidade Riscos Corporativos.', icone: 'balanca', cor: 'var(--teal)', href: '/corporate', itens: ['Seguro garantia', 'Patrimonial e property', 'Linhas financeiras: D&O, E&O e cyber', 'Responsabilidade civil', 'Demais produtos'] },
   { nome: 'Comex Broker', texto: 'Criamos a Comex Broker para atender às necessidades do transporte de cargas, internacional e nacional.', icone: 'navio', cor: 'var(--comex-gold)', href: '/comex-broker' },
   { nome: 'WellCare Broker', texto: 'Com a WellCare Broker, o grupo passa a cuidar também de saúde e benefícios.', icone: 'saude', cor: 'var(--wellcare-blue)', href: '/wellcare' },

@@ -105,6 +105,8 @@ export function Header({ light = true, path = '/' }: { light?: boolean; path?: s
         <span /><span />
       </button>
       <nav id="main-navigation" aria-label="Navegação principal" className={mobileOpen ? 'nav-open' : ''} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setMenuAberto(null); }}>
+        {/* Item 30 do relatório (22/11): "Início" antes de Soluções; o logo continua levando à Home. */}
+        <a className="nav-link" href="/" aria-current={path === '/' ? 'page' : undefined}>Início</a>
         <div className="solutions-nav">
           <button className="nav-link solutions-toggle" aria-expanded={menuAberto === 'solucoes'} aria-controls="solutions-navigation" onClick={() => setMenuAberto(menuAberto === 'solucoes' ? null : 'solucoes')}>Soluções<span className="chevron" aria-hidden="true" /></button>
           {menuAberto === 'solucoes' && <div id="solutions-navigation" className="solutions-dropdown">

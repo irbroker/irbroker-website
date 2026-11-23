@@ -7,7 +7,8 @@ import AnimatedHeading from "./AnimatedHeading";
 const method = [
   ["Conhecer", "Mapeamos a operação do cliente e entendemos as particularidades de cada negócio."],
   ["Estruturar", "Mitigamos os riscos identificados e estruturamos a solução junto ao mercado segurador e ressegurador."],
-  ["Acompanhar", "Damos suporte na implantação, na dinâmica da operação, no sinistro e na renovação."],
+  // Item 05 do relatório (22/11): gestão contínua, não só renovação; base no texto do Denys.
+  ["Acompanhar", "A proteção não termina na emissão da apólice: acompanhamos as mudanças da operação, atualizamos as coberturas e damos suporte no sinistro e na renovação."],
 ];
 
 const DURACAO = 2.4; // segundos para a linha atravessar os três passos (12/11: mais lento, para ser percebido)
