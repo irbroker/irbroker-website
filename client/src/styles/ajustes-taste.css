@@ -143,3 +143,77 @@ main section:not(.photo-hero) h2:not(.footer-closure) {
 .barra-contato {
   border-top: 0 !important;
 }
+
+/* ===== 3ª rodada (26/11, usuário: "fazer as restantes ok essas que dependem de mim") ===== */
+
+/* Véu dos painéis das especialidades em grafite neutro (antes puxava para o marinho de cada marca). */
+.vertical-panel,
+.panel-comex,
+.panel-wellcare {
+  --veu: 22, 24, 26;
+}
+
+@media (max-width: 767px) {
+  /* Especialidades empilhadas no celular: sem carrossel cortado na borda. */
+  .vertical-panels {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3px;
+    overflow: visible;
+    scroll-snap-type: none;
+    padding-inline: 22px;
+  }
+  .vertical-panel {
+    flex: none;
+    width: auto;
+    min-width: 0;
+    min-height: 360px;
+    border-right: 0 !important;
+  }
+  .vertical-indicator {
+    display: none !important;
+  }
+
+  /* Títulos no celular: a 1ª frase do topo em destaque, a 2ª como linha de apoio; seções num corpo menor. */
+  .home-hero .hero-content h1.hero-title {
+    font-size: 32px;
+    letter-spacing: -.02em;
+  }
+  .vertical-hero .hero-content h1,
+  .contact-hero h1,
+  .contents-hero h1 {
+    font-size: 28px;
+  }
+  main section:not(.photo-hero) h2:not(.footer-closure) {
+    font-size: 26px;
+  }
+}
+
+/* Título do Projeto 365 cabe em duas linhas na coluna de texto. */
+.project-copy h2 {
+  font-size: clamp(28px, 2.5vw, 38px) !important;
+}
+/* Tablet: o título de duas frases do topo e o das especialidades num corpo que mantém duas linhas por frase. */
+@media (min-width: 768px) and (max-width: 1100px) {
+  .home-hero .hero-content h1.hero-title {
+    font-size: 34px;
+  }
+  .verticals-heading h2 {
+    font-size: 28px !important;
+  }
+}
+@media (max-width: 767px) {
+  .verticals-heading h2,
+  .process-section .process-heading h2 {
+    font-size: 22px !important;
+  }
+}
+.project-copy h2 {
+  max-width: none !important;
+}
+@media (max-width: 767px) {
+  .process-section .process-heading h2,
+  .verticals-heading h2 {
+    max-width: none !important;
+  }
+}

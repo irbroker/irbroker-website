@@ -2,7 +2,7 @@
 :root {
   --veu: 31, 34, 37; /* cor do véu das fotos (rgb); marcas.css troca por marca */
   /* Paleta */
-  --paper: #F5F4F1; /* fundo claro */
+  --paper: #F4F5F5; /* fundo claro (26/11: pedra neutra no lugar do creme, revisão taste-skill) */
   --graphite: #1F2225; /* texto e fundos escuros */
   --graphite-soft: #2A2E33;
   --teal: #33B3BF; /* destaque irbroker */

@@ -17,8 +17,8 @@ export default function Projeto365() {
       <span aria-hidden="true" />
     </div>
     <div className="project-copy">
-      <p className="project-label">Projeto 365</p>
-      <h2>Uma apólice, uma árvore.</h2>
+      {/* 26/11: o rótulo "Projeto 365" entrou no título (revisão taste-skill: sem rótulo solto acima do título). */}
+      <h2>Projeto 365: uma apólice, uma árvore.</h2>
       <p>Para cada apólice emitida, a irbroker planta uma árvore em nome do cliente.</p>
     </div>
   </section>;
