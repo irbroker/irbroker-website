@@ -1,0 +1,130 @@
+/* Ajustes de acabamento (26/11, pedido do usuário: aplicar a revisão da taste-skill).
+   Arquivo carregado por último: tira ornamentos (fios finos, sombras, vidro, rótulos em caixa alta),
+   firma a escala de texto e corrige o título do topo. Nenhum texto, número ou marca muda aqui.
+   Para desfazer a rodada inteira, basta remover o @import em index.css. */
+
+/* 1. Título do topo da Home em duas linhas no computador: a medida de 840px quebrava a 1ª frase. */
+.home-hero .hero-content h1.hero-title {
+  max-width: none;
+  font-size: clamp(40px, 4.1vw, 64px);
+}
+
+/* 2. Sem sombra em texto nem vidro no cabeçalho: legibilidade fica com o véu da foto e com fundo sólido. */
+.video-hero .hero-description,
+.video-hero .hero-content *,
+.panel-copy,
+.panel-copy * {
+  text-shadow: none !important;
+}
+.site-header.header-scrolled {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: var(--graphite);
+}
+
+/* 3. Fios finos fora de formulários saem; a separação passa a ser espaço ou degrau de tom. */
+.site-header .header-inner,
+.logo-band + .logo-band,
+.proof-band,
+.proof-numbers,
+.proof-number,
+.proof-numbers .proof-number:nth-child(n+2),
+.proof-bloco + .proof-bloco,
+.front-radar,
+.home-radar,
+.home-radar-notes article,
+.home-radar-notes article:last-child,
+.other-guides,
+.guide-list-item,
+.guide-list-item:last-child,
+.radar-note,
+.radar-list > li,
+.radar-list > li:last-child,
+.content-filters,
+.trigger-list article,
+.audience-list li + li,
+.signals-list li,
+.about-areas a,
+.about-values article,
+.about-valores li,
+.solution-list li,
+.solution-list li:last-child,
+.faq-list,
+.faq-list details,
+.solution-grid li,
+.solution-grid .solucao-publico,
+.about-diferenciais-grid article,
+.guias-tema a,
+.about-numeros div,
+.contato-empresas > li + li,
+.footer-editorial-closure,
+.footer-cols:first-child,
+.footer-colunas,
+.footer-legal {
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+  border-left: 0 !important;
+}
+/* Entre os painéis das especialidades, um vão do fundo no lugar do fio. */
+.vertical-panel {
+  border-right: 3px solid var(--graphite) !important;
+}
+
+/* Listas que dependiam do fio: ganham ar entre os itens. */
+.radar-list > li,
+.home-radar-notes article,
+.radar-note {
+  padding-block: 22px;
+}
+.audience-list li,
+.signals-list li {
+  padding-block: 10px;
+}
+/* Perguntas frequentes: cada pergunta numa faixa de tom, sem linha. */
+.faq-list details {
+  margin-bottom: 8px;
+  padding-inline: 20px;
+  background: rgba(31, 34, 37, .04);
+}
+:is(.theme-comex, .theme-wellcare) .faq-list details {
+  background: rgba(255, 255, 255, .06);
+}
+/* Soluções: o público vem depois de um respiro maior, não de um fio. */
+.solution-grid .solucao-publico {
+  margin-top: 20px;
+  padding-top: 0;
+}
+/* Os dois blocos de números se separam por espaço (o fio saiu). */
+.proof-bloco + .proof-bloco {
+  margin-top: 0;
+  padding-top: 120px;
+}
+
+/* Título do diagrama em duas linhas: a medida de 22ch o partia em três. */
+.process-section .process-heading h2 {
+  max-width: 32ch;
+}
+
+/* 4. Rótulos em caixa alta espaçada viram texto normal e legível. */
+.footer-titulo,
+.about-grupo-rotulo,
+.contato-direto-rotulo {
+  font-size: 15px !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+/* 5. Legendas dos números com corpo de leitura. */
+.proof-number p {
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+/* Títulos das páginas internas em duas linhas no computador (a medida de 915px partia em três). */
+.vertical-hero .hero-content h1 {
+  max-width: 1120px;
+}
+/* Barra fixa do celular sem fio no topo: o fundo escuro já a separa. */
+.barra-contato {
+  border-top: 0 !important;
+}
