@@ -10,9 +10,8 @@ export default function Home() {
   return (
     <>
       <Hero
-        title={
-          "Todo negócio relevante carrega risco.\nA estratégia faz a diferença."
-        }
+        title="Todo negócio relevante carrega risco."
+        statement="A estratégia faz a diferença."
         description="Mais que uma corretora: uma plataforma consultiva de gestão e proteção para todos os riscos corporativos."
         className="home-hero"
       >

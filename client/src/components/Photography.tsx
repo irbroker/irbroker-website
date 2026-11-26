@@ -8,7 +8,7 @@ import AnimatedHeading from './AnimatedHeading';
 import HeroVideo from './HeroVideo';
 import { Breadcrumb } from './SiteLayout';
 
-export function Hero({ image = 'hero', title, label, description, children, className = '', brand: verticalBrand }: { image?: keyof typeof media; title: string; label?: string; description?: string; children?: ReactNode; className?: string; brand?: 'comex' | 'wellcare' }) {
+export function Hero({ image = 'hero', title, label, description, statement, children, className = '', brand: verticalBrand }: { image?: keyof typeof media; title: string; statement?: string; label?: string; description?: string; children?: ReactNode; className?: string; brand?: 'comex' | 'wellcare' }) {
   const comex = verticalBrand === 'comex';
   const home = className.includes('home-hero');
   const areaVideo = !home && !comex && image in areaVideos ? areaVideos[image as keyof typeof areaVideos] : undefined;
@@ -22,6 +22,8 @@ export function Hero({ image = 'hero', title, label, description, children, clas
       {!home && label && <Breadcrumb className="hero-kicker" items={[{ label: 'Soluções' }, { label }]} />}
       {verticalBrand && <div className={`bridge-wordmark ${verticalBrand}`}><img className="bridge-logo" src={brand[verticalBrand]} alt={label} width={brandDimensions[verticalBrand].width} height={brandDimensions[verticalBrand].height} /></div>}
       {home ? <HeroTitle title={title} /> : <h1>{title}</h1>}
+      {/* 26/11: a 2ª frase do topo vira frase de apoio, para o título caber em duas linhas também no celular. */}
+      {statement && <p className="hero-statement">{statement}</p>}
       {description && <p className="hero-description">{description}</p>}
       {children && <div className="hero-actions">{children}</div>}
     </div>
@@ -75,7 +77,7 @@ export function Verticals({ compact = false }: { compact?: boolean }) {
   }
 
   return <section id="verticais" className={`verticals-section ${compact ? 'verticals-compact' : ''}`}>
-    <div className="wrap verticals-heading"><AnimatedHeading>Especialização onde o risco exige profundidade.{" "}<br />Integração onde o negócio exige estratégia.</AnimatedHeading></div>
+    <div className="wrap verticals-heading"><AnimatedHeading>Especialização onde o risco exige profundidade.</AnimatedHeading><p className="verticals-statement">Integração onde o negócio exige estratégia.</p></div>
     <div ref={panels} id="painel-verticais" className="vertical-panels" role="region" aria-label="Especialidades do Grupo irbroker" tabIndex={0} onMouseLeave={() => setHovered(null)}>
       {verticals.map((vertical, index) => <motion.a className={`vertical-panel panel-${vertical.imageKey} ${vertical.bridge ? `panel-${vertical.bridge}` : ''} ${expanded === index ? 'panel-active' : ''}`} href={`/${vertical.slug}`} key={vertical.slug} aria-label={vertical.name} initial={false} animate={desktop === null ? {} : { flexGrow: desktop ? (expanded === index ? 2.4 : 1) : 0 }} transition={{ duration: reduced ? 0 : .5, ease: 'easeOut' }} onMouseEnter={() => setHovered(index)} onFocus={() => setFocused(index)} onBlur={() => setFocused(null)}>
         <img className="panel-photo" src={media[vertical.imageKey].src} srcSet={srcset(media[vertical.imageKey].src)} sizes="(max-width: 767px) 90vw, 50vw" alt="" width={media[vertical.imageKey].width} height={media[vertical.imageKey].height} loading="lazy" />

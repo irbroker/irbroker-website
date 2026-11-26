@@ -217,3 +217,57 @@ main section:not(.photo-hero) h2:not(.footer-closure) {
     max-width: none !important;
   }
 }
+
+/* ===== 4ª rodada (26/11, usuário: "corrigir os problemas garves ok") ===== */
+
+/* Frases de apoio: a 2ª frase dos títulos de duas frases, logo abaixo do título, na mesma família e mais leve. */
+.hero-statement,
+.verticals-statement {
+  margin: 10px 0 0;
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 300;
+  font-size: clamp(22px, 2.5vw, 36px);
+  line-height: 1.2;
+  letter-spacing: -.01em;
+}
+.hero-statement {
+  color: var(--white);
+  margin-bottom: 8px;
+}
+.verticals-statement {
+  color: var(--graphite);
+  text-align: center;
+}
+/* Com uma frase só, o título do topo volta ao corpo de destaque. */
+.home-hero .hero-content h1.hero-title {
+  font-size: clamp(40px, 4.4vw, 66px);
+}
+
+/* Os números começam longe dos painéis: seções claramente separadas. */
+.proof-numbers {
+  padding-top: 170px;
+}
+
+@media (max-width: 767px) {
+  .home-hero .hero-content h1.hero-title {
+    font-size: 28px;
+  }
+  .hero-statement,
+  .verticals-statement {
+    font-size: 20px;
+  }
+  .process-section .process-heading h2 {
+    font-size: 20px !important;
+  }
+  .proof-numbers {
+    padding-top: 110px;
+  }
+}
+/* Título das especialidades: uma frase só, cabe numa linha no computador. */
+.verticals-heading h2 {
+  max-width: none !important;
+}
+.verticals-heading {
+  display: block !important;
+  text-align: center;
+}
