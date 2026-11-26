@@ -75,6 +75,7 @@ export function RadarNotes({ notes }: { notes: RadarNote[] }) {
       {notes.map(note => (
         <article className="radar-note" key={note.titulo}>
           <RadarMeta note={note} />
+          {note.imagem && <img className="radar-note-foto" src={note.imagem} alt="" width="640" height="400" loading="lazy" />}
           <h3>{note.titulo}</h3>
           <RadarBody note={note} showFront={false} />
         </article>

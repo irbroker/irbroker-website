@@ -271,3 +271,173 @@ main section:not(.photo-hero) h2:not(.footer-closure) {
   display: block !important;
   text-align: center;
 }
+
+/* ===== 5ª rodada (26/11, usuário: "fazer as demais correções") ===== */
+
+/* Sinais: lista à esquerda, foto da especialidade à direita (sem metade vazia). */
+.signals-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  gap: 64px;
+  align-items: start;
+}
+.signals-foto {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+/* Guias sobre o tema: foto de cada guia ao lado do título. */
+.guias-tema a {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: 32px;
+  row-gap: 8px;
+  padding-block: 18px;
+}
+.guia-tema-foto {
+  grid-row: 1 / span 2;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+/* Radar das especialidades: foto da notícia acima do título. */
+.radar-note-foto {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  margin-bottom: 20px;
+}
+@media (max-width: 767px) {
+  .signals-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .guias-tema a {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .guia-tema-foto {
+    grid-row: auto;
+  }
+  .vertical-hero .hero-content h1 {
+    font-size: 24px;
+  }
+}
+
+/* Entrada ao rolar, só com CSS e ligada à rolagem: onde o navegador não suporta, nada fica escondido. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .solution-grid li,
+    .signals-list li,
+    .audience-list li,
+    .faq-list details,
+    .guias-tema li,
+    .radar-note,
+    .signals-foto,
+    .proof-number,
+    .about-values article,
+    .contato-empresas > li,
+    main section:not(.photo-hero) h2:not(.footer-closure) {
+      animation: entrar-ao-rolar linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 25%;
+    }
+  }
+}
+@keyframes entrar-ao-rolar {
+  from { opacity: .4; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ===== 6ª rodada (26/11): páginas internas ===== */
+
+/* Topo das páginas internas e de Conteúdos: medida inteira e corpo que mantém duas linhas. */
+.vertical-hero .hero-content h1,
+.contents-hero .hero-content h1 {
+  max-width: none;
+  font-size: clamp(34px, 3.3vw, 46px);
+}
+/* Véu do topo em grafite neutro também na Comex e na WellCare. */
+.theme-comex .photo-hero,
+.theme-wellcare .photo-hero {
+  --veu: 22, 24, 26;
+}
+/* Conteúdos: área e tempo de leitura depois do título do guia em destaque; título num corpo que cabe. */
+.guide-featured-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.guide-featured-copy h2 { order: 1; font-size: clamp(28px, 2.6vw, 38px) !important; }
+.guide-featured-copy .content-meta { order: 2; margin-top: 10px; }
+.guide-featured-copy > p:not(.content-meta) { order: 3; }
+.guide-featured-copy .button { order: 4; }
+/* Sobre: sem sombra em texto e cartões sem contorno fino (degrau de tom no lugar). */
+.photo-credit,
+.about-hero * {
+  text-shadow: none !important;
+}
+.diferencial {
+  border: 0 !important;
+  border-top: 3px solid var(--teal) !important;
+}
+.diferencial-locais {
+  border-top: 0 !important;
+}
+/* Entrada suave também em Conteúdos e no Sobre; o "Revelar" do Sobre não deixa mais o conteúdo invisível. */
+.revelar-armado > * {
+  opacity: .4 !important;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .guide-card,
+    .guide-featured-photo,
+    .radar-list > li,
+    .linha-tempo li,
+    .about-valores li,
+    .contact-form,
+    .contato-escritorio {
+      animation: entrar-ao-rolar linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 25%;
+    }
+  }
+}
+/* O corpo das páginas internas volta a ser menor no tablet e no celular (a regra acima vale para o computador). */
+@media (max-width: 1100px) {
+  .vertical-hero .hero-content h1,
+  .contents-hero .hero-content h1 {
+    font-size: 30px;
+  }
+}
+@media (max-width: 767px) {
+  .vertical-hero .hero-content h1,
+  .contents-hero .hero-content h1,
+  .contact-hero h1,
+  .about-hero .hero-content h1 {
+    font-size: 23px !important;
+  }
+}
+.guide-featured-copy h2 {
+  font-size: clamp(24px, 2.1vw, 30px) !important;
+  max-width: none !important;
+}
+/* Conteúdos: mais espaço antes do Radar e da newsletter (as notas do bloco anterior colavam no título seguinte). */
+.contents-page .radar-section,
+.contents-page section:has(> .wrap > h2),
+.newsletter {
+  margin-top: 64px;
+}
+/* Contato: cartões de empresa sem contorno fino; o selecionado ganha borda de 2px. */
+.contact-form-column .contact-option {
+  border: 0 !important;
+  background: var(--clear-band) !important;
+}
+.contact-form-column .contact-option.is-selected {
+  box-shadow: inset 0 0 0 2px var(--teal-dark) !important;
+  background: var(--white) !important;
+}

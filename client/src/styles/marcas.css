@@ -201,9 +201,10 @@
    Soluções na cor da marca, Sinais claro, Perguntas na cor da marca, Guias e Radar claros.
    As faixas claras ocupam a largura toda (sombra + clip-path) sem mexer na grade .wrap. */
 :is(.theme-comex, .theme-wellcare) :is(.audience-section, .signals-section, .guias-tema, .front-radar) {
+  /* 26/11: fundo de largura total por pseudo-elemento (antes sombra + clip-path, lido como sombra). */
+  position: relative;
+  isolation: isolate;
   background: var(--clear-band);
-  box-shadow: 0 0 0 100vmax var(--clear-band);
-  clip-path: inset(0 -100vmax);
   color: var(--graphite);
   --line: var(--stone);
   --body: var(--slate);
@@ -230,4 +231,12 @@
 .bridge-wordmark.wellcare .bridge-logo {
   width: 250px;
   max-height: 68px;
+}
+
+:is(.theme-comex, .theme-wellcare) :is(.audience-section, .signals-section, .guias-tema, .front-radar)::before {
+  content: '';
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  z-index: -1;
+  background: var(--clear-band);
 }
