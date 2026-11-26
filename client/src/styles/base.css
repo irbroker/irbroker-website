@@ -102,9 +102,9 @@ img {
   transform: scaleX(0);
   transform-origin: left;
 }
-.text-link:hover::after {
+@media (hover: hover) and (pointer: fine) { .text-link:hover::after {
   transform: scaleX(1);
-}
+} }
 .button {
   display: inline-flex;
   align-items: center;
@@ -122,17 +122,17 @@ img {
   background: var(--accent);
   color: var(--graphite);
 }
-.button-solid:hover {
+@media (hover: hover) and (pointer: fine) { .button-solid:hover {
   background: var(--teal-light);
-}
+} }
 .button-outline {
   border-color: var(--paper-a47);
   color: var(--paper);
   background: transparent;
 }
-.button-outline:hover {
+@media (hover: hover) and (pointer: fine) { .button-outline:hover {
   border-color: var(--paper);
-}
+} }
 .section-intro {
   margin-top: 26px;
   color: var(--body);
@@ -300,9 +300,9 @@ a {
     border: 2px solid var(--paper);
     border-radius: 10px;
   }
-  ::-webkit-scrollbar-thumb:hover {
+  @media (hover: hover) and (pointer: fine) { ::-webkit-scrollbar-thumb:hover {
     background: var(--teal);
-  }
+  } }
   /* Firefox (no Chromium, scrollbar-color desligaria o ::-webkit-scrollbar e o hover teal). */
   @supports not selector(::-webkit-scrollbar) {
     html {
@@ -330,9 +330,9 @@ a {
 .breadcrumb a {
   text-decoration: underline;
 }
-.breadcrumb a:hover {
+@media (hover: hover) and (pointer: fine) { .breadcrumb a:hover {
   text-decoration-color: var(--teal);
-}
+} }
 
 /* Troca de página com esmaecimento suave (View Transitions entre documentos; navegador sem suporte troca direto). */
 @view-transition {

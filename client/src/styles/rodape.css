@@ -54,9 +54,9 @@
   height: 18px;
   flex: 0 0 18px;
 }
-.whatsapp-link:hover {
+@media (hover: hover) and (pointer: fine) { .whatsapp-link:hover {
   border-color: var(--accent);
-}
+} }
 
 .contact-aside__whatsapp {
   display: inline-block;
@@ -190,9 +190,9 @@
   width: 20px;
   height: 20px;
 }
-.footer-social-link:hover {
+@media (hover: hover) and (pointer: fine) { .footer-social-link:hover {
   color: var(--yellow);
-}
+} }
 
 .footer-legal {
   display: flex;
@@ -237,10 +237,12 @@
   transform-origin: left;
   transition: transform 180ms ease;
 }
-.footer-editorial-link:hover::after,
 .footer-editorial-link:focus-visible::after {
   transform: scaleX(1);
 }
+@media (hover: hover) and (pointer: fine) { .footer-editorial-link:hover::after {
+  transform: scaleX(1);
+} }
 
 @media (max-width: 1100px) {
   .footer-grid {
@@ -497,9 +499,9 @@
   color: var(--footer-soft);
   font-size: 15px;
 }
-.footer-colunas .footer-editorial-link:hover {
+@media (hover: hover) and (pointer: fine) { .footer-colunas .footer-editorial-link:hover {
   color: var(--footer-paper);
-}
+} }
 .footer-endereco {
   display: grid;
   gap: 2px;
@@ -562,9 +564,9 @@
 .whatsapp-link .whatsapp-label {
   display: none;
 }
-.whatsapp-link:hover {
+@media (hover: hover) and (pointer: fine) { .whatsapp-link:hover {
   background: #1ebe5b;
-}
+} }
 .whatsapp-link:focus-visible {
   outline: 2px solid var(--graphite);
   outline-offset: 3px;

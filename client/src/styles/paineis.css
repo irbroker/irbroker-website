@@ -8,10 +8,12 @@
   height: 1px;
   transform-origin: left;
 }
-.vertical-panel:hover .panel-link::after,
 .vertical-panel:focus-visible .panel-link::after {
   transform: scaleX(1);
 }
+@media (hover: hover) and (pointer: fine) { .vertical-panel:hover .panel-link::after {
+  transform: scaleX(1);
+} }
 .verticals-section {
   padding-top: 111px;
 }
@@ -86,9 +88,9 @@
   background: var(--paper-a60);
   transition: none;
 }
-.vertical-panel:hover .panel-link::after {
+@media (hover: hover) and (pointer: fine) { .vertical-panel:hover .panel-link::after {
   background: var(--accent);
-}
+} }
 .panel-brand {
   position: absolute;
   top: 37px;

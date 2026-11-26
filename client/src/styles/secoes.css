@@ -142,9 +142,9 @@ p {
   transform-origin: left center;
   transition: transform 400ms cubic-bezier(.16, 1, .3, 1);
 }
-.method-line > div:hover h3::after {
+@media (hover: hover) and (pointer: fine) { .method-line > div:hover h3::after {
   transform: scaleX(1);
-}
+} }
 .method-step .method-node {
   background: var(--on-dark-muted);
   z-index: 1;
@@ -282,12 +282,16 @@ p {
   font-weight: 400;
   font-size: 24px;
 }
-.about-areas a:hover strong,
 .about-areas a:focus-visible strong {
   text-decoration: underline;
   text-decoration-color: var(--teal);
   text-underline-offset: 4px;
 }
+@media (hover: hover) and (pointer: fine) { .about-areas a:hover strong {
+  text-decoration: underline;
+  text-decoration-color: var(--teal);
+  text-underline-offset: 4px;
+} }
 .about-areas span {
   display: block;
   margin-top: 6px;
@@ -795,10 +799,12 @@ p {
   text-underline-offset: 5px;
   transition: text-decoration-color 160ms ease-out;
 }
-.trigger-link:hover,
 .trigger-list article.is-active .trigger-link {
   text-decoration-color: var(--teal);
 }
+@media (hover: hover) and (pointer: fine) { .trigger-link:hover {
+  text-decoration-color: var(--teal);
+} }
 /* Telas largas: os quatro casos em duas colunas, sem sobra à direita do texto. */
 @media (min-width: 1200px) {
   .trigger-copy .trigger-list {
@@ -1048,11 +1054,11 @@ p {
   font-size: 22px;
   font-weight: 400;
 }
-.guias-tema a:hover strong {
+@media (hover: hover) and (pointer: fine) { .guias-tema a:hover strong {
   text-decoration: underline;
   text-decoration-color: var(--accent);
   text-underline-offset: 5px;
-}
+} }
 .guias-tema span {
   color: var(--body);
   max-width: 70ch;
@@ -1186,11 +1192,14 @@ p {
   text-decoration: none;
   transition: border-color 200ms ease, box-shadow 200ms ease;
 }
-.about-cartoes > li > a:hover,
 .about-cartoes > li > a:focus-visible {
   border-color: var(--teal);
   box-shadow: 0 10px 30px rgba(31, 34, 37, .08);
 }
+@media (hover: hover) and (pointer: fine) { .about-cartoes > li > a:hover {
+  border-color: var(--teal);
+  box-shadow: 0 10px 30px rgba(31, 34, 37, .08);
+} }
 .about-cartoes strong {
   font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
   font-size: 24px;

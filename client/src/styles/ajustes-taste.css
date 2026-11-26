@@ -441,3 +441,27 @@ main section:not(.photo-hero) h2:not(.footer-closure) {
   box-shadow: inset 0 0 0 2px var(--teal-dark) !important;
   background: var(--white) !important;
 }
+
+/* ===== Celular nativo (26/11, skill mobile-native de Emil Kowalski) ===== */
+/* Toque sem o atraso de 300ms e sem selecionar o rótulo ao segurar; só em controles, nunca no texto. */
+a, button, summary, label, [role="button"] {
+  touch-action: manipulation;
+}
+button, .button, summary, .contact-option, .vertical-indicator button, .menu-toggle {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+/* Resposta no momento do toque (o hover agora só existe com mouse). */
+.button,
+.whatsapp-link,
+.barra-contato a,
+.contact-option {
+  transition: transform 120ms ease-out, background-color 120ms ease-out, border-color 120ms ease-out;
+}
+.button:active,
+.whatsapp-link:active,
+.barra-contato a:active,
+.contact-option:active {
+  transform: scale(.97);
+}

@@ -48,3 +48,6 @@ Versão antes: tag `antes-sugestoes` (site oficial intocado). Ajustes visuais da
 - Link de prévia para o Denys ver fora deste computador: publicar só com pedido explícito.
 - Levar o "depois" ao site oficial: só depois da aprovação do Denys.
 - Limpeza: regra CSS `.project-label` ficou sem uso (secoes.css e tipografia.css).
+
+## 4. Celular (skill mobile-native, 26/11)
+- Conferir num celular de verdade (emulação não reproduz): barra fixa respeitando a área do iPhone (viewport-fit=cover), hover que não gruda, resposta ao toque. Para testar: abrir http://<IP-do-computador>:5174 no celular na mesma rede.

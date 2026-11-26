@@ -47,10 +47,12 @@
   transform-origin: left;
   transition: none;
 }
-.nav-link:hover::after,
 .nav-link:focus-visible::after {
   transform: scaleX(1);
 }
+@media (hover: hover) and (pointer: fine) { .nav-link:hover::after {
+  transform: scaleX(1);
+} }
 .nav-link[aria-current="page"]::after {
   transform: scaleX(1);
 }
@@ -84,11 +86,11 @@
 .solutions-dropdown a:last-child {
   border: 0;
 }
-.solutions-dropdown a:hover {
+@media (hover: hover) and (pointer: fine) { .solutions-dropdown a:hover {
   text-decoration: underline;
   text-decoration-color: var(--accent);
   text-underline-offset: 5px;
-}
+} }
 .solutions-dropdown a.solutions-empresa span {
   display: block;
   margin-top: 3px;

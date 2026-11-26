@@ -386,9 +386,9 @@
   border-bottom: 1px solid var(--line);
   transition: border-color 160ms ease-out;
 }
-.contact-form-column .contact-option:hover span {
+@media (hover: hover) and (pointer: fine) { .contact-form-column .contact-option:hover span {
   border-bottom-color: var(--teal);
-}
+} }
 .contact-form-column .contact-option.is-selected {
   background: var(--graphite);
   color: var(--paper);
@@ -678,9 +678,9 @@
   cursor: pointer;
   transition: border-color 160ms ease-out, background-color 160ms ease-out;
 }
-.contact-form-column .contact-option:hover {
+@media (hover: hover) and (pointer: fine) { .contact-form-column .contact-option:hover {
   border-color: var(--teal-dark);
-}
+} }
 .contact-form-column .contact-option.is-selected {
   border-color: var(--teal-dark);
   background: var(--white);
@@ -840,9 +840,9 @@
   text-decoration: none;
   border-bottom: 1px solid currentColor;
 }
-.contact-card a:hover {
+@media (hover: hover) and (pointer: fine) { .contact-card a:hover {
   color: var(--graphite);
-}
+} }
 @media (max-width: 959px) {
   .contact-strip-grid,
   .contact-offices {
@@ -925,11 +925,10 @@
   text-decoration: none;
   overflow-wrap: anywhere;
 }
-.contato-empresas a:hover,
-.contato-escritorio a:hover {
+@media (hover: hover) and (pointer: fine) { .contato-empresas a:hover, .contato-escritorio a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
-}
+} }
 .contato-mini-icone {
   width: 18px;
   height: 18px;

@@ -237,18 +237,20 @@
   background: var(--graphite-a40);
   color: var(--paper);
 }
-.video-toggle:hover {
+@media (hover: hover) and (pointer: fine) { .video-toggle:hover {
   border-color: var(--paper);
-}
+} }
 /* Pausa discreta: aparece com o mouse sobre o topo ou com o foco do teclado. */
 .video-toggle {
   opacity: 0;
   transition: opacity .2s ease;
 }
-.video-hero:hover .video-toggle,
 .video-toggle:focus-visible {
   opacity: 1;
 }
+@media (hover: hover) and (pointer: fine) { .video-hero:hover .video-toggle {
+  opacity: 1;
+} }
 .video-pause-icon {
   display: flex;
   gap: 5px;
@@ -351,9 +353,9 @@
 .video-caption a {
   text-underline-offset: 5px;
 }
-.video-caption a:hover {
+@media (hover: hover) and (pointer: fine) { .video-caption a:hover {
   text-decoration: underline;
-}
+} }
 .video-caption-track span {
   display: block;
   width: 100%;
