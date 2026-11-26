@@ -34,7 +34,8 @@ const verticalData: Vertical[] = [
     slug: "real-estate",
     name: "Real Estate",
     // Textos do usuário (18/11).
-    tagline: "Gestão de riscos para o mercado imobiliário.",
+    // Relatório 22/11 (item 03), aplicado a pedido do usuário em 26/11.
+    tagline: "Inteligência em riscos para cada metro quadrado.",
     title:
       "Proteção especializada para quem constrói, desenvolve e administra patrimônio imobiliário.",
     intro:

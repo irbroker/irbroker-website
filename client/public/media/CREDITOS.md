@@ -59,3 +59,4 @@ Vídeos de 18/11/2026: hero-v3 (cena de Riscos Corporativos trocada) e corporate
 Vídeo de 18/11/2026 (pedido do usuário): hero-v4, cena de Riscos Corporativos trocada por diretoria-skyline (Pexels 7644023, vídeos institucionais), espelhada.
 
 Vídeo de 23/11/2026 (pedido do usuário: "terno amarrotado"): corporate-v4, sala de reunião clara com executivos (Pexels 7552425, trecho de 5 s a 12 s). Saiu do site: corporate-v3.
+Fotos de 26/11/2026 (relatório de ajustes, item 13): guia do transportador com terminal portuário (Pexels 13766343) no lugar da rodovia; guia do condomínio com torres comerciais (Pexels 34774280) no lugar dos prédios residenciais.
