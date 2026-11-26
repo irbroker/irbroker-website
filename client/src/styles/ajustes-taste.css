@@ -114,10 +114,25 @@
   text-transform: none !important;
 }
 
-/* 5. Legendas dos números com corpo de leitura. */
-.proof-number p {
-  font-size: 15px;
+/* 5. Escala de texto mais enxuta (a Home usava 21 tamanhos).
+   Títulos de seção num tamanho só; legendas e notas sobem para 14 ou 16px. */
+main section:not(.photo-hero) h2:not(.footer-closure) {
+  font-size: clamp(32px, 3.2vw, 46px);
+}
+.proof-number-row .proof-number p {
+  font-size: 16px;
+  line-height: 1.5;
   color: var(--ink-soft);
+}
+.panel-link,
+.footer-titulo,
+.footer-colunas a,
+.footer-editorial-link {
+  font-size: 16px !important;
+}
+.footer-nowrap,
+.site-footer p {
+  font-size: max(14px, 1em);
 }
 
 /* Títulos das páginas internas em duas linhas no computador (a medida de 915px partia em três). */
