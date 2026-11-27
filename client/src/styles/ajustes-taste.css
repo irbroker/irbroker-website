@@ -491,3 +491,35 @@ button, .button, summary, .contact-option, .vertical-indicator button, .menu-tog
   from { opacity: .4; }
   to { opacity: 1; }
 }
+
+/* ===== Correções da auditoria /impeccable (26/11) ===== */
+/* Alvos de toque de 44px no celular: links de rodapé, filtros, "Ver …" e trilha de navegação.
+   A área cresce para dentro (padding + margem negativa), sem mudar o desenho. */
+@media (pointer: coarse) {
+  .footer-colunas a,
+  .footer-policy,
+  .breadcrumb a,
+  .content-filters a,
+  .content-text-link,
+  .contato-empresas a,
+  .contato-escritorio a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .footer-colunas ul {
+    gap: 0 !important;
+  }
+}
+/* Cartões de empresa do Contato: tom da marca no fundo no lugar da faixa lateral colorida. */
+.contato-empresas > li {
+  border-left: 0 !important;
+  background: color-mix(in srgb, var(--marca) 7%, transparent);
+}
+.contato-empresas > li + li {
+  margin-top: 8px;
+}
+/* Sem contorno fino em volta do grupo: os cartões já se separam pelo tom. */
+.contato-empresas {
+  border: 0 !important;
+}
