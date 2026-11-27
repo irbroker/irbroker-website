@@ -424,7 +424,7 @@
   }
   .solutions-dropdown a {
     border-bottom-color: var(--line);
-    transition: background-color 160ms ease-out;
+    transition: background-color 160ms ease; /* troca de cor: ease (review-animations) */
   }
   .solutions-dropdown a:hover {
     background: #f2f6f9;

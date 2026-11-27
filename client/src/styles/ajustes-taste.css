@@ -338,18 +338,16 @@ main section:not(.photo-hero) h2:not(.footer-closure) {
     .guias-tema li,
     .radar-note,
     .signals-foto,
-    .proof-number,
     .about-values article,
-    .contato-empresas > li,
-    main section:not(.photo-hero) h2:not(.footer-closure) {
-      animation: entrar-ao-rolar linear both;
+    .contato-empresas > li {
+      animation: entrar-ao-rolar var(--ease-out) both;
       animation-timeline: view();
       animation-range: entry 5% cover 25%;
     }
   }
 }
 @keyframes entrar-ao-rolar {
-  from { opacity: .4; transform: translateY(24px); }
+  from { opacity: .4; transform: translateY(12px); }
   to { opacity: 1; transform: none; }
 }
 
@@ -401,7 +399,7 @@ main section:not(.photo-hero) h2:not(.footer-closure) {
     .about-valores li,
     .contact-form,
     .contato-escritorio {
-      animation: entrar-ao-rolar linear both;
+      animation: entrar-ao-rolar var(--ease-out) both;
       animation-timeline: view();
       animation-range: entry 5% cover 25%;
     }
@@ -457,11 +455,39 @@ button, .button, summary, .contact-option, .vertical-indicator button, .menu-tog
 .whatsapp-link,
 .barra-contato a,
 .contact-option {
-  transition: transform 120ms ease-out, background-color 120ms ease-out, border-color 120ms ease-out;
+  transition: transform 100ms var(--ease-out), background-color 160ms ease, border-color 160ms ease;
 }
 .button:active,
 .whatsapp-link:active,
 .barra-contato a:active,
 .contact-option:active {
   transform: scale(.97);
+  transition-duration: 160ms;
+}
+
+/* ===== Revisão de animações (26/11, skill review-animations de Emil Kowalski) ===== */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1); /* curva forte de saída (STANDARDS.md) */
+}
+/* Itens lado a lado na mesma linha entram em sequência curta, não todos de uma vez. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .solution-grid li:nth-child(3n+2),
+    .guide-card:nth-child(3n+2) { animation-range: entry 9% cover 29%; }
+    .solution-grid li:nth-child(3n),
+    .guide-card:nth-child(3n) { animation-range: entry 13% cover 33%; }
+  }
+  /* Movimento reduzido: só o esmaecer, sem deslocamento. */
+  @media (prefers-reduced-motion: reduce) {
+    .solution-grid li, .signals-list li, .audience-list li, .faq-list details, .guias-tema li, .radar-note,
+    .signals-foto, .guide-card, .radar-list > li, .contact-form {
+      animation: esmaecer-ao-rolar linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 20%;
+    }
+  }
+}
+@keyframes esmaecer-ao-rolar {
+  from { opacity: .4; }
+  to { opacity: 1; }
 }
