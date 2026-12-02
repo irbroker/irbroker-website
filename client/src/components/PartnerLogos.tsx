@@ -31,21 +31,22 @@ function LogoGrid({ logos, label, gridClass }: LogoGridProps) {
   );
 }
 
-// Títulos padrão da Home; a página Comex passa os do institucional (02/12).
-export default function PartnerLogos({ clientes = 'Empresas que confiam na irbroker.', seguradoras = 'Alternativas entre as principais seguradoras.', rotulos }: { clientes?: string; seguradoras?: string; rotulos?: [string, string] }) {
+export default function PartnerLogos() {
   return (
     <section className="partners-section wrap">
       {/* Clientes antes das seguradoras (pedido do usuário, 18/11). */}
-      <Editorial className="logo-band" label={rotulos?.[0]}>
-        <AnimatedHeading>{clientes}</AnimatedHeading>
+      <Editorial className="logo-band">
+        <AnimatedHeading>Empresas que confiam na irbroker.</AnimatedHeading>
         <LogoGrid
           logos={clientLogos}
           label="Clientes"
           gridClass="grid-clients"
         />
       </Editorial>
-      <Editorial className="logo-band" label={rotulos?.[1]}>
-        <AnimatedHeading>{seguradoras}</AnimatedHeading>
+      <Editorial className="logo-band">
+        <AnimatedHeading>
+          Alternativas entre as principais seguradoras.
+        </AnimatedHeading>
         <LogoGrid
           logos={insurerLogos}
           label="Seguradoras parceiras"

@@ -5,7 +5,7 @@ import { srcset } from '../data/variantes';
 
 // Projeto 365 (12/11): faixa verde-floresta, frase curta em destaque e foto com zoom lento ligado à rolagem.
 // Confirmado ativo em 10/11; sem número de árvores e sem falar em compensação de carbono.
-export default function Projeto365({ titulo = 'Projeto 365: uma apólice, uma árvore.', texto = 'Para cada apólice emitida, a irbroker planta uma árvore em nome do cliente.', rotulo }: { titulo?: string; texto?: string; rotulo?: string }) {
+export default function Projeto365() {
   const secao = useRef<HTMLElement>(null);
   const reduzido = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: secao, offset: ['start end', 'end start'] });
@@ -18,9 +18,8 @@ export default function Projeto365({ titulo = 'Projeto 365: uma apólice, uma á
     </div>
     <div className="project-copy">
       {/* 26/11: o rótulo "Projeto 365" entrou no título (revisão taste-skill: sem rótulo solto acima do título). */}
-      {rotulo && <p className="cx-kicker">{rotulo}</p>}
-      <h2>{titulo}</h2>
-      <p>{texto}</p>
+      <h2>Projeto 365: uma apólice, uma árvore.</h2>
+      <p>Para cada apólice emitida, a irbroker planta uma árvore em nome do cliente.</p>
     </div>
   </section>;
 }
