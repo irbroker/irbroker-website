@@ -60,7 +60,7 @@ export default function ProcessDiagram({ steps }: { steps: string[][] }) {
 
 // Seção do diagrama Empresa > irbroker > Seguradoras, título do usuário em 18/11 (antes "A seguradora emite a apólice. A irbroker trabalha do seu lado."; 18/11: o Denys pediu na Home, acima das quatro especialidades; saiu do Sobre para não repetir).
 const PAPEIS = [
-  ['irbroker', 'Com expertise técnica e visão consultiva, a irbroker conecta a empresa e o mercado segurador, transformando riscos complexos em soluções de proteção que sustentam a continuidade, a resiliência e o crescimento dos negócios.'],
+  ['irbroker', 'A irbroker é uma consultoria em seguros e gestão de riscos que transforma conhecimento em estratégias de proteção para empresas, investidores e organizações.\n\nSomos parceiros estratégicos de nossos clientes e aplicamos inteligência de mercado e expertise técnica para antecipar riscos, proteger patrimônio, assegurar operações e preservar resultados.'],
 ];
 export function ProcessSection() {
   return <section className="section process-section">

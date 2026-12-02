@@ -523,3 +523,36 @@ button, .button, summary, .contact-option, .vertical-indicator button, .menu-tog
 .contato-empresas {
   border: 0 !important;
 }
+
+/* ===== Comentários da Paula no storyboard (02/12) ===== */
+/* Topo da Home: a 2ª frase no mesmo corpo da 1ª. */
+.home-hero .hero-statement {
+  font-size: clamp(40px, 4.4vw, 66px);
+  letter-spacing: inherit;
+}
+/* Diagrama: texto em dois parágrafos. */
+.process-resumo {
+  white-space: pre-line;
+}
+/* Especialidades: parágrafo de apresentação do grupo sob o título. */
+.verticals-intro {
+  max-width: 68ch;
+  margin: 24px auto 0;
+  color: var(--ink-soft, var(--graphite));
+  font-size: 18px;
+  line-height: 1.65;
+  text-align: center;
+}
+@media (max-width: 767px) {
+  .home-hero .hero-statement {
+    font-size: 28px;
+  }
+  .verticals-intro {
+    font-size: 16px;
+  }
+}
+@media (min-width: 768px) and (max-width: 1100px) {
+  .home-hero .hero-statement {
+    font-size: 34px;
+  }
+}
