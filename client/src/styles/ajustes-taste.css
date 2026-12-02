@@ -84,7 +84,7 @@
 .faq-list details {
   margin-bottom: 8px;
   padding-inline: 20px;
-  background: rgba(31, 34, 37, .04);
+  background: rgba(13, 27, 42, .04);
 }
 :is(.theme-comex, .theme-wellcare) .faq-list details {
   background: rgba(255, 255, 255, .06);

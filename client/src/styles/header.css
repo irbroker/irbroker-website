@@ -427,7 +427,7 @@
     transition: background-color 160ms ease; /* troca de cor: ease (review-animations) */
   }
   .solutions-dropdown a:hover {
-    background: #f2f6f9;
+    background: var(--clear-band);
     text-decoration: none;
   }
   .solutions-dropdown a.solutions-empresa span {

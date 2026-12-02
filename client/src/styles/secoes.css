@@ -1194,11 +1194,11 @@ p {
 }
 .about-cartoes > li > a:focus-visible {
   border-color: var(--teal);
-  box-shadow: 0 10px 30px rgba(31, 34, 37, .08);
+  box-shadow: 0 10px 30px rgba(13, 27, 42, .08);
 }
 @media (hover: hover) and (pointer: fine) { .about-cartoes > li > a:hover {
   border-color: var(--teal);
-  box-shadow: 0 10px 30px rgba(31, 34, 37, .08);
+  box-shadow: 0 10px 30px rgba(13, 27, 42, .08);
 } }
 .about-cartoes strong {
   font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;

@@ -1,5 +1,86 @@
 /* Tokens do site. Únicos lugares com cores literais. */
 :root {
+  /* 02/12: paleta do institucional Comex v29 (marinho #0D1B2A, ardósia #1E293B, pedra #ECE7DF, ouro #C9A15A, ouro claro #DDBB76, bronze #7A5A22) no site inteiro, menos a WellCare (pedido do usuário; regra do Denys: o institucional é o padrão). */
+  --veu: 13, 27, 42; /* cor do véu das fotos (rgb); marcas.css troca por marca */
+  /* Paleta */
+  --paper: #ECE7DF; /* fundo claro (26/11: pedra neutra no lugar do creme, revisão taste-skill) */
+  --graphite: #0D1B2A; /* texto e fundos escuros */
+  --graphite-soft: #1E293B;
+  --teal: #C9A15A; /* destaque irbroker */
+  --teal-light: #DDBB76; /* hover do botão */
+  --teal-dark: #7A5A22; /* teal para texto sobre o papel (5:1) */
+  --forest: #1D2A22; /* fundo do Projeto 365 */
+  --leaf: #A9C98C; /* rótulo do Projeto 365 sobre o verde (8:1) */
+  --yellow: #C9A15A; /* fio amarelo */
+  --yellow-dark: #7A5A22; /* número em destaque (contraste AA) */
+  --white: #FFF;
+  --slate: #4F5866; /* texto corrido */
+  --stone: #D5CEC3; /* fio sobre papel */
+  --ink-soft: #3A4352; /* texto de conteúdos */
+  --muted: #4F5866; /* metadados */
+  --muted-cool: #C2C8D0; /* rodapé */
+  --sage-dark: #4F5866;
+  --steel: #737A78; /* borda do WhatsApp */
+  --field-line: #767C77; /* fio dos campos do formulário (3,88:1 sobre o papel) */
+  --connector: #B8A889; /* conector do diagrama */
+  --indicator: #7D847F; /* indicador móvel das frentes (3,48:1 sobre o papel) */
+  --on-dark-muted: #C2C8D0;
+  --on-dark-soft: #C6CAC8;
+  --on-dark-lead: #D9DCDA;
+  --on-photo: #E5E5E1;
+  --on-photo-panel: #F0F1EB;
+  --mist: #E4DDD1; /* fundo de seção */
+  --mist-deep: #E1D9CC; /* fundo do bloco de projeto */
+  --sand: #E6DED1; /* caixa informativa */
+  --error: #923E26;
+  --error-dark: #8D2F2F;
+  --comex-navy: #0D1B2A; /* Comex Broker */
+  --comex-gold: #C9A15A; /* Comex Broker */
+  --comex-gold-light: #D6B57A; /* hover do botão Comex */
+  --comex-body: #CED3D7; /* Comex Broker */
+  --comex-gold-dark: #7F622B; /* dourado sobre branco (faixas claras da Comex, 22/11) */
+  --clear-band: #F4F0E9; /* azul muito claro das faixas alternadas (relatório 22/11) */
+  /* Cores claras resolvidas na raiz, para as faixas claras desfazerem o tema escuro do Radar (22/11). */
+  --muted-root: var(--muted);
+  --ink-soft-root: var(--ink-soft);
+  --graphite-a18-root: var(--graphite-a18);
+  --wellcare-navy: #06143A; /* WellCare */
+  --wellcare-cyan: #1CE4FB; /* WellCare */
+  --wellcare-blue: #0046F4; /* botão WellCare (7,0:1 com branco) */
+  --wellcare-blue-dark: #0037C2; /* hover do botão WellCare */
+  --wellcare-body: #CCD6EB; /* WellCare */
+  --graphite-a09: #0D1B2A16;
+  --graphite-a18: #0D1B2A2E; /* fio de conteúdos */
+  --graphite-a40: #0D1B2A66;
+  --graphite-a56: #0D1B2A90;
+  --graphite-a62: #0D1B2A9E;
+  --graphite-a66: #0D1B2AA8; /* véu de foto */
+  --graphite-a69: #0D1B2AB0;
+  --comex-navy-a66: #0D1B2AA8;
+  --comex-navy-a67: #0D1B2AAA;
+  --comex-navy-a70: #0D1B2AB3;
+  --wellcare-navy-a66: #06143AA8;
+  --wellcare-navy-a69: #06143AB0;
+  --wellcare-navy-a70: #06143AB3;
+  --paper-a47: #ECE7DF78;
+  --paper-a50: #ECE7DF80;
+  --paper-a60: #ECE7DF99;
+  --white-a12: #FFFFFF1F;
+  --white-a19: #FFFFFF30;
+  --white-a20: #FFFFFF32;
+  --white-a21: #FFFFFF35;
+  --white-a22: #FFFFFF38;
+  --white-a40: #FFFFFF66;
+  --white-a47: #FFFFFF78;
+
+  /* Papéis (as identidades Comex, WellCare e conteúdos redefinem alguns) */
+  --accent: var(--teal);
+  --body: var(--slate);
+  --line: var(--stone);
+}
+
+/* WellCare Broker (saúde) fica fora da paleta Comex: mantém as cores anteriores a 02/12. */
+.site-wellcare {
   --veu: 31, 34, 37; /* cor do véu das fotos (rgb); marcas.css troca por marca */
   /* Paleta */
   --paper: #F4F5F5; /* fundo claro (26/11: pedra neutra no lugar do creme, revisão taste-skill) */
