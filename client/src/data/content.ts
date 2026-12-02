@@ -184,20 +184,21 @@ const verticalData: Vertical[] = [
     name: "Comex Broker",
     // Textos do usuário (18/11); "internacional e nacional" na ordem da regra de 12/11.
     tagline: "Gestão de riscos para comércio exterior e logística.",
-    title:
-      "Proteção para operações que conectam mercados, mercadorias e negócios.",
+    // 02/12: slogan, apresentação e públicos do institucional Comex v29 aprovado pelo Denys (slides 1, 2 e 4). Só texto; layout e fotos iguais.
+    title: "Seguros e gestão de riscos para quem opera globalmente.",
     intro:
-      "Especializada em operações de importação, exportação, transporte internacional e nacional, armazenagem e cadeias de suprimento.",
+      "A Comex Broker, empresa do Grupo irbroker, é uma corretora de seguros especializada na gestão de riscos do comércio exterior que estrutura soluções de proteção para empresas que operam além das fronteiras.",
     audience: [
-      "Importadores, exportadores e tradings",
-      "Agentes de carga e despachantes aduaneiros",
-      "Embarcadores e indústrias",
-      "Transportadoras e operadores logísticos",
+      "Embarcadores, Exportadores e Tradings",
+      "Agentes de Carga (Freight Forwarders), NVOCCs e Operadores Multimodais (OTM)",
+      "Despachantes Aduaneiros e Consultorias de Comércio Exterior",
+      "Transportadores rodoviários de carga e operadores logísticos",
+      "Importadores, Compradores e Destinatários",
     ],
     solutions: [
       [
-        "Transporte internacional e nacional",
-        "Seguro da carga na importação, na exportação e nas rotas pelo país.",
+        "Seguro de Transporte Nacional e Internacional",
+        "Por meio de apólices abertas ou embarques avulsos, estruturado de acordo com o perfil da carga e da operação.",
         "navio",
       ],
       [
@@ -206,8 +207,8 @@ const verticalData: Vertical[] = [
         "caminhao",
       ],
       [
-        "Certificado na hora",
-        "Certificado do embarque emitido assim que as informações chegam.",
+        "Tecnologia proprietária",
+        "Para emissão automática de certificados, gestão de cartas-protesto, controles operacionais e automação dos processos de seguro.",
         "certificado",
       ],
     ],
