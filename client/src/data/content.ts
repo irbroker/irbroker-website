@@ -35,12 +35,12 @@ const verticalData: Vertical[] = [
     name: "Real Estate",
     // Textos do usuário (18/11).
     // Relatório 22/11 (item 03), aplicado a pedido do usuário em 26/11.
-    tagline: "Inteligência em riscos para cada metro quadrado.",
-    title:
-      "Proteção especializada para quem constrói, desenvolve e administra patrimônio imobiliário.",
+    // 02/12: textos do institucional irbroker v10 (Corporate + Real Estate, slides 4, 6–9). Só texto; layout e fotos iguais.
+    tagline: "Gestão de riscos para ativos e operações imobiliárias.",
+    title: "Proteção para quem constrói valor no mercado imobiliário.",
     intro:
       // Relatório 22/11 (item 27): tipos de ativo citados explicitamente.
-      "Seguros e garantias para cada etapa e cada ativo do mercado imobiliário: escritórios, lojas, shopping centers, galpões, centros logísticos, fábricas, terrenos, obras e empreendimentos comerciais e industriais.",
+      "Ao longo do ciclo imobiliário, um mesmo ativo passa por diferentes fases, envolve múltiplos participantes e está sujeito a riscos capazes de impactar investimentos, operações, receitas e valorização patrimonial.",
     // Relatório 22/11 (item 28): sai "escritórios de advocacia" (serviços profissionais já estão em Riscos Corporativos).
     audience: [
       "Fundos imobiliários e investidores",
@@ -53,18 +53,18 @@ const verticalData: Vertical[] = [
       // Mesma lista do Sobre, a do Denys (17/11): garantias, property e RC (E&O e D&O entram em RC).
       // Item 29 (22/11): papel das garantias nas obrigações contratuais e financeiras, sujeito à análise da seguradora.
       [
-        "Garantias contratuais e financeiras",
-        "Seguro garantia, fiança locatícia e título de capitalização para obrigações contratuais e compromissos financeiros, conforme a análise da seguradora.",
+        "Garantias",
+        "Segurança para contratos, obrigações e compromissos empresariais. Incorporação, construção, permuta, BTS, sale & leaseback e locações.",
         "chave",
       ],
       [
-        "Property e lajes comerciais",
-        "Grandes riscos (property), lajes comerciais, condomínios e risco de engenharia.",
+        "Riscos Patrimoniais",
+        "Proteção para os ativos que sustentam o negócio. Lajes corporativas, condomínios logísticos, galpões, data centers e ativos geradores de renda.",
         "predio",
       ],
       [
-        "Responsabilidade civil",
-        "Danos a terceiros, responsabilidade dos profissionais (E&O) e dos gestores (D&O).",
+        "Linhas Financeiras e Responsabilidades",
+        "Proteção para decisões, responsabilidades e continuidade dos negócios. Proprietários, investidores, incorporadoras, administradoras e locadores.",
         "balanca",
       ],
     ],
@@ -101,11 +101,11 @@ const verticalData: Vertical[] = [
     slug: "corporate",
     name: "Riscos Corporativos",
     // Textos do usuário (18/11).
-    tagline: "Patrimônio, governança e continuidade dos negócios.",
-    title:
-      "Proteção estratégica para patrimônio, governança e desempenho empresarial.",
+    // 02/12: textos do institucional irbroker v10 (Corporate + Real Estate, slides 4, 6–9). Só texto; layout e fotos iguais.
+    tagline: "Gestão de riscos corporativos para empresas e operações.",
+    title: "Proteção para empresas, operações e ativos corporativos.",
     intro:
-      "Soluções voltadas à proteção dos ativos corporativos, responsabilidades empresariais, riscos executivos e continuidade operacional.",
+      "Uma organização está sujeita a riscos de diferentes naturezas que podem impactar seus resultados, sua continuidade e sua capacidade de crescimento.",
     // 23/11: "Para quem é" unificado em Soluções (texto do usuário); cada cartão traz público e decisores, sem rótulos.
     audience: [],
     solutions: [
