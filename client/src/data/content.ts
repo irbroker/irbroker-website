@@ -184,10 +184,9 @@ const verticalData: Vertical[] = [
     name: "Comex Broker",
     // Textos do usuário (18/11); "internacional e nacional" na ordem da regra de 12/11.
     tagline: "Gestão de riscos para comércio exterior e logística.",
-    title:
-      "Proteção para operações que conectam mercados, mercadorias e negócios.",
-    intro:
-      "Especializada em operações de importação, exportação, transporte internacional e nacional, armazenagem e cadeias de suprimento.",
+    // 02/12: topo da página = capa do institucional v29 aprovado (slide 1).
+    title: "Seguros e gestão de riscos para quem opera globalmente",
+    intro: "Risk management for global trade. Uma empresa do Grupo irbroker.",
     audience: [
       "Importadores, exportadores e tradings",
       "Agentes de carga e despachantes aduaneiros",
