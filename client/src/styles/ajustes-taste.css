@@ -534,21 +534,9 @@ button, .button, summary, .contact-option, .vertical-indicator button, .menu-tog
 .process-resumo {
   white-space: pre-line;
 }
-/* Especialidades: parágrafo de apresentação do grupo sob o título. */
-.verticals-intro {
-  max-width: 68ch;
-  margin: 24px auto 0;
-  color: var(--ink-soft, var(--graphite));
-  font-size: 18px;
-  line-height: 1.65;
-  text-align: center;
-}
 @media (max-width: 767px) {
   .home-hero .hero-statement {
     font-size: 28px;
-  }
-  .verticals-intro {
-    font-size: 16px;
   }
 }
 @media (min-width: 768px) and (max-width: 1100px) {
