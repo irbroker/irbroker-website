@@ -51,3 +51,61 @@ Versão antes: tag `antes-sugestoes` (site oficial intocado). Ajustes visuais da
 
 ## 4. Celular (skill mobile-native, 26/11)
 - Conferir num celular de verdade (emulação não reproduz): barra fixa respeitando a área do iPhone (viewport-fit=cover), hover que não gruda, resposta ao toque. Para testar: abrir http://<IP-do-computador>:5174 no celular na mesma rede.
+
+## Rodada de 08/12/2026 — fazer tudo de uma vez quando a lista fechar
+Usuário: "fazer tudo, más antes tem umas coisa que quero colocar na lista para fazer tudo de uma única vez".
+
+Da auditoria impeccable (15/20):
+1. [x] "+" do FAQ em ouro sobre fundo claro (1,95:1) → bronze
+2. [x] Celular: título principal (23px) menor que os subtítulos (26px)
+3. [x] Celular: trilha "Início" sobre foto com 3,9:1 (Corporate, Real Estate)
+4. [x] Fundo bege aparecendo na página WellCare
+5. [x] Cinzas esverdeados antigos (indicador dos painéis, fio dos campos, conector do diagrama)
+6. [x] Palavra sozinha na última linha dos parágrafos (36)
+7. [x] Títulos com a última linha bem mais curta (20)
+8. [x] (falso positivo: faixa já ocupa a largura toda) Seção encostada na borda na Comex e WellCare (celular)
+
+Pedidos do usuário:
+9. [x] Atendente no canto da tela, como a "Marcela" da Mutuus (print do usuário, 08/12): a Lia, com nome, "online agora", saudação e botão de ação. A decidir antes de fazer: (a) o botão abre o WhatsApp da Lia ou (b) a conversa acontece no próprio site, ligada ao n8n; e qual imagem usar como avatar.
+   Decidido (08/12): roteiro curto na janelinha (nome → empresa → assunto com 4 botões → celular, com consentimento) → dados vão ao n8n (aviso ao comercial e à Paula) → botão "Continuar no WhatsApp" com mensagem pronta para a Lia. Foto: a da Lia enviada pelo usuário (client/public/media/lia-avatar-original.png). Junto: corrigir o nó Validar do fluxo uiDREOqT8k4u0HPA para os nomes novos (Real Estate, WellCare Broker).
+   Título da Lia (usuário, 08/12): "ela é assistente comercial" → subtítulo "Assistente comercial · Grupo irbroker". Pendente: dizer que é virtual na saudação (recomendação minha, aguardando OK).
+10. [x] Cabeçalho em 3 camadas no estilo da Howden (print do usuário, 08/12: "gostei desse menu"): (1) faixa fina no alto com aba à esquerda e "Grupo" à direita; (2) linha do logo com links utilitários à direita; (3) linha inteira de menu com itens e "Menu ☰" à direita, separada por fio fino. Proposta de conteúdo em aprovação (ver resposta de 08/12).
+    Aprovado (usuário, 08/12: "sim, pode ser assim"): faixa fina = abas irbroker / Comex Broker / WellCare Broker (atual com fio ouro) + "Grupo irbroker" à direita; linha do logo = atalhos "Radar do mercado" e "Fale com a Lia" (abre a janelinha); menu = itens da empresa atual + "Menu ☰" com painel; ao rolar fica só o menu; celular = logo + Menu ☰.
+    Ajuste (usuário, 08/12: "aqui colocar em inglês notícias ok?", no lugar do "Howden One Network"): o atalho "Radar do mercado" da linha do logo vira "Market News" (em inglês, como a Howden). A página de destino continua em português.
+11. [x] (commit b932b99) Seletor de idioma PT / EN na faixa de cima (print do usuário, 08/12: "colocar linguagem também inglês e português", como o "BR-PT" da Howden). Exige versão em inglês do site: escopo a confirmar (recomendado: páginas institucionais; guias e Radar seguem em PT).
+    Decidido (usuário, 08/12: "site inteiro"): versão EN de todas as páginas, inclusive guias e Radar do mercado, em /en/...; mesmo layout e fotos (assumido); revisão do inglês por alguém da equipe antes de publicar.
+12. [x] Projeto 365: trocar a foto da floresta pela foto do institucional (usuário, 08/12: "aqui colocar a imagem do nosso institucional"). Arquivo: 04-Marca-e-Materiais/Apresentacoes/2026-11-16-Institucional-Comex-Broker-v5/img/fotos-proc/mix-pixabay-3409907.jpg (copas de árvores vistas de baixo, Pixabay 3409907, 1920x1329), a mesma do slide 14 da irbroker v19 e do slide 12 da Comex v29.
+13. [x] Home, texto sob o diagrama Empresa → irbroker → Seguradoras (usuário, 08/12: "aqui precisamos melhorar"). Proposta em aprovação (ver resposta de 08/12).
+14. [x] Home, textos de abertura dos números ("A solidez da irbroker..." e "Cada indicador abaixo...") — usuário, 08/12: "também precisamos melhorar".
+    REGRA para 13 e 14 (usuário, 08/12: "não mudar os textos, mas melhorar como está colocado no site"): nenhuma palavra muda; só apresentação (tamanho, cor, largura, quebra de linha, espaçamento, destaque).
+15. [x] Assinatura de notícias por e-mail no estilo do Aon Insights (prints do usuário, 08/12: "vamos adaptar isso para nosso site, vamos enviar também"): texto curto + campo de e-mail sublinhado + botão contornado "Assine", no rodapé de todas as páginas. Reaproveita o componente Newsletter que já existe na página Conteúdos.
+
+## Rodada 2 de 08/12 — ajustes depois de ver o site (fazer tudo de uma vez)
+16. [ ] Abas "irbroker / Comex Broker / WellCare Broker" na faixa de cima: usuário não gostou ("não gostei disso"). Definir substituto.
+17. [ ] Remover o link "Grupo irbroker" da faixa de cima (usuário, 08/12: "remover").
+18. [ ] Logo do cabeçalho "dá para melhorar" (usuário, 08/12). Proposta: igualar ao institucional v19 aprovado (símbolo em vetor irbroker-simbolo.svg + "irbroker" em Jost regular, sem a linha "CORRETORA DE SEGUROS"), linha do logo mais compacta.
+19. [ ] Linha do menu "dá para melhorar" (usuário, 08/12). Proposta em aprovação: 4 empresas no menu (as abas saem) + divisor + Conteúdos, Sobre ▾, Contato como botão contornado; opcional: painel por empresa ao passar o mouse com os principais produtos.
+    Aprovado (usuário, 08/12: "sim"): menu com as 4 empresas + divisor + Conteúdos, Sobre ▾, Contato em botão contornado, e painel por empresa ao passar o mouse com os principais produtos.
+20. [ ] Janela da Lia abrir sozinha quando a pessoa rolar a página (usuário, 08/12: "aqui ela aparecer quando rolar, entende?"). Plano: no computador abre a janela inteira depois que a pessoa passa do topo (uma vez por visita; se fechar, não volta); no celular só o balão de convite, para não cobrir a tela.
+21. [ ] Remover o atalho "Fale com a Lia" do cabeçalho (usuário, 08/12: "remover"); a Lia fica só no canto da tela. Tirar também do menu do celular.
+22. [ ] Trocar o nome "Market News" por "Newsletter" (usuário, 08/12: "Newsletter vamos colocar este nome"): atalho do cabeçalho, painel do Menu, menu do celular e texto da assinatura no rodapé ("Assine a Newsletter..."). O atalho leva à assinatura no rodapé (no Conteúdos, à assinatura da página). Na versão EN também "Newsletter".
+23. [ ] Título do topo da Home: rever tamanho e forma "de uma maneira estratégica" (usuário, 08/12). Proposta em aprovação: manter as 2 frases no mesmo corpo (pedido da Paula), reduzir de 66 para ~54px, bloco na metade esquerda (o vídeo respira à direita), mais respiro até o subtítulo.
+24. [ ] Assinatura "PROTECTING BUSINESS PERFORMANCE" (do institucional irbroker) — onde usar no site (usuário, 08/12). Proposta em aprovação: (1) Home, linha em ouro espaçado acima do título do topo; (2) rodapé, sob o logo, como no slide de contato do institucional. Igual em PT e EN (é a assinatura em inglês da marca).
+    Decidido (usuário, 08/12): só no topo da Home, acima do título, em ouro espaçado e pequena (opção 1). Rodapé não.
+25. [ ] Home, 1º parágrafo sob o diagrama (o de abertura, em destaque) passa a ser, palavra por palavra (usuário, 08/12): "A irbroker é uma corretora especializada em Real Estate & Corporate Risk, dedicada a proteger o patrimônio, as operações, as responsabilidades e os resultados das empresas." (ponto final acrescentado). O 2º parágrafo ("Somos parceiros estratégicos...") continua. EN: "irbroker is an insurance broker specialized in Real Estate & Corporate Risk, dedicated to protecting companies' assets, operations, liabilities and results."
+26. [ ] Remover o 2º parágrafo sob o diagrama ("Somos parceiros estratégicos...") — usuário, 08/12: "remover". Também na versão EN.
+27. [ ] Home: trazer o slide 3 do institucional irbroker v19 ("O que nos torna diferentes" + "Metodologia irbroker" em 5 etapas) de forma bem elaborada (usuário, 08/12: "precisamos ter isso de forma bem elaborada, buscar referências, na primeira página"). Plano em aprovação: faixa ouro de largura total logo após o diagrama; título e texto literais do v19 à esquerda; skyline pontilhado de SP (assinatura gráfica do institucional, função skyline() do gerar_v19_APROVADA.py exportada em SVG) à direita; abaixo, as 5 etapas ligadas por uma linha que se desenha ao rolar, cada etapa entrando em sequência (sem animação com movimento reduzido). Avaliar: a seção "Nossa metodologia" do Sobre tem 3 etapas (Conhecer/Estruturar/Acompanhar) — alinhar às 5 do institucional para não haver duas metodologias.
+28. [ ] REGRA (usuário, 08/12): "Tudo tem que bater junto com a institucional" (v19 validado; texto em TEXTO-INSTITUCIONAL-V19.md). Conferência site × v19:
+    a. Home, título: 2ª frase "A estratégia faz a diferença." → "Estruturá-lo é a estratégia." (slide 1). Subtítulo "Seguros e gestão de riscos para todos os riscos corporativos." não existe na v19 → decidir (tirar ou manter).
+    b. Home, números (slide 3): "O grupo irbroker em números." / "Experiência, capacidade técnica e relacionamento com o mercado."; +R$ 15 bi em patrimônio segurado · +R$ 700 mi em garantias estruturadas · +500 mil m² de área segurada · +20 anos de experiência dos profissionais. No site sobram 95% renovação, +50 contratos e +20 parceiras (não estão na v19) → decidir.
+    c. Home, painéis das 4 empresas (slide 10): Corporate "Gestão de riscos corporativos e operações."; Real Estate "Gestão de riscos para ativos e operações imobiliárias."; Comex "Gestão de riscos para comércio exterior e logística."; WellCare "Gestão de saúde, vida e benefícios corporativos."
+    d. Home, logos: "Empresas que confiam na nossa expertise." e "Acesso às principais seguradoras do mercado." (slides 11 e 12).
+    e. Projeto 365 (slide 13): rótulo "Nossos compromissos · Projeto 365", título "Cada apólice, uma árvore.", texto "Para cada apólice emitida, o Grupo irbroker planta uma árvore em nome do cliente."
+    f. Metodologia (slide 4): item 27 na Home + trocar a de 3 etapas do Sobre pelas 5 da v19.
+    g. Sobre, "Quem somos" (slide 2): "Proteção para além das apólices." + os 4 parágrafos.
+    h. Real Estate, card Garantias: "BTS" → "Built to Suit" (slide 7). Subtítulos das 3 frentes (slide 6): "Contratos e obrigações", "Ativos e continuidade da operação", "Decisões, dados e terceiros".
+    i. Fechamento/contato (slide 14): "Diagnóstico de riscos para o seu negócio." + "Uma análise especializada para avaliar as exposições da sua operação, com um parecer técnico sobre as principais prioridades de proteção." + "Agende uma reunião de diagnóstico com nossos especialistas." → avaliar usar no fechamento das páginas irbroker.
+    Tudo também na versão EN.
+    28b decidido (usuário, 08/12: "NÃO" para tirar): os 3 números extras (95% renovação, +50 contratos, +20 parceiras) FICAM no site. Os 4 da v19 seguem o texto da v19.
+    28i decidido (usuário, 08/12: "SIM"): fechamento das páginas da irbroker (Home, Corporate, Real Estate, Sobre, Conteúdos, guias da irbroker) com o bloco do slide 14: "Diagnóstico de riscos para o seu negócio." + texto + as 4 frentes (Garantias, Riscos Patrimoniais, Linhas Financeiras, Responsabilidade Civil) + "Agende uma reunião de diagnóstico com nossos especialistas." no lugar de "Vamos conversar sobre a sua empresa.". Comex e WellCare mantêm o fechamento atual.
+    28a decidido (usuário, 08/12: "manter"): subtítulo da Home fica. Usuário: "pode fazer" — rodada 16–28 liberada.
