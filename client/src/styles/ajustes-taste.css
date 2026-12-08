@@ -2271,3 +2271,5 @@ main section.metodologia h2 {
 .process-connector { transition: opacity 300ms ease-out; }
 .process-flow.is-desconectado .process-connector { opacity: .3; }
 .process-flow.is-desconectado .process-pulso { animation: none !important; }
+/* 42: aviso de aceitação no fim de Soluções (saiu com a seção "Sinais"), discreto como antes. */
+.solutions-section .acceptance-note { margin-top: 48px; font-size: 13px; line-height: 1.5; color: var(--ink-soft); max-width: 60ch; }

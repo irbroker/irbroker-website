@@ -17,7 +17,6 @@ export type Vertical = {
   audience: string[];
   /** [título, uma linha, ícone] (12/11: grade com ícones de traço). */
   solutions: [string, string, NomeIcone, string?, string?][]; // 4º e 5º: público e decisores (Corporate, 23/11)
-  signals: string[];
   imageKey: VerticalImageKey;
   bridge?: "comex" | "wellcare";
   /** Perguntas frequentes da página (base: cérebro da Lia, 12/11/2026). */
@@ -119,11 +118,6 @@ const verticalData: Vertical[] = [
         "D&O · E&O · Cyber · Responsabilidade Civil Geral · RC Produtos · RC Profissional · RC Proprietário · RC Locatário",
       ],
     ],
-    signals: [
-      "Contrato de obra ou de locação exigindo garantia",
-      "Aditivo que aumentou o valor do contrato",
-      "Fiador que desistiu ou caução travando o caixa",
-    ],
     faq: [
       [
         "A irbroker faz seguro garantia para obras e contratos imobiliários?",
@@ -182,11 +176,6 @@ const verticalData: Vertical[] = [
         "Empresas de Serviços · Indústrias · Comércio · Operações Corporativas",
         "D&O · E&O · Cyber · Responsabilidade Civil Geral · RC Produtos · RC Profissional · RC Proprietário · RC Locatário",
       ],
-    ],
-    signals: [
-      "Conselho, investidor ou novo sócio pedindo D&O",
-      "Edital ou cliente grande exigindo garantia, RC ou seguro de riscos cibernéticos",
-      "Depósito judicial travando o caixa",
     ],
     faq: [
       [
@@ -248,12 +237,6 @@ const verticalData: Vertical[] = [
         "Para emissão automática de certificados, gestão de cartas-protesto, controles operacionais e automação dos processos de seguro.",
         "certificado",
       ],
-    ],
-    signals: [
-      "Nova rota, origem, destino ou mercadoria",
-      "Frota maior ou novo tipo de carga",
-      "Compra em CIF sem saber o que o seguro do fornecedor cobre",
-      "Dúvida se toda carga está averbada, com limite acima da carga mais cara",
     ],
     faq: [
       [
@@ -321,11 +304,6 @@ const verticalData: Vertical[] = [
         "Benefícios do dia a dia da equipe.",
         "refeicao",
       ],
-    ],
-    signals: [
-      "Aviso de reajuste ou aniversário do contrato",
-      "Equipe nova em outra cidade",
-      "Pedido de odonto, dependentes ou vida em grupo",
     ],
     faq: [
       [

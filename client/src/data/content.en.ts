@@ -88,11 +88,6 @@ const verticalDataEn: Vertical[] = [
         "D&O · E&O · Cyber · General Liability · Product Liability · Professional Liability · Property Owner's Liability · Tenant's Liability",
       ],
     ],
-    signals: [
-      "Board, investor or new partner requiring D&O",
-      "Tender or major client requiring a surety bond, liability or cyber insurance",
-      "Court deposit tying up cash",
-    ],
     faq: [
       [
         "What is D&O insurance?",
@@ -158,11 +153,6 @@ const verticalDataEn: Vertical[] = [
         "D&O · E&O · Cyber · General Liability · Product Liability · Professional Liability · Property Owner's Liability · Tenant's Liability",
       ],
     ],
-    signals: [
-      "Construction or lease contract requiring a guarantee",
-      "Contract amendment that increased the contract value",
-      "A guarantor who withdrew, or a cash deposit tying up cash flow",
-    ],
     faq: [
       [
         "Does irbroker place surety bonds for construction and real estate contracts?",
@@ -217,12 +207,6 @@ const verticalDataEn: Vertical[] = [
         "For automatic certificate issuance, letter of protest management, operational controls and automation of insurance processes.",
         "certificado",
       ],
-    ],
-    signals: [
-      "New route, origin, destination or commodity",
-      "Larger fleet or new type of cargo",
-      "Buying on CIF terms without knowing what the supplier's insurance covers",
-      "Uncertainty about whether every shipment is declared, with a limit above the most valuable cargo",
     ],
     faq: [
       [
@@ -284,11 +268,6 @@ const verticalDataEn: Vertical[] = [
         "Everyday benefits for the team.",
         "refeicao",
       ],
-    ],
-    signals: [
-      "Premium adjustment notice or contract anniversary",
-      "New team in another city",
-      "Requests for dental, dependents or group life",
     ],
     faq: [
       [
