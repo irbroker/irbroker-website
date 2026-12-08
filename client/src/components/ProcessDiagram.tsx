@@ -72,8 +72,9 @@ export default function ProcessDiagram({ steps }: { steps: string[][] }) {
   const { scrollYProgress } = useScroll({
     target: diagram,
     container: container ? { current: container } : undefined,
-    offset: ["start 0.95", "center 0.75"],
-  }); // 18/11: termina quando o diagrama passa de 3/4 da tela, já completo com o título no topo
+    offset: ["start 0.95", "start 0.6"],
+  }); // 08/12: termina quando o topo do bloco chega a 60% da tela (antes esperava o centro do bloco, que inclui o texto
+  // de baixo, e o usuário via o diagrama sem "Seguradoras" com ele já no meio da tela)
   const faixa = (a: number, b: number) =>
     useTransform(scrollYProgress, [a, b], [0, 1], { clamp: true });
   const pEmpresa = faixa(0, 0.18),
