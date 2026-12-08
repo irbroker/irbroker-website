@@ -1712,3 +1712,23 @@ main section.metodologia h2,
   background: var(--graphite) !important;
   opacity: .12 !important;
 }
+
+/* 08/12 · Menu no modelo da Howden: barra ouro de 3px na base da linha do menu ao passar o mouse e na página atual. */
+.header-menu .nav-link::after {
+  height: 3px;
+  bottom: -13px;
+}
+.header-menu .nav-empresa-link {
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+.header-menu .nav-empresa-link[aria-expanded="true"]::after {
+  transform: scaleX(1);
+}
+@media (max-width: 767px) {
+  .header-menu .nav-link::after { height: 1px; bottom: 7px; }
+}

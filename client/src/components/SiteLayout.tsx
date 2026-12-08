@@ -182,10 +182,6 @@ export function Header({
                 <div
                   key={vertical.slug}
                   className="nav-empresa"
-                  onMouseEnter={() => setMenuAberto(chave)}
-                  onMouseLeave={() =>
-                    setMenuAberto(atual => (atual === chave ? null : atual))
-                  }
                   onBlur={event => {
                     if (
                       !event.currentTarget.contains(
@@ -195,18 +191,19 @@ export function Header({
                       setMenuAberto(atual => (atual === chave ? null : atual));
                   }}
                 >
-                  <a
-                    className="nav-link nav-empresa-link"
-                    href={l(`/${vertical.slug}`)}
+                  {/* 08/12: como na Howden, o painel abre no clique (não ao passar o mouse); "Conhecer…" leva à página. */}
+                  <button
+                    type="button"
+                    className="nav-link solutions-toggle nav-empresa-link"
                     aria-current={
                       path === `/${vertical.slug}` ? "page" : undefined
                     }
                     aria-expanded={aberto}
                     aria-controls={`painel-${vertical.slug}`}
-                    onFocus={() => setMenuAberto(chave)}
+                    onClick={() => setMenuAberto(aberto ? null : chave)}
                   >
                     {vertical.name}
-                  </a>
+                  </button>
                   {aberto && (
                     <div id={`painel-${vertical.slug}`} className="empresa-painel">
                       <p className="empresa-painel-tagline">{vertical.tagline}</p>
