@@ -1,16 +1,8 @@
 import { useI18n } from "../i18n";
 
 // 08/12: contatos dos especialistas abaixo do Projeto 365, no modelo da Howden (pedido do usuário). Dados do slide 14 do
-// institucional irbroker v19 (cargos em inglês como no institucional). Substitui a decisão de 09/11 de não ter equipe no site.
+// institucional irbroker v19 (cargos em inglês como no institucional). 08/12: Denys removido (não aprovou aparecer no site). Substitui a decisão de 09/11 de não ter equipe no site.
 const PESSOAS = [
-  {
-    nome: "Denys Souza",
-    cargo: "Technical Director",
-    foto: "/media/equipe-denys.webp",
-    telefone: "+55 11 9.1435-2390",
-    tel: "+5511914352390",
-    email: "denys.souza@irbroker.com.br",
-  },
   {
     nome: "Paula Titarelli",
     cargo: "Corporate Sales",
