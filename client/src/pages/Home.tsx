@@ -4,6 +4,7 @@ import PartnerLogos from "../components/PartnerLogos";
 import ProofBand from "../components/ProofBand";
 import { HomeRadar } from "../components/Radar";
 import Projeto365 from "../components/Projeto365";
+import Especialistas from "../components/Especialistas";
 import { ProcessSection } from "../components/ProcessDiagram";
 import Metodologia from "../components/Metodologia";
 import { useI18n } from "../i18n";
@@ -30,6 +31,7 @@ export default function Home() {
       <ProofBand />
       <PartnerLogos />
       <Projeto365 />
+      <Especialistas />
       <HomeRadar />
     </>
   );
