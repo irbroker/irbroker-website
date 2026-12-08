@@ -419,145 +419,6 @@ function WhatsAppIcon() {
   );
 }
 
-function WhatsAppLink({
-  floating = false,
-  suppressed = false,
-}: {
-  floating?: boolean;
-  suppressed?: boolean;
-}) {
-  const link = useRef<HTMLAnchorElement>(null);
-  const { t } = useI18n();
-
-  useEffect(() => {
-    if (!floating || !link.current || typeof window === "undefined") return;
-    const floatingLink = link.current;
-    if (suppressed) {
-      floatingLink.hidden = true;
-      return;
-    }
-
-    const visibility = new Map<Element, boolean>();
-    const readingVisibility = new Map<Element, boolean>();
-    let intersectionObserver: IntersectionObserver | undefined;
-    let readingObserver: IntersectionObserver | undefined;
-
-    const applyVisibility = () => {
-      floatingLink.hidden =
-        Array.from(visibility.values()).some(Boolean) ||
-        Array.from(readingVisibility.values()).some(Boolean);
-    };
-
-    const refreshTargets = () => {
-      intersectionObserver?.disconnect();
-      readingObserver?.disconnect();
-      visibility.clear();
-      readingVisibility.clear();
-      const targets = Array.from(
-        document.querySelectorAll<HTMLElement>("footer, .home-hero")
-      );
-      const viewportBottom =
-        window.innerHeight || document.documentElement.clientHeight;
-      targets.forEach(target => {
-        const rect = target.getBoundingClientRect();
-        const visible =
-          rect.width > 0 &&
-          rect.height > 0 &&
-          rect.bottom > 0 &&
-          rect.top < viewportBottom &&
-          getComputedStyle(target).visibility !== "hidden";
-        visibility.set(target, visible);
-      });
-      targets.forEach(target => intersectionObserver?.observe(target));
-      // Em qualquer largura, o botão some enquanto um texto passa pela faixa que ele ocupa.
-      {
-        const wasHidden = floatingLink.hidden;
-        floatingLink.hidden = false;
-        const box = floatingLink.getBoundingClientRect();
-        floatingLink.hidden = wasHidden;
-        const bottom = viewportBottom - box.bottom;
-        const left = box.left - 8;
-        const bandTop = box.top;
-        const texts = Array.from(
-          document.querySelectorAll<HTMLElement>(
-            "main p, main li, main h1, main h2, main h3"
-          )
-        );
-        readingObserver = new IntersectionObserver(
-          entries => {
-            entries.forEach(entry =>
-              readingVisibility.set(
-                entry.target,
-                entry.isIntersecting && entry.boundingClientRect.right > left
-              )
-            );
-            applyVisibility();
-          },
-          {
-            root: null,
-            rootMargin: `-${Math.max(0, bandTop)}px 0px -${bottom}px 0px`,
-            threshold: 0,
-          }
-        );
-        texts.forEach(text => {
-          const rect = text.getBoundingClientRect();
-          readingVisibility.set(
-            text,
-            rect.bottom > bandTop &&
-              rect.top < viewportBottom - bottom &&
-              rect.right > left
-          );
-          readingObserver?.observe(text);
-        });
-      }
-      applyVisibility();
-    };
-
-    intersectionObserver = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          if (visibility.has(entry.target))
-            visibility.set(entry.target, entry.isIntersecting);
-        });
-        applyVisibility();
-      },
-      { root: null, rootMargin: "0px", threshold: 0 }
-    );
-
-    const mutationObserver = new MutationObserver(refreshTargets);
-    mutationObserver.observe(document.body, { childList: true, subtree: true });
-    window.addEventListener("resize", refreshTargets, { passive: true });
-    refreshTargets();
-
-    return () => {
-      intersectionObserver?.disconnect();
-      readingObserver?.disconnect();
-      mutationObserver.disconnect();
-      window.removeEventListener("resize", refreshTargets);
-      floatingLink.hidden = suppressed;
-    };
-  }, [floating, suppressed]);
-
-  return (
-    <a
-      ref={floating ? link : undefined}
-      className={
-        floating
-          ? "whatsapp-link"
-          : "button button-outline footer-whatsapp-link"
-      }
-      href="https://wa.me/5541963491818"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={t("Falar no WhatsApp (abre em nova aba)", "Chat on WhatsApp (opens in a new tab)")}
-      hidden={suppressed || undefined}
-    >
-      <WhatsAppIcon />
-      <span className="whatsapp-label">{t("Falar no WhatsApp", "Chat on WhatsApp")}</span>
-    </a>
-  );
-}
-
 // Barra de contato do celular (12/11): aparece quando o topo da página sai da tela, para não repetir o botão do topo.
 function BarraContato({ href, label }: { href: string; label: string }) {
   const [visivel, setVisivel] = useState(false);
@@ -711,8 +572,6 @@ export function Footer({ path = "/" }: { path?: string }) {
   const footerCtaHref = footerVertical
     ? `/contato?frente=${encodeURIComponent(footerVertical.name)}`
     : "/contato";
-  // Páginas da irbroker (tudo que não é Comex nem WellCare) fecham com o convite ao diagnóstico.
-  const diagnostico = !footerVertical?.bridge;
   // Redes da marca da página: Comex e WellCare têm contas próprias; o resto do site leva as da irbroker.
   const redes = REDES[footerVertical?.bridge ?? "irbroker"];
 
@@ -721,39 +580,13 @@ export function Footer({ path = "/" }: { path?: string }) {
       <footer className="site-footer" aria-label={t("Rodapé", "Footer")}>
         <div className="wrap">
           {!contactPage && (
-            <div className={`footer-editorial-closure footer-grid${diagnostico ? " fechamento-diagnostico" : ""}`}>
-              {diagnostico ? (
-                // Rodada 2 de 08/12 (item 28i): fechamento das páginas da irbroker com o slide 14 do institucional v19.
-                <div className="fechamento-texto">
-                  <h2 className="footer-closure">
-                    {t("Diagnóstico de riscos para o seu negócio.", "Risk diagnosis for your business.")}
-                  </h2>
-                  <p>
-                    {t(
-                      "Uma análise especializada para avaliar as exposições da sua operação, com um parecer técnico sobre as principais prioridades de proteção.",
-                      "A specialized analysis to assess your operation's exposures, with a technical opinion on the main protection priorities."
-                    )}
-                  </p>
-                  <ul className="fechamento-frentes">
-                    {t(FRENTES_DIAGNOSTICO, FRENTES_DIAGNOSTICO_EN).map(frente => (
-                      <li key={frente}>{frente}</li>
-                    ))}
-                  </ul>
-                  <p className="fechamento-agende">
-                    {t(
-                      "Agende uma reunião de diagnóstico com nossos especialistas.",
-                      "Schedule a diagnostic meeting with our specialists."
-                    )}
-                  </p>
-                </div>
-              ) : (
-                <h2 className="footer-closure">
-                  {t("Vamos conversar sobre a sua empresa.", "Let's talk about your company.")}
-                </h2>
-              )}
+            // 08/12: fechamento enxuto (usuário: "essa questão do diagnóstico dá para remover"); sem WhatsApp aqui, a Lia já leva ao WhatsApp.
+            <div className="footer-editorial-closure footer-grid">
+              <h2 className="footer-closure">
+                {t("Vamos conversar sobre a sua empresa.", "Let's talk about your company.")}
+              </h2>
               <div className="footer-closure-actions">
                 <Button href={footerCtaHref}>{footerCtaLabel}</Button>
-                <WhatsAppLink />
               </div>
             </div>
           )}
@@ -792,8 +625,6 @@ export function Footer({ path = "/" }: { path?: string }) {
                   <LinkedInIcon />
                 </a>
               </div>
-              {/* 08/12: assinatura no rodapé (modelo Aon Insights); em Conteúdos já há a versão grande. */}
-              {normalizedPath !== "/conteudos" && <Newsletter origem="rodapé" compacta />}
             </div>
             <nav aria-labelledby="rodape-solucoes">
               <p id="rodape-solucoes" className="footer-titulo">
@@ -859,6 +690,13 @@ export function Footer({ path = "/" }: { path?: string }) {
               </div>
             )}
           </div>
+
+          {/* 08/12: Newsletter em linha própria, entre as colunas e o copyright; em Conteúdos já há a versão grande. */}
+          {normalizedPath !== "/conteudos" && (
+            <div className="footer-newsletter">
+              <Newsletter origem="rodapé" compacta />
+            </div>
+          )}
 
           <div className="footer-legal">
             {/* TODO: acrescentar " · Registro SUSEP <número>" quando o cliente fornecer o número. */}
@@ -935,9 +773,6 @@ const MENU_ESPECIALIDADE_EN: Record<string, string> = {
   wellcare: "Health and benefits specialist",
 };
 
-// As 4 frentes do slide 14 do institucional v19 (fechamento das páginas da irbroker).
-const FRENTES_DIAGNOSTICO = ["Garantias", "Riscos Patrimoniais", "Linhas Financeiras", "Responsabilidade Civil"];
-const FRENTES_DIAGNOSTICO_EN = ["Guarantees", "Property Risks", "Financial Lines", "Liability"];
 
 // Painel de Riscos Corporativos e Real Estate: as 3 frentes do institucional v19 (slide 6), com as linhas de cada uma.
 const FRENTES: [string, string][] = [

@@ -1368,13 +1368,6 @@ h1, h2, h3, .hero-statement {
   color: var(--graphite);
   background: var(--accent);
 }
-.metodologia-topo {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  gap: 48px;
-  align-items: end;
-  margin-bottom: 72px;
-}
 .metodologia-rotulo {
   margin: 0 0 24px;
   font-size: 13px;
@@ -1414,78 +1407,8 @@ main section.metodologia .metodologia-titulo {
   font-weight: 600;
   letter-spacing: -.01em;
 }
-.metodologia-etapas {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.metodologia-etapas li {
-  position: relative;
-  padding-right: 28px;
-}
 /* Linha que liga as etapas: do centro do 1º círculo ao centro do 5º. Estática sem JS e com movimento reduzido. */
-.metodologia-etapas::before,
-.metodologia-linha {
-  content: '';
-  position: absolute;
-  top: 31px;
-  left: 32px;
-  width: 80%;
-  height: 2px;
-  background: var(--graphite);
-}
-.metodologia-linha {
-  transform: scaleX(var(--progresso, 0));
-  transform-origin: left center;
-}
-.metodologia-animada .metodologia-etapas::before {
-  display: none;
-}
-.metodologia-icone {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 64px;
-  height: 64px;
-  color: var(--accent);
-  background: var(--graphite);
-  border-radius: 50%;
-}
-main section.metodologia .metodologia-etapas :is(h3, h4) {
-  margin: 22px 0 8px;
-  color: var(--graphite);
-  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
-  font-size: 21px;
-  font-weight: 600;
-  line-height: 1.25;
-}
-.metodologia-etapas p {
-  max-width: 24ch;
-  margin: 0;
-  color: var(--graphite);
-  font-size: 16px;
-  line-height: 1.5;
-}
-.metodologia-animada .metodologia-etapas li {
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 500ms ease, transform 500ms cubic-bezier(.2, .8, .2, 1);
-}
-.metodologia-animada .metodologia-etapas li.is-active {
-  opacity: 1;
-  transform: none;
-}
 @media (max-width: 1023px) {
-  .metodologia-topo {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
-    margin-bottom: 56px;
-  }
   .metodologia-skyline {
     justify-self: start;
     max-width: 320px;
@@ -1501,52 +1424,6 @@ main section.metodologia .metodologia-etapas :is(h3, h4) {
   }
   main section.metodologia .metodologia-titulo {
     font-size: 22px;
-  }
-  .metodologia-etapas {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 28px;
-  }
-  .metodologia-etapas::before,
-  .metodologia-linha {
-    display: none;
-  }
-  .metodologia-etapas li {
-    display: grid;
-    grid-template-columns: 56px minmax(0, 1fr);
-    column-gap: 18px;
-    padding-right: 0;
-  }
-  .metodologia-icone {
-    grid-row: 1 / span 2;
-    width: 56px;
-    height: 56px;
-  }
-  main section.metodologia .metodologia-etapas :is(h3, h4) {
-    margin: 4px 0 4px;
-    font-size: 19px;
-  }
-  .metodologia-etapas p {
-    max-width: none;
-  }
-  .metodologia-etapas li:not(:last-child)::after {
-    content: '';
-    position: absolute;
-    top: 56px;
-    bottom: -28px;
-    left: 27px;
-    width: 2px;
-    background: var(--graphite);
-    transform-origin: top center;
-    transition: transform 400ms ease;
-  }
-  .metodologia-animada .metodologia-etapas li:not(:has(+ li.is-active))::after {
-    transform: scaleY(0);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .metodologia-etapas li,
-  .metodologia-etapas li::after {
-    transition: none !important;
   }
 }
 
@@ -1577,53 +1454,6 @@ main section.metodologia .metodologia-etapas :is(h3, h4) {
 }
 
 /* 28i. Fechamento das páginas da irbroker (slide 14): título, texto, as 4 frentes e o convite. */
-.fechamento-diagnostico .fechamento-texto {
-  grid-column: span 2;
-  min-width: 0;
-}
-.fechamento-diagnostico .footer-closure {
-  grid-column: auto;
-}
-.fechamento-texto p {
-  max-width: 54ch;
-  margin: 22px 0 0;
-  color: var(--footer-soft);
-  font-size: 18px;
-  line-height: 1.6;
-}
-.fechamento-frentes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 28px;
-  margin: 24px 0 0;
-  padding: 0;
-  list-style: none;
-  color: var(--footer-paper);
-  font-size: 16px;
-}
-.fechamento-frentes li {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-.fechamento-frentes li::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  background: var(--accent);
-}
-.fechamento-texto .fechamento-agende {
-  color: var(--footer-paper);
-  font-weight: 500;
-}
-.fechamento-diagnostico {
-  align-items: end;
-}
-@media (max-width: 1100px) {
-  .fechamento-texto p {
-    font-size: 17px;
-  }
-}
 
 /* 28b. Números: os 4 da v19 em 4 colunas; os 3 extras em 3 colunas. */
 .proof-numbers .proof-escala.proof-quatro {
@@ -1649,4 +1479,281 @@ main section.metodologia .metodologia-etapas :is(h3, h4) {
   .proof-numbers .proof-apoio.proof-tres .proof-number:nth-child(3) {
     grid-column: 1 / -1;
   }
+}
+
+/* 08/12: Newsletter em linha própria no rodapé: frase à esquerda, campo e botão à direita. */
+.footer-newsletter {
+  padding-block: 32px;
+  border-top: 1px solid var(--footer-rule, var(--white-a12));
+}
+.footer-newsletter .newsletter-compacta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 16px 48px;
+  align-items: end;
+  max-width: none;
+  margin: 0;
+}
+.footer-newsletter .newsletter-compacta-texto {
+  margin: 0;
+  max-width: 46ch;
+  font-size: 16px;
+}
+.footer-newsletter .newsletter-form {
+  max-width: 560px;
+  justify-self: end;
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .footer-newsletter .newsletter-compacta { grid-template-columns: 1fr; }
+  .footer-newsletter .newsletter-form { justify-self: stretch; }
+}
+
+/* ===== 08/12 · Metodologia refeita (usuário: "parece que só bateu um print colado; tem que ser bem profissional") =====
+   Marinho como base (o sistema do site), ouro só como acento; skyline em ouro como textura saindo da borda;
+   tipografia na escala dos outros títulos; etapas com ícone em contorno ouro e linha dourada. Textos do v19 intactos. */
+.metodologia {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(88px, 10vw, 144px);
+  color: var(--paper);
+  background: var(--graphite);
+}
+.metodologia-intro {
+  max-width: 760px;
+}
+.metodologia-rotulo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--accent);
+  font-size: 13px;
+}
+.metodologia-rotulo::before {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: var(--accent);
+}
+main section.metodologia h2 {
+  color: var(--paper);
+  font-size: clamp(32px, 3.4vw, 50px);
+  line-height: 1.15;
+  letter-spacing: -.02em;
+}
+.metodologia .metodologia-quebra {
+  color: var(--accent);
+}
+.metodologia-texto {
+  color: var(--on-dark-lead);
+  font-size: clamp(18px, 1.35vw, 20px);
+}
+.metodologia-texto strong {
+  color: var(--paper);
+  font-weight: 600;
+}
+/* Skyline: ouro em baixa opacidade, ancorado no canto superior direito e saindo da borda. */
+.metodologia-skyline {
+  position: absolute;
+  z-index: -1;
+  top: clamp(40px, 6vw, 88px);
+  right: max(-40px, calc(50% - 50vw));
+  width: min(52vw, 760px);
+  aspect-ratio: 540 / 440;
+  max-width: none;
+  background: var(--accent);
+  opacity: .28;
+  -webkit-mask: url('/media/skyline-sp-pontilhado.svg') right top / contain no-repeat;
+  mask: url('/media/skyline-sp-pontilhado.svg') right top / contain no-repeat;
+}
+.metodologia-titulo {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 0 0 48px;
+  color: var(--paper);
+  font-size: clamp(20px, 1.6vw, 24px);
+  font-weight: 500;
+}
+.metodologia-titulo::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--white-a19);
+}
+@media (max-width: 767px) {
+  .metodologia-skyline {
+    top: auto;
+    bottom: 0;
+    width: 90vw;
+    opacity: .14;
+  }
+}
+
+/* ===== 08/12 · Metodologia como ciclo (escolha do usuário: "Ciclo contínuo") ===== */
+.metodologia-grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: center;
+}
+.metodologia-so-etapas .metodologia-grade {
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1fr);
+}
+.metodologia-titulo {
+  margin: clamp(40px, 5vw, 64px) 0 0;
+}
+.metodologia-so-etapas .metodologia-titulo {
+  margin-top: 0;
+}
+.metodologia-so-etapas .metodologia-titulo::after {
+  display: none;
+}
+/* Lista: no computador fica só para leitores de tela (o anel mostra as etapas); no celular é a apresentação. */
+.metodologia-lista {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.metodologia-anel {
+  position: relative;
+  width: min(100%, 520px);
+  aspect-ratio: 1;
+  justify-self: center;
+}
+.metodologia-anel svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.metodologia-anel .arco path {
+  fill: none;
+  stroke: var(--white-a19);
+  stroke-width: 2;
+  transition: stroke 450ms ease, stroke-width 450ms ease;
+}
+.metodologia-anel .arco polygon {
+  fill: var(--white-a19);
+  transition: fill 450ms ease;
+}
+.metodologia-anel .arco.is-ativo path {
+  stroke: var(--accent);
+  stroke-width: 5;
+}
+.metodologia-anel .arco.is-ativo polygon {
+  fill: var(--accent);
+}
+.metodologia-centro {
+  position: absolute;
+  inset: 26%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.metodologia-centro p {
+  margin: 0;
+}
+.metodologia-centro-nome {
+  color: var(--accent);
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 300;
+  font-size: clamp(26px, 2.4vw, 36px);
+  letter-spacing: -.01em;
+}
+.metodologia-centro-texto {
+  margin-top: 12px !important;
+  color: var(--on-dark-lead);
+  font-size: clamp(15px, 1.2vw, 18px);
+  line-height: 1.5;
+  text-wrap: balance;
+}
+.metodologia-rotulo-etapa {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 6px 8px;
+  color: var(--on-dark-muted);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: .02em;
+  white-space: nowrap;
+  cursor: default;
+  transition: color 300ms ease;
+}
+.metodologia-rotulo-etapa.is-ativo {
+  color: var(--paper);
+}
+/* Skyline como textura na base da faixa, por trás de tudo. */
+.metodologia-skyline {
+  top: auto !important;
+  bottom: 0;
+  right: max(-40px, calc(50% - 50vw));
+  width: min(46vw, 640px) !important;
+  opacity: .16 !important;
+  -webkit-mask-position: right bottom !important;
+  mask-position: right bottom !important;
+}
+@media (max-width: 1023px) {
+  .metodologia-grade,
+  .metodologia-so-etapas .metodologia-grade {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .metodologia-anel {
+    width: min(100%, 460px);
+  }
+}
+/* Celular: sem anel; a lista vira a apresentação, com fio ouro à esquerda. */
+@media (max-width: 767px) {
+  .metodologia-anel {
+    display: none;
+  }
+  .metodologia-lista {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    margin: 28px 0 0;
+    padding: 0 0 0 20px;
+    list-style: none;
+    border-left: 1px solid var(--accent);
+    display: grid;
+    gap: 22px;
+  }
+  .metodologia-lista strong {
+    display: block;
+    color: var(--accent);
+    font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 400;
+    font-size: 20px;
+  }
+  .metodologia-lista span {
+    display: block;
+    margin-top: 4px;
+    color: var(--on-dark-lead);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .metodologia-anel .arco path,
+  .metodologia-anel .arco polygon,
+  .metodologia-rotulo-etapa { transition: none; }
+}
+/* 08/12: respiro do título da metodologia e uma linha só acima da Newsletter. */
+.metodologia .metodologia-titulo {
+  margin-top: clamp(48px, 5vw, 72px) !important;
+}
+.metodologia-so-etapas .metodologia-titulo {
+  margin-top: 0 !important;
+}
+.footer-newsletter {
+  border-top: 0;
+  padding-top: 8px;
 }

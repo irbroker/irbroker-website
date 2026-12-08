@@ -1,54 +1,10 @@
-import {
-  useEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type ReactElement,
-} from "react";
-import {
-  animate,
-  motion,
-  useInView,
-  useMotionValue,
-  useReducedMotion,
-} from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { useInView, useReducedMotion } from "motion/react";
 import { useI18n } from "../i18n";
 
-// Rodada 2 de 08/12 (itens 27 e 28f): slide 4 do institucional irbroker v19, texto literal, em faixa ouro de largura total.
-// Uma só metodologia no site: a Home mostra o slide inteiro; o Sobre (soEtapas), só a Metodologia irbroker.
-// Ícones de traço da mesma família do institucional (Lucide, licença ISC): scan-search, ruler, shield-alert, shield-check, refresh-cw.
-const ICONES: ReactElement[] = [
-  <>
-    <path d="M3 7V5a2 2 0 0 1 2-2h2" />
-    <path d="M17 3h2a2 2 0 0 1 2 2v2" />
-    <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
-    <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
-    <circle cx="12" cy="12" r="3" />
-    <path d="m16 16-1.9-1.9" />
-  </>,
-  <>
-    <path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" />
-    <path d="m14.5 12.5 2-2" />
-    <path d="m11.5 9.5 2-2" />
-    <path d="m8.5 6.5 2-2" />
-    <path d="m17.5 15.5 2-2" />
-  </>,
-  <>
-    <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
-    <path d="M12 8v4" />
-    <path d="M12 16h.01" />
-  </>,
-  <>
-    <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
-    <path d="m9 12 2 2 4-4" />
-  </>,
-  <>
-    <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
-    <path d="M21 3v5h-5" />
-    <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
-    <path d="M8 16H3v5" />
-  </>,
-];
+// Slide 4 do institucional irbroker v19, texto literal. 08/12: a metodologia virou um CICLO (escolha do usuário,
+// "ícones em círculo ligados por linha" estava com cara de IA): anel em 5 arcos, porque Monitorar volta a Identificar.
+// Home: o slide inteiro; Sobre (soEtapas): só a Metodologia irbroker. No celular, lista vertical com fio ouro.
 
 const ETAPAS = [
   ["Identificar", "Mapear exposições e vulnerabilidades."],
@@ -65,119 +21,127 @@ const ETAPAS_EN = [
   ["Monitor", "Continuously track how exposures evolve."],
 ];
 
-const DURACAO = 2.4; // segundos para a linha atravessar as cinco etapas
+const PASSO_MS = 2800; // tempo de cada etapa acesa no ciclo automático
+const CENTRO = 200;
+const RAIO = 150;
+const VAO = 5; // graus de folga entre os arcos
 
-export default function Metodologia({
-  soEtapas = false,
-}: {
-  soEtapas?: boolean;
-}) {
+function ponto(angulo: number, raio = RAIO) {
+  const rad = ((angulo - 90) * Math.PI) / 180;
+  return [CENTRO + raio * Math.cos(rad), CENTRO + raio * Math.sin(rad)];
+}
+function arco(indice: number) {
+  const inicio = indice * 72 + VAO / 2;
+  const fim = (indice + 1) * 72 - VAO / 2;
+  const [x1, y1] = ponto(inicio);
+  const [x2, y2] = ponto(fim);
+  return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${RAIO} ${RAIO} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+}
+// Ponta de seta no fim de cada arco: o sentido do ciclo.
+function seta(indice: number) {
+  const fim = (indice + 1) * 72 - VAO / 2;
+  const [x, y] = ponto(fim);
+  const rad = ((fim - 90) * Math.PI) / 180;
+  const tx = -Math.sin(rad); // tangente (sentido horário)
+  const ty = Math.cos(rad);
+  const nx = Math.cos(rad); // normal
+  const ny = Math.sin(rad);
+  const a = [x + tx * 7, y + ty * 7];
+  const b = [x - tx * 3 + nx * 6, y - ty * 3 + ny * 6];
+  const c = [x - tx * 3 - nx * 6, y - ty * 3 - ny * 6];
+  return [a, b, c].map(p => p.map(v => v.toFixed(2)).join(",")).join(" ");
+}
+// Posição do rótulo de cada etapa (meio do arco, por fora do anel), em % do quadro.
+function rotulo(indice: number) {
+  const [x, y] = ponto(indice * 72 + 36, RAIO + 44);
+  return { left: `${(x / 400) * 100}%`, top: `${(y / 400) * 100}%` };
+}
+
+export default function Metodologia({ soEtapas = false }: { soEtapas?: boolean }) {
   const { t } = useI18n();
-  const lista = useRef<HTMLOListElement>(null);
+  const etapas = t(ETAPAS, ETAPAS_EN);
+  const anel = useRef<HTMLDivElement>(null);
   const reduzido = useReducedMotion();
-  const visivel = useInView(lista, { once: true, amount: 0.4 });
-  const linha = useMotionValue(0);
-  // Só anima depois de montar e sem movimento reduzido: no HTML gerado e sem JS, tudo aparece pronto.
-  const [armado, setArmado] = useState(false);
-  const [etapa, setEtapa] = useState(-1);
-  useEffect(() => setArmado(!reduzido), [reduzido]);
+  const visivel = useInView(anel, { amount: 0.5 });
+  const [ativa, setAtiva] = useState(0);
+  const [pausado, setPausado] = useState(false);
+
+  // Ciclo automático enquanto o anel está na tela; pausa com o mouse sobre ele. Sem animação com movimento reduzido.
   useEffect(() => {
-    if (!armado || !visivel) return;
-    const controle = animate(linha, 1, {
-      duration: DURACAO,
-      ease: [0.33, 1, 0.68, 1],
-      onUpdate: valor => setEtapa(Math.floor(valor * 4 + 0.001)),
-    });
-    return () => controle.stop();
-  }, [armado, visivel, linha]);
+    if (reduzido || !visivel || pausado) return;
+    const timer = window.setInterval(() => setAtiva(a => (a + 1) % 5), PASSO_MS);
+    return () => window.clearInterval(timer);
+  }, [reduzido, visivel, pausado]);
 
   const Titulo = soEtapas ? "h2" : "h3";
-  const Etapa = soEtapas ? "h3" : "h4";
+  const [nome, texto] = etapas[ativa];
+
   return (
-    <section
-      className={`metodologia${soEtapas ? " metodologia-so-etapas" : ""}${armado ? " metodologia-animada" : ""}`}
-    >
-      {!soEtapas && (
-        <div className="wrap metodologia-topo">
-          <div className="metodologia-intro">
-            <p className="metodologia-rotulo">
-              {t("O que nos torna diferentes", "What sets us apart")}
-            </p>
-            <h2>
-              {t(
-                "Mais do que seguros corporativos:",
-                "More than corporate insurance:"
-              )}{" "}
-              <span className="metodologia-quebra">
+    <section className={`metodologia${soEtapas ? " metodologia-so-etapas" : ""}`}>
+      <div className="wrap metodologia-grade">
+        <div className="metodologia-intro">
+          {!soEtapas && (
+            <>
+              <p className="metodologia-rotulo">{t("O que nos torna diferentes", "What sets us apart")}</p>
+              <h2>
+                {t("Mais do que seguros corporativos:", "More than corporate insurance:")}{" "}
+                <span className="metodologia-quebra">
+                  {t("inteligência para proteger resultados.", "intelligence to protect results.")}
+                </span>
+              </h2>
+              <p className="metodologia-texto">
+                <strong>{t("Não enxergamos riscos de forma isolada.", "We do not see risks in isolation.")}</strong>{" "}
                 {t(
-                  "inteligência para proteger resultados.",
-                  "intelligence to protect results."
+                  "Conectamos exposições patrimoniais, operacionais, financeiras, jurídicas, tecnológicas e reputacionais para construir mecanismos de proteção alinhados aos objetivos do negócio.",
+                  "We connect property, operational, financial, legal, technological and reputational exposures to build protection mechanisms aligned with business objectives."
                 )}
-              </span>
-            </h2>
-            <p className="metodologia-texto">
-              <strong>
-                {t(
-                  "Não enxergamos riscos de forma isolada.",
-                  "We do not see risks in isolation."
-                )}
-              </strong>{" "}
-              {t(
-                "Conectamos exposições patrimoniais, operacionais, financeiras, jurídicas, tecnológicas e reputacionais para construir mecanismos de proteção alinhados aos objetivos do negócio.",
-                "We connect property, operational, financial, legal, technological and reputational exposures to build protection mechanisms aligned with business objectives."
-              )}
-            </p>
-          </div>
-          {/* Assinatura gráfica do institucional: skyline pontilhado de São Paulo (função skyline() do gerar_v19_APROVADA.py). */}
-          <img
-            className="metodologia-skyline"
-            src="/media/skyline-sp-pontilhado.svg"
-            alt=""
-            aria-hidden="true"
-            width="540"
-            height="440"
-            loading="lazy"
-          />
-        </div>
-      )}
-      <div className="wrap">
-        <Titulo className="metodologia-titulo">
-          {t("Metodologia irbroker", "irbroker Methodology")}
-        </Titulo>
-        <ol ref={lista} className="metodologia-etapas">
-          {armado && (
-            <motion.span
-              className="metodologia-linha"
-              aria-hidden="true"
-              style={{ "--progresso": linha } as unknown as CSSProperties}
-            />
+              </p>
+            </>
           )}
-          {t(ETAPAS, ETAPAS_EN).map(([nome, texto], indice) => (
-            <li
-              key={nome}
-              className={!armado || indice <= etapa ? "is-active" : undefined}
+          <Titulo className="metodologia-titulo">{t("Metodologia irbroker", "irbroker Methodology")}</Titulo>
+          {/* Lista com todas as etapas: conteúdo para leitores de tela, sem JS e no celular (no computador o anel a substitui). */}
+          <ol className="metodologia-lista">
+            {etapas.map(([etapaNome, etapaTexto]) => (
+              <li key={etapaNome}>
+                <strong>{etapaNome}</strong>
+                <span>{etapaTexto}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div
+          ref={anel}
+          className="metodologia-anel"
+          aria-hidden="true"
+          onMouseEnter={() => setPausado(true)}
+          onMouseLeave={() => setPausado(false)}
+        >
+          <svg viewBox="0 0 400 400" focusable="false">
+            {etapas.map((_, i) => (
+              <g key={i} className={i === ativa ? "arco is-ativo" : "arco"}>
+                <path d={arco(i)} />
+                <polygon points={seta(i)} />
+              </g>
+            ))}
+          </svg>
+          <div className="metodologia-centro">
+            <p className="metodologia-centro-nome">{nome}</p>
+            <p className="metodologia-centro-texto">{texto}</p>
+          </div>
+          {etapas.map(([etapaNome], i) => (
+            <span
+              key={etapaNome}
+              className={i === ativa ? "metodologia-rotulo-etapa is-ativo" : "metodologia-rotulo-etapa"}
+              style={rotulo(i)}
+              onMouseEnter={() => setAtiva(i)}
             >
-              <span className="metodologia-icone" aria-hidden="true">
-                <svg
-                  viewBox="0 0 24 24"
-                  width="28"
-                  height="28"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  focusable="false"
-                >
-                  {ICONES[indice]}
-                </svg>
-              </span>
-              <Etapa>{nome}</Etapa>
-              <p>{texto}</p>
-            </li>
+              {etapaNome}
+            </span>
           ))}
-        </ol>
+        </div>
       </div>
+      {!soEtapas && <span className="metodologia-skyline" aria-hidden="true" />}
     </section>
   );
 }
