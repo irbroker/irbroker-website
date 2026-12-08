@@ -99,32 +99,7 @@ export type AbaSolucao = { titulo: string; frase: string; icone: NomeIcone; foto
 // 08/12, item 50 (usuário: "pode seguir"): seções da página Comex com o texto literal do institucional v29 aprovado pelo Denys
 // (slides 3, 4, 5–7, 9 e 13). Única troca: "Nacional e Internacional" do slide 5 vira "Internacional e Nacional" (regra de 12/11).
 export const comexV29 = {
-  tecnologia: {
-    rotulo: "O que nos torna diferentes",
-    titulo: "Mais do que seguro de Transporte: Conhecimento e tecnologia para a sua operação",
-    texto: "Integramos conhecimento e tecnologia para proteger operações logísticas e cadeias de suprimento de ponta a ponta.",
-    subtitulo: "Tecnologia Proprietária Aplicada à Gestão de Riscos",
-    itens: [
-      "Averbação integrada",
-      "Emissão automática de certificados",
-      "Cotação automática para embarques avulsos",
-      "Painéis de controle gerencial",
-      "Indicadores de custos e operações",
-      "Acompanhamento de processos e conformidade",
-      "Redução de erros e retrabalho operacional",
-      "Mais governança, rastreabilidade e controle",
-    ],
-  },
-  rota: {
-    rotulo: "Para quem entregamos valor",
-    titulo: "Uma única operação. Diferentes agentes. Múltiplos riscos.",
-    textos: [
-      "Uma única operação pode envolver múltiplos agentes, diferentes responsabilidades e riscos distribuídos ao longo de toda a cadeia logística.",
-      "A Comex Broker entende e apoia empresas na identificação, avaliação, tratamento e gestão dos riscos que acompanham a movimentação de mercadorias da origem ao destino, construindo soluções securitárias sob medida.",
-    ],
-    // Uma etapa por público de `audience`, na mesma ordem.
-    etapas: ["Origem", "Trânsito internacional", "Desembaraço aduaneiro", "Transporte nacional", "Destino"],
-  },
+  // 08/12 (usuário: "remover"): saíram as seções de tecnologia (slide 3) e da rota (slide 4) da página Comex.
   perfis: {
     rotulo: "Soluções por perfil de operação",
     cabecalho: "Estratégia de proteção Comex Broker",

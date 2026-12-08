@@ -59,31 +59,7 @@ export const exposicoesV19En: Record<string, TabelaFrente> = {
 
 // Inglês de comexV29 (content.ts; mesma ordem). Tradução sóbria; a v29 só tem em inglês o slogan.
 export const comexV29En: ComexV29 = {
-  tecnologia: {
-    rotulo: "What sets us apart",
-    titulo: "More than cargo insurance: knowledge and technology for your operation",
-    texto: "We combine knowledge and technology to protect logistics operations and supply chains end to end.",
-    subtitulo: "Proprietary Technology Applied to Risk Management",
-    itens: [
-      "Integrated shipment declarations",
-      "Automatic certificate issuance",
-      "Automatic quotes for single shipments",
-      "Management dashboards",
-      "Cost and operations indicators",
-      "Process and compliance monitoring",
-      "Fewer errors and less operational rework",
-      "More governance, traceability and control",
-    ],
-  },
-  rota: {
-    rotulo: "Who we deliver value to",
-    titulo: "One operation. Different agents. Multiple risks.",
-    textos: [
-      "A single operation can involve multiple agents, different responsibilities and risks distributed along the entire logistics chain.",
-      "Comex Broker understands and supports companies in identifying, assessing, treating and managing the risks that accompany the movement of goods from origin to destination, building tailored insurance solutions.",
-    ],
-    etapas: ["Origin", "International transit", "Customs clearance", "Domestic transport", "Destination"],
-  },
+  // 08/12 (usuário: "remover"): saíram as seções de tecnologia (slide 3) e da rota (slide 4) da página Comex.
   perfis: {
     rotulo: "Solutions by operation profile",
     cabecalho: "Comex Broker protection strategy",
