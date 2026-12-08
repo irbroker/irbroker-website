@@ -2,80 +2,46 @@ import { useEffect, useRef, useState } from "react";
 import { useInView, useReducedMotion } from "motion/react";
 import { useI18n } from "../i18n";
 
-// Slide 4 do institucional irbroker v19, texto literal. 08/12: a metodologia virou um CICLO (escolha do usuário,
-// "ícones em círculo ligados por linha" estava com cara de IA): anel em 5 arcos, porque Monitorar volta a Identificar.
-// Home: o slide inteiro; Sobre (soEtapas): só a Metodologia irbroker. No celular, lista vertical com fio ouro.
+// 08/12: o ciclo "Identificar, Avaliar, Priorizar, Proteger, Monitorar" soava clichê (usuário). A metodologia passou a ser
+// apresentada pelas perguntas que o cliente faz e o que a irbroker faz em cada uma (opção A, recomendada e aprovada).
+// ATENÇÃO: diverge do institucional v19 (slide 4); para voltar a bater, o institucional precisa de uma v20 aprovada.
+// Home: seção inteira; Sobre (soEtapas): só a Metodologia irbroker.
 
-const ETAPAS = [
-  ["Identificar", "Mapear exposições e vulnerabilidades."],
-  ["Avaliar", "Medir impactos sobre patrimônio, operações e resultados."],
-  ["Priorizar", "Definição dos riscos críticos para o negócio."],
-  ["Proteger", "Estruturar a transferência e a mitigação dos riscos."],
-  ["Monitorar", "Acompanhar continuamente a evolução das exposições."],
+const PERGUNTAS = [
+  ["O que pode parar a minha operação?", "Mapeamos contratos, ativos, operações e responsabilidades."],
+  ["Quanto custa se acontecer?", "Medimos o impacto sobre patrimônio, operações e resultados."],
+  ["O que transferir e o que reter?", "Definimos os riscos críticos e o que vai para o seguro."],
+  ["Quem consegue as melhores condições?", "Negociamos com mais de 20 seguradoras e resseguradoras."],
+  ["E depois de contratado?", "Acompanhamos renovações e a evolução das exposições."],
 ];
-const ETAPAS_EN = [
-  ["Identify", "Map exposures and vulnerabilities."],
-  ["Assess", "Measure impacts on assets, operations and results."],
-  ["Prioritize", "Defining the risks critical to the business."],
-  ["Protect", "Structure risk transfer and mitigation."],
-  ["Monitor", "Continuously track how exposures evolve."],
+const PERGUNTAS_EN = [
+  ["What could stop my operation?", "We map contracts, assets, operations and liabilities."],
+  ["What would it cost if it happened?", "We measure the impact on assets, operations and results."],
+  ["What should we transfer and what should we retain?", "We define the critical risks and what goes to insurance."],
+  ["Who can secure the best terms?", "We negotiate with more than 20 insurers and reinsurers."],
+  ["And after the policy is placed?", "We follow renewals and how exposures evolve."],
 ];
 
-const PASSO_MS = 2800; // tempo de cada etapa acesa no ciclo automático
-const CENTRO = 200;
-const RAIO = 150;
-const VAO = 5; // graus de folga entre os arcos
-
-function ponto(angulo: number, raio = RAIO) {
-  const rad = ((angulo - 90) * Math.PI) / 180;
-  return [CENTRO + raio * Math.cos(rad), CENTRO + raio * Math.sin(rad)];
-}
-function arco(indice: number) {
-  const inicio = indice * 72 + VAO / 2;
-  const fim = (indice + 1) * 72 - VAO / 2;
-  const [x1, y1] = ponto(inicio);
-  const [x2, y2] = ponto(fim);
-  return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${RAIO} ${RAIO} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`;
-}
-// Ponta de seta no fim de cada arco: o sentido do ciclo.
-function seta(indice: number) {
-  const fim = (indice + 1) * 72 - VAO / 2;
-  const [x, y] = ponto(fim);
-  const rad = ((fim - 90) * Math.PI) / 180;
-  const tx = -Math.sin(rad); // tangente (sentido horário)
-  const ty = Math.cos(rad);
-  const nx = Math.cos(rad); // normal
-  const ny = Math.sin(rad);
-  const a = [x + tx * 7, y + ty * 7];
-  const b = [x - tx * 3 + nx * 6, y - ty * 3 + ny * 6];
-  const c = [x - tx * 3 - nx * 6, y - ty * 3 - ny * 6];
-  return [a, b, c].map(p => p.map(v => v.toFixed(2)).join(",")).join(" ");
-}
-// Posição do rótulo de cada etapa (meio do arco, por fora do anel), em % do quadro.
-function rotulo(indice: number) {
-  const [x, y] = ponto(indice * 72 + 36, RAIO + 44);
-  return { left: `${(x / 400) * 100}%`, top: `${(y / 400) * 100}%` };
+// Cada linha entra quando chega à tela: o fio ouro se desenha, depois a pergunta e a resposta.
+// O HTML gerado já vem visível; a animação só é armada no navegador e não roda com movimento reduzido.
+function Linha({ pergunta, resposta }: { pergunta: string; resposta: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduzido = useReducedMotion();
+  const visivel = useInView(ref, { once: true, amount: 0.6 });
+  const [armado, setArmado] = useState(false);
+  useEffect(() => setArmado(!reduzido), [reduzido]);
+  const classe = armado ? (visivel ? "metodologia-linha-q is-visivel" : "metodologia-linha-q is-armada") : "metodologia-linha-q";
+  return (
+    <div ref={ref} className={classe}>
+      <dt>{pergunta}</dt>
+      <dd>{resposta}</dd>
+    </div>
+  );
 }
 
 export default function Metodologia({ soEtapas = false }: { soEtapas?: boolean }) {
   const { t } = useI18n();
-  const etapas = t(ETAPAS, ETAPAS_EN);
-  const anel = useRef<HTMLDivElement>(null);
-  const reduzido = useReducedMotion();
-  const visivel = useInView(anel, { amount: 0.5 });
-  const [ativa, setAtiva] = useState(0);
-  const [pausado, setPausado] = useState(false);
-
-  // Ciclo automático enquanto o anel está na tela; pausa com o mouse sobre ele. Sem animação com movimento reduzido.
-  useEffect(() => {
-    if (reduzido || !visivel || pausado) return;
-    const timer = window.setInterval(() => setAtiva(a => (a + 1) % 5), PASSO_MS);
-    return () => window.clearInterval(timer);
-  }, [reduzido, visivel, pausado]);
-
   const Titulo = soEtapas ? "h2" : "h3";
-  const [nome, texto] = etapas[ativa];
-
   return (
     <section className={`metodologia${soEtapas ? " metodologia-so-etapas" : ""}`}>
       <div className="wrap metodologia-grade">
@@ -99,47 +65,12 @@ export default function Metodologia({ soEtapas = false }: { soEtapas?: boolean }
             </>
           )}
           <Titulo className="metodologia-titulo">{t("Metodologia irbroker", "irbroker Methodology")}</Titulo>
-          {/* Lista com todas as etapas: conteúdo para leitores de tela, sem JS e no celular (no computador o anel a substitui). */}
-          <ol className="metodologia-lista">
-            {etapas.map(([etapaNome, etapaTexto]) => (
-              <li key={etapaNome}>
-                <strong>{etapaNome}</strong>
-                <span>{etapaTexto}</span>
-              </li>
-            ))}
-          </ol>
         </div>
-
-        <div
-          ref={anel}
-          className="metodologia-anel"
-          aria-hidden="true"
-          onMouseEnter={() => setPausado(true)}
-          onMouseLeave={() => setPausado(false)}
-        >
-          <svg viewBox="0 0 400 400" focusable="false">
-            {etapas.map((_, i) => (
-              <g key={i} className={i === ativa ? "arco is-ativo" : "arco"}>
-                <path d={arco(i)} />
-                <polygon points={seta(i)} />
-              </g>
-            ))}
-          </svg>
-          <div className="metodologia-centro">
-            <p className="metodologia-centro-nome">{nome}</p>
-            <p className="metodologia-centro-texto">{texto}</p>
-          </div>
-          {etapas.map(([etapaNome], i) => (
-            <span
-              key={etapaNome}
-              className={i === ativa ? "metodologia-rotulo-etapa is-ativo" : "metodologia-rotulo-etapa"}
-              style={rotulo(i)}
-              onMouseEnter={() => setAtiva(i)}
-            >
-              {etapaNome}
-            </span>
+        <dl className="metodologia-perguntas">
+          {t(PERGUNTAS, PERGUNTAS_EN).map(([pergunta, resposta]) => (
+            <Linha key={pergunta} pergunta={pergunta} resposta={resposta} />
           ))}
-        </div>
+        </dl>
       </div>
       {!soEtapas && <span className="metodologia-skyline" aria-hidden="true" />}
     </section>

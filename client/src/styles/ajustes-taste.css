@@ -1590,162 +1590,6 @@ main section.metodologia h2 {
   }
 }
 
-/* ===== 08/12 · Metodologia como ciclo (escolha do usuário: "Ciclo contínuo") ===== */
-.metodologia-grade {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(40px, 6vw, 96px);
-  align-items: center;
-}
-.metodologia-so-etapas .metodologia-grade {
-  grid-template-columns: minmax(0, .8fr) minmax(0, 1fr);
-}
-.metodologia-titulo {
-  margin: clamp(40px, 5vw, 64px) 0 0;
-}
-.metodologia-so-etapas .metodologia-titulo {
-  margin-top: 0;
-}
-.metodologia-so-etapas .metodologia-titulo::after {
-  display: none;
-}
-/* Lista: no computador fica só para leitores de tela (o anel mostra as etapas); no celular é a apresentação. */
-.metodologia-lista {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-.metodologia-anel {
-  position: relative;
-  width: min(100%, 520px);
-  aspect-ratio: 1;
-  justify-self: center;
-}
-.metodologia-anel svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-.metodologia-anel .arco path {
-  fill: none;
-  stroke: var(--white-a19);
-  stroke-width: 2;
-  transition: stroke 450ms ease, stroke-width 450ms ease;
-}
-.metodologia-anel .arco polygon {
-  fill: var(--white-a19);
-  transition: fill 450ms ease;
-}
-.metodologia-anel .arco.is-ativo path {
-  stroke: var(--accent);
-  stroke-width: 5;
-}
-.metodologia-anel .arco.is-ativo polygon {
-  fill: var(--accent);
-}
-.metodologia-centro {
-  position: absolute;
-  inset: 26%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-}
-.metodologia-centro p {
-  margin: 0;
-}
-.metodologia-centro-nome {
-  color: var(--accent);
-  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
-  font-weight: 300;
-  font-size: clamp(26px, 2.4vw, 36px);
-  letter-spacing: -.01em;
-}
-.metodologia-centro-texto {
-  margin-top: 12px !important;
-  color: var(--on-dark-lead);
-  font-size: clamp(15px, 1.2vw, 18px);
-  line-height: 1.5;
-  text-wrap: balance;
-}
-.metodologia-rotulo-etapa {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  padding: 6px 8px;
-  color: var(--on-dark-muted);
-  font-size: 15px;
-  font-weight: 500;
-  letter-spacing: .02em;
-  white-space: nowrap;
-  cursor: default;
-  transition: color 300ms ease;
-}
-.metodologia-rotulo-etapa.is-ativo {
-  color: var(--paper);
-}
-/* Skyline como textura na base da faixa, por trás de tudo. */
-.metodologia-skyline {
-  top: auto !important;
-  bottom: 0;
-  right: max(-40px, calc(50% - 50vw));
-  width: min(46vw, 640px) !important;
-  opacity: .16 !important;
-  -webkit-mask-position: right bottom !important;
-  mask-position: right bottom !important;
-}
-@media (max-width: 1023px) {
-  .metodologia-grade,
-  .metodologia-so-etapas .metodologia-grade {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .metodologia-anel {
-    width: min(100%, 460px);
-  }
-}
-/* Celular: sem anel; a lista vira a apresentação, com fio ouro à esquerda. */
-@media (max-width: 767px) {
-  .metodologia-anel {
-    display: none;
-  }
-  .metodologia-lista {
-    position: static;
-    width: auto;
-    height: auto;
-    overflow: visible;
-    clip-path: none;
-    white-space: normal;
-    margin: 28px 0 0;
-    padding: 0 0 0 20px;
-    list-style: none;
-    border-left: 1px solid var(--accent);
-    display: grid;
-    gap: 22px;
-  }
-  .metodologia-lista strong {
-    display: block;
-    color: var(--accent);
-    font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
-    font-weight: 400;
-    font-size: 20px;
-  }
-  .metodologia-lista span {
-    display: block;
-    margin-top: 4px;
-    color: var(--on-dark-lead);
-    font-size: 16px;
-    line-height: 1.5;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .metodologia-anel .arco path,
-  .metodologia-anel .arco polygon,
-  .metodologia-rotulo-etapa { transition: none; }
-}
 /* 08/12: respiro do título da metodologia e uma linha só acima da Newsletter. */
 .metodologia .metodologia-titulo {
   margin-top: clamp(48px, 5vw, 72px) !important;
@@ -1756,4 +1600,83 @@ main section.metodologia h2 {
 .footer-newsletter {
   border-top: 0;
   padding-top: 8px;
+}
+
+/* ===== 08/12 · Metodologia pelas perguntas do cliente (opção A) =====
+   Editorial: pergunta grande à esquerda, o que a irbroker faz à direita, fio ouro entre as linhas. Sem ícones, sem diagrama. */
+.metodologia-grade {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: start;
+}
+.metodologia-intro {
+  position: sticky;
+  top: 112px;
+}
+.metodologia-so-etapas .metodologia-titulo {
+  margin-top: 0 !important;
+}
+.metodologia-so-etapas .metodologia-titulo::after {
+  display: none;
+}
+.metodologia-perguntas {
+  margin: 0;
+  border-top: 1px solid var(--accent);
+}
+.metodologia-perguntas > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 12px 32px;
+  padding-block: 28px;
+  border-bottom: 1px solid var(--white-a19);
+}
+.metodologia-perguntas dt {
+  color: var(--paper);
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 300;
+  font-size: clamp(20px, 1.7vw, 26px);
+  line-height: 1.3;
+  letter-spacing: -.01em;
+}
+.metodologia-perguntas dd {
+  margin: 0;
+  color: var(--on-dark-lead);
+  font-size: 17px;
+  line-height: 1.55;
+}
+@media (max-width: 1023px) {
+  .metodologia-grade { grid-template-columns: minmax(0, 1fr); }
+  .metodologia-intro { position: static; }
+}
+@media (max-width: 767px) {
+  .metodologia-perguntas > div { grid-template-columns: minmax(0, 1fr); padding-block: 22px; }
+  .metodologia-perguntas dt { font-size: 21px; }
+  .metodologia-perguntas dd { font-size: 16px; }
+}
+
+/* Animação das perguntas: fio ouro desenhando (0–700ms), pergunta (150ms) e resposta (350ms) subindo 12px. */
+.metodologia-perguntas { border-top-color: transparent; }
+.metodologia-linha-q { position: relative; }
+.metodologia-linha-q::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--accent);
+  transform-origin: left;
+}
+.metodologia-linha-q:not(:first-child)::before { opacity: .55; }
+.metodologia-linha-q.is-armada::before { transform: scaleX(0); }
+.metodologia-linha-q.is-armada dt,
+.metodologia-linha-q.is-armada dd { opacity: 0; transform: translateY(12px); }
+.metodologia-linha-q.is-visivel::before { transform: scaleX(1); transition: transform 700ms cubic-bezier(.33, 1, .68, 1); }
+.metodologia-linha-q.is-visivel dt,
+.metodologia-linha-q.is-visivel dd { opacity: 1; transform: none; transition: opacity 500ms ease, transform 500ms cubic-bezier(.33, 1, .68, 1); }
+.metodologia-linha-q.is-visivel dt { transition-delay: 150ms; }
+.metodologia-linha-q.is-visivel dd { transition-delay: 350ms; }
+@media (prefers-reduced-motion: reduce) {
+  .metodologia-linha-q::before, .metodologia-linha-q dt, .metodologia-linha-q dd { transition: none !important; transform: none !important; opacity: 1 !important; }
 }
