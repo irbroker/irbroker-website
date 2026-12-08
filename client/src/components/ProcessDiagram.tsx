@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import {
+  animate,
   motion,
+  useInView,
+  useMotionValue,
   useReducedMotion,
-  useScroll,
   useTransform,
   type MotionValue,
 } from "motion/react";
@@ -20,6 +22,7 @@ const PECA_AMARELA = "/media/simbolo-peca-amarela_875f178e.webp";
 function Linha({ progresso }: { progresso: MotionValue<number> }) {
   return (
     <div className="process-connector" aria-hidden="true">
+      <span className="process-pulso" />
       <svg
         className="process-line-horizontal"
         viewBox="0 0 100 2"
@@ -54,27 +57,23 @@ export default function ProcessDiagram({ steps }: { steps: string[][] }) {
   const { t } = useI18n();
   const diagram = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
-  const [container, setContainer] = useState<HTMLElement | null>(null);
   const [mounted, setMounted] = useState(false);
-  useEffect(() => {
-    // No celular a página rola dentro de .site; no computador, na janela.
-    const site = diagram.current?.closest<HTMLElement>(".site");
-    setContainer(
-      site &&
-        getComputedStyle(site).overflowY === "auto" &&
-        site.scrollHeight > site.clientHeight
-        ? site
-        : null
-    );
-    setMounted(true);
-  }, []);
+  const [montado, setMontado] = useState(false);
+  useEffect(() => setMounted(true), []);
   const anima = mounted && !reduced;
-  const { scrollYProgress } = useScroll({
-    target: diagram,
-    container: container ? { current: container } : undefined,
-    offset: ["start 0.95", "start 0.6"],
-  }); // 08/12: termina quando o topo do bloco chega a 60% da tela (antes esperava o centro do bloco, que inclui o texto
-  // de baixo, e o usuário via o diagrama sem "Seguradoras" com ele já no meio da tela)
+  // 08/12: a sequência toca inteira quando o diagrama aparece (antes acompanhava a rolagem e ficava pela metade
+  // quando a pessoa parava de rolar). Depois de montado, um pulso ouro percorre as linhas: a irbroker conecta os dois lados.
+  const visivel = useInView(diagram, { once: true, amount: 0.5 });
+  const scrollYProgress = useMotionValue(0);
+  useEffect(() => {
+    if (!anima || !visivel) return;
+    const controle = animate(scrollYProgress, 1, {
+      duration: 1.8,
+      ease: [0.33, 1, 0.68, 1],
+      onComplete: () => setMontado(true),
+    });
+    return () => controle.stop();
+  }, [anima, visivel, scrollYProgress]);
   const faixa = (a: number, b: number) =>
     useTransform(scrollYProgress, [a, b], [0, 1], { clamp: true });
   const pEmpresa = faixa(0, 0.18),
@@ -97,7 +96,7 @@ export default function ProcessDiagram({ steps }: { steps: string[][] }) {
   const um = useTransform(scrollYProgress, () => 1);
   // No celular, .process-flow intercala nome e texto (CSS order); no desktop, diagrama e textos ficam em faixas.
   return (
-    <div ref={diagram} className="process-flow">
+    <div ref={diagram} className={`process-flow${montado ? " is-montado" : ""}`}>
       <div
         className="process-diagram"
         role="group"
