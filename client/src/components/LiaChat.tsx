@@ -109,7 +109,12 @@ export default function LiaChat({
       jaApareceu.current = true;
       return;
     }
-    if (!jaApareceu.current || passo !== "nome" || sessionStorage.getItem("lia-reaberta")) return;
+    if (
+      !jaApareceu.current ||
+      passo !== "nome" ||
+      sessionStorage.getItem("lia-reaberta")
+    )
+      return;
     const desktop = window.matchMedia("(min-width: 768px)").matches;
     function reabrir() {
       parar();
@@ -123,11 +128,17 @@ export default function LiaChat({
     function rolou() {
       const site = document.querySelector(".site");
       const y = Math.max(window.scrollY, site?.scrollTop ?? 0);
-      const total = Math.max(document.documentElement.scrollHeight, site?.scrollHeight ?? 0);
+      const total = Math.max(
+        document.documentElement.scrollHeight,
+        site?.scrollHeight ?? 0
+      );
       if (y + window.innerHeight >= total - window.innerHeight * 0.6) reabrir();
     }
     const timer = window.setTimeout(reabrir, 60000);
-    document.addEventListener("scroll", rolou, { capture: true, passive: true });
+    document.addEventListener("scroll", rolou, {
+      capture: true,
+      passive: true,
+    });
     function parar() {
       window.clearTimeout(timer);
       document.removeEventListener("scroll", rolou, true);
