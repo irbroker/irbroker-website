@@ -1986,3 +1986,37 @@ main section.metodologia h2 {
 .linha-regua.is-armada li { opacity: 0; transform: translateY(10px); }
 .linha-indice li { font-size: clamp(15px, 1.05vw, 18px); overflow-wrap: anywhere; }
 .linha-indice, .linha-regua { margin-top: 48px; }
+
+/* ===== 08/12 · Linhas de negócio refeitas (usuário: "precisa melhorar e muito") =====
+   Faixa marinho; dois blocos com foto grande no topo (fotos do institucional), conteúdo embaixo, itens em 2 colunas. */
+.linhas-negocio { background: var(--graphite); color: var(--paper); }
+.linhas-cabeca h2 { color: var(--paper); }
+.linhas-cabeca p { color: var(--on-dark-lead); }
+.linhas-cabeca strong { color: var(--accent); }
+.linhas-grade { gap: clamp(24px, 3vw, 48px); border-top: 0; }
+.linha-negocio, .linha-negocio + .linha-negocio { padding: 0; border-left: 0; }
+.linha-foto { overflow: hidden; aspect-ratio: 16 / 10; margin-bottom: clamp(28px, 2.6vw, 40px); }
+.linha-foto img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 900ms cubic-bezier(.33, 1, .68, 1); }
+@media (hover: hover) and (pointer: fine) { .linha-negocio:hover .linha-foto img { transform: scale(1.04); } }
+.linha-rotulo { color: var(--accent); }
+.linha-negocio h3 { color: var(--paper); }
+.linha-texto { color: var(--on-dark-lead); }
+.linha-indice, .linha-regua { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin-top: 32px; }
+.linha-indice li, .linha-regua li { position: relative; padding: 14px 0 14px 34px; border-top: 1px solid var(--white-a19) !important; color: var(--paper); font-size: clamp(16px, 1.1vw, 19px); }
+.linha-indice li::before { content: ''; position: absolute; left: 0; top: 50%; width: 18px; height: 1px; background: var(--accent); }
+.linha-regua li::before { display: none; }
+.linha-regua li::after { content: '0' counter(fase); position: absolute; left: 0; top: 50%; transform: translateY(-50%); color: var(--accent); font-size: 13px; letter-spacing: .06em; }
+@media (max-width: 1023px) {
+  .linha-negocio + .linha-negocio { margin-top: 56px; border-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .linha-foto img { transition: none; }
+  .linha-negocio:hover .linha-foto img { transform: none; }
+}
+/* As listas das duas colunas começam na mesma altura (os textos têm tamanhos diferentes). */
+@media (min-width: 1024px) {
+  .linhas-grade { align-items: stretch; }
+  .linha-negocio { display: flex; flex-direction: column; }
+  .linha-texto { flex: 1; }
+  .linha-indice, .linha-regua { margin-top: 32px; }
+}

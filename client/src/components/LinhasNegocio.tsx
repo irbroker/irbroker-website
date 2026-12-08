@@ -6,10 +6,38 @@ import { useI18n } from "../i18n";
 // Sem ícones em círculo ligados por linha (o usuário achou esse padrão "cara de IA"): Corporate vira um índice de
 // dimensões (não têm ordem) e Real Estate uma régua do ciclo imobiliário (têm sequência), que se desenha ao aparecer.
 
-const CORPORATE = ["Governança", "Patrimônio", "Continuidade", "Responsabilidades", "Tecnologia", "Finanças"];
-const CORPORATE_EN = ["Governance", "Assets", "Continuity", "Liabilities", "Technology", "Finance"];
-const REAL_ESTATE = ["Terreno", "Desenvolvimento", "Construção", "Locação", "Operação", "Investimento"];
-const REAL_ESTATE_EN = ["Land", "Development", "Construction", "Leasing", "Operation", "Investment"];
+const CORPORATE = [
+  "Governança",
+  "Patrimônio",
+  "Continuidade",
+  "Responsabilidades",
+  "Tecnologia",
+  "Finanças",
+];
+const CORPORATE_EN = [
+  "Governance",
+  "Assets",
+  "Continuity",
+  "Liabilities",
+  "Technology",
+  "Finance",
+];
+const REAL_ESTATE = [
+  "Terreno",
+  "Desenvolvimento",
+  "Construção",
+  "Locação",
+  "Operação",
+  "Investimento",
+];
+const REAL_ESTATE_EN = [
+  "Land",
+  "Development",
+  "Construction",
+  "Leasing",
+  "Operation",
+  "Investment",
+];
 
 export default function LinhasNegocio() {
   const { t } = useI18n();
@@ -25,7 +53,10 @@ export default function LinhasNegocio() {
       <div className="wrap">
         <div className="linhas-cabeca">
           <h2 id="linhas-titulo">
-            {t("Especialização onde o mercado exige profundidade.", "Specialization where the market demands depth.")}
+            {t(
+              "Especialização onde o mercado exige profundidade.",
+              "Specialization where the market demands depth."
+            )}
           </h2>
           <p>
             {t(
@@ -42,8 +73,15 @@ export default function LinhasNegocio() {
 
         <div className="linhas-grade">
           <article className="linha-negocio">
+            {/* Foto do institucional irbroker (Pexels 68432), licença Pexels. */}
+            <div className="linha-foto"><img src="/media/linha-corporate.webp" srcSet="/media/linha-corporate-640.webp 640w, /media/linha-corporate.webp 1280w" sizes="(max-width: 1023px) 100vw, 50vw" alt={t("Torre corporativa iluminada à noite.", "Corporate tower lit at night.")} width="1280" height="800" loading="lazy" /></div>
             <p className="linha-rotulo">Corporate</p>
-            <h3>{t("Proteção para empresas, operações e ativos corporativos.", "Protection for companies, operations and corporate assets.")}</h3>
+            <h3>
+              {t(
+                "Proteção para empresas, operações e ativos corporativos.",
+                "Protection for companies, operations and corporate assets."
+              )}
+            </h3>
             <p className="linha-texto">
               {t(
                 "Uma organização está sujeita a riscos de diferentes naturezas que podem impactar seus resultados, sua continuidade e sua capacidade de crescimento.",
@@ -58,8 +96,15 @@ export default function LinhasNegocio() {
           </article>
 
           <article className="linha-negocio">
+            {/* Foto do institucional irbroker (Pexels 2804929), licença Pexels. */}
+            <div className="linha-foto"><img src="/media/linha-realestate.webp" srcSet="/media/linha-realestate-640.webp 640w, /media/linha-realestate.webp 1280w" sizes="(max-width: 1023px) 100vw, 50vw" alt={t("Vista aérea de um condomínio logístico.", "Aerial view of a logistics park.")} width="1280" height="800" loading="lazy" /></div>
             <p className="linha-rotulo">Real Estate</p>
-            <h3>{t("Proteção para quem constrói valor no mercado imobiliário.", "Protection for those who build value in real estate.")}</h3>
+            <h3>
+              {t(
+                "Proteção para quem constrói valor no mercado imobiliário.",
+                "Protection for those who build value in real estate."
+              )}
+            </h3>
             <p className="linha-texto">
               {t(
                 "Ao longo do ciclo imobiliário, um mesmo ativo passa por diferentes fases, envolve múltiplos participantes e está sujeito a riscos capazes de impactar investimentos, operações, receitas e valorização patrimonial.",
