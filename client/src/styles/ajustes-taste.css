@@ -1823,3 +1823,64 @@ main section.metodologia h2,
 .process-resumo-lead {
   font-size: clamp(21px, 1.7vw, 32px);
 }
+/* 08/12 · Metodologia em tela larga (usuário: "dá para melhorar?"): título no topo, perguntas em uma linha,
+   respostas com peso parecido, skyline sob o título (sai de trás da lista, onde parecia sujeira no ouro). */
+.metodologia-grade {
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr);
+  align-items: start;
+}
+.metodologia-intro {
+  position: sticky;
+  top: 120px;
+}
+main section.metodologia h2 {
+  font-size: clamp(32px, 3.2vw, 60px);
+}
+.metodologia-perguntas > div {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 12px clamp(24px, 3vw, 56px);
+  padding-block: clamp(24px, 2.2vw, 36px);
+  align-items: baseline;
+}
+.metodologia-perguntas dt {
+  font-size: clamp(21px, 1.75vw, 34px);
+}
+.metodologia-perguntas dd {
+  color: var(--graphite);
+  font-size: clamp(16px, 1.1vw, 21px);
+  line-height: 1.5;
+}
+.metodologia-skyline {
+  top: auto !important;
+  bottom: 0 !important;
+  left: max(0px, calc(50% - 50vw)) !important;
+  right: auto !important;
+  width: min(40vw, 720px) !important;
+  opacity: .14 !important;
+  -webkit-mask-position: left bottom !important;
+  mask-position: left bottom !important;
+}
+@media (max-width: 1023px) {
+  .metodologia-grade { grid-template-columns: minmax(0, 1fr); }
+  .metodologia-intro { position: static; }
+  .metodologia-skyline { width: 90vw !important; opacity: .08 !important; }
+}
+@media (max-width: 767px) {
+  .metodologia-perguntas > div { grid-template-columns: minmax(0, 1fr); }
+}
+/* 08/12 · ajuste fino das proporções em tela larga (a área útil vai até 1296px). */
+.metodologia-grade {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+}
+main section.metodologia h2 {
+  font-size: clamp(32px, 2.9vw, 50px);
+}
+.metodologia-perguntas dt {
+  font-size: clamp(21px, 1.6vw, 28px);
+}
+.metodologia-perguntas dd {
+  font-size: clamp(16px, 1.05vw, 19px);
+}
+@media (max-width: 1023px) {
+  .metodologia-grade { grid-template-columns: minmax(0, 1fr); }
+}
