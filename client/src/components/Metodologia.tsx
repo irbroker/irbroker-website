@@ -48,7 +48,6 @@ export default function Metodologia({ soEtapas = false }: { soEtapas?: boolean }
         <div className="metodologia-intro">
           {!soEtapas && (
             <>
-              <p className="metodologia-rotulo">{t("O que nos torna diferentes", "What sets us apart")}</p>
               <h2>
                 {t("Mais do que seguros corporativos:", "More than corporate insurance:")}{" "}
                 <span className="metodologia-quebra">
