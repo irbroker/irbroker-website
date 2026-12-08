@@ -199,11 +199,11 @@
   gap: 7px;
 }
 .marca-nome {
-  /* 18/11: "irbroker" sempre minúsculo (regra da marca). 23/11: Outfit fina, escolha do usuário (opção E). */
-  font-family: 'Outfit', 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  /* 18/11: "irbroker" sempre minúsculo (regra da marca). 08/12 (rodada 2, item 18): Jost regular, como no institucional v19. */
+  font-family: 'Jost', 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
   font-size: 40px;
-  font-weight: 300;
-  letter-spacing: .02em;
+  font-weight: 400;
+  letter-spacing: 0;
   text-transform: lowercase;
   line-height: 1;
 }

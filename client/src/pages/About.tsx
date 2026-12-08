@@ -1,6 +1,6 @@
 import { Breadcrumb } from '../components/SiteLayout';
 import AnimatedHeading from '../components/AnimatedHeading';
-import MethodSteps from '../components/MethodSteps';
+import Metodologia from '../components/Metodologia';
 import Projeto365 from '../components/Projeto365';
 import LinhaTempo from '../components/LinhaTempo';
 import Revelar from '../components/Revelar';
@@ -13,9 +13,9 @@ import { useI18n } from '../i18n';
 // 18/11: cada número aparece uma vez na página (os 95% ficam em Diferenciais; seguradoras e anos saíram do texto).
 const NUMEROS = [
   ['+R$ 15 bi', 'em patrimônio segurado'],
-  ['+R$ 700 mi', 'em garantias'],
+  ['+R$ 700 mi', 'em garantias estruturadas'],
   ['+20', 'seguradoras e resseguradoras parceiras'],
-  ['+20 anos', 'de mercado dos profissionais'],
+  ['+20 anos', 'de experiência dos profissionais'],
 ];
 
 // História em etapas, do texto do Denys (17/11); sem datas, que não foram informadas.
@@ -36,9 +36,9 @@ const diferenciais = [
 // Valores do documento institucional do Denys (17/11), resumidos para caber na página.
 const NUMEROS_EN = [
   ['+R$ 15 bn', 'in insured assets'],
-  ['+R$ 700 m', 'in guarantees'],
+  ['+R$ 700 m', 'in structured guarantees'],
   ['+20', 'partner insurers and reinsurers'],
-  ['+20 years', "of our professionals' market experience"],
+  ['+20 years', "of our professionals' experience"],
 ];
 
 const HISTORIA_EN = [
@@ -80,9 +80,18 @@ export default function About() {
     <section className="photo-hero vertical-hero about-hero photo-about"><img className="hero-photo" src={media.about.src} srcSet={srcset(media.about.src)} sizes="100vw" alt="" aria-hidden="true" width={media.about.width} height={media.about.height} fetchPriority="high" /><div className="hero-shade" aria-hidden="true" /><p className="photo-credit">{t('Foto: ', 'Photo: ')}<a href="https://commons.wikimedia.org/wiki/File:Avenida_Brigadeiro_Faria_Lima6.jpg" target="_blank" rel="noopener noreferrer">Agent010</a>, <a href={t('https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br', 'https://creativecommons.org/licenses/by-sa/4.0/deed.en')} target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></p><div className="wrap hero-content"><Breadcrumb className="hero-kicker" items={[{ label: t('Sobre', 'About') }]} /><h1>{t('Corretora consultiva de seguros e benefícios para empresas.', 'Consultative insurance and benefits broker for companies.')}</h1></div></section>
     {/* 18/11: Quem somos enxuto + números; história em linha do tempo; especialidades numa seção própria, em cartões. Textos do Denys mantidos. */}
     <section className="section wrap about-intro">
-      <h2 className="about-title">{t('Quem somos', 'Who we are')}</h2>
+      {/* Rodada 2 de 08/12 (item 28g): slide 2 do institucional v19, palavra por palavra. */}
+      <div className="about-quem-somos">
+        <p className="about-rotulo">{t('Quem somos', 'Who we are')}</p>
+        <h2 className="about-title">{t('Proteção para além das apólices.', 'Protection beyond policies.')}</h2>
+      </div>
       <div className="about-intro-body">
-        <p className="large-body">{t('A irbroker é uma corretora de seguros para empresas. Nossa estrutura técnica é formada por profissionais com vivência no mercado segurador, e cada unidade e empresa do grupo conta com especialistas para estruturar a solução no seu campo de atuação.', 'irbroker is an insurance broker for companies. Our technical team is made up of professionals with deep experience in the insurance market, and each unit and group company has specialists to structure the solution in its field.')}</p>
+        <div className="about-quem-somos-texto">
+          <p className="large-body">{t(<>A irbroker é uma corretora especializada em <strong>Real Estate &amp; Corporate Risk</strong>, dedicada a proteger o patrimônio, as operações, as responsabilidades e os resultados das empresas.</>, <>irbroker is an insurance broker specialized in <strong>Real Estate &amp; Corporate Risk</strong>, dedicated to protecting companies' assets, operations, liabilities and results.</>)}</p>
+          <p>{t('Atuamos ao lado de organizações que precisam tomar decisões estratégicas, preservar valor e sustentar seu crescimento em um ambiente de negócios desafiador e complexo.', 'We work alongside organizations that need to make strategic decisions, preserve value and sustain their growth in a challenging and complex business environment.')}</p>
+          <p>{t('Para isso, combinamos conhecimento técnico, visão consultiva e forte articulação com o mercado segurador, transformando exposições e incertezas em estratégias de proteção alinhadas aos objetivos de cada negócio.', 'To do so, we combine technical knowledge, a consultative approach and strong ties with the insurance market, turning exposures and uncertainties into protection strategies aligned with the objectives of each business.')}</p>
+          <p>{t('Mais do que intermediar apólices, apoiamos nossos clientes na construção de uma estrutura de gestão de riscos que fortalece a continuidade operacional, a governança e a capacidade de crescimento de longo prazo.', 'More than brokering policies, we support our clients in building a risk management structure that strengthens operational continuity, governance and long-term growth capacity.')}</p>
+        </div>
         <dl className="about-numeros">{numeros.map(([valor, legenda]) => <div key={legenda}><dt>{valor}</dt><dd>{legenda}</dd></div>)}</dl>
       </div>
     </section>
@@ -91,7 +100,7 @@ export default function About() {
       <LinhaTempo etapas={historia} />
       <p className="linha-tempo-fecho">{t('Tecnologia e inovação nos movem, sem perder a solidez e a tradição. Isso é o Grupo irbroker.', 'Technology and innovation drive us, without losing solidity and tradition. This is the irbroker Group.')}</p>
     </section>
-    <MethodSteps titulo={t('Nossa metodologia.', 'Our methodology.')} />
+    <Metodologia soEtapas />
     <section className="section wrap about-diferenciais">
       <AnimatedHeading>{t('Nossos diferenciais.', 'What sets us apart.')}</AnimatedHeading>
       <Revelar className="about-diferenciais-grid">{difs.map(d => <article key={d.titulo} className="diferencial">

@@ -5,6 +5,7 @@ import ProofBand from "../components/ProofBand";
 import { HomeRadar } from "../components/Radar";
 import Projeto365 from "../components/Projeto365";
 import { ProcessSection } from "../components/ProcessDiagram";
+import Metodologia from "../components/Metodologia";
 import { useI18n } from "../i18n";
 
 export default function Home() {
@@ -12,8 +13,8 @@ export default function Home() {
   return (
     <>
       <Hero
-        title={t("Todo negócio relevante carrega risco.", "Every significant business carries risk.")}
-        statement={t("A estratégia faz a diferença.", "Strategy makes the difference.")}
+        // Rodada 2 de 08/12 (itens 23 e 28a): as duas frases do slide 1 do institucional v19, no mesmo corpo.
+        title={t("Todo negócio relevante carrega risco.\nEstruturá-lo é a estratégia.", "Every significant business carries risk.\nStructuring it is the strategy.")}
         description={t("Seguros e gestão de riscos para todos os riscos corporativos.", "Insurance and risk management for every corporate risk.")}
         className="home-hero"
       >
@@ -24,6 +25,7 @@ export default function Home() {
       </Hero>
       {/* 18/11: seção 'Quando a operação evolui' removida a pedido do usuário; números ganham título próprio. */}
       <ProcessSection />
+      <Metodologia />
       <Verticals />
       <ProofBand />
       <PartnerLogos />

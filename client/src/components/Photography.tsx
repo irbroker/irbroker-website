@@ -9,7 +9,7 @@ import AnimatedHeading from './AnimatedHeading';
 import HeroVideo from './HeroVideo';
 import { Breadcrumb } from './SiteLayout';
 
-export function Hero({ image = 'hero', title, label, description, statement, children, className = '', brand: verticalBrand }: { image?: keyof typeof media; title: string; statement?: string; label?: string; description?: string; children?: ReactNode; className?: string; brand?: 'comex' | 'wellcare' }) {
+export function Hero({ image = 'hero', title, label, description, children, className = '', brand: verticalBrand }: { image?: keyof typeof media; title: string; label?: string; description?: string; children?: ReactNode; className?: string; brand?: 'comex' | 'wellcare' }) {
   const { t } = useI18n();
   const comex = verticalBrand === 'comex';
   const home = className.includes('home-hero');
@@ -23,9 +23,9 @@ export function Hero({ image = 'hero', title, label, description, statement, chi
     <div className="wrap hero-content">
       {!home && label && <Breadcrumb className="hero-kicker" items={[{ label: t('Soluções', 'Solutions') }, { label }]} />}
       {verticalBrand && <div className={`bridge-wordmark ${verticalBrand}`}><img className="bridge-logo" src={brand[verticalBrand]} alt={label} width={brandDimensions[verticalBrand].width} height={brandDimensions[verticalBrand].height} /></div>}
+      {/* Rodada 2 de 08/12 (item 24): assinatura da marca, só na Home, como na capa do institucional. */}
+      {home && <p className="hero-assinatura" lang="en">PROTECTING BUSINESS PERFORMANCE</p>}
       {home ? <HeroTitle title={title} /> : <h1>{title}</h1>}
-      {/* 26/11: a 2ª frase do topo vira frase de apoio, para o título caber em duas linhas também no celular. */}
-      {statement && <p className="hero-statement">{statement}</p>}
       {description && <p className="hero-description">{description}</p>}
       {children && <div className="hero-actions">{children}</div>}
     </div>

@@ -33,9 +33,10 @@ export default function Newsletter({ origem, compacta = false }: { origem: strin
     }
   }
 
-  return <div className={compacta ? 'newsletter newsletter-compacta' : 'newsletter'}>
+  // id="newsletter": destino do atalho Newsletter do cabeçalho (uma assinatura por página: rodapé, ou a grande em Conteúdos).
+  return <div id="newsletter" className={compacta ? 'newsletter newsletter-compacta' : 'newsletter'}>
     {compacta
-      ? <p className="newsletter-compacta-texto">{t('Assine o Market News para receber as notícias do mercado e os guias do Grupo irbroker no seu e-mail.', "Subscribe to Market News to receive market news and the irbroker Group's guides by email.")}</p>
+      ? <p className="newsletter-compacta-texto">{t('Assine a Newsletter para receber as notícias do mercado e os guias do Grupo irbroker no seu e-mail.', "Subscribe to the Newsletter to receive market news and the irbroker Group's guides by email.")}</p>
       : <div className="newsletter-texto">
           <h2>{t('Receba as notícias do mercado por e-mail.', 'Get market news by email.')}</h2>
           <p>{t('O Radar do mercado e os guias do Grupo irbroker, direto na sua caixa de entrada.', "The Market Radar and the irbroker Group's guides, straight to your inbox.")}</p>

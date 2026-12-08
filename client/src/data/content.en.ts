@@ -15,7 +15,7 @@ const verticalDataEn: Vertical[] = [
   {
     slug: "corporate",
     name: "Corporate Risks",
-    tagline: "Corporate risk management for companies and operations.",
+    tagline: "Corporate risk and operations management.",
     title: "Protection for companies, operations and corporate assets.",
     intro:
       "Every organization is exposed to risks of different kinds that can affect its results, its continuity and its capacity to grow.",
@@ -107,7 +107,7 @@ const verticalDataEn: Vertical[] = [
     solutions: [
       [
         "Guarantees",
-        "Security for contracts, obligations and business commitments. Development, construction, land swaps, BTS, sale & leaseback and leases.",
+        "Security for contracts, obligations and business commitments. Development, construction, land swaps, Built to Suit, sale & leaseback and leases.",
         "chave",
       ],
       [
@@ -219,7 +219,7 @@ const verticalDataEn: Vertical[] = [
   {
     slug: "wellcare",
     name: "WellCare Broker",
-    tagline: "Health, life and corporate benefits.",
+    tagline: "Health, life and corporate benefits management.",
     title: "Solutions that protect people and strengthen organizations.",
     intro:
       "Specialized in protecting organizations' human capital, integrating insurance, benefits and health intelligence to promote well-being, productivity and the sustainability of corporate programs.",

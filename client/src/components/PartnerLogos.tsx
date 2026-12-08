@@ -38,7 +38,7 @@ export default function PartnerLogos() {
     <section className="partners-section wrap">
       {/* Clientes antes das seguradoras (pedido do usuário, 18/11). */}
       <Editorial className="logo-band">
-        <AnimatedHeading>{t("Empresas que confiam na irbroker.", "Companies that trust irbroker.")}</AnimatedHeading>
+        <AnimatedHeading>{t("Empresas que confiam na nossa expertise.", "Companies that trust our expertise.")}</AnimatedHeading>
         <LogoGrid
           logos={clientLogos}
           label={t("Clientes", "Clients")}
@@ -47,7 +47,7 @@ export default function PartnerLogos() {
       </Editorial>
       <Editorial className="logo-band">
         <AnimatedHeading>
-          {t("Alternativas entre as principais seguradoras.", "Options across the leading insurers.")}
+          {t("Acesso às principais seguradoras do mercado.", "Access to the leading insurers in the market.")}
         </AnimatedHeading>
         <LogoGrid
           logos={insurerLogos}

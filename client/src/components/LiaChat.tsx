@@ -59,24 +59,35 @@ export default function LiaChat({
   const botao = useRef<HTMLButtonElement>(null);
   const t0 = useRef<number | null>(null);
   const reduzido = useRef(false);
+  const janela = useRef<HTMLElement>(null);
 
-  // Os links "Fale com a Lia" do cabeçalho abrem esta janela quando ela está na página.
+  // Rodada 2 de 08/12 (item 20): ao passar da primeira tela, no computador a janela abre sozinha uma vez por visita
+  // (se a pessoa fechar, não volta); no celular só aparece o balão de convite, para não cobrir a tela.
+  const focar = useRef(true);
   useEffect(() => {
     reduzido.current = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    document.documentElement.dataset.lia = "pronta";
-    const abrir = () => setAberta(true);
-    window.addEventListener("lia:abrir", abrir);
-    // Convite discreto uma vez por sessão, depois de alguns segundos na página.
-    const timer = window.setTimeout(() => {
-      if (!sessionStorage.getItem("lia-convite")) setConvite(true);
-    }, 8000);
-    return () => {
-      delete document.documentElement.dataset.lia;
-      window.removeEventListener("lia:abrir", abrir);
-      window.clearTimeout(timer);
-    };
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const chave = desktop.matches ? "lia-auto" : "lia-convite";
+    if (sessionStorage.getItem(chave)) return;
+    function rolou() {
+      // No celular a página rola dentro de .site; no computador, na janela.
+      const y = Math.max(
+        window.scrollY,
+        document.querySelector(".site")?.scrollTop ?? 0
+      );
+      if (y < window.innerHeight * 0.85) return;
+      document.removeEventListener("scroll", rolou, true);
+      if (sessionStorage.getItem(chave)) return;
+      sessionStorage.setItem(chave, "1");
+      if (desktop.matches) {
+        focar.current = false; // abre sem tirar o foco nem a rolagem de quem está lendo
+        setAberta(true);
+      } else setConvite(true);
+    }
+    document.addEventListener("scroll", rolou, { capture: true, passive: true });
+    return () => document.removeEventListener("scroll", rolou, true);
   }, []);
 
   function falar(textos: string[], depois?: () => void) {
@@ -101,6 +112,7 @@ export default function LiaChat({
     if (!aberta) return;
     setConvite(false);
     sessionStorage.setItem("lia-convite", "1");
+    sessionStorage.setItem("lia-auto", "1");
     if (mensagens.length === 0) {
       falar(
         t(
@@ -124,7 +136,7 @@ export default function LiaChat({
   }, [aberta]);
 
   useEffect(() => {
-    if (aberta && !digitando) campo.current?.focus();
+    if (aberta && !digitando && focar.current) campo.current?.focus();
   }, [aberta, digitando, passo]);
 
   // A conversa acompanha a última mensagem (e o botão do WhatsApp no fim).
@@ -135,8 +147,10 @@ export default function LiaChat({
   }, [mensagens, digitando, passo]);
 
   function fechar() {
+    const dentro = janela.current?.contains(document.activeElement);
     setAberta(false);
-    botao.current?.focus();
+    focar.current = true;
+    if (dentro) botao.current?.focus();
   }
 
   function responder(texto: string) {
@@ -265,7 +279,9 @@ export default function LiaChat({
     <div className="lia">
       {aberta && (
         <section
+          ref={janela}
           className="lia-janela"
+          onPointerDown={() => (focar.current = true)}
           role="dialog"
           aria-modal="false"
           aria-labelledby="lia-titulo"
@@ -413,7 +429,11 @@ export default function LiaChat({
             ? t("Fechar conversa com a Lia", "Close chat with Lia")
             : t("Falar com a Lia, assistente comercial", "Talk to Lia, sales assistant")
         }
-        onClick={() => (aberta ? fechar() : setAberta(true))}
+        onClick={() => {
+          focar.current = true;
+          if (aberta) fechar();
+          else setAberta(true);
+        }}
       >
         <img
           src="/media/lia-avatar-96.webp"

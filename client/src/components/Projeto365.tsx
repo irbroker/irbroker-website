@@ -21,9 +21,10 @@ export default function Projeto365() {
       <span aria-hidden="true" />
     </div>
     <div className="project-copy">
-      {/* 26/11: o rótulo "Projeto 365" entrou no título (revisão taste-skill: sem rótulo solto acima do título). */}
-      <h2>{t('Projeto 365: uma apólice, uma árvore.', 'Project 365: each policy, one tree.')}</h2>
-      <p>{t('Para cada apólice emitida, a irbroker planta uma árvore em nome do cliente.', 'For every policy issued, irbroker plants a tree on behalf of the client.')}</p>
+      {/* Rodada 2 de 08/12 (item 28e): rótulo, título e texto do slide 13 do institucional v19. */}
+      <p className="project-rotulo">{t('Nossos compromissos · Projeto 365', 'Our commitments · Project 365')}</p>
+      <h2>{t('Cada apólice, uma árvore.', 'Each policy, one tree.')}</h2>
+      <p>{t('Para cada apólice emitida, o Grupo irbroker planta uma árvore em nome do cliente.', 'For every policy issued, the irbroker Group plants a tree on behalf of the client.')}</p>
     </div>
   </section>;
 }

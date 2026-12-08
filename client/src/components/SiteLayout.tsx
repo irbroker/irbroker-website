@@ -16,15 +16,8 @@ export function Header({
   const { t, l } = useI18n();
   const { verticals } = useDados();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [menuAberto, setMenuAberto] = useState<
-    "solucoes" | "sobre" | "tudo" | null
-  >(null);
-  // 08/12: aba da empresa do grupo marcada na faixa de cima (cabeçalho em 3 camadas, modelo Howden).
-  const empresa = path.startsWith("/comex-broker")
-    ? "comex"
-    : path.startsWith("/wellcare")
-      ? "wellcare"
-      : "irbroker";
+  // "sobre" e "tudo": menus por clique; "empresa:<slug>": painel da empresa (mouse ou foco).
+  const [menuAberto, setMenuAberto] = useState<string | null>(null);
   const solutionsOpen = menuAberto !== null;
   const [headerScrolled, setHeaderScrolled] = useState(false);
   const header = useRef<HTMLElement>(null);
@@ -120,7 +113,7 @@ export function Header({
         mobileOpen && toggle && toggle.getClientRects().length > 0
           ? toggle
           : header.current?.querySelector<HTMLElement>(
-              '.solutions-toggle[aria-expanded="true"]'
+              '.solutions-toggle[aria-expanded="true"], .nav-empresa-link[aria-expanded="true"]'
             );
       if (header.current?.contains(document.activeElement)) target?.focus();
       setMobileOpen(false);
@@ -142,33 +135,14 @@ export function Header({
       ref={header}
       className={`site-header ${headerTone} ${headerScrolled ? "header-scrolled" : ""} ${mobileOpen ? "menu-open" : ""}`}
     >
-      {/* 08/12: cabeçalho em 3 camadas (modelo Howden, aprovado pelo usuário): empresas do grupo, logo + atalhos, menu. */}
-      <div className="header-topbar">
-        <div className="header-topbar-inner">
-          <nav className="grupo-abas" aria-label={t("Empresas do Grupo irbroker", "irbroker Group companies")}>
-            {GRUPO_ABAS.map(([chave, rotulo, href]) => (
-              <a
-                key={chave}
-                href={l(href)}
-                aria-current={empresa === chave ? "true" : undefined}
-              >
-                {rotulo}
-              </a>
-            ))}
-          </nav>
-          <div className="topbar-direita">
-            <a href={l("/sobre")}>{t("Grupo irbroker", "irbroker Group")}</a>
-            <SeletorIdioma path={path} />
-          </div>
-        </div>
-      </div>
+      {/* Rodada 2 de 08/12 (itens 16–19): sai a faixa de cima; linha do logo com Newsletter e PT | EN; menu com as 4 empresas. */}
       <div className="header-inner">
         <a className="wordmark" href={l("/")} aria-label="irbroker">
           <Marca />
         </a>
         <div className="header-atalhos">
-          <a href={l("/conteudos#radar")}>Market News</a>
-          <AbrirLia className="atalho-lia">{t("Fale com a Lia", "Talk to Lia")}</AbrirLia>
+          <a href="#newsletter">Newsletter</a>
+          <SeletorIdioma path={path} />
         </div>
         <button
           className="menu-toggle"
@@ -184,7 +158,7 @@ export function Header({
       <div className="header-menu">
         <div className="header-menu-inner">
           <a className="header-simbolo" href={l("/")} aria-label={t("irbroker, início", "irbroker, home")}>
-            <img src={brand.symbol} alt="" width="598" height="698" />
+            <img src={brand.symbolSvg} alt="" width="697" height="802" />
           </a>
           <nav
             id="main-navigation"
@@ -197,20 +171,75 @@ export function Header({
                 setMenuAberto(null);
             }}
           >
-            {verticals
-              .filter(vertical => !vertical.bridge)
-              .map(vertical => (
-                <a
+            {/* Painel de cada empresa com os principais produtos (aprovado em 08/12); no celular fica só o link. */}
+            {verticals.map(vertical => {
+              const chave = `empresa:${vertical.slug}`;
+              const aberto = menuAberto === chave;
+              const itens: (readonly [string, string?])[] = vertical.bridge
+                ? vertical.solutions.map(([titulo]) => [titulo] as const)
+                : t(FRENTES, FRENTES_EN);
+              return (
+                <div
                   key={vertical.slug}
-                  className="nav-link"
-                  href={l(`/${vertical.slug}`)}
-                  aria-current={
-                    path === `/${vertical.slug}` ? "page" : undefined
+                  className="nav-empresa"
+                  onMouseEnter={() => setMenuAberto(chave)}
+                  onMouseLeave={() =>
+                    setMenuAberto(atual => (atual === chave ? null : atual))
                   }
+                  onBlur={event => {
+                    if (
+                      !event.currentTarget.contains(
+                        event.relatedTarget as Node | null
+                      )
+                    )
+                      setMenuAberto(atual => (atual === chave ? null : atual));
+                  }}
                 >
-                  {vertical.name}
-                </a>
-              ))}
+                  <a
+                    className="nav-link nav-empresa-link"
+                    href={l(`/${vertical.slug}`)}
+                    aria-current={
+                      path === `/${vertical.slug}` ? "page" : undefined
+                    }
+                    aria-expanded={aberto}
+                    aria-controls={`painel-${vertical.slug}`}
+                    onFocus={() => setMenuAberto(chave)}
+                  >
+                    {vertical.name}
+                  </a>
+                  {aberto && (
+                    <div id={`painel-${vertical.slug}`} className="empresa-painel">
+                      <p className="empresa-painel-tagline">{vertical.tagline}</p>
+                      <ul>
+                        {itens.map(([titulo, linha]) => (
+                          <li key={titulo}>
+                            <a href={l(`/${vertical.slug}#solucoes`)}>
+                              {titulo}
+                              {linha && <span>{linha}</span>}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                      <a className="empresa-painel-ver" href={l(`/${vertical.slug}`)}>
+                        {t(`Conhecer ${vertical.name}`, `Explore ${vertical.name}`)}
+                      </a>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+            <span className="nav-divisor" aria-hidden="true" />
+            <a
+              className="nav-link"
+              href={l("/conteudos")}
+              aria-current={
+                path === "/conteudos" || path.startsWith("/conteudos/")
+                  ? "page"
+                  : undefined
+              }
+            >
+              {t("Conteúdos", "Insights")}
+            </a>
             {/* Sobre com subtópicos, no modelo da WTW (Denys, 17/11). */}
             <div className="solutions-nav">
               <button
@@ -236,36 +265,17 @@ export function Header({
               )}
             </div>
             <a
-              className="nav-link"
-              href={l("/conteudos")}
-              aria-current={
-                path === "/conteudos" || path.startsWith("/conteudos/")
-                  ? "page"
-                  : undefined
-              }
-            >
-              {t("Conteúdos", "Insights")}
-            </a>
-            <a
               className="nav-link nav-contato"
               href={l("/contato")}
               aria-current={path === "/contato" ? "page" : undefined}
             >
               {t("Contato", "Contact")}
             </a>
-            {/* Só no menu do celular: o que no computador fica nas duas camadas de cima. */}
+            {/* Só no menu do celular: o que no computador fica na linha do logo. */}
             <div className="nav-movel-extra">
-              {GRUPO_ABAS.filter(([chave]) => chave !== "irbroker").map(
-                ([chave, rotulo, href]) => (
-                  <a key={chave} className="nav-link" href={l(href)}>
-                    {rotulo}
-                  </a>
-                )
-              )}
-              <a className="nav-link" href={l("/conteudos#radar")}>
-                Market News
+              <a className="nav-link" href="#newsletter" onClick={() => setMobileOpen(false)}>
+                Newsletter
               </a>
-              <AbrirLia className="nav-link">{t("Fale com a Lia", "Talk to Lia")}</AbrirLia>
               <SeletorIdioma path={path} />
             </div>
           </nav>
@@ -305,7 +315,7 @@ export function Header({
                 <div>
                   <p className="menu-tudo-titulo">{t("Conteúdos", "Insights")}</p>
                   <a href={l("/conteudos")}>{t("Guias", "Guides")}</a>
-                  <a href={l("/conteudos#radar")}>Market News</a>
+                  <a href="#newsletter" onClick={() => setMenuAberto(null)}>Newsletter</a>
                   <a href={l("/contato")}>{t("Contato", "Contact")}</a>
                 </div>
               </div>
@@ -701,6 +711,8 @@ export function Footer({ path = "/" }: { path?: string }) {
   const footerCtaHref = footerVertical
     ? `/contato?frente=${encodeURIComponent(footerVertical.name)}`
     : "/contato";
+  // Páginas da irbroker (tudo que não é Comex nem WellCare) fecham com o convite ao diagnóstico.
+  const diagnostico = !footerVertical?.bridge;
   // Redes da marca da página: Comex e WellCare têm contas próprias; o resto do site leva as da irbroker.
   const redes = REDES[footerVertical?.bridge ?? "irbroker"];
 
@@ -709,10 +721,36 @@ export function Footer({ path = "/" }: { path?: string }) {
       <footer className="site-footer" aria-label={t("Rodapé", "Footer")}>
         <div className="wrap">
           {!contactPage && (
-            <div className="footer-editorial-closure footer-grid">
-              <h2 className="footer-closure">
-                {t("Vamos conversar sobre a sua empresa.", "Let's talk about your company.")}
-              </h2>
+            <div className={`footer-editorial-closure footer-grid${diagnostico ? " fechamento-diagnostico" : ""}`}>
+              {diagnostico ? (
+                // Rodada 2 de 08/12 (item 28i): fechamento das páginas da irbroker com o slide 14 do institucional v19.
+                <div className="fechamento-texto">
+                  <h2 className="footer-closure">
+                    {t("Diagnóstico de riscos para o seu negócio.", "Risk diagnosis for your business.")}
+                  </h2>
+                  <p>
+                    {t(
+                      "Uma análise especializada para avaliar as exposições da sua operação, com um parecer técnico sobre as principais prioridades de proteção.",
+                      "A specialized analysis to assess your operation's exposures, with a technical opinion on the main protection priorities."
+                    )}
+                  </p>
+                  <ul className="fechamento-frentes">
+                    {t(FRENTES_DIAGNOSTICO, FRENTES_DIAGNOSTICO_EN).map(frente => (
+                      <li key={frente}>{frente}</li>
+                    ))}
+                  </ul>
+                  <p className="fechamento-agende">
+                    {t(
+                      "Agende uma reunião de diagnóstico com nossos especialistas.",
+                      "Schedule a diagnostic meeting with our specialists."
+                    )}
+                  </p>
+                </div>
+              ) : (
+                <h2 className="footer-closure">
+                  {t("Vamos conversar sobre a sua empresa.", "Let's talk about your company.")}
+                </h2>
+              )}
               <div className="footer-closure-actions">
                 <Button href={footerCtaHref}>{footerCtaLabel}</Button>
                 <WhatsAppLink />
@@ -865,21 +903,19 @@ export function Footer({ path = "/" }: { path?: string }) {
 
 export default Footer;
 
-/* Logo: símbolo oficial + "irbroker" em Cinzel espaçado, mesma estrutura do logo da Comex (pedido do Denys, 17/11). */
+/* Logo como no institucional v19 aprovado (rodada 2 de 08/12, item 18): símbolo em vetor + "irbroker" em Jost, sem a linha de baixo. */
 function Marca() {
-  const { t } = useI18n();
   return (
     <>
       <img
         className="marca-simbolo"
-        src={brand.symbol}
+        src={brand.symbolSvg}
         alt=""
-        width="598"
-        height="698"
+        width="697"
+        height="802"
       />
       <span className="marca-texto" aria-hidden="true">
         <span className="marca-nome">irbroker</span>
-        <span className="marca-linha">{t("Corretora de seguros", "Insurance broker")}</span>
       </span>
     </>
   );
@@ -899,35 +935,21 @@ const MENU_ESPECIALIDADE_EN: Record<string, string> = {
   wellcare: "Health and benefits specialist",
 };
 
-// 08/12: abas da faixa de cima (empresas do Grupo irbroker).
-const GRUPO_ABAS = [
-  ["irbroker", "irbroker", "/"],
-  ["comex", "Comex Broker", "/comex-broker"],
-  ["wellcare", "WellCare Broker", "/wellcare"],
-] as const;
+// As 4 frentes do slide 14 do institucional v19 (fechamento das páginas da irbroker).
+const FRENTES_DIAGNOSTICO = ["Garantias", "Riscos Patrimoniais", "Linhas Financeiras", "Responsabilidade Civil"];
+const FRENTES_DIAGNOSTICO_EN = ["Guarantees", "Property Risks", "Financial Lines", "Liability"];
 
-export const LIA_WHATSAPP =
-  "https://wa.me/5541963491818?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20irbroker";
-const LIA_WHATSAPP_EN =
-  "https://wa.me/5541963491818?text=Hello!%20I%20came%20from%20the%20irbroker%20website";
-
-/** Abre a janelinha da Lia quando ela está na página; sem ela (ou sem JS), o link leva direto ao WhatsApp. */
-export function AbrirLia({ className, children }: { className?: string; children: ReactNode }) {
-  const { t } = useI18n();
-  return (
-    <a
-      className={className}
-      href={t(LIA_WHATSAPP, LIA_WHATSAPP_EN)}
-      onClick={event => {
-        if (document.documentElement.dataset.lia !== "pronta") return;
-        event.preventDefault();
-        window.dispatchEvent(new Event("lia:abrir"));
-      }}
-    >
-      {children}
-    </a>
-  );
-}
+// Painel de Riscos Corporativos e Real Estate: as 3 frentes do institucional v19 (slide 6), com as linhas de cada uma.
+const FRENTES: [string, string][] = [
+  ["Garantias", "Contratos e obrigações"],
+  ["Riscos Patrimoniais", "Ativos e continuidade da operação"],
+  ["Linhas Financeiras e Responsabilidades", "Decisões, dados e terceiros"],
+];
+const FRENTES_EN: [string, string][] = [
+  ["Guarantees", "Contracts and obligations"],
+  ["Property Risks", "Assets and business continuity"],
+  ["Financial Lines and Liability", "Decisions, data and third parties"],
+];
 
 /** PT / EN: leva à mesma página no outro idioma (versão em inglês sob /en). */
 export function SeletorIdioma({ path }: { path: string }) {

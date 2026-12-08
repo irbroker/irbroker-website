@@ -1132,3 +1132,521 @@ h1, h2, h3, .hero-statement {
   .lia { right: 16px; bottom: 84px; } /* acima da barra de contato do celular */
   .lia-janela { max-height: calc(100dvh - 180px); }
 }
+
+/* ===== Rodada 2 de 08/12 (PENDENCIAS-2026-11-26.md, itens 16–28) ===== */
+/* 16–18. Sem a faixa de cima; linha do logo compacta, com Newsletter e PT | EN à direita. Logo do institucional v19. */
+.site-header .header-inner {
+  min-height: 68px;
+}
+.wordmark {
+  gap: 12px;
+}
+.marca-simbolo {
+  height: 42px;
+}
+.marca-nome {
+  font-size: 34px;
+}
+.header-atalhos {
+  align-items: center;
+  gap: 24px;
+  font-size: 14px;
+}
+.header-atalhos .seletor-idioma a:last-child {
+  padding-right: 0;
+}
+.footer-editorial-legal-brand .marca-simbolo {
+  height: 34px;
+}
+.footer-editorial-legal-brand .marca-nome {
+  font-size: 27px;
+}
+#newsletter {
+  scroll-margin-top: 140px;
+}
+@media (max-width: 767px) {
+  .marca-simbolo {
+    height: 36px;
+  }
+  .marca-nome {
+    font-size: 28px;
+  }
+}
+
+/* 19. Menu: as 4 empresas (painel com os principais produtos) + divisor + Conteúdos, Sobre, Contato em botão contornado. */
+@media (min-width: 768px) {
+  .header-menu-inner > nav {
+    align-self: stretch;
+    gap: 28px;
+  }
+  .nav-empresa {
+    position: relative;
+    display: flex;
+    align-items: center;
+    align-self: stretch;
+  }
+  .nav-divisor {
+    width: 1px;
+    height: 18px;
+    background: currentColor;
+    opacity: .35;
+  }
+  .empresa-painel {
+    position: absolute;
+    top: 100%;
+    left: -24px;
+    z-index: 40;
+    width: 340px;
+    padding: 20px 24px 22px;
+    color: var(--graphite);
+    background: var(--white);
+    border-top: 2px solid var(--accent);
+    box-shadow: 0 14px 32px rgba(13, 27, 42, .12);
+  }
+  .empresa-painel-tagline {
+    margin: 0 0 8px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .empresa-painel ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .empresa-painel li a {
+    display: block;
+    padding: 11px 8px;
+    margin-inline: -8px;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.35;
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+    transition: background-color 160ms ease;
+  }
+  .empresa-painel li a span {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 400;
+  }
+  .empresa-painel-ver {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 6px;
+    color: var(--teal-dark);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .empresa-painel a:focus-visible {
+    outline: 2px solid var(--teal-dark);
+    outline-offset: 2px;
+  }
+  .site-header .nav-contato,
+  .site-header.header-scrolled .nav-contato {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 18px;
+    color: var(--accent);
+    background: transparent;
+    border: 1px solid var(--accent);
+    font-weight: 600;
+  }
+  .site-header .nav-contato::after {
+    display: none;
+  }
+  /* Sobre fundo claro (guias, 404), ouro não passa como texto: bronze. */
+  .site-header.header-dark:not(.header-scrolled) .nav-contato {
+    color: var(--teal-dark);
+    border-color: var(--teal-dark);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+  .empresa-painel li a:hover {
+    background: var(--clear-band);
+  }
+  .site-header .nav-contato:hover,
+  .site-header.header-scrolled .nav-contato:hover {
+    color: var(--graphite);
+    background: var(--accent);
+  }
+  .site-header.header-dark:not(.header-scrolled) .nav-contato:hover {
+    color: var(--paper);
+    background: var(--teal-dark);
+  }
+}
+@media (min-width: 768px) and (max-width: 1200px) {
+  .header-menu-inner > nav {
+    gap: 18px;
+  }
+  .header-menu-inner .nav-link {
+    font-size: 15px;
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .nav-divisor {
+    display: none;
+  }
+  .header-menu-inner > nav {
+    gap: 12px;
+  }
+  .header-menu-inner .nav-link {
+    font-size: 14px;
+  }
+  .site-header .nav-contato {
+    padding: 0 12px;
+  }
+}
+@media (max-width: 767px) {
+  .nav-divisor,
+  .empresa-painel {
+    display: none !important;
+  }
+}
+/* Topo das páginas: cabeçalho mais baixo sem a faixa de cima (160 → 116px). */
+@media (min-width: 768px) {
+  .hero-content { padding-top: 156px; }
+  .unknown-page { padding-top: 174px; }
+  .content-page-heading { padding-top: 186px; }
+  .guide-heading { padding-top: 184px; }
+}
+
+/* 23–24. Topo da Home: assinatura em ouro espaçado; as duas frases no mesmo corpo, menor, na metade esquerda. */
+.hero-assinatura {
+  margin: 0 0 22px;
+  color: var(--accent);
+  font-family: 'Jost', 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: .24em;
+  line-height: 1.4;
+}
+.home-hero .hero-content h1.hero-title {
+  max-width: 13.5em;
+  font-size: clamp(34px, 3.95vw, 54px);
+  line-height: 1.12;
+}
+.home-hero .hero-description {
+  margin-top: 32px;
+  max-width: 40ch;
+}
+.home-hero .hero-actions {
+  margin-top: 44px;
+}
+@media (min-width: 768px) and (max-width: 1100px) {
+  .home-hero .hero-content h1.hero-title {
+    font-size: 40px;
+  }
+}
+@media (max-width: 767px) {
+  .home-hero .hero-content h1.hero-title {
+    font-size: 30px;
+  }
+  .hero-assinatura {
+    margin-bottom: 16px;
+    font-size: 11px;
+    letter-spacing: .2em;
+  }
+  .home-hero .hero-description {
+    margin-top: 22px;
+  }
+  .home-hero .hero-actions {
+    margin-top: 30px;
+  }
+}
+
+/* 27. O que nos torna diferentes + Metodologia irbroker (slide 4 do v19): faixa ouro, texto grafite (7,2:1). */
+.metodologia {
+  padding-block: clamp(72px, 9vw, 128px);
+  overflow: hidden;
+  color: var(--graphite);
+  background: var(--accent);
+}
+.metodologia-topo {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: end;
+  margin-bottom: 72px;
+}
+.metodologia-rotulo {
+  margin: 0 0 24px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+main section.metodologia h2 {
+  max-width: none;
+  color: var(--graphite);
+  font-size: clamp(28px, 2.9vw, 40px);
+}
+.metodologia .metodologia-quebra {
+  display: block;
+  color: inherit;
+}
+.metodologia-texto {
+  max-width: 62ch;
+  margin: 32px 0 0;
+  font-size: 19px;
+  line-height: 1.6;
+}
+.metodologia-texto strong {
+  font-weight: 600;
+}
+.metodologia-skyline {
+  justify-self: end;
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+}
+main section.metodologia .metodologia-titulo {
+  max-width: none;
+  margin: 0 0 40px;
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+.metodologia-etapas {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.metodologia-etapas li {
+  position: relative;
+  padding-right: 28px;
+}
+/* Linha que liga as etapas: do centro do 1º círculo ao centro do 5º. Estática sem JS e com movimento reduzido. */
+.metodologia-etapas::before,
+.metodologia-linha {
+  content: '';
+  position: absolute;
+  top: 31px;
+  left: 32px;
+  width: 80%;
+  height: 2px;
+  background: var(--graphite);
+}
+.metodologia-linha {
+  transform: scaleX(var(--progresso, 0));
+  transform-origin: left center;
+}
+.metodologia-animada .metodologia-etapas::before {
+  display: none;
+}
+.metodologia-icone {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  color: var(--accent);
+  background: var(--graphite);
+  border-radius: 50%;
+}
+main section.metodologia .metodologia-etapas :is(h3, h4) {
+  margin: 22px 0 8px;
+  color: var(--graphite);
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.metodologia-etapas p {
+  max-width: 24ch;
+  margin: 0;
+  color: var(--graphite);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.metodologia-animada .metodologia-etapas li {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 500ms ease, transform 500ms cubic-bezier(.2, .8, .2, 1);
+}
+.metodologia-animada .metodologia-etapas li.is-active {
+  opacity: 1;
+  transform: none;
+}
+@media (max-width: 1023px) {
+  .metodologia-topo {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    margin-bottom: 56px;
+  }
+  .metodologia-skyline {
+    justify-self: start;
+    max-width: 320px;
+  }
+}
+/* Celular: etapas empilhadas, ligadas por uma linha vertical que desce etapa por etapa. */
+@media (max-width: 767px) {
+  .metodologia-texto {
+    font-size: 17px;
+  }
+  .metodologia-skyline {
+    max-width: 240px;
+  }
+  main section.metodologia .metodologia-titulo {
+    font-size: 22px;
+  }
+  .metodologia-etapas {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 28px;
+  }
+  .metodologia-etapas::before,
+  .metodologia-linha {
+    display: none;
+  }
+  .metodologia-etapas li {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    column-gap: 18px;
+    padding-right: 0;
+  }
+  .metodologia-icone {
+    grid-row: 1 / span 2;
+    width: 56px;
+    height: 56px;
+  }
+  main section.metodologia .metodologia-etapas :is(h3, h4) {
+    margin: 4px 0 4px;
+    font-size: 19px;
+  }
+  .metodologia-etapas p {
+    max-width: none;
+  }
+  .metodologia-etapas li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 56px;
+    bottom: -28px;
+    left: 27px;
+    width: 2px;
+    background: var(--graphite);
+    transform-origin: top center;
+    transition: transform 400ms ease;
+  }
+  .metodologia-animada .metodologia-etapas li:not(:has(+ li.is-active))::after {
+    transform: scaleY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .metodologia-etapas li,
+  .metodologia-etapas li::after {
+    transition: none !important;
+  }
+}
+
+/* 28e. Projeto 365: rótulo do slide 13. */
+.project-copy .project-rotulo {
+  margin: 0 0 16px;
+  color: var(--leaf);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+/* 28g. Sobre, Quem somos (slide 2): rótulo + título + os 4 parágrafos. */
+.about-rotulo {
+  margin: 0 0 16px;
+  color: var(--teal-dark);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+.about-quem-somos-texto p + p {
+  margin-top: 18px;
+}
+.about-quem-somos-texto strong {
+  font-weight: 500;
+}
+
+/* 28i. Fechamento das páginas da irbroker (slide 14): título, texto, as 4 frentes e o convite. */
+.fechamento-diagnostico .fechamento-texto {
+  grid-column: span 2;
+  min-width: 0;
+}
+.fechamento-diagnostico .footer-closure {
+  grid-column: auto;
+}
+.fechamento-texto p {
+  max-width: 54ch;
+  margin: 22px 0 0;
+  color: var(--footer-soft);
+  font-size: 18px;
+  line-height: 1.6;
+}
+.fechamento-frentes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--footer-paper);
+  font-size: 16px;
+}
+.fechamento-frentes li {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.fechamento-frentes li::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+}
+.fechamento-texto .fechamento-agende {
+  color: var(--footer-paper);
+  font-weight: 500;
+}
+.fechamento-diagnostico {
+  align-items: end;
+}
+@media (max-width: 1100px) {
+  .fechamento-texto p {
+    font-size: 17px;
+  }
+}
+
+/* 28b. Números: os 4 da v19 em 4 colunas; os 3 extras em 3 colunas. */
+.proof-numbers .proof-escala.proof-quatro {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.proof-numbers .proof-escala.proof-quatro strong {
+  font-size: clamp(44px, 4vw, 64px);
+}
+.proof-numbers .proof-apoio.proof-tres {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 767px) {
+  .proof-numbers .proof-escala.proof-quatro,
+  .proof-numbers .proof-apoio.proof-tres {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .proof-numbers .proof-escala.proof-quatro .proof-number:nth-child(3) {
+    grid-column: auto;
+  }
+  .proof-numbers .proof-escala.proof-quatro strong {
+    font-size: 34px;
+  }
+  .proof-numbers .proof-apoio.proof-tres .proof-number:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+}

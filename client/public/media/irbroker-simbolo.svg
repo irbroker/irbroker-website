@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="696.637" height="802" viewBox="0 0 696.637 802">
+<defs>
+<clipPath id="clip_1">
+<path transform="matrix(1,0,0,-1,-191.68195,941)" d="M191.68195 139H888.319V941H191.68195Z" clip-rule="evenodd"/>
+</clipPath>
+<clipPath id="clip_2">
+<path transform="matrix(1,0,0,-1,-191.68195,941)" d="M0 1080H1080V0H0Z"/>
+</clipPath>
+</defs>
+<g clip-path="url(#clip_1)">
+<g inkscape:groupmode="layer" inkscape:label="Logos fundo escuro">
+
+<path transform="matrix(1,0,0,-1,520.8431,377.43574)" d="M0 0 31.739-145.88-93.858-112.963Z" fill="#fdc52d"/>
+<path transform="matrix(1,0,0,-1,614.7007,264.47279)" d="M0 0 31.739-145.88-93.858-112.963Z" fill="#fdc52d"/>
+<path transform="matrix(1,0,0,-1,489.10456,231.55573)" d="M0 0 31.738-145.88-93.858-112.963Z" fill="#fdc52d"/>
+<path transform="matrix(1,0,0,-1,426.98548,490.3986)" d="M0 0 31.738-145.88-93.858-112.963Z" fill="#fdc52d"/>
+<path transform="matrix(1,0,0,-1,333.12776,603.3615)" d="M0 0 31.739-145.88-93.858-112.963Z" fill="#fdc52d"/>
+<path transform="matrix(1,0,0,-1,301.38926,457.4814)" d="M0 0 31.739-145.88-93.858-112.963Z" fill="#fdc52d"/>
+<path transform="matrix(1,0,0,-1,333.12776,603.3615)" d="M0 0-125.596 32.917-93.858-112.963Z" fill="#fccb52"/>
+<path transform="matrix(1,0,0,-1,614.7007,264.47279)" d="M0 0-125.596 32.917-93.858-112.963Z" fill="#fccb52"/>
+<path transform="matrix(1,0,0,-1,646.4393,410.3529)" d="M0 0-125.596 32.917-93.858-112.963Z" fill="#fccb52"/>
+<path transform="matrix(1,0,0,-1,552.58157,523.3158)" d="M0 0-125.596 32.917-93.858-112.963Z" fill="#fccb52"/>
+<path transform="matrix(1,0,0,-1,458.72389,636.2787)" d="M0 0-125.596 32.917-93.858-112.963Z" fill="#fccb52"/>
+<path transform="matrix(1,0,0,-1,363.50837,198.63849)" d="M0 0-125.596 32.917-93.858-112.963Z" fill="#30b7bf"/>
+<path transform="matrix(1,0,0,-1,457.36604,85.6756)" d="M0 0-125.596 32.917-93.858-112.963Z" fill="#30b7bf"/>
+<path transform="matrix(1,0,0,-1,489.10456,231.55573)" d="M0 0-125.596 32.917-93.858-112.963Z" fill="#30b7bf"/>
+<path transform="matrix(1,0,0,-1,269.65077,311.60139)" d="M0 0-125.596 32.917-93.858-112.963Z" fill="#30b7bf"/>
+<path transform="matrix(1,0,0,-1,175.79306,424.56428)" d="M0 0-125.596 32.917-93.858-112.963Z" fill="#30b7bf"/>
+<path transform="matrix(1,0,0,-1,301.38926,457.4814)" d="M0 0-125.596 32.917-93.858-112.963Z" fill="#30b7bf"/>
+<path transform="matrix(1,0,0,-1,175.79306,424.56428)" d="M0 0 31.739-145.88-93.858-112.963Z" fill="#3ba9b2"/>
+<path transform="matrix(1,0,0,-1,457.36604,85.6756)" d="M0 0 31.739-145.88-93.858-112.963Z" fill="#3ba9b2"/>
+<path transform="matrix(1,0,0,-1,331.76985,52.758424)" d="M0 0 31.739-145.88-93.858-112.963Z" fill="#3ba9b2"/>
+<path transform="matrix(1,0,0,-1,237.91214,165.72132)" d="M0 0 31.739-145.88-93.858-112.963Z" fill="#3ba9b2"/>
+<path transform="matrix(1,0,0,-1,144.05457,278.6842)" d="M0 0 31.738-145.88-93.858-112.963Z" fill="#3ba9b2"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="Logos em preto sem fundo">
+<g clip-path="url(#clip_2)">
+</g>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="Logos fundo transparente">
+</g>
+</g>
+</svg>

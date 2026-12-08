@@ -54,7 +54,7 @@ const verticalData: Vertical[] = [
       // Item 29 (22/11): papel das garantias nas obrigações contratuais e financeiras, sujeito à análise da seguradora.
       [
         "Garantias",
-        "Segurança para contratos, obrigações e compromissos empresariais. Incorporação, construção, permuta, BTS, sale & leaseback e locações.",
+        "Segurança para contratos, obrigações e compromissos empresariais. Incorporação, construção, permuta, Built to Suit, sale & leaseback e locações.",
         "chave",
       ],
       [
@@ -102,7 +102,7 @@ const verticalData: Vertical[] = [
     name: "Riscos Corporativos",
     // Textos do usuário (18/11).
     // 02/12: textos do institucional irbroker v10 (Corporate + Real Estate, slides 4, 6–9). Só texto; layout e fotos iguais.
-    tagline: "Gestão de riscos corporativos para empresas e operações.",
+    tagline: "Gestão de riscos corporativos e operações.",
     title: "Proteção para empresas, operações e ativos corporativos.",
     intro:
       "Uma organização está sujeita a riscos de diferentes naturezas que podem impactar seus resultados, sua continuidade e sua capacidade de crescimento.",
@@ -251,7 +251,7 @@ const verticalData: Vertical[] = [
     slug: "wellcare",
     name: "WellCare Broker",
     // Textos do usuário (18/11).
-    tagline: "Saúde, vida e benefícios corporativos.",
+    tagline: "Gestão de saúde, vida e benefícios corporativos.",
     title: "Soluções para proteger pessoas e fortalecer organizações.",
     intro:
       "Especializada na proteção do capital humano das organizações, integrando seguros, benefícios e inteligência em saúde para promover bem-estar, produtividade e sustentabilidade dos programas corporativos.",
