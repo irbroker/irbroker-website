@@ -1923,3 +1923,66 @@ main section.metodologia h2 {
 .vertical-panel .panel-shade {
   background: linear-gradient(0deg, rgba(13, 27, 42, .9) 0%, rgba(13, 27, 42, .6) 32%, rgba(13, 27, 42, .1) 62%, rgba(13, 27, 42, .18) 100%) !important;
 }
+
+/* ===== 08/12 · Duas linhas de negócio (slide 5 do v19) =====
+   Fundo claro alternando com a faixa ouro; duas colunas com fio vertical; Corporate como índice 3×2 (dimensões sem
+   ordem), Real Estate como régua do ciclo imobiliário (fases em sequência) que se desenha ao aparecer. */
+.linhas-negocio { padding-block: clamp(88px, 9vw, 140px); }
+.linhas-cabeca { max-width: 860px; }
+.linhas-cabeca h2 { max-width: none; font-size: clamp(30px, 2.9vw, 50px); }
+.linhas-cabeca p { margin: 24px 0 0; color: var(--ink-soft); font-size: clamp(17px, 1.2vw, 20px); line-height: 1.65; }
+.linhas-cabeca strong { color: var(--graphite); font-weight: 600; }
+.linhas-grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  margin-top: clamp(56px, 6vw, 88px);
+  border-top: 1px solid var(--line);
+}
+.linha-negocio { padding: clamp(36px, 3.5vw, 56px) clamp(28px, 4vw, 64px) 0 0; }
+.linha-negocio + .linha-negocio { padding-left: clamp(28px, 4vw, 64px); padding-right: 0; border-left: 1px solid var(--line); }
+.linha-rotulo { margin: 0 0 18px; color: var(--teal-dark); font-size: 13px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+.linha-negocio h3 { margin: 0; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-weight: 300; font-size: clamp(22px, 1.9vw, 32px); line-height: 1.25; }
+.linha-texto { margin: 16px 0 0; max-width: 52ch; color: var(--ink-soft); font-size: clamp(16px, 1.05vw, 18px); line-height: 1.6; }
+/* Corporate: índice de dimensões. */
+.linha-indice { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 24px; margin: 40px 0 0; padding: 0; list-style: none; }
+.linha-indice li { padding: 18px 0; border-top: 1px solid var(--accent); font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: clamp(16px, 1.2vw, 21px); color: var(--graphite); }
+/* Real Estate: régua do ciclo. */
+.linha-regua { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 40px 0 0; padding: 0; list-style: none; counter-reset: fase; }
+.linha-regua::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--accent); transform-origin: left; }
+.linha-regua li { position: relative; padding-top: 22px; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: clamp(13px, .95vw, 16px); color: var(--graphite); counter-increment: fase; }
+.linha-regua li::before { content: ''; position: absolute; top: -5px; left: 0; width: 1px; height: 12px; background: var(--graphite); }
+.linha-regua li::after { content: '0' counter(fase); position: absolute; top: -26px; left: 0; color: var(--teal-dark); font-size: 12px; letter-spacing: .08em; }
+/* Animação ao aparecer. */
+.linha-regua.is-armada::before { transform: scaleX(0); }
+.linha-regua.is-armada li, .linha-indice.is-armada li { opacity: 0; transform: translateY(10px); }
+.linha-regua.is-visivel::before { transform: scaleX(1); transition: transform 1100ms cubic-bezier(.33, 1, .68, 1); }
+.linha-regua.is-visivel li, .linha-indice.is-visivel li { opacity: 1; transform: none; transition: opacity 500ms ease, transform 500ms cubic-bezier(.33, 1, .68, 1); }
+.linha-regua.is-visivel li:nth-child(1), .linha-indice.is-visivel li:nth-child(1) { transition-delay: 150ms; }
+.linha-regua.is-visivel li:nth-child(2), .linha-indice.is-visivel li:nth-child(2) { transition-delay: 300ms; }
+.linha-regua.is-visivel li:nth-child(3), .linha-indice.is-visivel li:nth-child(3) { transition-delay: 450ms; }
+.linha-regua.is-visivel li:nth-child(4), .linha-indice.is-visivel li:nth-child(4) { transition-delay: 600ms; }
+.linha-regua.is-visivel li:nth-child(5), .linha-indice.is-visivel li:nth-child(5) { transition-delay: 750ms; }
+.linha-regua.is-visivel li:nth-child(6), .linha-indice.is-visivel li:nth-child(6) { transition-delay: 900ms; }
+@media (max-width: 1023px) {
+  .linhas-grade { grid-template-columns: minmax(0, 1fr); }
+  .linha-negocio, .linha-negocio + .linha-negocio { padding: 36px 0 0; border-left: 0; }
+  .linha-negocio + .linha-negocio { margin-top: 36px; border-top: 1px solid var(--line); }
+}
+@media (max-width: 767px) {
+  .linha-indice { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .linha-regua { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 40px; }
+  .linha-regua::before { display: none; }
+  .linha-regua li { border-top: 2px solid var(--accent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .linha-regua::before, .linha-regua li, .linha-indice li { transition: none !important; transform: none !important; opacity: 1 !important; }
+}
+/* Ajuste: régua em 2 linhas de 3 (cada fase com seu trecho de fio), simétrica ao índice do Corporate; palavras sem encavalar. */
+.linha-regua { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 24px; }
+.linha-regua::before { display: none; }
+.linha-regua li { padding-top: 18px; border-top: 2px solid var(--accent); font-size: clamp(15px, 1.05vw, 18px); }
+.linha-regua li::before { top: -7px; }
+.linha-regua li::after { top: -28px; }
+.linha-regua.is-armada li { opacity: 0; transform: translateY(10px); }
+.linha-indice li { font-size: clamp(15px, 1.05vw, 18px); overflow-wrap: anywhere; }
+.linha-indice, .linha-regua { margin-top: 48px; }

@@ -1,0 +1,79 @@
+import { useEffect, useRef, useState } from "react";
+import { useInView, useReducedMotion } from "motion/react";
+import { useI18n } from "../i18n";
+
+// 08/12: slide 5 do institucional irbroker v19 ("Para quem entregamos valor"), texto literal, abaixo da Metodologia.
+// Sem ícones em círculo ligados por linha (o usuário achou esse padrão "cara de IA"): Corporate vira um índice de
+// dimensões (não têm ordem) e Real Estate uma régua do ciclo imobiliário (têm sequência), que se desenha ao aparecer.
+
+const CORPORATE = ["Governança", "Patrimônio", "Continuidade", "Responsabilidades", "Tecnologia", "Finanças"];
+const CORPORATE_EN = ["Governance", "Assets", "Continuity", "Liabilities", "Technology", "Finance"];
+const REAL_ESTATE = ["Terreno", "Desenvolvimento", "Construção", "Locação", "Operação", "Investimento"];
+const REAL_ESTATE_EN = ["Land", "Development", "Construction", "Leasing", "Operation", "Investment"];
+
+export default function LinhasNegocio() {
+  const { t } = useI18n();
+  const regua = useRef<HTMLOListElement>(null);
+  const reduzido = useReducedMotion();
+  const visivel = useInView(regua, { once: true, amount: 0.6 });
+  const [armado, setArmado] = useState(false);
+  useEffect(() => setArmado(!reduzido), [reduzido]);
+  const estado = armado ? (visivel ? " is-visivel" : " is-armada") : "";
+
+  return (
+    <section className="section linhas-negocio" aria-labelledby="linhas-titulo">
+      <div className="wrap">
+        <div className="linhas-cabeca">
+          <h2 id="linhas-titulo">
+            {t("Especialização onde o mercado exige profundidade.", "Specialization where the market demands depth.")}
+          </h2>
+          <p>
+            {t(
+              "A gestão de riscos corporativos exige conhecimento especializado sobre as características e exposições de cada segmento. Por isso estruturamos nossa atuação em ",
+              "Corporate risk management requires specialized knowledge of each segment's characteristics and exposures. That is why we organized our work into "
+            )}
+            <strong>{t("duas linhas de negócio", "two business lines")}</strong>
+            {t(
+              " que compartilham a mesma visão consultiva e metodologia de gestão de riscos.",
+              " that share the same advisory approach and risk management methodology."
+            )}
+          </p>
+        </div>
+
+        <div className="linhas-grade">
+          <article className="linha-negocio">
+            <p className="linha-rotulo">Corporate</p>
+            <h3>{t("Proteção para empresas, operações e ativos corporativos.", "Protection for companies, operations and corporate assets.")}</h3>
+            <p className="linha-texto">
+              {t(
+                "Uma organização está sujeita a riscos de diferentes naturezas que podem impactar seus resultados, sua continuidade e sua capacidade de crescimento.",
+                "An organization is exposed to risks of different natures that can affect its results, its continuity and its capacity to grow."
+              )}
+            </p>
+            <ul className={`linha-indice${estado}`}>
+              {t(CORPORATE, CORPORATE_EN).map(item => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </article>
+
+          <article className="linha-negocio">
+            <p className="linha-rotulo">Real Estate</p>
+            <h3>{t("Proteção para quem constrói valor no mercado imobiliário.", "Protection for those who build value in real estate.")}</h3>
+            <p className="linha-texto">
+              {t(
+                "Ao longo do ciclo imobiliário, um mesmo ativo passa por diferentes fases, envolve múltiplos participantes e está sujeito a riscos capazes de impactar investimentos, operações, receitas e valorização patrimonial.",
+                "Throughout the real estate cycle, the same asset goes through different phases, involves multiple participants and is exposed to risks that can affect investments, operations, revenue and asset appreciation."
+              )}
+            </p>
+            <ol ref={regua} className={`linha-regua${estado}`}>
+              {t(REAL_ESTATE, REAL_ESTATE_EN).map(fase => (
+                <li key={fase}>{fase}</li>
+              ))}
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+  );
+}

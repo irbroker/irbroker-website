@@ -6,6 +6,7 @@ import { HomeRadar } from "../components/Radar";
 import Projeto365 from "../components/Projeto365";
 import { ProcessSection } from "../components/ProcessDiagram";
 import Metodologia from "../components/Metodologia";
+import LinhasNegocio from "../components/LinhasNegocio";
 import { useI18n } from "../i18n";
 
 export default function Home() {
@@ -26,6 +27,7 @@ export default function Home() {
       {/* 18/11: seção 'Quando a operação evolui' removida a pedido do usuário; números ganham título próprio. */}
       <ProcessSection />
       <Metodologia />
+      <LinhasNegocio />
       <Verticals />
       <ProofBand />
       <PartnerLogos />
