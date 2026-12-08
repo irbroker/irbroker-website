@@ -54,16 +54,10 @@ export default function Metodologia({ soEtapas = false }: { soEtapas?: boolean }
                   {t("inteligência para proteger resultados.", "intelligence to protect results.")}
                 </span>
               </h2>
-              <p className="metodologia-texto">
-                <strong>{t("Não enxergamos riscos de forma isolada.", "We do not see risks in isolation.")}</strong>{" "}
-                {t(
-                  "Conectamos exposições patrimoniais, operacionais, financeiras, jurídicas, tecnológicas e reputacionais para construir mecanismos de proteção alinhados aos objetivos do negócio.",
-                  "We connect property, operational, financial, legal, technological and reputational exposures to build protection mechanisms aligned with business objectives."
-                )}
-              </p>
             </>
           )}
-          <Titulo className="metodologia-titulo">{t("Metodologia irbroker", "irbroker Methodology")}</Titulo>
+          {/* 08/12: na Home ficam só o título e as perguntas (usuário removeu o texto e o subtítulo); no Sobre o subtítulo é o título da seção. */}
+          {soEtapas && <Titulo className="metodologia-titulo">{t("Metodologia irbroker", "irbroker Methodology")}</Titulo>}
         </div>
         <dl className="metodologia-perguntas">
           {t(PERGUNTAS, PERGUNTAS_EN).map(([pergunta, resposta]) => (
