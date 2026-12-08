@@ -61,7 +61,7 @@ const verticalDataEn: Vertical[] = [
     slug: "corporate",
     name: "Corporate Risks",
     tagline: "Corporate risk and operations management.",
-    title: "Protection for companies, operations and corporate assets.",
+    title: "Structured solutions for different risk profiles.",
     intro:
       "Every organization is exposed to risks of different kinds that can affect its results, its continuity and its capacity to grow.",
     audience: [],

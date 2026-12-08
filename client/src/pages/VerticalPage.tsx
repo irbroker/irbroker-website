@@ -1,4 +1,4 @@
-import { Fragment } from 'react';
+import { Fragment, useRef, useState, type KeyboardEvent } from 'react';
 import { Hero } from '../components/Photography';
 import { Button, Editorial } from '../components/SiteLayout';
 import { exposicoesV19, type TabelaFrente, type Vertical } from '../data/content';
@@ -11,7 +11,7 @@ import { srcset } from '../data/variantes';
 
 export default function VerticalPage({ vertical }: { vertical: Vertical }) {
   const { t, l } = useI18n();
-  const { guides, acceptanceNote } = useDados();
+  const { guides } = useDados();
   const bridge = vertical.bridge;
   // 08/12 (item 31): nas páginas da irbroker cada frente traz a tabela exposição → solução da v19; a linha de aplicação é a da página.
   const tabelas = bridge ? undefined : t(exposicoesV19, exposicoesV19En);
@@ -20,7 +20,9 @@ export default function VerticalPage({ vertical }: { vertical: Vertical }) {
   return <div className={`vertical-page ${bridge ? `theme-${bridge}` : ''}`}>
     <Hero image={vertical.imageKey} title={vertical.title} label={vertical.name} description={vertical.intro} className="vertical-hero" brand={bridge}><Button href={`/contato?frente=${encodeURIComponent(vertical.name)}`}>{cta}</Button></Hero>
     {vertical.audience.length > 0 && <section className="section wrap audience-section"><Editorial label={t("Para quem é", "Who it is for")}><ul className="audience-list">{vertical.audience.map(item => <li key={item}>{item}</li>)}</ul></Editorial></section>}
-    {vertical.solutions.length > 0 && <section id="solucoes" className="section solutions-section"><div className="wrap"><Editorial label={t("Soluções", "Solutions")}><ul className={`solution-grid${tabelas ? ' solution-grid-v19' : ''}`}>{vertical.solutions.map(([titulo, texto, icone, publico, decisores]) => { const tabela = tabelas?.[titulo]; return <li key={titulo}>{tabela ? <><div className="solucao-v19-cabeca"><IconeSolucao nome={icone} /><h3>{titulo}</h3><p>{texto}</p>{publico && <p className="solucao-publico"><span className="solucao-rotulo">{t("Aplicações", "Applications")} · {linha}</span>{itensSolucao(publico)}</p>}</div><TabelaExposicoes tabela={tabela} /></> : <><IconeSolucao nome={icone} /><h3>{titulo}</h3><p>{texto}</p>{publico && <p className="solucao-publico"><span className="solucao-rotulo">{t("Aplicações", "Applications")}</span>{itensSolucao(publico)}</p>}{decisores && <p className="solucao-decisores"><span className="solucao-rotulo">{t("Soluções irbroker", "irbroker solutions")}</span>{itensSolucao(decisores)}</p>}</>}</li>; })}</ul><p className="acceptance-note">{vertical.acceptance ?? acceptanceNote}</p></Editorial></div></section>}
+    {vertical.solutions.length > 0 && (tabelas
+      ? <SolucoesAbas vertical={vertical} tabelas={tabelas} linha={linha} />
+      : <section id="solucoes" className="section solutions-section"><div className="wrap"><Editorial label={t("Soluções", "Solutions")}><ul className="solution-grid">{vertical.solutions.map(([titulo, texto, icone, publico, decisores]) => <li key={titulo}><IconeSolucao nome={icone} /><h3>{titulo}</h3><p>{texto}</p>{publico && <p className="solucao-publico"><span className="solucao-rotulo">{t("Aplicações", "Applications")}</span>{itensSolucao(publico)}</p>}{decisores && <p className="solucao-decisores"><span className="solucao-rotulo">{t("Soluções irbroker", "irbroker solutions")}</span>{itensSolucao(decisores)}</p>}</li>)}</ul></Editorial></div></section>)}
     {/* 08/12, item 42 (usuário: "remover", "de onde estiver"): saiu a seção "Sinais de que é hora de revisar"; o aviso de aceitação foi para o fim de Soluções. */}
     {/* 08/12, item 49 (usuário: "remover de vez, olhar onde estiver e remover"): sem Perguntas frequentes. */}
     {guides.some(guia => guia.frente === vertical.name) && <section className="section wrap guias-tema"><Editorial label={t("Guias sobre o tema", "Guides on this topic")}><ul>{guides.filter(guia => guia.frente === vertical.name).map(guia => <li key={guia.slug}><a href={l(guia.slug)}><img className="guia-tema-foto" src={guia.imagem.src} srcSet={srcset(guia.imagem.src, 1280)} sizes="(max-width: 767px) 100vw, 320px" alt={guia.imagem.alt} width="1280" height="800" loading="lazy" /><strong>{guia.titulo}</strong><span>{guia.linhaFina}</span></a></li>)}</ul></Editorial></section>}
@@ -43,4 +45,40 @@ function TabelaExposicoes({ tabela }: { tabela: TabelaFrente }) {
     </table>
     <p className="exposicoes-nota">{tabela.nota}</p>
   </div>;
+}
+
+// 08/12, item 43 (usuário: "precisamos melhorar", "podemos colocar as imagens da apresentação, mas quero algo bem profissional"):
+// as 3 frentes dos slides 7–9 em abas; cada painel como o slide: foto alta, rótulo, frase-título, aplicações da página e tabela.
+// Os 3 painéis ficam no HTML (só os inativos escondidos), para busca e leitores de tela.
+const FOTOS_FRENTES = ['frente-garantias', 'frente-patrimoniais', 'frente-financeiras'];
+
+function SolucoesAbas({ vertical, tabelas, linha }: { vertical: Vertical; tabelas: Record<string, TabelaFrente>; linha: string }) {
+  const { t } = useI18n();
+  const [ativa, setAtiva] = useState(0);
+  const abas = useRef<(HTMLButtonElement | null)[]>([]);
+  const frentes = vertical.solutions.filter(([titulo]) => tabelas[titulo]);
+  function teclas(evento: KeyboardEvent<HTMLDivElement>) {
+    const destino = { ArrowRight: ativa + 1, ArrowLeft: ativa - 1, Home: 0, End: frentes.length - 1 }[evento.key];
+    if (destino === undefined) return;
+    evento.preventDefault();
+    const nova = (destino + frentes.length) % frentes.length;
+    setAtiva(nova);
+    abas.current[nova]?.focus();
+  }
+  return <section id="solucoes" className="section solutions-section solucoes-abas">
+    <div className="wrap">
+      <div className="abas-frentes" role="tablist" aria-label={t('Nossas soluções', 'Our solutions')} onKeyDown={teclas}>
+        {frentes.map(([titulo, , icone], i) => <button key={titulo} ref={el => { abas.current[i] = el; }} type="button" role="tab" id={`aba-frente-${i}`} aria-selected={i === ativa} aria-controls={`painel-frente-${i}`} tabIndex={i === ativa ? 0 : -1} onClick={() => setAtiva(i)}><IconeSolucao nome={icone} /><span>{titulo}</span></button>)}
+      </div>
+      {frentes.map(([titulo, texto, , publico], i) => <div key={titulo} className="painel-frente" role="tabpanel" id={`painel-frente-${i}`} aria-labelledby={`aba-frente-${i}`} hidden={i !== ativa}>
+        <div className="painel-foto"><img src={`/media/${FOTOS_FRENTES[i]}.webp`} srcSet={`/media/${FOTOS_FRENTES[i]}-480.webp 480w, /media/${FOTOS_FRENTES[i]}.webp 880w`} sizes="(max-width: 1023px) 100vw, 36vw" alt="" width="880" height="1100" loading="lazy" /></div>
+        <div className="painel-texto">
+          <p className="painel-rotulo">{t('Nossas soluções', 'Our solutions')} · {titulo}</p>
+          <h2>{texto}</h2>
+          {publico && <p className="painel-aplicacoes"><span>{t('Aplicações', 'Applications')} · {linha}</span>{itensSolucao(publico)}</p>}
+          <TabelaExposicoes tabela={tabelas[titulo]} />
+        </div>
+      </div>)}
+    </div>
+  </section>;
 }

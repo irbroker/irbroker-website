@@ -124,7 +124,8 @@ const verticalData: Vertical[] = [
     // Textos do usuário (18/11).
     // 02/12: textos do institucional irbroker v10 (Corporate + Real Estate, slides 4, 6–9). Só texto; layout e fotos iguais.
     tagline: "Gestão de riscos corporativos e operações.",
-    title: "Proteção para empresas, operações e ativos corporativos.",
+    // 08/12, item 46 (usuário; slide 6 da v19). A frase antiga segue nas linhas de negócio da Home.
+    title: "Soluções estruturadas para diferentes perfis de risco.",
     intro:
       "Uma organização está sujeita a riscos de diferentes naturezas que podem impactar seus resultados, sua continuidade e sua capacidade de crescimento.",
     // 23/11: "Para quem é" unificado em Soluções (texto do usuário); cada cartão traz público e decisores, sem rótulos.

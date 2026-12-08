@@ -5,7 +5,6 @@ import { useI18n, type Lang } from "../i18n";
 import { RadarList } from "../components/Radar";
 import { media } from "../data/media";
 import { srcset } from "../data/variantes";
-import Newsletter from "../components/Newsletter";
 
 // "09/11/2026" -> 20261109, para ordenar do mais recente ao mais antigo.
 const dateKey = (date: string) => Number(date.split("/").reverse().join(""));
@@ -204,12 +203,6 @@ export default function Contents({ search = "" }: { search?: string }) {
           </div>
         )}
       </div>
-      {/* Newsletter na página das notícias (18/11: saiu do rodapé, que estava poluído). */}
-      <section className="newsletter-faixa">
-        <div className="wrap">
-          <Newsletter origem="conteúdos" />
-        </div>
-      </section>
     </div>
   );
 }

@@ -551,8 +551,10 @@ export function Footer({ path = "/" }: { path?: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const creditos = useRef<HTMLDialogElement>(null); // 08/12, item 36: créditos das fotos (licença CC BY-SA exige)
   const { t, l } = useI18n();
-  const { verticals, guides } = useDados();
+  const { verticals, guides, acceptanceNote } = useDados();
   const normalizedPath = normalizeSitePath(path);
+  // 08/12, item 44: o aviso de aceitação saiu das páginas e fica aqui, discreto; na página de uma frente vale o aviso dela (WellCare cita operadora).
+  const avisoAceitacao = verticals.find(item => normalizedPath === `/${item.slug}`)?.acceptance ?? acceptanceNote;
   const contactPage = normalizedPath === "/contato";
   // Nas páginas de guia, o convite do fechamento aponta para a frente do guia.
   const guideFront = guides.find(
@@ -699,12 +701,10 @@ export function Footer({ path = "/" }: { path?: string }) {
             )}
           </div>
 
-          {/* 08/12: Newsletter em linha própria, entre as colunas e o copyright; em Conteúdos já há a versão grande. */}
-          {normalizedPath !== "/conteudos" && (
-            <div className="footer-newsletter">
-              <Newsletter origem="rodapé" compacta />
-            </div>
-          )}
+          {/* 08/12: Newsletter em linha própria, entre as colunas e o copyright, igual em todas as páginas (item 48). */}
+          <div className="footer-newsletter">
+            <Newsletter origem="rodapé" />
+          </div>
 
           <div className="footer-legal">
             {/* TODO: acrescentar " · Registro SUSEP <número>" quando o cliente fornecer o número. */}
@@ -712,6 +712,7 @@ export function Footer({ path = "/" }: { path?: string }) {
               © 2026 irbroker ·{" "}
               <span className="footer-nowrap">CNPJ 54.769.677/0001-18</span>
             </p>
+            <p className="footer-aviso">{avisoAceitacao}</p>
           </div>
         </div>
       </footer>

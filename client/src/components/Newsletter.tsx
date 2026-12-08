@@ -4,8 +4,9 @@ import { useI18n } from '../i18n';
 // Cadastro na newsletter (18/11): e-mail + consentimento; vai para o fluxo "Site irbroker | Newsletter" no n8n.
 const NEWSLETTER_ENDPOINT = 'https://n8n.syravel.com/webhook/irb-site-newsletter-0d0c8e06';
 
-// compacta (08/12): versão do rodapé no modelo do Aon Insights — frase curta, e-mail sublinhado e botão contornado.
-export default function Newsletter({ origem, compacta = false }: { origem: string; compacta?: boolean }) {
+// 08/12 (itens 15 e 48): um só modelo de assinatura no site, o do rodapé no estilo Aon Insights — frase curta, e-mail sublinhado
+// e botão contornado. A versão grande da página de notícias saiu ("tem que estar padrão igual o da primeira página").
+export default function Newsletter({ origem }: { origem: string }) {
   const { t } = useI18n();
   const [estado, setEstado] = useState<'livre' | 'enviando' | 'ok' | 'erro'>('livre');
   const [erro, setErro] = useState('');
@@ -33,23 +34,18 @@ export default function Newsletter({ origem, compacta = false }: { origem: strin
     }
   }
 
-  // id="newsletter": destino do atalho Newsletter do cabeçalho (uma assinatura por página: rodapé, ou a grande em Conteúdos).
-  return <div id="newsletter" className={compacta ? 'newsletter newsletter-compacta' : 'newsletter'}>
-    {compacta
-      ? <p className="newsletter-compacta-texto">{t('Assine a Newsletter para receber as notícias do mercado e os guias do Grupo irbroker no seu e-mail.', "Subscribe to the Newsletter to receive market news and the irbroker Group's guides by email.")}</p>
-      : <div className="newsletter-texto">
-          <h2>{t('Receba as notícias do mercado por e-mail.', 'Get market news by email.')}</h2>
-          <p>{t('O Radar do mercado e os guias do Grupo irbroker, direto na sua caixa de entrada.', "The Market Radar and the irbroker Group's guides, straight to your inbox.")}</p>
-        </div>}
+  // id="newsletter": destino do atalho Newsletter do cabeçalho (uma assinatura por página, no rodapé).
+  return <div id="newsletter" className="newsletter newsletter-compacta">
+    <p className="newsletter-compacta-texto">{t('Assine a Newsletter para receber as notícias do mercado e os guias do Grupo irbroker no seu e-mail.', "Subscribe to the Newsletter to receive market news and the irbroker Group's guides by email.")}</p>
     {estado === 'ok'
       ? <p className="newsletter-ok" role="status">{t('Cadastro feito. Obrigado!', 'You are subscribed. Thank you!')}</p>
       : <form className="newsletter-form" onSubmit={enviar} onFocus={() => { if (t0.current === null) t0.current = Date.now(); }} noValidate={false}>
           {/* Campo invisível contra robôs: pessoas não o veem nem o preenchem. */}
           <input className="sr-only" type="text" name="site" tabIndex={-1} autoComplete="off" aria-hidden="true" />
           <div className="newsletter-linha">
-            <label className="sr-only" htmlFor={`newsletter-email-${origem}`}>{compacta ? t('Endereço de e-mail', 'Email address') : t('Seu e-mail', 'Your email')}</label>
-            <input id={`newsletter-email-${origem}`} type="email" name="email" required maxLength={160} placeholder={compacta ? t('Endereço de e-mail', 'Email address') : t('Seu e-mail', 'Your email')} autoComplete="email" />
-            <button className={compacta ? 'button button-outline' : 'button button-solid'} type="submit" disabled={estado === 'enviando'}>{estado === 'enviando' ? t('Enviando…', 'Sending…') : compacta ? t('Assine', 'Subscribe') : t('Cadastrar', 'Sign up')}</button>
+            <label className="sr-only" htmlFor={`newsletter-email-${origem}`}>{t('Endereço de e-mail', 'Email address')}</label>
+            <input id={`newsletter-email-${origem}`} type="email" name="email" required maxLength={160} placeholder={t('Endereço de e-mail', 'Email address')} autoComplete="email" />
+            <button className="button button-outline" type="submit" disabled={estado === 'enviando'}>{estado === 'enviando' ? t('Enviando…', 'Sending…') : t('Assine', 'Subscribe')}</button>
           </div>
           <label className="newsletter-aceite">
             <input type="checkbox" name="aceite" value="on" required />

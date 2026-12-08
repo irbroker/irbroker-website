@@ -72,22 +72,6 @@ function RadarBody({
   );
 }
 
-/** Nota inteira aberta, na grade editorial: área e data na coluna lateral, conteúdo na principal. */
-export function RadarNotes({ notes }: { notes: RadarNote[] }) {
-  return (
-    <div className="radar-notes">
-      {notes.map(note => (
-        <article className="radar-note" key={note.titulo}>
-          <RadarMeta note={note} />
-          {note.imagem && <img className="radar-note-foto" src={note.imagem} alt="" width="640" height="400" loading="lazy" />}
-          <h3>{note.titulo}</h3>
-          <RadarBody note={note} showFront={false} />
-        </article>
-      ))}
-    </div>
-  );
-}
-
 /** Lista de títulos (como a faixa da home); cada nota abre no próprio lugar. */
 export function RadarList({ notes }: { notes: RadarNote[] }) {
   return (
@@ -112,26 +96,18 @@ export function RadarList({ notes }: { notes: RadarNote[] }) {
   );
 }
 
+// 08/12, itens 45 e 48: nas páginas das frentes o Radar segue o padrão da Home (lista enxuta com link), só com as notas da frente.
 export function FrontRadar({ front }: { front: string }) {
-  const { t } = useI18n();
-  const { orderedRadar } = useDados();
-  const notes = orderedRadar.filter(note => note.frente === front);
-  if (!notes.length) return null;
-  return (
-    <section className="front-radar content-surface">
-      <div className="wrap">
-        <h2>{t("Radar do mercado", "Market Radar")}</h2>
-        <RadarNotes notes={notes} />
-      </div>
-    </section>
-  );
+  return <HomeRadar front={front} />;
 }
 
-export function HomeRadar() {
+export function HomeRadar({ front }: { front?: string }) {
   const { t, l } = useI18n();
   const { orderedRadar } = useDados();
+  const notes = front ? orderedRadar.filter(note => note.frente === front) : orderedRadar;
+  if (!notes.length) return null;
   return (
-    <section className="home-radar content-surface">
+    <section className={`home-radar content-surface${front ? " front-radar" : ""}`}>
       <div className="wrap">
         <div className="home-radar-heading">
           <h2>{t("Radar do mercado", "Market Radar")}</h2>
@@ -140,7 +116,7 @@ export function HomeRadar() {
           </a>
         </div>
         <div className="home-radar-notes">
-          {orderedRadar.slice(0, 3).map(note => (
+          {notes.slice(0, 3).map(note => (
             <article key={note.titulo}>
               <RadarMeta note={note} />
               <h3>
