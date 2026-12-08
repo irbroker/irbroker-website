@@ -60,3 +60,9 @@ Vídeo de 18/11/2026 (pedido do usuário): hero-v4, cena de Riscos Corporativos 
 
 Vídeo de 23/11/2026 (pedido do usuário: "terno amarrotado"): corporate-v4, sala de reunião clara com executivos (Pexels 7552425, trecho de 5 s a 12 s). Saiu do site: corporate-v3.
 Fotos de 26/11/2026 (relatório de ajustes, item 13): guia do transportador com terminal portuário (Pexels 13766343) no lugar da rodovia; guia do condomínio com torres comerciais (Pexels 34774280) no lugar dos prédios residenciais.
+
+## Linhas de negócio da Home (08/12/2026)
+
+| Arquivo | Fonte | Autor | Página | Licença |
+|---|---|---|---|---|
+| linha-realestate-faria.webp e linha-realestate-faria-640.webp (Home, bloco Real Estate) | Wikimedia Commons, "Avenida Faria Lima - São Paulo 01" (mesma foto do painel Real Estate do slide 10 do institucional irbroker v19, com o tratamento de cor do institucional) | Mauro Cateb | https://commons.wikimedia.org/wiki/File:Avenida_Faria_Lima_-_S%C3%A3o_Paulo_01.jpg | CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/); recortada 16:10 e tratada; crédito exibido sob a régua do Real Estate |

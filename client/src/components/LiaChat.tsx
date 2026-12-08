@@ -90,6 +90,13 @@ export default function LiaChat({
     return () => document.removeEventListener("scroll", rolou, true);
   }, []);
 
+  // 08/12 (usuário: "fazer"): no celular o balão cobria o texto a página toda; some depois de 6 s e fica só a foto.
+  useEffect(() => {
+    if (!convite) return;
+    const timer = window.setTimeout(() => setConvite(false), 6000);
+    return () => window.clearTimeout(timer);
+  }, [convite]);
+
   function falar(textos: string[], depois?: () => void) {
     const pausa = reduzido.current ? 0 : 650;
     setDigitando(true);

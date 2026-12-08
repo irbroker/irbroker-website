@@ -2080,3 +2080,6 @@ main section.metodologia h2 {
 @media (max-width: 560px) {
   .linha-indice, .linha-regua { grid-template-columns: minmax(0, 1fr); }
 }
+/* Crédito da foto do Real Estate (licença CC BY-SA exige). */
+.linha-credito { margin: 28px 0 0; font-size: 12px; color: rgba(255, 255, 255, .62); }
+.linha-credito a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }

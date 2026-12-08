@@ -99,8 +99,8 @@ export default function LinhasNegocio() {
           </article>
 
           <article className="linha-negocio">
-            {/* Foto do institucional irbroker (Pexels 2804929), licença Pexels. */}
-            <div className="linha-foto"><img src="/media/linha-realestate.webp" srcSet="/media/linha-realestate-640.webp 640w, /media/linha-realestate.webp 1280w" sizes="(max-width: 1023px) 100vw, 50vw" alt={t("Vista aérea de um condomínio logístico.", "Aerial view of a logistics park.")} width="1280" height="800" loading="lazy" /></div>
+            {/* 08/12 (usuário: "quero esta imagem aqui"): foto do painel Real Estate do slide 10 da v19. Commons, Mauro Cateb, CC BY-SA 4.0: crédito obrigatório abaixo da régua. */}
+            <div className="linha-foto"><img src="/media/linha-realestate-faria.webp" srcSet="/media/linha-realestate-faria-640.webp 640w, /media/linha-realestate-faria.webp 1280w" sizes="(max-width: 1023px) 100vw, 50vw" alt={t("Torres espelhadas da Avenida Faria Lima, em São Paulo.", "Glass towers on Avenida Faria Lima, São Paulo.")} width="1280" height="800" loading="lazy" /></div>
             <p className="linha-rotulo">Real Estate</p>
             <h3>
               {t(
@@ -119,6 +119,7 @@ export default function LinhasNegocio() {
                 <li key={fase}>{fase}</li>
               ))}
             </ol>
+            <p className="linha-credito">{t("Foto: ", "Photo: ")}<a href="https://commons.wikimedia.org/wiki/File:Avenida_Faria_Lima_-_S%C3%A3o_Paulo_01.jpg" target="_blank" rel="noopener noreferrer">Mauro Cateb</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></p>
           </article>
         </div>
       </div>
