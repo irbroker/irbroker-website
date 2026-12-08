@@ -32,6 +32,25 @@ export const acceptanceNote =
 // Solução em lista (Comex, slide 7): o 1º item é o nome; os seguintes, linhas de detalhe.
 export type TabelaFrente = { linhas: [string[], string | string[]][]; nota?: string };
 const NOTA_MODALIDADES = "E outras modalidades estruturadas conforme o contrato e a operação.";
+// 08/12 (usuário: "separar, quero ver como fica no site"; "os que tiverem em comum, mantém nos dois"): cada página mostra só as
+// linhas da tabela v19 que tocam a sua linha de negócio (ver PROPOSTA-DIVISAO-SOLUCOES.md). Por posição, para valer em PT e EN:
+// número = linha da tabela; "4.1" = 2º item do grupo da linha 4 (Property). Ordem das frentes: Garantias, Patrimoniais, Financeiras.
+// A validar com o Denys: o v19 não separa as soluções por linha.
+const DIVISAO_LINHAS: Record<string, (number | string)[][]> = {
+  corporate: [[0, 1, 2, 3, 5, 6, 7], [0, 1, 2, 3, "4.0", "4.3"], [0, 1, 2, 3, 4, 5]],
+  "real-estate": [[1, 2, 3, 4, 8, 9], [0, 1, "4.0", "4.1", "4.2", "4.4", 5], [0, 3, 5, 6, 7]],
+};
+export function tabelaDaLinha(tabela: TabelaFrente, slug: string, frente: number): TabelaFrente {
+  const manter = DIVISAO_LINHAS[slug]?.[frente];
+  if (!manter) return tabela;
+  const linhas = tabela.linhas.flatMap(([exposicoes, solucao], i): TabelaFrente["linhas"] => {
+    if (manter.includes(i)) return [[exposicoes, solucao]];
+    const itens = exposicoes.filter((_, j) => manter.includes(`${i}.${j}`));
+    return itens.length ? [[itens, solucao]] : [];
+  });
+  return { ...tabela, linhas };
+}
+
 export const exposicoesV19: Record<string, TabelaFrente> = {
   Garantias: {
     linhas: [

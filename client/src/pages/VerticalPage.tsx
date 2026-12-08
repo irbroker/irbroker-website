@@ -1,7 +1,7 @@
 import { Fragment, useRef, useState, type KeyboardEvent } from 'react';
 import { Hero } from '../components/Photography';
 import { Button, Editorial } from '../components/SiteLayout';
-import { comexV29, exposicoesV19, type AbaSolucao, type TabelaFrente, type Vertical } from '../data/content';
+import { comexV29, exposicoesV19, tabelaDaLinha, type AbaSolucao, type TabelaFrente, type Vertical } from '../data/content';
 import { comexV29En, exposicoesV19En } from '../data/content.en';
 import { ComexDiagnostico, ComexNumeros, ComexRota, ComexTecnologia } from '../components/ComexV29';
 import { useDados } from '../data/idioma';
@@ -20,7 +20,7 @@ export default function VerticalPage({ vertical }: { vertical: Vertical }) {
   // 08/12, item 50: a página Comex segue o institucional v29 (tecnologia, rota, perfis em abas, números e diagnóstico).
   const comex = bridge === 'comex' ? t(comexV29, comexV29En) : undefined;
   const abas: AbaSolucao[] | undefined = comex ? comex.perfis.abas : tabelas && vertical.solutions.filter(([titulo]) => tabelas[titulo]).map(([titulo, frase, icone, publico], i) => ({
-    titulo, frase, icone, foto: FOTOS_FRENTES[i], tabela: tabelas[titulo],
+    titulo, frase, icone, foto: FOTOS_FRENTES[i], tabela: tabelaDaLinha(tabelas[titulo], vertical.slug, i),
     aplicacoes: publico ? [`${t('Aplicações', 'Applications')} · ${linha}`, publico] : undefined,
   }));
   const cta = bridge ? t(`Falar com a ${vertical.name}`, `Talk to ${vertical.name}`) : t(`Falar sobre ${vertical.name}`, `Talk about ${vertical.name}`); // mesmo rótulo do convite no fim da página (18/11)
