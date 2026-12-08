@@ -83,7 +83,7 @@ export default function GuidePage({ guide }: { guide: Guia }) {
         <header className="guide-heading">
           <Breadcrumb
             className="section-label"
-            items={[{ label: t("Conteúdos", "Insights"), href: "/conteudos" }, { label: guide.trilha }]}
+            items={[{ label: t("Notícias e Insights", "News & Insights"), href: "/conteudos" }, { label: guide.trilha }]}
           />
           <h1>{guide.titulo}</h1>
           <p className="guide-subtitle">{guide.linhaFina}</p>

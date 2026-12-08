@@ -87,7 +87,7 @@ export default function Contents({ search = "" }: { search?: string }) {
         <div className="wrap hero-content">
           <Breadcrumb
             className="hero-kicker"
-            items={[{ label: t("Conteúdos", "Insights") }]}
+            items={[{ label: t("Notícias e Insights", "News & Insights") }]}
           />
           {/* Item 12 do relatório (22/11): título com propósito editorial claro. */}
           <h1>{t("Inteligência e tendências para decisões mais seguras.", "Intelligence and trends for safer decisions.")}</h1>

@@ -347,7 +347,7 @@ export const routes: SiteRoute[] = [
     title: vertical.name,
   })),
   { path: "/sobre", title: "Sobre" },
-  { path: "/conteudos", title: "Conteúdos" },
+  { path: "/conteudos", title: "Notícias e Insights" },
   ...guides
     .map(guide => ({
       path: guide.slug,

@@ -235,7 +235,7 @@ export function Header({
                   : undefined
               }
             >
-              {t("Conteúdos", "Insights")}
+              {t("Notícias e Insights", "News & Insights")}
             </a>
             {/* Sobre com subtópicos, no modelo da WTW (Denys, 17/11). */}
             <div className="solutions-nav">
@@ -310,7 +310,7 @@ export function Header({
                   ))}
                 </div>
                 <div>
-                  <p className="menu-tudo-titulo">{t("Conteúdos", "Insights")}</p>
+                  <p className="menu-tudo-titulo">{t("Notícias e Insights", "News & Insights")}</p>
                   <a href={l("/conteudos")}>{t("Guias", "Guides")}</a>
                   <a href="#newsletter" onClick={() => setMenuAberto(null)}>Newsletter</a>
                   <a href={l("/contato")}>{t("Contato", "Contact")}</a>
@@ -652,7 +652,7 @@ export function Footer({ path = "/" }: { path?: string }) {
                 </li>
                 <li>
                   <a className="footer-editorial-link" href={l("/conteudos")}>
-                    {t("Conteúdos", "Insights")}
+                    {t("Notícias e Insights", "News & Insights")}
                   </a>
                 </li>
                 <li>

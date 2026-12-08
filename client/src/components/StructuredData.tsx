@@ -55,7 +55,7 @@ export function structuredData(fullPath: string, origin: string, image: string) 
   const guide = guides.find(item => item.slug === path);
   const trail = [{ name: en ? "Home" : "Início", path: localize(lang, "/") }];
   if (guide)
-    trail.push({ name: en ? "Insights" : "Conteúdos", path: localize(lang, "/conteudos") });
+    trail.push({ name: en ? "News & Insights" : "Notícias e Insights", path: localize(lang, "/conteudos") });
   trail.push({
     name: (en ? routesEn : routes).find(route => route.path === fullPath)?.title ?? fullPath,
     path: fullPath,

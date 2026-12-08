@@ -302,7 +302,7 @@ export const routesEn: SiteRoute[] = [
     title: vertical.name,
   })),
   { path: "/en/sobre", title: "About" },
-  { path: "/en/conteudos", title: "Insights" },
+  { path: "/en/conteudos", title: "News & Insights" },
   ...guidesEn
     .map(guide => ({
       path: `/en${guide.slug}`,

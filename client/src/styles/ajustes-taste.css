@@ -1884,3 +1884,42 @@ main section.metodologia h2 {
 @media (max-width: 1023px) {
   .metodologia-grade { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ===== 08/12 · Painéis das 4 empresas, lado a lado (o 2×2 foi descartado pelo usuário) =====
+   irbroker com símbolo + nome, como os logos da Comex e da WellCare; véu marinho na metade de baixo para o texto
+   ler sobre qualquer foto; abertura ao passar o mouse mais contida (2,4 → 1,7) e foto que aproxima de leve. */
+.panel-assinatura {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Jost', 'Montserrat', sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.panel-assinatura img {
+  width: auto;
+  height: 30px;
+}
+.vertical-panel .panel-shade {
+  background: linear-gradient(0deg, rgba(13, 27, 42, .9) 0%, rgba(13, 27, 42, .6) 32%, rgba(13, 27, 42, .1) 62%, rgba(13, 27, 42, .35) 100%) !important;
+}
+.vertical-panel .panel-photo {
+  transition: transform 900ms cubic-bezier(.33, 1, .68, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .vertical-panel:hover .panel-photo { transform: scale(1.05); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vertical-panel .panel-photo { transition: none; }
+  .vertical-panel:hover .panel-photo { transform: none; }
+}
+.vertical-panel .panel-assinatura img {
+  position: static;
+  inset: auto;
+  object-fit: contain;
+}
+.vertical-panel .panel-shade {
+  background: linear-gradient(0deg, rgba(13, 27, 42, .9) 0%, rgba(13, 27, 42, .6) 32%, rgba(13, 27, 42, .1) 62%, rgba(13, 27, 42, .18) 100%) !important;
+}
