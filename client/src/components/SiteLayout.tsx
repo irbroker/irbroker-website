@@ -4,6 +4,7 @@ import { verticals } from "../data/content";
 import { guides } from "../data/guides";
 import { brand } from "../data/media";
 import Newsletter from "./Newsletter";
+import LiaChat from "./LiaChat";
 
 export function Header({
   light = true,
@@ -844,7 +845,8 @@ export function Footer({ path = "/" }: { path?: string }) {
         <p>[A PREENCHER]</p>
       </dialog>
       <aside aria-label="Contato rápido">
-        <WhatsAppLink floating suppressed={contactPage} />
+        {/* 08/12: a Lia no lugar do botão flutuante do WhatsApp (item 9). */}
+        <LiaChat path={normalizedPath} suppressed={contactPage} />
         {!contactPage && (
           <BarraContato href={footerCtaHref} label={footerCtaLabel} />
         )}

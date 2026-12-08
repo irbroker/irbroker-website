@@ -895,3 +895,240 @@ h1, h2, h3, .hero-statement {
   margin-top: 10px;
   font-size: 14px;
 }
+
+/* ===== 08/12 · Lia no canto da tela (item 9) ===== */
+.lia {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  font-size: 15px;
+}
+.lia-botao {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--graphite);
+  box-shadow: 0 6px 18px rgba(13, 27, 42, .25);
+}
+.lia-botao img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.lia-online {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--white);
+  border-radius: 50%;
+  background: #2f9e5b;
+}
+.lia-botao:focus-visible,
+.lia button:focus-visible,
+.lia input:focus-visible,
+.lia a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.lia-convite {
+  max-width: 240px;
+  padding: 12px 16px;
+  color: var(--graphite);
+  background: var(--white);
+  border: 0;
+  border-radius: 14px 14px 4px 14px;
+  box-shadow: 0 8px 24px rgba(13, 27, 42, .18);
+  text-align: left;
+  line-height: 1.4;
+}
+.lia-janela {
+  display: flex;
+  flex-direction: column;
+  width: min(360px, calc(100vw - 32px));
+  max-height: min(560px, calc(100dvh - 120px));
+  overflow: hidden;
+  color: var(--graphite);
+  background: var(--white);
+  border-radius: 14px;
+  box-shadow: 0 18px 48px rgba(13, 27, 42, .28);
+}
+.lia-topo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 14px 14px 16px;
+  color: var(--paper);
+  background: var(--graphite);
+  border-bottom: 2px solid var(--accent);
+}
+.lia-topo img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.lia-topo > div {
+  flex: 1;
+  min-width: 0;
+}
+.lia-nome {
+  margin: 0;
+  font-weight: 600;
+  font-size: 16px;
+}
+.lia-cargo {
+  margin: 2px 0 0;
+  font-size: 13px;
+  opacity: .8;
+}
+.lia-fechar {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: 0;
+  font-size: 26px;
+  line-height: 1;
+}
+.lia-conversa {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  overflow-y: auto;
+  background: var(--clear-band);
+}
+.lia-msg {
+  max-width: 85%;
+  margin: 0;
+  padding: 10px 14px;
+  line-height: 1.45;
+  border-radius: 14px;
+}
+.lia-msg-lia {
+  align-self: flex-start;
+  background: var(--white);
+  border-bottom-left-radius: 4px;
+}
+.lia-msg-voce {
+  align-self: flex-end;
+  color: var(--paper);
+  background: var(--graphite);
+  border-bottom-right-radius: 4px;
+}
+.lia-digitando {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 12px 14px;
+  align-self: flex-start;
+  background: var(--white);
+  border-radius: 14px;
+}
+.lia-digitando span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--muted);
+  animation: lia-ponto 1s ease-in-out infinite;
+}
+.lia-digitando span:nth-child(2) { animation-delay: .15s; }
+.lia-digitando span:nth-child(3) { animation-delay: .3s; }
+@keyframes lia-ponto {
+  0%, 100% { opacity: .3; }
+  50% { opacity: 1; }
+}
+.lia-opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+.lia-opcoes button {
+  min-height: 44px;
+  padding: 8px 14px;
+  color: var(--graphite);
+  background: var(--white);
+  border: 1px solid var(--graphite);
+  border-radius: 22px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .lia-opcoes button:hover { color: var(--paper); background: var(--graphite); }
+}
+.lia-whatsapp {
+  align-self: flex-start;
+  margin-top: 6px;
+}
+.lia-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
+  background: var(--white);
+  border-top: 1px solid var(--line);
+}
+.lia-form input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 14px;
+  color: var(--graphite);
+  background: var(--white);
+  border: 1px solid var(--field-line);
+  border-radius: 22px;
+  font: inherit;
+}
+.lia-form button[type="submit"] {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--graphite);
+  background: var(--accent);
+  border: 0;
+  border-radius: 50%;
+  font-size: 20px;
+}
+.lia-form button:disabled,
+.lia-form input:disabled {
+  opacity: .5;
+}
+.lia-erro,
+.lia-aceite {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 13px;
+}
+.lia-erro {
+  color: var(--error);
+}
+.lia-aceite {
+  color: var(--muted);
+}
+.lia-link {
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  font: inherit;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lia-digitando span { animation: none; opacity: .7; }
+}
+@media (max-width: 767px) {
+  .lia { right: 16px; bottom: 84px; } /* acima da barra de contato do celular */
+  .lia-janela { max-height: calc(100dvh - 180px); }
+}
