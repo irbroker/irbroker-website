@@ -122,17 +122,7 @@ export const comexV29En: ComexV29 = {
       },
     ],
   },
-  numeros: {
-    rotulo: "Our structure · Numbers",
-    titulo: "The irbroker Group in numbers.",
-    texto: "Comex Broker relies on the structure, insurance market relationships and experience of the irbroker Group.",
-    itens: [
-      ["+", "R$", 15, "bn", "in insured assets", ""],
-      ["+", "R$", 700, "m", "in guarantees", ""],
-      ["+", "", 20, "", "partner insurers and reinsurers", ""],
-      ["+", "", 20, "years", "of our professionals' market experience", ""],
-    ],
-  },
+  // 08/12 (usuário: "remover, pois já tem no início"): sem a faixa de números na página Comex (estão na Home).
   diagnostico: {
     rotulo: "Contact",
     titulo: "Risk assessment for your business.",

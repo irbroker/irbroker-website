@@ -3,7 +3,7 @@ import { Hero } from '../components/Photography';
 import { Button, Editorial } from '../components/SiteLayout';
 import { comexV29, exposicoesV19, tabelaDaLinha, type AbaSolucao, type TabelaFrente, type Vertical } from '../data/content';
 import { comexV29En, exposicoesV19En } from '../data/content.en';
-import { ComexDiagnostico, ComexNumeros } from '../components/ComexV29';
+import { ComexDiagnostico } from '../components/ComexV29';
 import { useDados } from '../data/idioma';
 import { useI18n } from '../i18n';
 import { FrontRadar } from '../components/Radar';
@@ -33,7 +33,6 @@ export default function VerticalPage({ vertical }: { vertical: Vertical }) {
       : <section id="solucoes" className="section solutions-section"><div className="wrap"><Editorial label={t("Soluções", "Solutions")}><ul className="solution-grid">{vertical.solutions.map(([titulo, texto, icone, publico, decisores]) => <li key={titulo}><IconeSolucao nome={icone} /><h3>{titulo}</h3><p>{texto}</p>{publico && <p className="solucao-publico"><span className="solucao-rotulo">{t("Aplicações", "Applications")}</span>{itensSolucao(publico)}</p>}{decisores && <p className="solucao-decisores"><span className="solucao-rotulo">{t("Soluções irbroker", "irbroker solutions")}</span>{itensSolucao(decisores)}</p>}</li>)}</ul></Editorial></div></section>)}
     {/* 08/12, item 42 (usuário: "remover", "de onde estiver"): saiu a seção "Sinais de que é hora de revisar"; o aviso de aceitação foi para o fim de Soluções. */}
     {/* 08/12, item 49 (usuário: "remover de vez, olhar onde estiver e remover"): sem Perguntas frequentes. */}
-    {comex && <ComexNumeros dados={comex.numeros} />}
     {guides.some(guia => guia.frente === vertical.name) && guiasTema}
     <FrontRadar front={vertical.name} />
     {comex && <ComexDiagnostico dados={comex.diagnostico} />}

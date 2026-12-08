@@ -162,17 +162,7 @@ export const comexV29 = {
       },
     ] as AbaSolucao[],
   },
-  numeros: {
-    rotulo: "Nossa estrutura · Números",
-    titulo: "O Grupo irbroker em números.",
-    texto: "A Comex Broker conta com a estrutura, o relacionamento com o mercado segurador e a experiência do Grupo irbroker.",
-    itens: [
-      ["+", "R$", 15, "bi", "em patrimônio segurado", ""],
-      ["+", "R$", 700, "mi", "em garantias", ""],
-      ["+", "", 20, "", "seguradoras e resseguradoras parceiras", ""],
-      ["+", "", 20, "anos", "de mercado dos profissionais", ""],
-    ] as Numero[],
-  },
+  // 08/12 (usuário: "remover, pois já tem no início"): sem a faixa de números na página Comex (estão na Home).
   diagnostico: {
     rotulo: "Contato",
     titulo: "Diagnóstico de riscos para o seu negócio.",
