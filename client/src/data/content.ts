@@ -30,7 +30,9 @@ export const acceptanceNote =
 // 08/12 (item 31, opção A): tabela "Principais exposições → Soluções irbroker" dos slides 7–9 da v19, palavra por palavra.
 // Chave = título da frente. Cada linha: exposições (Property agrupa 5) → solução. Igual nas páginas Corporate e Real Estate.
 // Solução em lista (Comex, slide 7): o 1º item é o nome; os seguintes, linhas de detalhe.
-export type TabelaFrente = { linhas: [string[], string | string[]][]; nota?: string };
+// colunas (WellCare v33): cabeçalhos próprios no lugar de "Principais exposições → cabeçalho da aba"; com 1 (ou 0, sem cabeçalho),
+// a tabela tem uma coluna só, a da solução (listas dos slides 5–7 da WellCare).
+export type TabelaFrente = { linhas: [string[], string | string[]][]; nota?: string; colunas?: string[] };
 const NOTA_MODALIDADES = "E outras modalidades estruturadas conforme o contrato e a operação.";
 // 08/12 (usuário: "separar, quero ver como fica no site"; "os que tiverem em comum, mantém nos dois"): cada página mostra só as
 // linhas da tabela v19 que tocam a sua linha de negócio (ver PROPOSTA-DIVISAO-SOLUCOES.md). Por posição, para valer em PT e EN:
@@ -93,8 +95,8 @@ export const exposicoesV19: Record<string, TabelaFrente> = {
   },
 };
 
-/** Uma aba de soluções (painel com foto, frase, textos, aplicações e tabela). Usada pela irbroker e pela Comex. */
-export type AbaSolucao = { titulo: string; frase: string; icone: NomeIcone; foto: string; textos?: string[]; aplicacoes?: [string, string]; tabela: TabelaFrente };
+/** Uma aba de soluções (painel com foto, frase, textos, aplicações e tabela). Usada pela irbroker, pela Comex e pela WellCare (mais de uma tabela). */
+export type AbaSolucao = { titulo: string; frase: string; icone: NomeIcone; foto: string; textos?: string[]; aplicacoes?: [string, string]; tabela: TabelaFrente | TabelaFrente[] };
 
 // 08/12, item 50 (usuário: "pode seguir"): seções da página Comex com o texto literal do institucional v29 aprovado pelo Denys
 // (slides 3, 4, 5–7, 9 e 13). Única troca: "Nacional e Internacional" do slide 5 vira "Internacional e Nacional" (regra de 12/11).
@@ -166,6 +168,83 @@ export const comexV29 = {
   // 08/12 (usuário: "remover"): sem o bloco de diagnóstico; o fechamento "Vamos conversar" já convida para o contato.
 };
 export type ComexV29 = typeof comexV29;
+
+// 08/12, item 56 (usuário: "agora vamos atualizar com base a WellCare os dados, fazer"): soluções da página WellCare com o texto
+// literal do institucional WellCare v33 (slides 4–7; TEXTO-INSTITUCIONAL-WELLCARE-V33.md). A v33 ainda NÃO foi validada formalmente.
+// Sem tecnologia (slide 3), números (9), clientes/parceiros (10–11), Projeto 365 (12) nem diagnóstico (13), como na Comex.
+export const wellcareV33 = {
+  rotulo: "Nossas soluções",
+  cabecalho: "Como a WellCare atua",
+  abas: [
+    {
+      titulo: "Saúde Corporativa",
+      frase: "Gestão da saúde baseada em evidências.",
+      textos: ["A saúde corporativa hoje influencia produtividade, absenteísmo, retenção e sustentabilidade financeira."],
+      aplicacoes: ["Soluções", "Planos de Saúde Corporativos · Planos Odontológicos · Gestão de Sinistralidade · Consultoria Estratégica de Benefícios"],
+      icone: "saude",
+      foto: "wellcare-aba-saude-corporativa",
+      tabela: {
+        colunas: ["Principais desafios", "Como a WellCare atua"],
+        linhas: [
+          [["Crescimento dos custos assistenciais"], "Gestão e monitoramento de indicadores"],
+          [["Alta sinistralidade"], "Acompanhamento contínuo e planos de ação"],
+          [["Baixa adesão preventiva"], "Programas de conscientização e prevenção"],
+          [["Pouca visibilidade sobre utilização"], "Dashboards gerenciais e inteligência analítica"],
+          [["Renovações complexas"], "Estratégia de mercado e negociação técnica"],
+        ],
+      },
+    },
+    {
+      titulo: "Proteção e Benefícios",
+      frase: "Segurança para as pessoas. Sustentabilidade para a organização.",
+      textos: ["Estruturamos programas que fortalecem a proposta de valor das empresas para seus colaboradores, apoiando atração, retenção e engajamento de talentos."],
+      icone: "familia",
+      foto: "wellcare-aba-protecao-beneficios",
+      tabela: [
+        { colunas: ["Proteção"], linhas: [[[], "Vida em Grupo"], [[], "Acidentes Pessoais"], [[], "Previdência Corporativa"]] },
+        { colunas: ["Benefícios"], linhas: [[[], "Vale-Refeição"], [[], "Vale-Alimentação"], [[], "Programas de Bem-Estar"]] },
+      ],
+    },
+    {
+      titulo: "Saúde Mental e Riscos Psicossociais",
+      frase: "Da assistência à prevenção.",
+      textos: ["A NR-1 ampliou a atenção aos riscos psicossociais. Mais do que cumprir a norma, as empresas precisam entender o que afeta a saúde e o desempenho das equipes."],
+      icone: "mente",
+      foto: "wellcare-aba-saude-mental",
+      tabela: {
+        colunas: ["Como a WellCare apoia essa agenda"],
+        linhas: [
+          [[], ["Diagnóstico da população", "Mapeamento de indicadores e fatores de atenção."]],
+          [[], ["Educação e conscientização", "Ações voltadas à saúde mental, bem-estar e prevenção."]],
+          [[], ["Monitoramento contínuo", "Acompanhamento da evolução dos indicadores da população."]],
+          [[], ["Integração com programas corporativos", "Apoio às iniciativas de saúde, qualidade de vida e gestão de pessoas."]],
+          [[], ["Inteligência para decisão", "Informações estruturadas para RH, lideranças e diretoria."]],
+        ],
+      },
+    },
+    {
+      // Slide 7 (rótulo "Day Health", sem "Nossas soluções"): entra como 4ª aba para não perder o programa; a confirmar com o usuário.
+      titulo: "Day Health",
+      frase: "Cuidar é um processo contínuo.",
+      textos: ["O Day Health promove ações permanentes de conscientização, prevenção e promoção da saúde nas empresas."],
+      icone: "ciclo",
+      foto: "wellcare-aba-day-health",
+      tabela: {
+        colunas: [],
+        linhas: [
+          [[], "Educação em Saúde"],
+          [[], "Uso Consciente dos Benefícios"],
+          [[], "Hábitos Saudáveis"],
+          [[], "Antecipação de Riscos"],
+          [[], "Promoção do Bem-Estar"],
+          [[], "Monitoramento de Indicadores"],
+          [[], "Evolução Contínua dos Programas"],
+        ],
+      },
+    },
+  ] as AbaSolucao[],
+};
+export type WellcareV33 = typeof wellcareV33;
 
 const verticalData: Vertical[] = [
   {
@@ -289,45 +368,24 @@ const verticalData: Vertical[] = [
   {
     slug: "wellcare",
     name: "WellCare Broker",
-    // Textos do usuário (18/11).
-    tagline: "Gestão de saúde, vida e benefícios corporativos.",
-    title: "Soluções para proteger pessoas e fortalecer organizações.",
-    intro:
-      "Especializada na proteção do capital humano das organizações, integrando seguros, benefícios e inteligência em saúde para promover bem-estar, produtividade e sustentabilidade dos programas corporativos.",
-    audience: [
-      "Empresas de todos os portes",
-      "RH e gestão de benefícios",
-      "Diretoria e financeiro",
-      "Pessoas e famílias",
-    ],
-    // Direção de 11/11 (seção 4). Previdência e o nome do benefício de bem-estar seguem "a confirmar" e ficam de fora.
+    // 08/12, item 56: textos do institucional WellCare v33 (não validado formalmente): tagline do cartão do slide 8,
+    // título do slide 1, intro da 1ª frase do slide 2.
+    tagline: "Saúde, vida, previdência e benefícios corporativos.",
+    title: "Inteligência para cuidar de pessoas. Estratégia para sustentar resultados.",
+    intro: "A WellCare Broker é uma consultoria especializada em saúde corporativa, benefícios e proteção de pessoas.",
+    // 08/12, item 56: sem "Para quem é", como no Real Estate (item 52).
+    audience: [],
+    // Painel do menu: os 5 nomes do slide 13 da v33; na página, Soluções são as abas (wellcareV33).
     solutions: [
-      [
-        "Saúde corporativa e individual",
-        "Planos para a equipe da empresa e para pessoas e famílias.",
-        "saude",
-      ],
-      [
-        "Odontologia",
-        "Planos odontológicos para colaboradores e dependentes.",
-        "dente",
-      ],
-      [
-        "Vida em grupo e acidentes pessoais",
-        "Proteção financeira para a família do colaborador.",
-        "familia",
-      ],
-      ["Previdência", "Planos para o futuro da equipe.", "previdencia"],
-      [
-        "Vale-refeição, vale-alimentação e bem-estar",
-        "Benefícios do dia a dia da equipe.",
-        "refeicao",
-      ],
+      ["Saúde", "Planos de Saúde Corporativos", "saude"],
+      ["Odontológico", "Planos Odontológicos", "dente"],
+      ["Vida em Grupo", "Vida em Grupo · Acidentes Pessoais", "familia"],
+      ["Previdência", "Previdência Corporativa", "previdencia"],
+      ["Benefícios", "Vale-Refeição · Vale-Alimentação · Programas de Bem-Estar", "refeicao"],
     ],
     imageKey: "wellcare",
     bridge: "wellcare",
-    acceptance:
-      "Disponibilidade, aceitação e coberturas dependem da análise de cada seguradora ou operadora.",
+    acceptance: "Coberturas e aceitação dependem da análise de cada operadora e seguradora.", // slide 13 da v33
   },
 ];
 

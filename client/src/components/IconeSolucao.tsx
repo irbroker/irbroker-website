@@ -16,7 +16,9 @@ export type NomeIcone =
   | "balanca"
   | "cadeado"
   | "chave"
-  | "maleta";
+  | "maleta"
+  | "mente"
+  | "ciclo";
 
 const desenhos: Record<NomeIcone, ReactElement> = {
   navio: (
@@ -108,6 +110,19 @@ const desenhos: Record<NomeIcone, ReactElement> = {
     <>
       <rect x="10" y="21" width="28" height="21" rx="2" />
       <path d="M16 21v-6a8 8 0 0 1 16 0v6M24 29v6" />
+    </>
+  ),
+  // WellCare v33 (08/12): saúde mental (perfil de cabeça) e Day Health (ciclo contínuo, como o anel do slide 7).
+  mente: (
+    <>
+      <path d="M17 42v-7c-5-3-8-8-8-14a14 14 0 0 1 28 0l4 8h-4v6a3 3 0 0 1-3 3h-5v4" />
+      <path d="M21 18a4 4 0 0 1 8 0c0 3-4 4-4 7" />
+    </>
+  ),
+  ciclo: (
+    <>
+      <path d="M39 20a16 16 0 0 0-29-5M9 28a16 16 0 0 0 29 5" />
+      <path d="M10 7v8h8M38 41v-8h-8" />
     </>
   ),
   chave: (

@@ -2330,7 +2330,7 @@ main section.metodologia h2 {
 /* 08/12 (usuário: "melhorar" as abas): 3 colunas iguais na largura toda, número + ícone + nome, barra ouro em cima da ativa
    (como o menu do site), fio fino separando as colunas. No celular continuam roláveis. */
 @media (min-width: 768px) {
-  .solucoes-abas .abas-frentes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: visible; }
+  .solucoes-abas .abas-frentes { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: visible; }
   .solucoes-abas .abas-frentes button { position: relative; display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 14px; margin: 0; padding: 26px 24px 24px; border: 0; text-align: left; font-size: clamp(16px, 1.25vw, 20px); line-height: 1.25; }
   .solucoes-abas .abas-frentes button + button { border-left: 1px solid var(--line); }
   .solucoes-abas .abas-frentes button::before { content: ''; position: absolute; top: -1px; left: 0; right: 0; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 300ms cubic-bezier(.33, 1, .68, 1); }
@@ -2368,6 +2368,15 @@ main section.metodologia h2 {
 .theme-comex .solucoes-abas { --graphite: var(--paper); --ink-soft: var(--body); --teal-dark: var(--accent); }
 .theme-comex .solucoes-abas .abas-frentes button[aria-selected="true"] { background: rgba(236, 231, 223, .05); }
 .theme-comex .painel-rotulo { font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: .14em; color: var(--accent); }
+/* 08/12, item 56: as mesmas abas no azul-noite da WellCare (ciano de destaque, Figtree; sem a pedra da irbroker) */
+.theme-wellcare .solucoes-abas { --graphite: var(--white); --ink-soft: var(--body); --teal-dark: var(--accent); }
+.theme-wellcare .solucoes-abas .abas-frentes button { font-family: 'Figtree', sans-serif; }
+.theme-wellcare .solucoes-abas .abas-frentes button[aria-selected="true"] { background: rgba(255, 255, 255, .05); }
+.theme-wellcare .painel-texto h2 { font-family: 'Figtree', sans-serif; font-weight: 300; letter-spacing: -.01em; }
+/* tabelas de uma coluna (listas dos slides 5–7 da v33) e mais de uma tabela por aba */
+.exposicoes-uma th:first-child { width: auto; }
+.exposicoes-uma td { color: var(--graphite); font-weight: 500; }
+.exposicoes + .exposicoes { margin-top: 36px; }
 .painel-intro { max-width: 62ch; margin-top: 20px; font-size: 17px; line-height: 1.6; color: var(--ink-soft); text-wrap: pretty; }
 .painel-intro + .painel-intro { margin-top: 12px; }
 .painel-intro + .exposicoes { margin-top: 36px; }
@@ -2409,9 +2418,10 @@ main section.metodologia h2 {
 }
 /* Celular: os nomes dos perfis da Comex são longos; as abas empilham (sem rolagem lateral nem nome cortado). */
 @media (max-width: 767px) {
-  .theme-comex .solucoes-abas .abas-frentes { flex-direction: column; gap: 0; overflow: visible; border-top: 1px solid var(--line); }
-  .theme-comex .solucoes-abas .abas-frentes button { padding: 14px 0; margin: 0; border-bottom: 1px solid var(--line); text-align: left; }
-  .theme-comex .solucoes-abas .abas-frentes button:last-child { border-bottom-color: transparent; }
-  .theme-comex .solucoes-abas .abas-frentes button[aria-selected="true"] { border-bottom: 2px solid var(--accent); }
-  .theme-comex .solucoes-abas .abas-frentes button span { white-space: normal; }
+  :is(.theme-comex, .theme-wellcare) .solucoes-abas .abas-frentes { flex-direction: column; gap: 0; overflow: visible; border-top: 1px solid var(--line); }
+  :is(.theme-comex, .theme-wellcare) .solucoes-abas .abas-frentes button { padding: 14px 0; margin: 0; border-bottom: 1px solid var(--line); text-align: left; }
+  :is(.theme-comex, .theme-wellcare) .solucoes-abas .abas-frentes button:last-child { border-bottom-color: transparent; }
+  :is(.theme-comex, .theme-wellcare) .solucoes-abas .abas-frentes button[aria-selected="true"] { border-bottom: 2px solid var(--accent); }
+  :is(.theme-comex, .theme-wellcare) .solucoes-abas .abas-frentes button span { white-space: normal; }
 }
+.exposicoes table:not(:has(thead)) { border-top: 1px solid var(--graphite); }

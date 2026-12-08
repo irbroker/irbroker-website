@@ -7,6 +7,7 @@ import {
   type Vertical,
   type TabelaFrente,
   type ComexV29,
+  type WellcareV33,
 } from "./content";
 import { guidesEn } from "./guides.en";
 
@@ -58,6 +59,79 @@ export const exposicoesV19En: Record<string, TabelaFrente> = {
 };
 
 // Inglês de comexV29 (content.ts; mesma ordem). Tradução sóbria; a v29 só tem em inglês o slogan.
+// Tradução das abas da WellCare (v33, slides 4–7); mesmas fotos e ícones.
+export const wellcareV33En: WellcareV33 = {
+  rotulo: "Our solutions",
+  cabecalho: "How WellCare acts",
+  abas: [
+    {
+      titulo: "Corporate Health",
+      frase: "Evidence-based health management.",
+      textos: ["Corporate health today influences productivity, absenteeism, retention and financial sustainability."],
+      aplicacoes: ["Solutions", "Corporate Health Plans · Dental Plans · Claims Ratio Management · Strategic Benefits Consulting"],
+      icone: "saude",
+      foto: "wellcare-aba-saude-corporativa",
+      tabela: {
+        colunas: ["Main challenges", "How WellCare acts"],
+        linhas: [
+          [["Rising healthcare costs"], "Indicator management and monitoring"],
+          [["High claims ratio"], "Ongoing follow-up and action plans"],
+          [["Low preventive engagement"], "Awareness and prevention programs"],
+          [["Little visibility into utilization"], "Management dashboards and analytics"],
+          [["Complex renewals"], "Market strategy and technical negotiation"],
+        ],
+      },
+    },
+    {
+      titulo: "Protection and Benefits",
+      frase: "Security for people. Sustainability for the organization.",
+      textos: ["We structure programs that strengthen companies' value proposition to their employees, supporting talent attraction, retention and engagement."],
+      icone: "familia",
+      foto: "wellcare-aba-protecao-beneficios",
+      tabela: [
+        { colunas: ["Protection"], linhas: [[[], "Group Life"], [[], "Personal Accident"], [[], "Corporate Pension Plans"]] },
+        { colunas: ["Benefits"], linhas: [[[], "Meal Vouchers"], [[], "Food Vouchers"], [[], "Well-Being Programs"]] },
+      ],
+    },
+    {
+      titulo: "Mental Health and Psychosocial Risks",
+      frase: "From care to prevention.",
+      textos: ["Brazil's NR-1 regulation has heightened attention to psychosocial risks. Beyond complying with the standard, companies need to understand what affects their teams' health and performance."],
+      icone: "mente",
+      foto: "wellcare-aba-saude-mental",
+      tabela: {
+        colunas: ["How WellCare supports this agenda"],
+        linhas: [
+          [[], ["Population assessment", "Mapping of indicators and points of attention."]],
+          [[], ["Education and awareness", "Initiatives focused on mental health, well-being and prevention."]],
+          [[], ["Ongoing monitoring", "Tracking how the population's indicators evolve."]],
+          [[], ["Integration with corporate programs", "Support for health, quality-of-life and people management initiatives."]],
+          [[], ["Decision intelligence", "Structured information for HR, leadership and senior management."]],
+        ],
+      },
+    },
+    {
+      titulo: "Day Health",
+      frase: "Care is an ongoing process.",
+      textos: ["Day Health runs permanent awareness, prevention and health promotion initiatives in companies."],
+      icone: "ciclo",
+      foto: "wellcare-aba-day-health",
+      tabela: {
+        colunas: [],
+        linhas: [
+          [[], "Health Education"],
+          [[], "Conscious Use of Benefits"],
+          [[], "Healthy Habits"],
+          [[], "Risk Anticipation"],
+          [[], "Well-Being Promotion"],
+          [[], "Indicator Monitoring"],
+          [[], "Continuous Program Improvement"],
+        ],
+      },
+    },
+  ],
+};
+
 export const comexV29En: ComexV29 = {
   // 08/12 (usuário: "remover"): saíram as seções de tecnologia (slide 3) e da rota (slide 4) da página Comex.
   perfis: {
@@ -232,39 +306,20 @@ const verticalDataEn: Vertical[] = [
   {
     slug: "wellcare",
     name: "WellCare Broker",
-    tagline: "Health, life and corporate benefits management.",
-    title: "Solutions that protect people and strengthen organizations.",
-    intro:
-      "Specialized in protecting organizations' human capital, integrating insurance, benefits and health intelligence to promote well-being, productivity and the sustainability of corporate programs.",
-    audience: [
-      "Companies of all sizes",
-      "HR and benefits management",
-      "Senior management and finance",
-      "Individuals and families",
-    ],
+    tagline: "Health, life, pension and corporate benefits.",
+    title: "Intelligence to care for people. Strategy to sustain results.",
+    intro: "WellCare Broker is a consultancy specialized in corporate health, benefits and people protection.",
+    audience: [],
     solutions: [
-      [
-        "Corporate and individual health plans",
-        "Plans for the company's team and for individuals and families.",
-        "saude",
-      ],
-      ["Dental", "Dental plans for employees and dependents.", "dente"],
-      [
-        "Group life and personal accident",
-        "Financial protection for employees' families.",
-        "familia",
-      ],
-      ["Pension plans", "Plans for the team's future.", "previdencia"],
-      [
-        "Meal and food vouchers and well-being",
-        "Everyday benefits for the team.",
-        "refeicao",
-      ],
+      ["Health", "Corporate Health Plans", "saude"],
+      ["Dental", "Dental Plans", "dente"],
+      ["Group Life", "Group Life · Personal Accident", "familia"],
+      ["Pension", "Corporate Pension Plans", "previdencia"],
+      ["Benefits", "Meal Vouchers · Food Vouchers · Well-Being Programs", "refeicao"],
     ],
     imageKey: "wellcare",
     bridge: "wellcare",
-    acceptance:
-      "Availability, acceptance and coverage are subject to the analysis of each insurer or health plan operator.",
+    acceptance: "Coverage and acceptance are subject to each health plan operator's and insurer's analysis.",
   },
 ];
 
