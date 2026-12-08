@@ -62,7 +62,7 @@ export function Verticals() {
           return <li key={vertical.slug} className={vertical.bridge ? 'grupo-cartao' : 'grupo-cartao grupo-irbroker'}>
             <a href={l(`/${vertical.slug}`)}>
               <span className="grupo-foto">
-                <img src={`/media/${cartao.foto}.webp`} srcSet={`/media/${cartao.foto}-480.webp 480w, /media/${cartao.foto}.webp 960w`} sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 25vw" alt="" width="960" height="600" loading="lazy" />
+                <img src={`/media/${cartao.foto}.webp`} srcSet={`/media/${cartao.foto}-480.webp 480w, /media/${cartao.foto}.webp 960w`} sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 25vw" alt="" width="960" height="720" loading="lazy" />
                 <span className="grupo-icone"><IconeSolucao nome={cartao.icone} /></span>
               </span>
               <span className="grupo-texto">

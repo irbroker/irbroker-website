@@ -2135,7 +2135,7 @@ main section.metodologia h2 {
 .grupo-cartao::after { content: ''; position: absolute; left: calc(50% - 5px); top: calc(-1 * var(--cano) - 4px); width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
 .grupo-cartao a { display: flex; flex-direction: column; height: 100%; border: 1px solid rgba(236, 231, 223, .16); background: #13243A; color: inherit; text-decoration: none; transition: border-color 200ms ease-out; }
 .grupo-irbroker a { border-color: var(--accent); }
-.grupo-foto { position: relative; display: block; aspect-ratio: 16 / 10; } /* sem overflow oculto: o ícone avança sobre o texto, como no slide */
+.grupo-foto { position: relative; display: block; aspect-ratio: 4 / 3; } /* sem overflow oculto: o ícone avança sobre o texto, como no slide */
 .grupo-foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .grupo-icone { position: absolute; right: 14px; bottom: -20px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--accent); background: #13243A; color: var(--accent); }
 .grupo-icone .solucao-icone { width: 22px; height: 22px; }
@@ -2184,3 +2184,13 @@ main section.metodologia h2 {
 /* Mesma divisão de colunas nas três tabelas da página. */
 .exposicoes table { table-layout: fixed; }
 .exposicoes th:first-child { width: 52%; }
+
+/* 08/12 (usuário: "deixar as caixas maiores para aumentar a imagem"): faixa dos cartões mais larga que o texto da página
+   (até 1600px) e foto 4:3 no lugar de 16:10. */
+@media (min-width: 1024px) {
+  .grupo-section .grupo-cartoes { width: min(1600px, calc(100vw - 64px)); margin-left: 50%; transform: translateX(-50%); }
+  .grupo-section .grupo-credito { width: min(1600px, calc(100vw - 64px)); margin-left: 50%; transform: translateX(-50%); }
+  .grupo-texto { padding: 34px 28px 32px; }
+  .grupo-tagline { font-size: clamp(17px, 1.2vw, 21px); }
+}
+.grupo-section .grupo-credito { text-align: left; }
