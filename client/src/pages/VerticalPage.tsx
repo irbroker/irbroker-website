@@ -68,7 +68,7 @@ function SolucoesAbas({ vertical, tabelas, linha }: { vertical: Vertical; tabela
   return <section id="solucoes" className="section solutions-section solucoes-abas">
     <div className="wrap">
       <div className="abas-frentes" role="tablist" aria-label={t('Nossas soluções', 'Our solutions')} onKeyDown={teclas}>
-        {frentes.map(([titulo, , icone], i) => <button key={titulo} ref={el => { abas.current[i] = el; }} type="button" role="tab" id={`aba-frente-${i}`} aria-selected={i === ativa} aria-controls={`painel-frente-${i}`} tabIndex={i === ativa ? 0 : -1} onClick={() => setAtiva(i)}><IconeSolucao nome={icone} /><span>{titulo}</span></button>)}
+        {frentes.map(([titulo, , icone], i) => <button key={titulo} ref={el => { abas.current[i] = el; }} type="button" role="tab" id={`aba-frente-${i}`} aria-selected={i === ativa} aria-controls={`painel-frente-${i}`} tabIndex={i === ativa ? 0 : -1} onClick={() => setAtiva(i)}><span className="aba-numero">{String(i + 1).padStart(2, '0')}</span><IconeSolucao nome={icone} /><span className="aba-nome">{titulo}</span></button>)}
       </div>
       {frentes.map(([titulo, texto, , publico], i) => <div key={titulo} className="painel-frente" role="tabpanel" id={`painel-frente-${i}`} aria-labelledby={`aba-frente-${i}`} hidden={i !== ativa}>
         <div className="painel-foto"><img src={`/media/${FOTOS_FRENTES[i]}.webp`} srcSet={`/media/${FOTOS_FRENTES[i]}-480.webp 480w, /media/${FOTOS_FRENTES[i]}.webp 880w`} sizes="(max-width: 1023px) 100vw, 36vw" alt="" width="880" height="1100" loading="lazy" /></div>

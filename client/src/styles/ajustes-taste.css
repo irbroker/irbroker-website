@@ -2327,3 +2327,15 @@ main section.metodologia h2 {
 .vertical-hero .hero-content h1 { font-size: clamp(34px, 3.95vw, 54px); line-height: 1.12; letter-spacing: -.02em; }
 @media (max-width: 1023px) { .vertical-hero .hero-content h1 { font-size: 40px; } }
 @media (max-width: 767px) { .vertical-hero .hero-content h1 { font-size: 30px; } }
+/* 08/12 (usuário: "melhorar" as abas): 3 colunas iguais na largura toda, número + ícone + nome, barra ouro em cima da ativa
+   (como o menu do site), fio fino separando as colunas. No celular continuam roláveis. */
+@media (min-width: 768px) {
+  .solucoes-abas .abas-frentes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: visible; }
+  .solucoes-abas .abas-frentes button { position: relative; display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 14px; margin: 0; padding: 26px 24px 24px; border: 0; text-align: left; font-size: clamp(16px, 1.25vw, 20px); line-height: 1.25; }
+  .solucoes-abas .abas-frentes button + button { border-left: 1px solid var(--line); }
+  .solucoes-abas .abas-frentes button::before { content: ''; position: absolute; top: -1px; left: 0; right: 0; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 300ms cubic-bezier(.33, 1, .68, 1); }
+  .solucoes-abas .abas-frentes button[aria-selected="true"]::before { transform: scaleX(1); }
+  .solucoes-abas .abas-frentes button[aria-selected="true"] { background: rgba(13, 27, 42, .035); }
+}
+.solucoes-abas .aba-numero { font-size: 12px; letter-spacing: .1em; color: var(--teal-dark); }
+@media (prefers-reduced-motion: reduce) { .solucoes-abas .abas-frentes button::before { transition: none; } }
