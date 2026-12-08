@@ -108,7 +108,6 @@ export default function ProcessDiagram({ steps }: { steps: string[][] }) {
           style={anima ? sEmpresa : undefined}
         >
           <h3>{t("Empresa", "Company")}</h3>
-          <p className="process-legenda">{t("a sua operação", "your operation")}</p>
         </motion.div>
         <Linha progresso={anima ? pLinha1 : um} />
         <div className="process-node process-symbol">
@@ -142,14 +141,10 @@ export default function ProcessDiagram({ steps }: { steps: string[][] }) {
               loading="lazy"
             />
           )}
-          <p className="process-legenda process-legenda-centro">
-            {t("consultoria e negociação", "advisory and negotiation")}
-          </p>
         </div>
         <Linha progresso={anima ? pLinha2 : um} />
         <motion.div className="process-node" style={anima ? sFim : undefined}>
           <h3>{t("Seguradoras", "Insurers")}</h3>
-          <p className="process-legenda">{t("produtos e apólices", "products and policies")}</p>
         </motion.div>
       </div>
       <motion.p
