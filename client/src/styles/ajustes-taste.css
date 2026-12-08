@@ -2040,3 +2040,24 @@ main section.metodologia h2 {
   position: relative;
   z-index: 1;
 }
+/* 08/12 · Cabeçalho das linhas de negócio: título à esquerda, texto à direita, alinhados pela base, fio ouro acima do texto. */
+.linhas-cabeca {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 96px);
+  align-items: end;
+  max-width: none;
+}
+.linhas-cabeca h2 {
+  font-size: clamp(32px, 3.2vw, 58px);
+  line-height: 1.12;
+}
+.linhas-cabeca p {
+  margin: 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--accent);
+  font-size: clamp(17px, 1.25vw, 21px);
+}
+@media (max-width: 1023px) {
+  .linhas-cabeca { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+}
