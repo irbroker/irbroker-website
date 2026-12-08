@@ -163,13 +163,7 @@ export const comexV29 = {
     ] as AbaSolucao[],
   },
   // 08/12 (usuário: "remover, pois já tem no início"): sem a faixa de números na página Comex (estão na Home).
-  diagnostico: {
-    rotulo: "Contato",
-    titulo: "Diagnóstico de riscos para o seu negócio.",
-    texto: "Uma análise especializada para avaliar exposições, responsabilidades, coberturas e processos que impactam a segurança da sua operação.",
-    itens: ["Exposições", "Responsabilidades", "Coberturas", "Processos"],
-    convite: "Convidamos você para uma reunião de diagnóstico para discutir os riscos que realmente importam para o seu negócio.",
-  },
+  // 08/12 (usuário: "remover"): sem o bloco de diagnóstico; o fechamento "Vamos conversar" já convida para o contato.
 };
 export type ComexV29 = typeof comexV29;
 

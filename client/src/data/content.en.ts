@@ -123,13 +123,7 @@ export const comexV29En: ComexV29 = {
     ],
   },
   // 08/12 (usuário: "remover, pois já tem no início"): sem a faixa de números na página Comex (estão na Home).
-  diagnostico: {
-    rotulo: "Contact",
-    titulo: "Risk assessment for your business.",
-    texto: "A specialist analysis to assess the exposures, responsibilities, coverage and processes that affect the security of your operation.",
-    itens: ["Exposures", "Responsibilities", "Coverage", "Processes"],
-    convite: "We invite you to an assessment meeting to discuss the risks that really matter to your business.",
-  },
+  // 08/12 (usuário: "remover"): sem o bloco de diagnóstico; o fechamento "Vamos conversar" já convida para o contato.
 };
 
 const verticalDataEn: Vertical[] = [

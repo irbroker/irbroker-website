@@ -154,3 +154,4 @@ Pedidos do usuário:
 52. [x] Real Estate: seção "Para quem é" removida (usuário, 08/12: "remover esse aqui, para que é"), PT e EN; os perfis já estão em "Aplicações" das Soluções. WellCare ainda tem a seção (perguntar).
 53. [x] Comex: removidas as seções de tecnologia (slide 3, "Mais do que seguro de Transporte…") e da rota (slide 4, "Uma única operação…") — usuário, 08/12: "remover" (prints), PT e EN.
 54. [x] Comex: faixa de números removida (usuário, 08/12: "remover, pois já tem no início"), PT e EN. Página Comex fica: topo, perfis em abas, diagnóstico.
+55. [x] Comex: bloco "Diagnóstico de riscos para o seu negócio" removido (usuário, 08/12: "remover"), PT e EN; componente ComexV29.tsx apagado (ficou vazio). Aviso próprio da Comex no rodapé mantido.

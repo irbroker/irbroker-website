@@ -3,7 +3,6 @@ import { Hero } from '../components/Photography';
 import { Button, Editorial } from '../components/SiteLayout';
 import { comexV29, exposicoesV19, tabelaDaLinha, type AbaSolucao, type TabelaFrente, type Vertical } from '../data/content';
 import { comexV29En, exposicoesV19En } from '../data/content.en';
-import { ComexDiagnostico } from '../components/ComexV29';
 import { useDados } from '../data/idioma';
 import { useI18n } from '../i18n';
 import { FrontRadar } from '../components/Radar';
@@ -35,7 +34,6 @@ export default function VerticalPage({ vertical }: { vertical: Vertical }) {
     {/* 08/12, item 49 (usuário: "remover de vez, olhar onde estiver e remover"): sem Perguntas frequentes. */}
     {guides.some(guia => guia.frente === vertical.name) && guiasTema}
     <FrontRadar front={vertical.name} />
-    {comex && <ComexDiagnostico dados={comex.diagnostico} />}
   </div>;
 }
 
