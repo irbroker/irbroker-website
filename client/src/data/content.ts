@@ -29,6 +29,52 @@ export type Vertical = {
 export const acceptanceNote =
   "Disponibilidade, aceitação e coberturas dependem da análise de cada seguradora.";
 
+// 08/12 (item 31, opção A): tabela "Principais exposições → Soluções irbroker" dos slides 7–9 da v19, palavra por palavra.
+// Chave = título da frente. Cada linha: exposições (Property agrupa 5) → solução. Igual nas páginas Corporate e Real Estate.
+export type TabelaFrente = { linhas: [string[], string][]; nota: string };
+const NOTA_MODALIDADES = "E outras modalidades estruturadas conforme o contrato e a operação.";
+export const exposicoesV19: Record<string, TabelaFrente> = {
+  Garantias: {
+    linhas: [
+      [["Participação em licitações"], "Garantia do Licitante"],
+      [["Execução contratual"], "Garantia de Execução"],
+      [["Adiantamento de pagamentos"], "Garantia de Antecipação de Pagamento"],
+      [["Retenção de pagamentos"], "Garantias Contratuais"],
+      [["Manutenção corretiva"], "Garantia de Manutenção"],
+      [["Processos judiciais"], "Garantia Judicial"],
+      [["Processos tributários"], "Garantia Judicial Fiscal"],
+      [["Depósitos recursais"], "Garantia Trabalhista"],
+      [["Locações corporativas"], "Seguro Fiança"],
+      [["Operações imobiliárias estruturadas"], "Carta Fidejussória e Título de Capitalização"],
+    ],
+    nota: NOTA_MODALIDADES,
+  },
+  "Riscos Patrimoniais": {
+    linhas: [
+      [["Danos físicos aos ativos"], "Programas Patrimoniais"],
+      [["Interrupção das operações"], "Lucros Cessantes"],
+      [["Equipamentos críticos"], "Seguro de Equipamentos"],
+      [["Escritórios corporativos"], "Empresarial"],
+      [["Incêndio e eventos naturais", "Lajes comerciais", "Condomínios logísticos", "Centros de distribuição", "Galpões e armazéns"], "Property"],
+      [["Data Centers"], "Programas Patrimoniais Especializados"],
+    ],
+    nota: "E programas patrimoniais especializados para ativos e operações de maior complexidade.",
+  },
+  "Linhas Financeiras e Responsabilidades": {
+    linhas: [
+      [["Responsabilidade de administradores e conselheiros"], "D&O"],
+      [["Erros profissionais"], "E&O"],
+      [["Riscos cibernéticos"], "Cyber"],
+      [["Danos causados a terceiros"], "Responsabilidade Civil Geral"],
+      [["Responsabilidade por produtos"], "RC Produtos"],
+      [["Prestação de serviços"], "RC Profissional"],
+      [["Proprietários de imóveis"], "RC Proprietário"],
+      [["Locatários de imóvel"], "RC Locatário"],
+    ],
+    nota: NOTA_MODALIDADES,
+  },
+};
+
 const verticalData: Vertical[] = [
   {
     slug: "real-estate",

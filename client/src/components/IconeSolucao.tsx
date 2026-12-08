@@ -15,7 +15,8 @@ export type NomeIcone =
   | "financeiro"
   | "balanca"
   | "cadeado"
-  | "chave";
+  | "chave"
+  | "maleta";
 
 const desenhos: Record<NomeIcone, ReactElement> = {
   navio: (
@@ -30,6 +31,13 @@ const desenhos: Record<NomeIcone, ReactElement> = {
       <path d="M4 14h24v18H4zM28 20h9l7 7v5H28z" />
       <circle cx="12" cy="35" r="3.5" />
       <circle cx="36" cy="35" r="3.5" />
+    </>
+  ),
+  // 08/12: maleta do cartão Corporate (slide 10 da v19).
+  maleta: (
+    <>
+      <path d="M6 16h36v24H6z" />
+      <path d="M18 16v-5h12v5M6 27h36M22 27v4h4v-4" />
     </>
   ),
   certificado: (

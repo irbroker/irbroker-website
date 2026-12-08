@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { useInView, useReducedMotion } from 'motion/react';
 import { areaVideos, brand, brandDimensions, media } from '../data/media';
 import { useDados } from '../data/idioma';
 import { useI18n } from '../i18n';
@@ -7,6 +7,7 @@ import { srcset } from '../data/variantes';
 import HeroTitle from './HeroTitle';
 import AnimatedHeading from './AnimatedHeading';
 import HeroVideo from './HeroVideo';
+import IconeSolucao, { type NomeIcone } from './IconeSolucao';
 import { Breadcrumb } from './SiteLayout';
 
 export function Hero({ image = 'hero', title, label, description, children, className = '', brand: verticalBrand }: { image?: keyof typeof media; title: string; label?: string; description?: string; children?: ReactNode; className?: string; brand?: 'comex' | 'wellcare' }) {
@@ -32,65 +33,50 @@ export function Hero({ image = 'hero', title, label, description, children, clas
   </section>;
 }
 
-export function Verticals({ compact = false }: { compact?: boolean }) {
+// 08/12, item 30 (usuário, print do slide 10 da v19: "fazer com as mesmas imagens, colocar aquele cano em cima que liga os
+// fluxos e dar ênfase nas duas principais"): 4 cartões ligados por um fio ouro no alto; as duas linhas da irbroker em destaque.
+const CARTOES: Record<string, { foto: string; icone: NomeIcone; linha?: string }> = {
+  corporate: { foto: 'grupo-corporate', icone: 'maleta', linha: 'Corporate' },
+  'real-estate': { foto: 'grupo-realestate', icone: 'predio', linha: 'Real Estate' },
+  'comex-broker': { foto: 'grupo-comex', icone: 'navio' },
+  wellcare: { foto: 'grupo-wellcare', icone: 'saude' },
+};
+
+export function Verticals() {
   const { t, l } = useI18n();
   const { verticals } = useDados();
-  const panels = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(0);
-  const [desktop, setDesktop] = useState<boolean | null>(null);
-  const [hovered, setHovered] = useState<number | null>(null);
-  const [focused, setFocused] = useState<number | null>(null);
-  const reduced = useReducedMotion();
-  const expanded = hovered ?? focused;
+  const grade = useRef<HTMLUListElement>(null);
+  const visivel = useInView(grade, { once: true, amount: 0.3 });
+  const reduzido = useReducedMotion();
+  const [armado, setArmado] = useState(false);
+  useEffect(() => setArmado(!reduzido), [reduzido]);
+  const estado = armado ? (visivel ? ' is-visivel' : ' is-armada') : '';
 
-  useEffect(() => {
-    const query = window.matchMedia('(min-width: 768px)');
-    const update = () => { setDesktop(query.matches); setHovered(null); setFocused(null); };
-    update();
-    query.addEventListener('change', update);
-    return () => query.removeEventListener('change', update);
-  }, []);
-
-  useEffect(() => {
-    const element = panels.current;
-    if (!element) return;
-    const update = () => {
-      const items = Array.from(element.querySelectorAll<HTMLElement>('.vertical-panel'));
-      const first = items[0]?.offsetLeft || 0;
-      let nearest = 0;
-      let distance = Infinity;
-      items.forEach((item, index) => {
-        const delta = Math.abs(item.offsetLeft - first - element.scrollLeft);
-        if (delta < distance) { distance = delta; nearest = index; }
-      });
-      setActive(nearest);
-    };
-    element.addEventListener('scroll', update, { passive: true });
-    const observer = new ResizeObserver(update);
-    observer.observe(element);
-    update();
-    return () => { element.removeEventListener('scroll', update); observer.disconnect(); };
-  }, []);
-
-  function showPanel(index: number) {
-    const element = panels.current;
-    const item = element?.querySelectorAll<HTMLElement>('.vertical-panel')[index];
-    if (!item || !element) return;
-    const first = element.querySelector<HTMLElement>('.vertical-panel')?.offsetLeft || 0;
-    element.scrollTo({ left: item.offsetLeft - first, behavior: reduced ? 'auto' : 'smooth' });
-  }
-
-  return <section id="verticais" className={`verticals-section ${compact ? 'verticals-compact' : ''}`}>
-    <div className="wrap verticals-heading"><AnimatedHeading>{t('Integração onde o negócio exige estratégia.', 'Integration where business demands strategy.')}</AnimatedHeading></div>
-    <div ref={panels} id="painel-verticais" className="vertical-panels" role="region" aria-label={t('Especialidades do Grupo irbroker', 'irbroker Group specialties')} tabIndex={0} onMouseLeave={() => setHovered(null)}>
-      {verticals.map((vertical, index) => <motion.a className={`vertical-panel panel-${vertical.imageKey} ${vertical.bridge ? `panel-${vertical.bridge}` : ''} ${expanded === index ? 'panel-active' : ''}`} href={l(`/${vertical.slug}`)} key={vertical.slug} aria-label={vertical.name} initial={false} animate={desktop === null ? {} : { flexGrow: desktop ? (expanded === index ? 1.7 : 1) : 0 }} transition={{ duration: reduced ? 0 : .5, ease: 'easeOut' }} onMouseEnter={() => setHovered(index)} onFocus={() => setFocused(index)} onBlur={() => setFocused(null)}>
-        <img className="panel-photo" src={media[vertical.imageKey].src} srcSet={srcset(media[vertical.imageKey].src)} sizes="(max-width: 767px) 90vw, 50vw" alt="" width={media[vertical.imageKey].width} height={media[vertical.imageKey].height} loading="lazy" />
-        <span className="panel-shade" aria-hidden="true" />
-        {!vertical.bridge && <div className="panel-brand"><span className="panel-assinatura"><img src="/media/irbroker-simbolo.svg" alt="" width="598" height="698" />irbroker</span></div>}
-        {vertical.bridge && <div className="panel-brand"><img className={`panel-logo ${vertical.bridge}`} src={brand[vertical.bridge]} alt="" width={brandDimensions[vertical.bridge].width} height={brandDimensions[vertical.bridge].height} loading="lazy" /></div>}
-        <div className="panel-copy"><h3>{vertical.name}</h3><div className="panel-details" aria-hidden={desktop === true && expanded !== index ? true : undefined}><p>{vertical.tagline}</p><span className="panel-link">{t('Conhecer', 'Learn more')}</span></div></div>
-      </motion.a>)}
+  return <section id="verticais" className="grupo-section">
+    <div className="wrap">
+      <AnimatedHeading>{t('Integração onde o negócio exige estratégia.', 'Integration where business demands strategy.')}</AnimatedHeading>
+      <ul ref={grade} className={`grupo-cartoes${estado}`}>
+        {verticals.map(vertical => {
+          const cartao = CARTOES[vertical.slug];
+          if (!cartao) throw new Error(`Cartão do grupo sem foto/ícone: ${vertical.slug}`);
+          return <li key={vertical.slug} className={vertical.bridge ? 'grupo-cartao' : 'grupo-cartao grupo-irbroker'}>
+            <a href={l(`/${vertical.slug}`)}>
+              <span className="grupo-foto">
+                <img src={`/media/${cartao.foto}.webp`} srcSet={`/media/${cartao.foto}-480.webp 480w, /media/${cartao.foto}.webp 960w`} sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 25vw" alt="" width="960" height="600" loading="lazy" />
+                <span className="grupo-icone"><IconeSolucao nome={cartao.icone} /></span>
+              </span>
+              <span className="grupo-texto">
+                {vertical.bridge
+                  ? <img className={`grupo-logo ${vertical.bridge}`} src={brand[vertical.bridge]} alt={vertical.name} width={brandDimensions[vertical.bridge].width} height={brandDimensions[vertical.bridge].height} loading="lazy" />
+                  : <span className="grupo-marca"><img src={brand.symbolSvg} alt="" width="598" height="698" /><span>irbroker</span><span className="grupo-linha">{cartao.linha}</span><span className="sr-only"> · {vertical.name}</span></span>}
+                <span className="grupo-tagline">{vertical.tagline}</span>
+              </span>
+            </a>
+          </li>;
+        })}
+      </ul>
+      {/* A foto do Real Estate é do Wikimedia Commons (CC BY-SA 4.0): crédito obrigatório. */}
+      <p className="grupo-credito">{t('Foto Real Estate: ', 'Real Estate photo: ')}<a href="https://commons.wikimedia.org/wiki/File:Avenida_Faria_Lima_-_S%C3%A3o_Paulo_01.jpg" target="_blank" rel="noopener noreferrer">Mauro Cateb</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></p>
     </div>
-    <div className="vertical-indicator wrap" role="group" aria-label={t('Escolher especialidade', 'Choose a specialty')}>{verticals.map((vertical, index) => <button key={vertical.slug} type="button" aria-label={vertical.name} aria-controls="painel-verticais" aria-current={active === index ? 'true' : undefined} onClick={() => showPanel(index)}><span aria-hidden="true" /></button>)}</div>
   </section>;
 }

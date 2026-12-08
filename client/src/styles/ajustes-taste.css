@@ -2083,3 +2083,104 @@ main section.metodologia h2 {
 /* Crédito da foto do Real Estate (licença CC BY-SA exige). */
 .linha-credito { margin: 28px 0 0; font-size: 12px; color: rgba(255, 255, 255, .62); }
 .linha-credito a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+/* 08/12, item 32 (usuário: "o branco quero o mesmo do institucional... em tudo"): blocos que eram branco puro passam à pedra
+   do institucional v19 (#ECE7DF = --paper; na WellCare o --paper dela). Ficam brancos só os campos de digitação e a janela da Lia. */
+.contact-form-column .contact-option.is-selected,
+.contact-form-column .contact-form,
+.contact-card,
+.contato-empresas,
+.contato-escritorio,
+.menu-tudo-painel,
+.empresa-painel,
+.solutions-dropdown,
+.about-cartoes > li > a,
+.diferencial {
+  background: var(--paper) !important;
+}
+
+/* 08/12, item 31 (opção A): páginas Corporate e Real Estate com a tabela dos slides 7–9 da v19.
+   Uma frente por linha (cabeçalho à esquerda, tabela à direita); fios finos, sem caixas (como o institucional). */
+.solution-grid-v19 { grid-template-columns: minmax(0, 1fr) !important; gap: 72px; }
+.solution-grid-v19 > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); gap: 56px; align-items: start; }
+.solution-grid-v19 .solucao-v19-cabeca p { max-width: 38ch; }
+.solution-grid-v19 .solucao-rotulo { letter-spacing: .12em; text-transform: uppercase; font-size: 12px; color: var(--teal-dark); }
+.exposicoes table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.45; }
+.exposicoes th { padding: 0 0 10px; text-align: left; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--teal-dark); border-bottom: 1px solid var(--graphite); }
+.exposicoes td { padding: 9px 0; border-bottom: 1px solid var(--line); color: var(--ink-soft); vertical-align: middle; }
+.exposicoes td + td, .exposicoes th + th { padding-left: 20px; border-left: 1px solid var(--line); }
+.exposicoes td + td { color: var(--graphite); font-weight: 600; }
+.exposicoes ul { margin: 0; padding: 0; list-style: none; }
+.exposicoes ul li + li { margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--line); }
+.exposicoes .exposicoes-grupo td + td { border-left: 2px solid var(--accent); }
+.exposicoes-nota { margin-top: 12px !important; font-size: 13px !important; color: var(--ink-soft) !important; }
+@media (max-width: 1023px) {
+  .solution-grid-v19 > li { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+}
+@media (max-width: 767px) {
+  .solution-grid-v19 { gap: 48px; }
+  .exposicoes table { font-size: 14px; }
+  .exposicoes td + td, .exposicoes th + th { padding-left: 12px; }
+}
+
+/* 08/12, item 30: seção das 4 empresas como o slide 10 da v19. Faixa marinho; "cano" ouro ligando os cartões (linha + ponto +
+   haste por cartão); Corporate e Real Estate em destaque (borda e texto ouro); Comex e WellCare com borda discreta. */
+.grupo-section { padding: clamp(80px, 8vw, 128px) 0; background: var(--graphite); color: var(--paper); }
+.grupo-section h2 { color: var(--paper); margin: 0 0 clamp(44px, 4vw, 64px); }
+.grupo-cartoes { --gap: clamp(16px, 1.8vw, 28px); --cano: 40px; position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); margin: 0; padding: var(--cano) 0 0; list-style: none; }
+/* fio horizontal: do centro do 1º ao centro do último cartão */
+.grupo-cartoes::before { content: ''; position: absolute; top: 0; left: calc((100% - 3 * var(--gap)) / 8); right: calc((100% - 3 * var(--gap)) / 8); height: 2px; background: var(--accent); transform-origin: left; }
+.grupo-cartao { position: relative; }
+.grupo-cartao::before { content: ''; position: absolute; left: 50%; top: calc(-1 * var(--cano)); width: 1px; height: var(--cano); background: var(--accent); opacity: .7; }
+.grupo-cartao::after { content: ''; position: absolute; left: calc(50% - 5px); top: calc(-1 * var(--cano) - 4px); width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.grupo-cartao a { display: flex; flex-direction: column; height: 100%; border: 1px solid rgba(236, 231, 223, .16); background: #13243A; color: inherit; text-decoration: none; transition: border-color 200ms ease-out; }
+.grupo-irbroker a { border-color: var(--accent); }
+.grupo-foto { position: relative; display: block; aspect-ratio: 16 / 10; } /* sem overflow oculto: o ícone avança sobre o texto, como no slide */
+.grupo-foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.grupo-icone { position: absolute; right: 14px; bottom: -20px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--accent); background: #13243A; color: var(--accent); }
+.grupo-icone .solucao-icone { width: 22px; height: 22px; }
+.grupo-texto { display: flex; flex-direction: column; gap: 18px; padding: 30px 22px 28px; }
+.grupo-marca { display: flex; align-items: center; gap: 8px; font-family: 'Jost', 'Montserrat', sans-serif; font-size: 20px; color: var(--paper); }
+.grupo-marca img { width: 18px; height: auto; }
+.grupo-linha { margin-left: 6px; padding-left: 12px; border-left: 1px solid rgba(236, 231, 223, .4); font-family: 'Montserrat', sans-serif; font-size: 14px; }
+.grupo-logo { display: block; width: auto; height: 30px; max-width: 100%; object-fit: contain; object-position: left; }
+.grupo-logo.wellcare { height: 24px; }
+.grupo-tagline { font-family: 'Montserrat', sans-serif; font-size: clamp(16px, 1.15vw, 19px); line-height: 1.4; color: var(--paper); }
+.grupo-irbroker .grupo-tagline { color: var(--accent); }
+.grupo-credito { margin-top: 28px; font-size: 12px; color: rgba(236, 231, 223, .6); }
+.grupo-credito a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .grupo-cartao a:hover { border-color: var(--accent); }
+}
+.grupo-cartao a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+/* entrada: o cano se desenha e os cartões descem em sequência */
+.grupo-cartoes.is-armada::before { transform: scaleX(0); }
+.grupo-cartoes.is-armada .grupo-cartao { opacity: 0; transform: translateY(14px); }
+.grupo-cartoes.is-visivel::before { transform: scaleX(1); transition: transform 1100ms cubic-bezier(.33, 1, .68, 1); }
+.grupo-cartoes.is-visivel .grupo-cartao { opacity: 1; transform: none; transition: opacity 600ms ease, transform 600ms cubic-bezier(.33, 1, .68, 1); }
+.grupo-cartoes.is-visivel .grupo-cartao:nth-child(2) { transition-delay: 120ms; }
+.grupo-cartoes.is-visivel .grupo-cartao:nth-child(3) { transition-delay: 240ms; }
+.grupo-cartoes.is-visivel .grupo-cartao:nth-child(4) { transition-delay: 360ms; }
+@media (max-width: 1023px) {
+  /* 2×2: o cano horizontal some; cada cartão fica ligado ao fio vertical à esquerda */
+  .grupo-cartoes { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; padding-top: 0; }
+  .grupo-cartoes::before, .grupo-cartao::before, .grupo-cartao::after { display: none; }
+}
+@media (max-width: 767px) {
+  .grupo-cartoes { grid-template-columns: minmax(0, 1fr); padding-left: 22px; }
+  .grupo-cartoes::before { display: block; top: 8px; bottom: 8px; left: 4px; right: auto; width: 2px; height: auto; transform-origin: top; }
+  .grupo-cartoes.is-armada::before { transform: scaleY(0); }
+  .grupo-cartoes.is-visivel::before { transform: scaleY(1); }
+  .grupo-cartao::after { display: block; left: -23px; top: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .grupo-cartoes::before, .grupo-cartao { transition: none !important; transform: none !important; opacity: 1 !important; }
+}
+/* As linhas de negócio (marinho) vêm logo antes: as duas faixas viram uma só, sem somar os respiros. */
+.linhas-negocio + .grupo-section { padding-top: clamp(24px, 2.5vw, 40px); }
+/* Os itens do grupo Property não herdam o cartão antigo (.solution-grid li: recuo, fio e animação ao rolar). */
+.solution-grid .exposicoes li { padding: 0; border-top: 0; animation: none; }
+.solution-grid .exposicoes li + li { margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--line); }
+/* Mesma divisão de colunas nas três tabelas da página. */
+.exposicoes table { table-layout: fixed; }
+.exposicoes th:first-child { width: 52%; }

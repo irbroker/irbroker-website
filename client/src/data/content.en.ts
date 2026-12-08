@@ -5,11 +5,56 @@ import {
   type PageMeta,
   type SiteRoute,
   type Vertical,
+  type TabelaFrente,
 } from "./content";
 import { guidesEn } from "./guides.en";
 
 export const acceptanceNoteEn =
   "Availability, acceptance and coverage are subject to each insurer's underwriting.";
+
+// Inglês da tabela dos slides 7–9 (ver exposicoesV19 em content.ts; mesma ordem). Soluções = nomes já usados nas páginas EN.
+const NOTE_TYPES_EN = "And other structured types depending on the contract and the operation.";
+export const exposicoesV19En: Record<string, TabelaFrente> = {
+  Guarantees: {
+    linhas: [
+      [["Bid participation"], "Bid Bond"],
+      [["Contract performance"], "Performance Bond"],
+      [["Advance payments"], "Advance Payment Bond"],
+      [["Payment retention"], "Contract Guarantees"],
+      [["Corrective maintenance"], "Maintenance Bond"],
+      [["Court proceedings"], "Judicial Guarantee"],
+      [["Tax proceedings"], "Tax Judicial Guarantee"],
+      [["Appeal deposits"], "Labor Appeal Guarantee"],
+      [["Corporate leases"], "Rent Guarantee Insurance"],
+      [["Structured real estate transactions"], "Letter of Guarantee and Capitalization Bond"],
+    ],
+    nota: NOTE_TYPES_EN,
+  },
+  "Property Risks": {
+    linhas: [
+      [["Physical damage to assets"], "Property Programs"],
+      [["Business interruption"], "Business Interruption"],
+      [["Critical equipment"], "Equipment Insurance"],
+      [["Corporate offices"], "Commercial Package"],
+      [["Fire and natural events", "Commercial office floors", "Logistics parks", "Distribution centers", "Warehouses and storage facilities"], "Property"],
+      [["Data Centers"], "Specialized Property Programs"],
+    ],
+    nota: "And specialized property programs for more complex assets and operations.",
+  },
+  "Financial Lines and Liability": {
+    linhas: [
+      [["Directors' and officers' liability"], "D&O"],
+      [["Professional errors"], "E&O"],
+      [["Cyber risks"], "Cyber"],
+      [["Damage caused to third parties"], "General Liability"],
+      [["Product liability"], "Product Liability"],
+      [["Service provision"], "Professional Liability"],
+      [["Property owners"], "Property Owner's Liability"],
+      [["Tenants"], "Tenant's Liability"],
+    ],
+    nota: NOTE_TYPES_EN,
+  },
+};
 
 const verticalDataEn: Vertical[] = [
   {

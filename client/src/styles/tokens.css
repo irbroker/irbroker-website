@@ -29,9 +29,9 @@
   --on-dark-lead: #D9DCDA;
   --on-photo: #E5E5E1;
   --on-photo-panel: #F0F1EB;
-  --mist: #E4DDD1; /* fundo de seção */
-  --mist-deep: #E1D9CC; /* fundo do bloco de projeto */
-  --sand: #E6DED1; /* caixa informativa */
+  --mist: #ECE7DF; /* fundo de seção (08/12, item 32: mesma pedra do institucional v19 "em tudo"; antes #E4DDD1) */
+  --mist-deep: #ECE7DF; /* fundo do bloco de projeto (08/12, item 32; antes #E1D9CC) */
+  --sand: #ECE7DF; /* caixa informativa (08/12, item 32; antes #E6DED1) */
   --error: #923E26;
   --error-dark: #8D2F2F;
   --comex-navy: #0D1B2A; /* Comex Broker */
@@ -39,7 +39,7 @@
   --comex-gold-light: #D6B57A; /* hover do botão Comex */
   --comex-body: #CED3D7; /* Comex Broker */
   --comex-gold-dark: #7F622B; /* dourado sobre branco (faixas claras da Comex, 22/11) */
-  --clear-band: #F4F0E9;
+  --clear-band: #ECE7DF; /* 08/12, item 32; antes #F4F0E9 */
   --paper-wellcare: #F4F5F5; /* fundo da página WellCare, fora da paleta Comex (08/12) */ /* azul muito claro das faixas alternadas (relatório 22/11) */
   /* Cores claras resolvidas na raiz, para as faixas claras desfazerem o tema escuro do Radar (22/11). */
   --muted-root: var(--muted);
