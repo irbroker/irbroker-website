@@ -3,13 +3,16 @@ import About from "./pages/About";
 import Contact from "./pages/Contact";
 import VerticalPage from "./pages/VerticalPage";
 import { Header, Footer } from "./components/SiteLayout";
-import { verticals } from "./data/content";
 import Contents from "./pages/Contents";
 import NotFound from "./pages/NotFound";
 import GuidePage from "./pages/GuidePage";
-import { guides } from "./data/guides";
+import { LangContext, splitLang } from "./i18n";
+import { dados } from "./data/idioma";
 
-export default function App({ path = "/" }: { path?: string }) {
+export default function App({ path: fullPath = "/" }: { path?: string }) {
+  // Versão em inglês sob /en: o resto do caminho é o mesmo do português.
+  const { lang, path } = splitLang(fullPath);
+  const { verticals, guides } = dados(lang);
   const [pathname, search = ""] = path.split("?", 2);
   const normalized = pathname.replace(/\/$/, "") || "/";
   const vertical = verticals.find(item => `/${item.slug}` === normalized);
@@ -25,31 +28,33 @@ export default function App({ path = "/" }: { path?: string }) {
     vertical
   );
   return (
-    <div
-      className={`site ${contact ? "contact-site" : ""} ${vertical?.bridge ? `site-${vertical.bridge}` : ""}`}
-    >
-      <a className="skip-link" href="#conteudo">
-        Pular para o conteúdo
-      </a>
-      <Header path={normalized} light={!guide && !notFound} />
-      <main id="conteudo" tabIndex={-1}>
-        {normalized === "/" ? (
-          <Home />
-        ) : normalized === "/sobre" ? (
-          <About />
-        ) : contact ? (
-          <Contact />
-        ) : contents ? (
-          <Contents search={search} />
-        ) : guide ? (
-          <GuidePage guide={guide} />
-        ) : vertical ? (
-          <VerticalPage vertical={vertical} />
-        ) : (
-          <NotFound />
-        )}
-      </main>
-      <Footer path={normalized} />
-    </div>
+    <LangContext.Provider value={lang}>
+      <div
+        className={`site ${contact ? "contact-site" : ""} ${vertical?.bridge ? `site-${vertical.bridge}` : ""}`}
+      >
+        <a className="skip-link" href="#conteudo">
+          {lang === "en" ? "Skip to content" : "Pular para o conteúdo"}
+        </a>
+        <Header path={normalized} light={!guide && !notFound} />
+        <main id="conteudo" tabIndex={-1}>
+          {normalized === "/" ? (
+            <Home />
+          ) : normalized === "/sobre" ? (
+            <About />
+          ) : contact ? (
+            <Contact />
+          ) : contents ? (
+            <Contents search={search} />
+          ) : guide ? (
+            <GuidePage guide={guide} />
+          ) : vertical ? (
+            <VerticalPage vertical={vertical} />
+          ) : (
+            <NotFound />
+          )}
+        </main>
+        <Footer path={normalized} />
+      </div>
+    </LangContext.Provider>
   );
 }

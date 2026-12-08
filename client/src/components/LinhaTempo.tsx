@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import IconeSolucao, { type NomeIcone } from './IconeSolucao';
+import { useI18n } from '../i18n';
 
 // Linha do tempo do Grupo irbroker (18/11): ícone e cor de cada marca; a linha se desenha e as etapas acendem
 // em sequência toda vez que a seção entra na tela, rolando para baixo ou para cima (pedido do usuário).
@@ -8,6 +9,7 @@ import IconeSolucao, { type NomeIcone } from './IconeSolucao';
 type Etapa = { nome: string; texto: string; icone: NomeIcone; cor: string; href: string; itens?: readonly string[] };
 
 export default function LinhaTempo({ etapas }: { etapas: Etapa[] }) {
+  const { t } = useI18n();
   const lista = useRef<HTMLOListElement>(null);
   const [estado, setEstado] = useState<'estatico' | 'armado' | 'visivel'>('estatico');
   useEffect(() => {
@@ -29,7 +31,7 @@ export default function LinhaTempo({ etapas }: { etapas: Etapa[] }) {
       <h3>{etapa.nome}</h3>
       <p>{etapa.texto}</p>
       {etapa.itens && <ul className="linha-tempo-itens">{etapa.itens.map(item => <li key={item}>{item}</li>)}</ul>}
-      <a className="linha-tempo-link" href={etapa.href}>Conhecer<span className="sr-only"> {etapa.nome}</span></a>
+      <a className="linha-tempo-link" href={etapa.href}>{t('Conhecer', 'Learn more')}<span className="sr-only"> {etapa.nome}</span></a>
     </li>)}
   </ol>;
 }

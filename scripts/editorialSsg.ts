@@ -61,6 +61,25 @@ export function injectEditorialMetadata(html: string, meta: EditorialMeta): stri
   return next;
 }
 
+/** <html lang> e links hreflang (versão em inglês sob /en, 08/12). Só no servidor de desenvolvimento. */
+export function injectLang(
+  html: string,
+  lang: string,
+  alternates: { pt: string; en: string },
+  origin: string,
+): string {
+  const links = [
+    ["pt-BR", alternates.pt],
+    ["en", alternates.en],
+    ["x-default", alternates.pt],
+  ]
+    .map(([code, path]) => `<link rel="alternate" hreflang="${code}" href="${escapeHtml(origin + (path === "/" ? "" : path))}" />`)
+    .join("\n    ");
+  return html
+    .replace(/<html\b[^>]*>/i, `<html lang="${lang}">`)
+    .replace(/<\/head>/i, () => `    ${links}\n  </head>`);
+}
+
 export function injectEditorialPage(
   html: string,
   body: string,

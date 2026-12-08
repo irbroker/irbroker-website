@@ -1,22 +1,25 @@
 import { Hero } from '../components/Photography';
-import { guides } from '../data/guides';
 import { Button, Editorial } from '../components/SiteLayout';
-import { acceptanceNote, type Vertical } from '../data/content';
+import { type Vertical } from '../data/content';
+import { useDados } from '../data/idioma';
+import { useI18n } from '../i18n';
 import { FrontRadar } from '../components/Radar';
 import IconeSolucao from '../components/IconeSolucao';
 import { media } from '../data/media';
 import { srcset } from '../data/variantes';
 
 export default function VerticalPage({ vertical }: { vertical: Vertical }) {
+  const { t, l } = useI18n();
+  const { guides, acceptanceNote, alt } = useDados();
   const bridge = vertical.bridge;
-  const cta = bridge ? `Falar com a ${vertical.name}` : `Falar sobre ${vertical.name}`; // mesmo rótulo do convite no fim da página (18/11)
+  const cta = bridge ? t(`Falar com a ${vertical.name}`, `Talk to ${vertical.name}`) : t(`Falar sobre ${vertical.name}`, `Talk about ${vertical.name}`); // mesmo rótulo do convite no fim da página (18/11)
   return <div className={`vertical-page ${bridge ? `theme-${bridge}` : ''}`}>
     <Hero image={vertical.imageKey} title={vertical.title} label={vertical.name} description={vertical.intro} className="vertical-hero" brand={bridge}><Button href={`/contato?frente=${encodeURIComponent(vertical.name)}`}>{cta}</Button></Hero>
-    {vertical.audience.length > 0 && <section className="section wrap audience-section"><Editorial label="Para quem é"><ul className="audience-list">{vertical.audience.map(item => <li key={item}>{item}</li>)}</ul></Editorial></section>}
-    {vertical.solutions.length > 0 && <section className="section solutions-section"><div className="wrap"><Editorial label="Soluções"><ul className="solution-grid">{vertical.solutions.map(([titulo, texto, icone, publico, decisores]) => <li key={titulo}><IconeSolucao nome={icone} /><h3>{titulo}</h3><p>{texto}</p>{publico && <p className="solucao-publico">{publico}</p>}{decisores && <p className="solucao-decisores">{decisores}</p>}</li>)}</ul></Editorial></div></section>}
-    <section className="section wrap signals-section"><div className="signals-grid"><div><Editorial label="Sinais de que é hora de revisar"><ul className="signals-list">{vertical.signals.map(signal => <li key={signal}>{signal}</li>)}</ul></Editorial><p className="acceptance-note">{vertical.acceptance ?? acceptanceNote}</p></div><img className="signals-foto" src={media[vertical.imageKey].src} srcSet={srcset(media[vertical.imageKey].src)} sizes="(max-width: 767px) 100vw, 40vw" alt={media[vertical.imageKey].alt} width={media[vertical.imageKey].width} height={media[vertical.imageKey].height} loading="lazy" /></div></section>
-    {vertical.faq && <section className="section wrap faq-section"><Editorial label="Perguntas frequentes"><div className="faq-list">{vertical.faq.map(([pergunta, resposta]) => <details key={pergunta}><summary>{pergunta}</summary><p>{resposta}</p></details>)}</div></Editorial></section>}
-    {guides.some(guia => guia.frente === vertical.name) && <section className="section wrap guias-tema"><Editorial label="Guias sobre o tema"><ul>{guides.filter(guia => guia.frente === vertical.name).map(guia => <li key={guia.slug}><a href={guia.slug}><img className="guia-tema-foto" src={guia.imagem.src} srcSet={srcset(guia.imagem.src, 1280)} sizes="(max-width: 767px) 100vw, 320px" alt={guia.imagem.alt} width="1280" height="800" loading="lazy" /><strong>{guia.titulo}</strong><span>{guia.linhaFina}</span></a></li>)}</ul></Editorial></section>}
+    {vertical.audience.length > 0 && <section className="section wrap audience-section"><Editorial label={t("Para quem é", "Who it is for")}><ul className="audience-list">{vertical.audience.map(item => <li key={item}>{item}</li>)}</ul></Editorial></section>}
+    {vertical.solutions.length > 0 && <section className="section solutions-section"><div className="wrap"><Editorial label={t("Soluções", "Solutions")}><ul className="solution-grid">{vertical.solutions.map(([titulo, texto, icone, publico, decisores]) => <li key={titulo}><IconeSolucao nome={icone} /><h3>{titulo}</h3><p>{texto}</p>{publico && <p className="solucao-publico">{publico}</p>}{decisores && <p className="solucao-decisores">{decisores}</p>}</li>)}</ul></Editorial></div></section>}
+    <section className="section wrap signals-section"><div className="signals-grid"><div><Editorial label={t("Sinais de que é hora de revisar", "Signs it is time to review")}><ul className="signals-list">{vertical.signals.map(signal => <li key={signal}>{signal}</li>)}</ul></Editorial><p className="acceptance-note">{vertical.acceptance ?? acceptanceNote}</p></div><img className="signals-foto" src={media[vertical.imageKey].src} srcSet={srcset(media[vertical.imageKey].src)} sizes="(max-width: 767px) 100vw, 40vw" alt={alt(vertical.imageKey)} width={media[vertical.imageKey].width} height={media[vertical.imageKey].height} loading="lazy" /></div></section>
+    {vertical.faq && <section className="section wrap faq-section"><Editorial label={t("Perguntas frequentes", "Frequently asked questions")}><div className="faq-list">{vertical.faq.map(([pergunta, resposta]) => <details key={pergunta}><summary>{pergunta}</summary><p>{resposta}</p></details>)}</div></Editorial></section>}
+    {guides.some(guia => guia.frente === vertical.name) && <section className="section wrap guias-tema"><Editorial label={t("Guias sobre o tema", "Guides on this topic")}><ul>{guides.filter(guia => guia.frente === vertical.name).map(guia => <li key={guia.slug}><a href={l(guia.slug)}><img className="guia-tema-foto" src={guia.imagem.src} srcSet={srcset(guia.imagem.src, 1280)} sizes="(max-width: 767px) 100vw, 320px" alt={guia.imagem.alt} width="1280" height="800" loading="lazy" /><strong>{guia.titulo}</strong><span>{guia.linhaFina}</span></a></li>)}</ul></Editorial></section>}
     <FrontRadar front={vertical.name} />
   </div>;
 }

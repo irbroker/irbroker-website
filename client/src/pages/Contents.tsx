@@ -1,8 +1,7 @@
 import { useEffect, useState, type MouseEvent } from "react";
-import { frontName, verticals } from "../data/content";
 import { Breadcrumb } from "../components/SiteLayout";
-import { guides } from "../data/guides";
-import { orderedRadar } from "../data/radar";
+import { dados } from "../data/idioma";
+import { useI18n, type Lang } from "../i18n";
 import { RadarList } from "../components/Radar";
 import { media } from "../data/media";
 import { srcset } from "../data/variantes";
@@ -11,18 +10,20 @@ import Newsletter from "../components/Newsletter";
 // "09/11/2026" -> 20261109, para ordenar do mais recente ao mais antigo.
 const dateKey = (date: string) => Number(date.split("/").reverse().join(""));
 
-function frontFromSearch(search: string) {
-  return frontName(new URLSearchParams(search).get("frente"));
+function frontFromSearch(lang: Lang, search: string) {
+  return dados(lang).frontName(new URLSearchParams(search).get("frente"));
 }
 
 export default function Contents({ search = "" }: { search?: string }) {
-  const [front, setFront] = useState(() => frontFromSearch(search));
+  const { lang, t, l } = useI18n();
+  const { verticals, guides, orderedRadar } = dados(lang);
+  const [front, setFront] = useState(() => frontFromSearch(lang, search));
   useEffect(() => {
-    const sync = () => setFront(frontFromSearch(window.location.search));
+    const sync = () => setFront(frontFromSearch(lang, window.location.search));
     sync();
     window.addEventListener("popstate", sync);
     return () => window.removeEventListener("popstate", sync);
-  }, []);
+  }, [lang]);
   // Link da home para uma nota (#radar-...): abre a nota correspondente.
   useEffect(() => {
     const openNote = () => {
@@ -86,31 +87,36 @@ export default function Contents({ search = "" }: { search?: string }) {
         <div className="wrap hero-content">
           <Breadcrumb
             className="hero-kicker"
-            items={[{ label: "Conteúdos" }]}
+            items={[{ label: t("Conteúdos", "Insights") }]}
           />
           {/* Item 12 do relatório (22/11): título com propósito editorial claro. */}
-          <h1>Inteligência e tendências para decisões mais seguras.</h1>
+          <h1>{t("Inteligência e tendências para decisões mais seguras.", "Intelligence and trends for safer decisions.")}</h1>
           <p className="hero-description">
-            Guias e notícias do mercado, por especialidade do Grupo irbroker.
+            {t(
+              "Guias e notícias do mercado, por especialidade do Grupo irbroker.",
+              "Market guides and news, by irbroker Group specialty."
+            )}
           </p>
         </div>
       </section>
       <nav
         className="content-filters wrap"
-        aria-label="Filtrar por especialidade"
+        aria-label={t("Filtrar por especialidade", "Filter by specialty")}
       >
         {["", ...verticals.map(vertical => vertical.name)].map(name => (
           <a
             href={
-              name
-                ? `/conteudos?frente=${encodeURIComponent(name)}`
-                : "/conteudos"
+              l(
+                name
+                  ? `/conteudos?frente=${encodeURIComponent(name)}`
+                  : "/conteudos"
+              )
             }
             key={name}
             aria-current={front === name ? "true" : undefined}
             onClick={event => filter(event, name)}
           >
-            {name || "Todas"}
+            {name || t("Todas", "All")}
           </a>
         ))}
       </nav>
@@ -119,7 +125,7 @@ export default function Contents({ search = "" }: { search?: string }) {
           <article className="guide-featured">
             <a
               className="guide-featured-photo"
-              href={featured.slug}
+              href={l(featured.slug)}
               tabIndex={-1}
               aria-hidden="true"
             >
@@ -138,15 +144,15 @@ export default function Contents({ search = "" }: { search?: string }) {
               </p>
               <h2>{featured.titulo}</h2>
               <p>{featured.linhaFina}</p>
-              <a className="button button-solid" href={featured.slug}>
-                Ler o guia<span className="sr-only">: {featured.titulo}</span>
+              <a className="button button-solid" href={l(featured.slug)}>
+                {t("Ler o guia", "Read the guide")}<span className="sr-only">: {featured.titulo}</span>
               </a>
             </div>
           </article>
         )}
         {rest.length > 0 && (
           <section className="contents-guides">
-            <h2>{featured ? "Outros guias" : "Guias"}</h2>
+            <h2>{featured ? t("Outros guias", "Other guides") : t("Guias", "Guides")}</h2>
             <div className="guide-list">
               {rest.map(guide => (
                 <article
@@ -166,7 +172,7 @@ export default function Contents({ search = "" }: { search?: string }) {
                   </div>
                   <p className="content-meta">{guide.frente}</p>
                   <h3>
-                    <a href={guide.slug}>{guide.titulo}</a>
+                    <a href={l(guide.slug)}>{guide.titulo}</a>
                   </h3>
                   <p>{guide.linhaFina}</p>
                   <p className="guide-read-time">{guide.tempoLeitura}</p>
@@ -177,19 +183,21 @@ export default function Contents({ search = "" }: { search?: string }) {
         )}
         {notes.length > 0 && (
           <section id="radar" className="contents-radar">
-            <h2>Radar do mercado</h2>
+            <h2>{t("Radar do mercado", "Market Radar")}</h2>
             <p className="contents-radar-intro">
-              Notícias do mercado segurador, com fonte e o que muda para a sua
-              empresa.
+              {t(
+                "Notícias do mercado segurador, com fonte e o que muda para a sua empresa.",
+                "Insurance market news, with sources and what changes for your company."
+              )}
             </p>
             <RadarList notes={notes} />
           </section>
         )}
         {notes.length === 0 && articles.length === 0 && (
           <div className="content-empty">
-            <p>Ainda não há conteúdos desta especialidade.</p>
+            <p>{t("Ainda não há conteúdos desta especialidade.", "There is no content for this specialty yet.")}</p>
             {selected && (
-              <a className="content-text-link" href={`/${selected.slug}`}>
+              <a className="content-text-link" href={l(`/${selected.slug}`)}>
                 {selected.name}
               </a>
             )}

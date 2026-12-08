@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
-import { verticals } from "../data/content";
-import { guides } from "../data/guides";
 import { brand } from "../data/media";
+import { useDados } from "../data/idioma";
+import { useI18n } from "../i18n";
 import Newsletter from "./Newsletter";
 import LiaChat from "./LiaChat";
 
@@ -13,6 +13,8 @@ export function Header({
   light?: boolean;
   path?: string;
 }) {
+  const { t, l } = useI18n();
+  const { verticals } = useDados();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [menuAberto, setMenuAberto] = useState<
     "solucoes" | "sobre" | "tudo" | null
@@ -143,11 +145,11 @@ export function Header({
       {/* 08/12: cabeçalho em 3 camadas (modelo Howden, aprovado pelo usuário): empresas do grupo, logo + atalhos, menu. */}
       <div className="header-topbar">
         <div className="header-topbar-inner">
-          <nav className="grupo-abas" aria-label="Empresas do Grupo irbroker">
+          <nav className="grupo-abas" aria-label={t("Empresas do Grupo irbroker", "irbroker Group companies")}>
             {GRUPO_ABAS.map(([chave, rotulo, href]) => (
               <a
                 key={chave}
-                href={href}
+                href={l(href)}
                 aria-current={empresa === chave ? "true" : undefined}
               >
                 {rotulo}
@@ -155,18 +157,18 @@ export function Header({
             ))}
           </nav>
           <div className="topbar-direita">
-            <a href="/sobre">Grupo irbroker</a>
+            <a href={l("/sobre")}>{t("Grupo irbroker", "irbroker Group")}</a>
             <SeletorIdioma path={path} />
           </div>
         </div>
       </div>
       <div className="header-inner">
-        <a className="wordmark" href="/" aria-label="irbroker">
+        <a className="wordmark" href={l("/")} aria-label="irbroker">
           <Marca />
         </a>
         <div className="header-atalhos">
-          <a href="/conteudos#radar">Market News</a>
-          <AbrirLia className="atalho-lia">Fale com a Lia</AbrirLia>
+          <a href={l("/conteudos#radar")}>Market News</a>
+          <AbrirLia className="atalho-lia">{t("Fale com a Lia", "Talk to Lia")}</AbrirLia>
         </div>
         <button
           className="menu-toggle"
@@ -181,12 +183,12 @@ export function Header({
       </div>
       <div className="header-menu">
         <div className="header-menu-inner">
-          <a className="header-simbolo" href="/" aria-label="irbroker, início">
+          <a className="header-simbolo" href={l("/")} aria-label={t("irbroker, início", "irbroker, home")}>
             <img src={brand.symbol} alt="" width="598" height="698" />
           </a>
           <nav
             id="main-navigation"
-            aria-label="Navegação principal"
+            aria-label={t("Navegação principal", "Main navigation")}
             className={mobileOpen ? "nav-open" : ""}
             onBlur={event => {
               if (
@@ -201,7 +203,7 @@ export function Header({
                 <a
                   key={vertical.slug}
                   className="nav-link"
-                  href={`/${vertical.slug}`}
+                  href={l(`/${vertical.slug}`)}
                   aria-current={
                     path === `/${vertical.slug}` ? "page" : undefined
                   }
@@ -220,14 +222,14 @@ export function Header({
                   setMenuAberto(menuAberto === "sobre" ? null : "sobre")
                 }
               >
-                Sobre
+                {t("Sobre", "About")}
                 <span className="chevron" aria-hidden="true" />
               </button>
               {menuAberto === "sobre" && (
                 <div id="sobre-navigation" className="solutions-dropdown">
-                  {SOBRE_LINKS.map(([rotulo, href]) => (
-                    <a key={href} href={href}>
-                      {rotulo}
+                  {SOBRE_LINKS.map(([rotulo, rotuloEn, href]) => (
+                    <a key={href} href={l(href)}>
+                      {t(rotulo, rotuloEn)}
                     </a>
                   ))}
                 </div>
@@ -235,35 +237,35 @@ export function Header({
             </div>
             <a
               className="nav-link"
-              href="/conteudos"
+              href={l("/conteudos")}
               aria-current={
                 path === "/conteudos" || path.startsWith("/conteudos/")
                   ? "page"
                   : undefined
               }
             >
-              Conteúdos
+              {t("Conteúdos", "Insights")}
             </a>
             <a
               className="nav-link nav-contato"
-              href="/contato"
+              href={l("/contato")}
               aria-current={path === "/contato" ? "page" : undefined}
             >
-              Contato
+              {t("Contato", "Contact")}
             </a>
             {/* Só no menu do celular: o que no computador fica nas duas camadas de cima. */}
             <div className="nav-movel-extra">
               {GRUPO_ABAS.filter(([chave]) => chave !== "irbroker").map(
                 ([chave, rotulo, href]) => (
-                  <a key={chave} className="nav-link" href={href}>
+                  <a key={chave} className="nav-link" href={l(href)}>
                     {rotulo}
                   </a>
                 )
               )}
-              <a className="nav-link" href="/conteudos#radar">
+              <a className="nav-link" href={l("/conteudos#radar")}>
                 Market News
               </a>
-              <AbrirLia className="nav-link">Fale com a Lia</AbrirLia>
+              <AbrirLia className="nav-link">{t("Fale com a Lia", "Talk to Lia")}</AbrirLia>
               <SeletorIdioma path={path} />
             </div>
           </nav>
@@ -280,31 +282,31 @@ export function Header({
             {menuAberto === "tudo" && (
               <div id="menu-tudo" className="menu-tudo-painel">
                 <div>
-                  <p className="menu-tudo-titulo">Soluções</p>
+                  <p className="menu-tudo-titulo">{t("Soluções", "Solutions")}</p>
                   {verticals.map(vertical => (
                     <a
                       key={vertical.slug}
                       className="solutions-empresa"
-                      href={`/${vertical.slug}`}
+                      href={l(`/${vertical.slug}`)}
                     >
                       {vertical.name}
-                      <span>{MENU_ESPECIALIDADE[vertical.slug]}</span>
+                      <span>{t(MENU_ESPECIALIDADE, MENU_ESPECIALIDADE_EN)[vertical.slug]}</span>
                     </a>
                   ))}
                 </div>
                 <div>
-                  <p className="menu-tudo-titulo">Sobre</p>
-                  {SOBRE_LINKS.map(([rotulo, href]) => (
-                    <a key={href} href={href}>
-                      {rotulo}
+                  <p className="menu-tudo-titulo">{t("Sobre", "About")}</p>
+                  {SOBRE_LINKS.map(([rotulo, rotuloEn, href]) => (
+                    <a key={href} href={l(href)}>
+                      {t(rotulo, rotuloEn)}
                     </a>
                   ))}
                 </div>
                 <div>
-                  <p className="menu-tudo-titulo">Conteúdos</p>
-                  <a href="/conteudos">Guias</a>
-                  <a href="/conteudos#radar">Market News</a>
-                  <a href="/contato">Contato</a>
+                  <p className="menu-tudo-titulo">{t("Conteúdos", "Insights")}</p>
+                  <a href={l("/conteudos")}>{t("Guias", "Guides")}</a>
+                  <a href={l("/conteudos#radar")}>Market News</a>
+                  <a href={l("/contato")}>{t("Contato", "Contact")}</a>
                 </div>
               </div>
             )}
@@ -329,18 +331,19 @@ export function Breadcrumb({
   items: { label: string; href?: string }[];
   className?: string;
 }) {
+  const { t, l } = useI18n();
   return (
-    <nav className={`breadcrumb ${className}`} aria-label="Trilha de navegação">
+    <nav className={`breadcrumb ${className}`} aria-label={t("Trilha de navegação", "Breadcrumb")}>
       <ol>
         <li>
-          <a href="/">Início</a>
+          <a href={l("/")}>{t("Início", "Home")}</a>
         </li>
         {items.map((item, index) => (
           <li key={item.label}>
             {index === items.length - 1 ? (
               <span aria-current="page">{item.label}</span>
             ) : item.href ? (
-              <a href={item.href}>{item.label}</a>
+              <a href={l(item.href)}>{item.label}</a>
             ) : (
               item.label
             )}
@@ -360,9 +363,10 @@ export function Button({
   href?: string;
   secondary?: boolean;
 }) {
+  const { l } = useI18n();
   return (
     <a
-      href={href}
+      href={l(href)}
       className={`button ${secondary ? "button-outline" : "button-solid"}`}
     >
       {children}
@@ -413,6 +417,7 @@ function WhatsAppLink({
   suppressed?: boolean;
 }) {
   const link = useRef<HTMLAnchorElement>(null);
+  const { t } = useI18n();
 
   useEffect(() => {
     if (!floating || !link.current || typeof window === "undefined") return;
@@ -534,11 +539,11 @@ function WhatsAppLink({
       href="https://wa.me/5541963491818"
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Falar no WhatsApp (abre em nova aba)"
+      aria-label={t("Falar no WhatsApp (abre em nova aba)", "Chat on WhatsApp (opens in a new tab)")}
       hidden={suppressed || undefined}
     >
       <WhatsAppIcon />
-      <span className="whatsapp-label">Falar no WhatsApp</span>
+      <span className="whatsapp-label">{t("Falar no WhatsApp", "Chat on WhatsApp")}</span>
     </a>
   );
 }
@@ -546,6 +551,7 @@ function WhatsAppLink({
 // Barra de contato do celular (12/11): aparece quando o topo da página sai da tela, para não repetir o botão do topo.
 function BarraContato({ href, label }: { href: string; label: string }) {
   const [visivel, setVisivel] = useState(false);
+  const { t, l } = useI18n();
   useEffect(() => {
     const topo = document.querySelector(".photo-hero");
     if (!topo) {
@@ -566,7 +572,7 @@ function BarraContato({ href, label }: { href: string; label: string }) {
     >
       <a
         className="button button-solid"
-        href={href}
+        href={l(href)}
         tabIndex={visivel ? undefined : -1}
       >
         {label}
@@ -576,7 +582,7 @@ function BarraContato({ href, label }: { href: string; label: string }) {
         href="https://wa.me/5541963491818"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Falar no WhatsApp (abre em nova aba)"
+        aria-label={t("Falar no WhatsApp (abre em nova aba)", "Chat on WhatsApp (opens in a new tab)")}
         tabIndex={visivel ? undefined : -1}
       >
         <WhatsAppIcon />
@@ -675,6 +681,8 @@ const REDES = {
 
 export function Footer({ path = "/" }: { path?: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const { t, l } = useI18n();
+  const { verticals, guides } = useDados();
   const normalizedPath = normalizeSitePath(path);
   const contactPage = normalizedPath === "/contato";
   // Nas páginas de guia, o convite do fechamento aponta para a frente do guia.
@@ -687,9 +695,9 @@ export function Footer({ path = "/" }: { path?: string }) {
   );
   const footerCtaLabel = footerVertical
     ? footerVertical.bridge
-      ? `Falar com a ${footerVertical.name}`
-      : `Falar sobre ${footerVertical.name}`
-    : "Falar com um especialista";
+      ? t(`Falar com a ${footerVertical.name}`, `Talk to ${footerVertical.name}`)
+      : t(`Falar sobre ${footerVertical.name}`, `Talk about ${footerVertical.name}`)
+    : t("Falar com um especialista", "Talk to a specialist");
   const footerCtaHref = footerVertical
     ? `/contato?frente=${encodeURIComponent(footerVertical.name)}`
     : "/contato";
@@ -698,12 +706,12 @@ export function Footer({ path = "/" }: { path?: string }) {
 
   return (
     <>
-      <footer className="site-footer" aria-label="Rodapé">
+      <footer className="site-footer" aria-label={t("Rodapé", "Footer")}>
         <div className="wrap">
           {!contactPage && (
             <div className="footer-editorial-closure footer-grid">
               <h2 className="footer-closure">
-                Vamos conversar sobre a sua empresa.
+                {t("Vamos conversar sobre a sua empresa.", "Let's talk about your company.")}
               </h2>
               <div className="footer-closure-actions">
                 <Button href={footerCtaHref}>{footerCtaLabel}</Button>
@@ -716,7 +724,7 @@ export function Footer({ path = "/" }: { path?: string }) {
           <div className="footer-colunas">
             <div className="footer-marca">
               <a
-                href="/"
+                href={l("/")}
                 className="footer-editorial-legal-brand wordmark"
                 aria-label="irbroker"
               >
@@ -725,14 +733,14 @@ export function Footer({ path = "/" }: { path?: string }) {
               <div
                 className="footer-social"
                 role="group"
-                aria-label="Redes sociais"
+                aria-label={t("Redes sociais", "Social media")}
               >
                 <a
                   className="footer-social-link"
                   href={redes.instagram}
                   target="_blank"
                   rel="noopener"
-                  aria-label={`${redes.nome} no Instagram (abre em nova aba)`}
+                  aria-label={t(`${redes.nome} no Instagram (abre em nova aba)`, `${redes.nome} on Instagram (opens in a new tab)`)}
                 >
                   <InstagramIcon />
                 </a>
@@ -741,7 +749,7 @@ export function Footer({ path = "/" }: { path?: string }) {
                   href={redes.linkedin}
                   target="_blank"
                   rel="noopener"
-                  aria-label={`${redes.nome} no LinkedIn (abre em nova aba)`}
+                  aria-label={t(`${redes.nome} no LinkedIn (abre em nova aba)`, `${redes.nome} on LinkedIn (opens in a new tab)`)}
                 >
                   <LinkedInIcon />
                 </a>
@@ -751,14 +759,14 @@ export function Footer({ path = "/" }: { path?: string }) {
             </div>
             <nav aria-labelledby="rodape-solucoes">
               <p id="rodape-solucoes" className="footer-titulo">
-                Soluções
+                {t("Soluções", "Solutions")}
               </p>
               <ul>
                 {verticals.map(vertical => (
                   <li key={vertical.slug}>
                     <a
                       className="footer-editorial-link"
-                      href={`/${vertical.slug}`}
+                      href={l(`/${vertical.slug}`)}
                     >
                       {vertical.name}
                     </a>
@@ -768,22 +776,22 @@ export function Footer({ path = "/" }: { path?: string }) {
             </nav>
             <nav aria-labelledby="rodape-institucional">
               <p id="rodape-institucional" className="footer-titulo">
-                Institucional
+                {t("Institucional", "Company")}
               </p>
               <ul>
                 <li>
-                  <a className="footer-editorial-link" href="/sobre">
-                    Sobre
+                  <a className="footer-editorial-link" href={l("/sobre")}>
+                    {t("Sobre", "About")}
                   </a>
                 </li>
                 <li>
-                  <a className="footer-editorial-link" href="/conteudos">
-                    Conteúdos
+                  <a className="footer-editorial-link" href={l("/conteudos")}>
+                    {t("Conteúdos", "Insights")}
                   </a>
                 </li>
                 <li>
-                  <a className="footer-editorial-link" href="/contato">
-                    Contato
+                  <a className="footer-editorial-link" href={l("/contato")}>
+                    {t("Contato", "Contact")}
                   </a>
                 </li>
                 <li>
@@ -793,7 +801,7 @@ export function Footer({ path = "/" }: { path?: string }) {
                     aria-haspopup="dialog"
                     onClick={() => dialog.current?.showModal()}
                   >
-                    Política de privacidade
+                    {t("Política de privacidade", "Privacy policy")}
                   </button>
                 </li>
               </ul>
@@ -801,14 +809,14 @@ export function Footer({ path = "/" }: { path?: string }) {
             {/* No Contato os escritórios já estão na página, com mapa: o rodapé não repete (decisão de 18/11). */}
             {!contactPage && (
               <div>
-                <p className="footer-titulo">Escritórios</p>
+                <p className="footer-titulo">{t("Escritórios", "Offices")}</p>
                 <address className="footer-endereco">
-                  <strong>São Bernardo do Campo</strong>Rua José Versolato, 101,
-                  12º andar
+                  <strong>São Bernardo do Campo</strong>
+                  {t("Rua José Versolato, 101, 12º andar", "Rua José Versolato, 101, 12th floor")}
                 </address>
                 <address className="footer-endereco">
-                  <strong>Faria Lima, São Paulo</strong>Av. Pres. Juscelino
-                  Kubitschek, 1455, 4º andar
+                  <strong>Faria Lima, São Paulo</strong>
+                  {t("Av. Pres. Juscelino Kubitschek, 1455, 4º andar", "Av. Pres. Juscelino Kubitschek, 1455, 4th floor")}
                 </address>
               </div>
             )}
@@ -836,15 +844,15 @@ export function Footer({ path = "/" }: { path?: string }) {
         <button
           className="dialog-close"
           autoFocus
-          aria-label="Fechar"
+          aria-label={t("Fechar", "Close")}
           onClick={() => dialog.current?.close()}
         >
           ×
         </button>
-        <h2 id="privacy-policy-title">Política de privacidade</h2>
+        <h2 id="privacy-policy-title">{t("Política de privacidade", "Privacy policy")}</h2>
         <p>[A PREENCHER]</p>
       </dialog>
-      <aside aria-label="Contato rápido">
+      <aside aria-label={t("Contato rápido", "Quick contact")}>
         {/* 08/12: a Lia no lugar do botão flutuante do WhatsApp (item 9). */}
         <LiaChat path={normalizedPath} suppressed={contactPage} />
         {!contactPage && (
@@ -859,6 +867,7 @@ export default Footer;
 
 /* Logo: símbolo oficial + "irbroker" em Cinzel espaçado, mesma estrutura do logo da Comex (pedido do Denys, 17/11). */
 function Marca() {
+  const { t } = useI18n();
   return (
     <>
       <img
@@ -870,7 +879,7 @@ function Marca() {
       />
       <span className="marca-texto" aria-hidden="true">
         <span className="marca-nome">irbroker</span>
-        <span className="marca-linha">Corretora de seguros</span>
+        <span className="marca-linha">{t("Corretora de seguros", "Insurance broker")}</span>
       </span>
     </>
   );
@@ -883,6 +892,12 @@ const MENU_ESPECIALIDADE: Record<string, string> = {
   "comex-broker": "Especialista em transporte",
   wellcare: "Especialista em saúde e benefícios",
 };
+const MENU_ESPECIALIDADE_EN: Record<string, string> = {
+  corporate: "Corporate risk specialist",
+  "real-estate": "Real estate specialist",
+  "comex-broker": "Cargo insurance specialist",
+  wellcare: "Health and benefits specialist",
+};
 
 // 08/12: abas da faixa de cima (empresas do Grupo irbroker).
 const GRUPO_ABAS = [
@@ -893,13 +908,16 @@ const GRUPO_ABAS = [
 
 export const LIA_WHATSAPP =
   "https://wa.me/5541963491818?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20irbroker";
+const LIA_WHATSAPP_EN =
+  "https://wa.me/5541963491818?text=Hello!%20I%20came%20from%20the%20irbroker%20website";
 
 /** Abre a janelinha da Lia quando ela está na página; sem ela (ou sem JS), o link leva direto ao WhatsApp. */
 export function AbrirLia({ className, children }: { className?: string; children: ReactNode }) {
+  const { t } = useI18n();
   return (
     <a
       className={className}
-      href={LIA_WHATSAPP}
+      href={t(LIA_WHATSAPP, LIA_WHATSAPP_EN)}
       onClick={event => {
         if (document.documentElement.dataset.lia !== "pronta") return;
         event.preventDefault();
@@ -913,9 +931,10 @@ export function AbrirLia({ className, children }: { className?: string; children
 
 /** PT / EN: leva à mesma página no outro idioma (versão em inglês sob /en). */
 export function SeletorIdioma({ path }: { path: string }) {
-  const ingles = path === "/en" || path.startsWith("/en/");
-  const pt = ingles ? path.replace(/^\/en/, "") || "/" : path;
-  const en = ingles ? path : path === "/" ? "/en" : `/en${path}`;
+  // path chega sem o /en (App separa o idioma do caminho).
+  const ingles = useI18n().lang === "en";
+  const pt = path;
+  const en = path === "/" ? "/en" : `/en${path}`;
   return (
     <span className="seletor-idioma">
       <a href={pt} hrefLang="pt-BR" lang="pt-BR" aria-current={ingles ? undefined : "true"}>
@@ -929,8 +948,8 @@ export function SeletorIdioma({ path }: { path: string }) {
 }
 
 const SOBRE_LINKS = [
-  ["Visão geral", "/sobre"],
-  ["Nossa história", "/sobre#historia"],
-  ["Missão, visão e valores", "/sobre#valores"],
-  ["Sustentabilidade: Projeto 365", "/sobre#sustentabilidade"],
+  ["Visão geral", "Overview", "/sobre"],
+  ["Nossa história", "Our history", "/sobre#historia"],
+  ["Missão, visão e valores", "Mission, vision and values", "/sobre#valores"],
+  ["Sustentabilidade: Projeto 365", "Sustainability: Project 365", "/sobre#sustentabilidade"],
 ] as const;

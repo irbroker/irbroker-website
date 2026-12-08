@@ -1,12 +1,18 @@
 // JSON-LD de cada rota. Montado no build (client/src/ssg.tsx) e injetado no <head> por scripts/ssg.mjs,
 // para usar a mesma origem do canonical e não depender da hidratação.
 import { brand } from "../data/media";
-import { guides } from "../data/guides";
-import { routes, verticals } from "../data/content";
+import { routes } from "../data/content";
+import { routesEn } from "../data/content.en";
+import { dados } from "../data/idioma";
+import { localize, splitLang } from "../i18n";
 
 const PUBLISHED = "2026-11-09";
 
-export function structuredData(path: string, origin: string, image: string) {
+export function structuredData(fullPath: string, origin: string, image: string) {
+  // Página em inglês (/en/...): mesmos dados, textos de content.en.ts e guides.en.ts.
+  const { lang, path } = splitLang(fullPath);
+  const { guides, verticals } = dados(lang);
+  const en = lang === "en";
   const abs = (value: string) => new URL(value, `${origin}/`).href;
   const orgId = `${origin}/#organizacao`;
   const organization = {
@@ -17,7 +23,7 @@ export function structuredData(path: string, origin: string, image: string) {
     logo: abs(brand.dark),
     image: abs(brand.dark),
     email: "comercial@irbroker.com.br",
-    areaServed: { "@type": "Country", name: "Brasil" },
+    areaServed: { "@type": "Country", name: en ? "Brazil" : "Brasil" },
     sameAs: [
       "https://www.instagram.com/irbroker_/",
       "https://www.linkedin.com/company/irbroker/",
@@ -47,11 +53,12 @@ export function structuredData(path: string, origin: string, image: string) {
     return { "@context": "https://schema.org", "@graph": graph };
 
   const guide = guides.find(item => item.slug === path);
-  const trail = [{ name: "Início", path: "/" }];
-  if (guide) trail.push({ name: "Conteúdos", path: "/conteudos" });
+  const trail = [{ name: en ? "Home" : "Início", path: localize(lang, "/") }];
+  if (guide)
+    trail.push({ name: en ? "Insights" : "Conteúdos", path: localize(lang, "/conteudos") });
   trail.push({
-    name: routes.find(route => route.path === path)?.title ?? path,
-    path,
+    name: (en ? routesEn : routes).find(route => route.path === fullPath)?.title ?? fullPath,
+    path: fullPath,
   });
   graph.push({
     "@type": "BreadcrumbList",
@@ -88,11 +95,11 @@ export function structuredData(path: string, origin: string, image: string) {
       description: guide.seoDescription ?? guide.linhaFina,
       datePublished: PUBLISHED,
       dateModified: PUBLISHED,
-      inLanguage: "pt-BR",
+      inLanguage: en ? "en" : "pt-BR",
       image: abs(image),
       author: publisher,
       publisher,
-      mainEntityOfPage: abs(path),
+      mainEntityOfPage: abs(fullPath),
     });
   }
   return { "@context": "https://schema.org", "@graph": graph };

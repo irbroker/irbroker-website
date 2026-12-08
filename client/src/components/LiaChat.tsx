@@ -1,11 +1,26 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useI18n } from "../i18n";
 
 // 08/12 (item 9 da rodada, aprovado pelo usuário): a Lia no canto da tela, no modelo da "Marcela" da Mutuus.
 // Roteiro curto (nome → empresa → assunto → celular); os dados vão ao fluxo do formulário do site no n8n
 // e a conversa continua no WhatsApp da Lia, com a mensagem já preenchida. A pessoa é quem inicia a conversa.
-const CONTACT_ENDPOINT = "https://n8n.syravel.com/webhook/irb-site-contato-8b76e2cd";
+const CONTACT_ENDPOINT =
+  "https://n8n.syravel.com/webhook/irb-site-contato-8b76e2cd";
 const LIA_NUMERO = "5541963491818";
-const ASSUNTOS = ["Riscos Corporativos", "Real Estate", "Comex Broker", "WellCare Broker"] as const;
+const ASSUNTOS = [
+  "Riscos Corporativos",
+  "Real Estate",
+  "Comex Broker",
+  "WellCare Broker",
+] as const;
+
+// Rótulo em inglês de cada assunto; o valor enviado ao n8n segue em português.
+const ASSUNTOS_EN: Record<string, string> = {
+  "Riscos Corporativos": "Corporate Risks",
+  "Real Estate": "Real Estate",
+  "Comex Broker": "Comex Broker",
+  "WellCare Broker": "WellCare Broker",
+};
 
 type Passo = "nome" | "empresa" | "assunto" | "celular" | "pronto";
 type Mensagem = { de: "lia" | "voce"; texto: string };
@@ -18,13 +33,26 @@ function assuntoDaPagina(path: string) {
   return "";
 }
 
-export default function LiaChat({ path, suppressed = false }: { path: string; suppressed?: boolean }) {
+export default function LiaChat({
+  path,
+  suppressed = false,
+}: {
+  path: string;
+  suppressed?: boolean;
+}) {
+  const { t } = useI18n();
+  const nomeAssunto = (assunto: string) => t(assunto, ASSUNTOS_EN[assunto] ?? assunto);
   const [aberta, setAberta] = useState(false);
   const [convite, setConvite] = useState(false);
   const [mensagens, setMensagens] = useState<Mensagem[]>([]);
   const [digitando, setDigitando] = useState(false);
   const [passo, setPasso] = useState<Passo>("nome");
-  const [dados, setDados] = useState({ nome: "", empresa: "", assunto: assuntoDaPagina(path), celular: "" });
+  const [dados, setDados] = useState({
+    nome: "",
+    empresa: "",
+    assunto: assuntoDaPagina(path),
+    celular: "",
+  });
   const [valor, setValor] = useState("");
   const [erro, setErro] = useState("");
   const campo = useRef<HTMLInputElement>(null);
@@ -34,7 +62,9 @@ export default function LiaChat({ path, suppressed = false }: { path: string; su
 
   // Os links "Fale com a Lia" do cabeçalho abrem esta janela quando ela está na página.
   useEffect(() => {
-    reduzido.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    reduzido.current = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
     document.documentElement.dataset.lia = "pronta";
     const abrir = () => setAberta(true);
     window.addEventListener("lia:abrir", abrir);
@@ -53,13 +83,16 @@ export default function LiaChat({ path, suppressed = false }: { path: string; su
     const pausa = reduzido.current ? 0 : 650;
     setDigitando(true);
     textos.forEach((texto, i) => {
-      window.setTimeout(() => {
-        setMensagens(lista => [...lista, { de: "lia", texto }]);
-        if (i === textos.length - 1) {
-          setDigitando(false);
-          depois?.();
-        }
-      }, pausa * (i + 1));
+      window.setTimeout(
+        () => {
+          setMensagens(lista => [...lista, { de: "lia", texto }]);
+          if (i === textos.length - 1) {
+            setDigitando(false);
+            depois?.();
+          }
+        },
+        pausa * (i + 1)
+      );
     });
   }
 
@@ -69,10 +102,18 @@ export default function LiaChat({ path, suppressed = false }: { path: string; su
     setConvite(false);
     sessionStorage.setItem("lia-convite", "1");
     if (mensagens.length === 0) {
-      falar([
-        "Olá! Sou a Lia, assistente comercial virtual do Grupo irbroker.",
-        "Para eu já chegar com tudo pronto no WhatsApp, me conta rapidinho: qual é o seu nome?",
-      ]);
+      falar(
+        t(
+          [
+            "Olá! Sou a Lia, assistente comercial virtual do Grupo irbroker.",
+            "Para eu já chegar com tudo pronto no WhatsApp, me conta rapidinho: qual é o seu nome?",
+          ],
+          [
+            "Hello! I'm Lia, the irbroker Group's virtual sales assistant.",
+            "So I can have everything ready when we move to WhatsApp, may I have your name?",
+          ]
+        )
+      );
     }
     function esc(event: KeyboardEvent) {
       if (event.key === "Escape") fechar();
@@ -110,7 +151,8 @@ export default function LiaChat({ path, suppressed = false }: { path: string; su
       telefone: final.celular,
       frente: final.assunto,
       contato: "WhatsApp",
-      mensagem: "Contato iniciado pela janela da Lia no site; a conversa segue no WhatsApp.",
+      mensagem:
+        "Contato iniciado pela janela da Lia no site; a conversa segue no WhatsApp.",
       newsletter: "Não",
       aceite: "on",
       site: "",
@@ -122,7 +164,9 @@ export default function LiaChat({ path, suppressed = false }: { path: string; su
     try {
       await fetch(CONTACT_ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+        },
         body,
       });
     } catch {
@@ -136,46 +180,83 @@ export default function LiaChat({ path, suppressed = false }: { path: string; su
     const texto = valor.trim();
     setErro("");
     if (passo === "nome") {
-      if (texto.length < 2) return setErro("Pode me dizer o seu nome?");
+      if (texto.length < 2)
+        return setErro(t("Pode me dizer o seu nome?", "Could you tell me your name?"));
       responder(texto);
       setDados(d => ({ ...d, nome: texto }));
       setValor("");
       setPasso("empresa");
-      falar([`Prazer, ${texto.split(" ")[0]}! Qual é a sua empresa?`]);
+      falar([
+        t(
+          `Prazer, ${texto.split(" ")[0]}! Qual é a sua empresa?`,
+          `Nice to meet you, ${texto.split(" ")[0]}! What is your company?`
+        ),
+      ]);
     } else if (passo === "empresa") {
-      if (texto.length < 2) return setErro("Qual é o nome da empresa?");
+      if (texto.length < 2)
+        return setErro(t("Qual é o nome da empresa?", "What is the company's name?"));
       responder(texto);
       setDados(d => ({ ...d, empresa: texto }));
       setValor("");
       if (dados.assunto) {
         setPasso("celular");
-        falar([`Anotado. Você está na página de ${dados.assunto}.`, "E qual é o seu celular com DDD? É por ele que eu continuo a conversa."]);
+        falar(
+          t(
+            [
+              `Anotado. Você está na página de ${dados.assunto}.`,
+              "E qual é o seu celular com DDD? É por ele que eu continuo a conversa.",
+            ],
+            [
+              `Noted. You are on the ${nomeAssunto(dados.assunto)} page.`,
+              "And what is your mobile number, with area code? That is how I will continue the conversation.",
+            ]
+          )
+        );
       } else {
         setPasso("assunto");
-        falar(["Sobre qual assunto você quer falar?"]);
+        falar([t("Sobre qual assunto você quer falar?", "Which topic would you like to discuss?")]);
       }
     } else if (passo === "celular") {
       const digitos = texto.replace(/\D/g, "");
-      if (digitos.length < 10 || digitos.length > 13) return setErro("Confere o número com DDD? Ex.: (11) 91234-5678");
+      if (digitos.length < 10 || digitos.length > 13)
+        return setErro(
+          t(
+            "Confere o número com DDD? Ex.: (11) 91234-5678",
+            "Could you check the number, including the area code? E.g. +55 (11) 91234-5678"
+          )
+        );
       responder(texto);
       const final = { ...dados, celular: texto };
       setDados(final);
       setValor("");
       setPasso("pronto");
       void enviarDados(final);
-      falar(["Pronto! Toque no botão abaixo e seguimos pelo WhatsApp."]);
+      falar([
+        t(
+          "Pronto! Toque no botão abaixo e seguimos pelo WhatsApp.",
+          "All set! Tap the button below and we will continue on WhatsApp.",
+        ),
+      ]);
     }
   }
 
   function escolherAssunto(assunto: string) {
-    responder(assunto);
+    responder(nomeAssunto(assunto));
     setDados(d => ({ ...d, assunto }));
     setPasso("celular");
-    falar(["Ótimo. E qual é o seu celular com DDD? É por ele que eu continuo a conversa."]);
+    falar([
+      t(
+        "Ótimo. E qual é o seu celular com DDD? É por ele que eu continuo a conversa.",
+        "Great. And what is your mobile number, with area code? That is how I will continue the conversation."
+      ),
+    ]);
   }
 
   const textoWhatsApp = encodeURIComponent(
-    `Olá, Lia! Sou ${dados.nome}, da ${dados.empresa}. Quero falar sobre ${dados.assunto}. (Vim pelo site da irbroker.)`
+    t(
+      `Olá, Lia! Sou ${dados.nome}, da ${dados.empresa}. Quero falar sobre ${dados.assunto}. (Vim pelo site da irbroker.)`,
+      `Hello, Lia! I'm ${dados.nome}, from ${dados.empresa}. I'd like to talk about ${nomeAssunto(dados.assunto)}. (I came from the irbroker website.)`
+    )
   );
 
   if (suppressed) return null;
@@ -183,39 +264,82 @@ export default function LiaChat({ path, suppressed = false }: { path: string; su
   return (
     <div className="lia">
       {aberta && (
-        <section className="lia-janela" role="dialog" aria-modal="false" aria-labelledby="lia-titulo">
+        <section
+          className="lia-janela"
+          role="dialog"
+          aria-modal="false"
+          aria-labelledby="lia-titulo"
+        >
           <header className="lia-topo">
-            <img src="/media/lia-avatar-96.webp" srcSet="/media/lia-avatar-192.webp 2x" alt="" width="44" height="44" />
+            <img
+              src="/media/lia-avatar-96.webp"
+              srcSet="/media/lia-avatar-192.webp 2x"
+              alt=""
+              width="44"
+              height="44"
+            />
             <div>
-              <p id="lia-titulo" className="lia-nome">Lia</p>
-              <p className="lia-cargo">Assistente comercial do Grupo irbroker</p>
+              <p id="lia-titulo" className="lia-nome">
+                Lia
+              </p>
+              <p className="lia-cargo">
+                {t("Assistente comercial do Grupo irbroker", "Sales assistant · irbroker Group")}
+              </p>
             </div>
-            <button type="button" className="lia-fechar" onClick={fechar} aria-label="Fechar conversa com a Lia">
+            <button
+              type="button"
+              className="lia-fechar"
+              onClick={fechar}
+              aria-label={t("Fechar conversa com a Lia", "Close chat with Lia")}
+            >
               <span aria-hidden="true">×</span>
             </button>
           </header>
           <div ref={conversa} className="lia-conversa" aria-live="polite">
             {mensagens.map((m, i) => (
-              <p key={i} className={`lia-msg lia-msg-${m.de}`}>{m.texto}</p>
+              <p key={i} className={`lia-msg lia-msg-${m.de}`}>
+                {m.texto}
+              </p>
             ))}
-            {digitando && <p className="lia-digitando" aria-label="Lia está digitando"><span /><span /><span /></p>}
+            {digitando && (
+              <p className="lia-digitando" aria-label={t("Lia está digitando", "Lia is typing")}>
+                <span />
+                <span />
+                <span />
+              </p>
+            )}
             {!digitando && passo === "assunto" && (
-              <div className="lia-opcoes" role="group" aria-label="Assunto">
+              <div className="lia-opcoes" role="group" aria-label={t("Assunto", "Topic")}>
                 {ASSUNTOS.map(a => (
-                  <button key={a} type="button" onClick={() => escolherAssunto(a)}>{a}</button>
+                  <button
+                    key={a}
+                    type="button"
+                    onClick={() => escolherAssunto(a)}
+                  >
+                    {nomeAssunto(a)}
+                  </button>
                 ))}
               </div>
             )}
             {!digitando && passo === "pronto" && (
-              <a className="button button-solid lia-whatsapp" href={`https://wa.me/${LIA_NUMERO}?text=${textoWhatsApp}`} target="_blank" rel="noopener noreferrer">
-                Continuar no WhatsApp
+              <a
+                className="button button-solid lia-whatsapp"
+                href={`https://wa.me/${LIA_NUMERO}?text=${textoWhatsApp}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t("Continuar no WhatsApp", "Continue on WhatsApp")}
               </a>
             )}
           </div>
           {passo !== "assunto" && passo !== "pronto" && (
             <form className="lia-form" onSubmit={enviar} noValidate>
               <label className="sr-only" htmlFor="lia-campo">
-                {passo === "nome" ? "Seu nome" : passo === "empresa" ? "Sua empresa" : "Seu celular com DDD"}
+                {passo === "nome"
+                  ? t("Seu nome", "Your name")
+                  : passo === "empresa"
+                    ? t("Sua empresa", "Your company")
+                    : t("Seu celular com DDD", "Your mobile number with area code")}
               </label>
               <input
                 ref={campo}
@@ -224,21 +348,46 @@ export default function LiaChat({ path, suppressed = false }: { path: string; su
                 onChange={event => setValor(event.target.value)}
                 type={passo === "celular" ? "tel" : "text"}
                 inputMode={passo === "celular" ? "tel" : undefined}
-                autoComplete={passo === "nome" ? "name" : passo === "empresa" ? "organization" : "tel"}
+                autoComplete={
+                  passo === "nome"
+                    ? "name"
+                    : passo === "empresa"
+                      ? "organization"
+                      : "tel"
+                }
                 maxLength={passo === "celular" ? 20 : 120}
-                placeholder="Sua resposta…"
+                placeholder={t("Sua resposta…", "Your answer…")}
                 disabled={digitando}
               />
-              <button type="submit" disabled={digitando} aria-label="Enviar resposta">
+              <button
+                type="submit"
+                disabled={digitando}
+                aria-label={t("Enviar resposta", "Send answer")}
+              >
                 <span aria-hidden="true">→</span>
               </button>
-              {erro && <p className="lia-erro" role="alert">{erro}</p>}
+              {erro && (
+                <p className="lia-erro" role="alert">
+                  {erro}
+                </p>
+              )}
               {passo === "celular" && (
                 <p className="lia-aceite">
-                  Ao continuar, você aceita a{" "}
-                  <button type="button" className="lia-link" onClick={() => (document.getElementById("privacy-policy-dialog") as HTMLDialogElement | null)?.showModal()}>
-                    Política de privacidade
-                  </button>.
+                  {t("Ao continuar, você aceita a", "By continuing, you accept the")}{" "}
+                  <button
+                    type="button"
+                    className="lia-link"
+                    onClick={() =>
+                      (
+                        document.getElementById(
+                          "privacy-policy-dialog"
+                        ) as HTMLDialogElement | null
+                      )?.showModal()
+                    }
+                  >
+                    {t("Política de privacidade", "Privacy policy")}
+                  </button>
+                  .
                 </p>
               )}
             </form>
@@ -246,8 +395,12 @@ export default function LiaChat({ path, suppressed = false }: { path: string; su
         </section>
       )}
       {convite && !aberta && (
-        <button type="button" className="lia-convite" onClick={() => setAberta(true)}>
-          Olá! Sou a Lia. Posso ajudar a sua empresa?
+        <button
+          type="button"
+          className="lia-convite"
+          onClick={() => setAberta(true)}
+        >
+          {t("Olá! Sou a Lia. Posso ajudar a sua empresa?", "Hello! I'm Lia. Can I help your company?")}
         </button>
       )}
       <button
@@ -255,10 +408,20 @@ export default function LiaChat({ path, suppressed = false }: { path: string; su
         type="button"
         className="lia-botao"
         aria-expanded={aberta}
-        aria-label={aberta ? "Fechar conversa com a Lia" : "Falar com a Lia, assistente comercial"}
+        aria-label={
+          aberta
+            ? t("Fechar conversa com a Lia", "Close chat with Lia")
+            : t("Falar com a Lia, assistente comercial", "Talk to Lia, sales assistant")
+        }
         onClick={() => (aberta ? fechar() : setAberta(true))}
       >
-        <img src="/media/lia-avatar-96.webp" srcSet="/media/lia-avatar-192.webp 2x" alt="" width="56" height="56" />
+        <img
+          src="/media/lia-avatar-96.webp"
+          srcSet="/media/lia-avatar-192.webp 2x"
+          alt=""
+          width="56"
+          height="56"
+        />
         <span className="lia-online" aria-hidden="true" />
       </button>
     </div>

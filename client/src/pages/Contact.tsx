@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { frontName, verticals } from "../data/content";
+import { verticals as verticalsPt } from "../data/content";
+import { ptFrontName } from "../data/content.en";
+import { useDados } from "../data/idioma";
+import { useI18n, type Lang } from "../i18n";
 import { Breadcrumb } from "../components/SiteLayout";
 import { srcset } from "../data/variantes";
 import IconeSolucao from "../components/IconeSolucao";
@@ -7,15 +10,19 @@ import IconeSolucao from "../components/IconeSolucao";
 const CONTACT_ENDPOINT =
   "https://n8n.syravel.com/webhook/irb-site-contato-8b76e2cd";
 // Mensagem de sucesso com a empresa escolhida (18/11): Comex e WellCare respondem com o próprio nome.
-function mensagemSucesso(frente: string) {
+function mensagemSucesso(frente: string, lang: Lang) {
   const empresa =
     frente === "Comex Broker" || frente === "WellCare Broker"
       ? frente
       : "irbroker";
-  return `Recebemos seu contato. A equipe da ${empresa} retorna pelo canal que você escolheu.`;
+  return lang === "en"
+    ? `We have received your message. The ${empresa} team will get back to you through the channel you chose.`
+    : `Recebemos seu contato. A equipe da ${empresa} retorna pelo canal que você escolheu.`;
 }
 const UNEXPECTED_ERROR_MESSAGE =
   "Não foi possível enviar agora. Fale com a gente pelo WhatsApp ou pelo comercial@irbroker.com.br.";
+const UNEXPECTED_ERROR_MESSAGE_EN =
+  "We could not send your message right now. Reach us on WhatsApp or at comercial@irbroker.com.br.";
 
 export function maskPhone(value: string) {
   const digits = value.replace(/\D/g, "").slice(0, 11);
@@ -64,6 +71,12 @@ const RESUMO: Record<string, string> = {
   corporate: "Riscos da empresa e dos gestores",
   "real-estate": "Mercado imobiliário",
 };
+const RESUMO_EN: Record<string, string> = {
+  "comex-broker": "Cargo insurance",
+  wellcare: "Team health and benefits",
+  corporate: "Company and executive risks",
+  "real-estate": "Real estate",
+};
 // Ícone de cada empresa nos cartões (relatório de 22/11, itens 02 e 17): os mesmos da linha do tempo do Sobre.
 const ICONE = {
   "comex-broker": "navio",
@@ -73,6 +86,9 @@ const ICONE = {
 } as const;
 
 export default function Contact() {
+  const { lang, t } = useI18n();
+  const { verticals, frontName } = useDados();
+  // front guarda o nome em português (é o que vai ao n8n); a tela mostra o nome no idioma da página.
   const [front, setFront] = useState("");
   const [phone, setPhone] = useState("");
   const [ready, setReady] = useState(false);
@@ -91,7 +107,7 @@ export default function Contact() {
     const requested = frontName(
       new URLSearchParams(window.location.search).get("frente")
     );
-    if (requested) setFront(requested);
+    if (requested) setFront(ptFrontName(requested));
     setReady(true);
   }, []);
 
@@ -154,7 +170,8 @@ export default function Contact() {
         throw new Error("Unexpected response");
       }
     } catch {
-      if (!submittedSuccessfully) setErrors([UNEXPECTED_ERROR_MESSAGE]);
+      if (!submittedSuccessfully)
+        setErrors([t(UNEXPECTED_ERROR_MESSAGE, UNEXPECTED_ERROR_MESSAGE_EN)]);
     } finally {
       setSubmitting(false);
       if (!submittedSuccessfully) submittingRef.current = false;
@@ -179,9 +196,9 @@ export default function Contact() {
         />
         <div className="hero-shade" aria-hidden="true" />
         <div className="wrap hero-content">
-          <Breadcrumb className="hero-kicker" items={[{ label: "Contato" }]} />
+          <Breadcrumb className="hero-kicker" items={[{ label: t("Contato", "Contact") }]} />
           {/* Item 16 do relatório (22/11): convite centrado no desafio do cliente. */}
-          <h1>Qual desafio podemos ajudar sua empresa a superar?</h1>
+          <h1>{t("Qual desafio podemos ajudar sua empresa a superar?", "What challenge can we help your company overcome?")}</h1>
         </div>
       </section>
       <section className="contact-page">
@@ -195,7 +212,7 @@ export default function Contact() {
                 aria-live="polite"
                 tabIndex={-1}
               >
-                {mensagemSucesso(front)}
+                {mensagemSucesso(front, lang)}
               </p>
             ) : (
               <form
@@ -221,12 +238,14 @@ export default function Contact() {
                   }}
                 />
                 <p className="contact-form__required">
-                  Todos os campos são obrigatórios, exceto o canal de contato e
-                  a newsletter.
+                  {t(
+                    "Todos os campos são obrigatórios, exceto o canal de contato e a newsletter.",
+                    "All fields are required except the contact channel and the newsletter."
+                  )}
                 </p>
                 <div className="form-grid">
                   <label>
-                    Nome
+                    {t("Nome", "Name")}
                     <input
                       name="nome"
                       autoComplete="name"
@@ -236,7 +255,7 @@ export default function Contact() {
                     />
                   </label>
                   <label>
-                    Empresa
+                    {t("Empresa", "Company")}
                     <input
                       name="empresa"
                       autoComplete="organization"
@@ -245,7 +264,7 @@ export default function Contact() {
                     />
                   </label>
                   <label>
-                    E-mail
+                    {t("E-mail", "Email")}
                     <input
                       name="email"
                       type="email"
@@ -256,7 +275,7 @@ export default function Contact() {
                     />
                   </label>
                   <label>
-                    Telefone
+                    {t("Telefone", "Phone")}
                     <input
                       name="telefone"
                       type="tel"
@@ -265,7 +284,7 @@ export default function Contact() {
                       required
                       maxLength={15}
                       pattern={"\\([0-9]{2}\\) [0-9]{5}-[0-9]{4}"}
-                      title="Formato: (11) 91234-5678"
+                      title={t("Formato: (11) 91234-5678", "Format: (11) 91234-5678")}
                       {...invalid("telefone")}
                       value={phone}
                       onChange={event =>
@@ -275,18 +294,20 @@ export default function Contact() {
                   </label>
                 </div>
                 <fieldset className="contact-form__fieldset">
-                  <legend>Com qual empresa você quer falar</legend>
+                  <legend>{t("Com qual empresa você quer falar", "Which company would you like to talk to")}</legend>
                   <div className="contact-form__options">
-                    {verticals.map(vertical => (
+                    {verticals.map((vertical, index) => {
+                      const ptName = verticalsPt[index].name;
+                      return (
                       <label
-                        className={`contact-option${front === vertical.name ? " is-selected" : ""}`}
+                        className={`contact-option${front === ptName ? " is-selected" : ""}`}
                         key={vertical.slug}
                       >
                         <input
                           type="radio"
                           name="frente"
-                          value={vertical.name}
-                          checked={front === vertical.name}
+                          value={ptName}
+                          checked={front === ptName}
                           onChange={event => setFront(event.target.value)}
                           required
                         />
@@ -299,15 +320,17 @@ export default function Contact() {
                           />
                         </span>
                         <span>{vertical.name}</span>
-                        <small>{RESUMO[vertical.slug]}</small>
+                        <small>{t(RESUMO, RESUMO_EN)[vertical.slug]}</small>
                       </label>
-                    ))}
+                      );
+                    })}
                   </div>
                 </fieldset>
                 {/* Canal de retorno e newsletter (Denys, 17/11). Seguem no envio como "contato" e "newsletter". */}
                 <fieldset className="contact-form__fieldset contact-form__inline">
-                  <legend>Como gostaria de ser contatado?</legend>
-                  {["E-mail", "WhatsApp", "Ligação"].map(canal => (
+                  <legend>{t("Como gostaria de ser contatado?", "How would you like to be contacted?")}</legend>
+                  {/* O valor enviado segue em português; só o rótulo muda. */}
+                  {([["E-mail", "Email"], ["WhatsApp", "WhatsApp"], ["Ligação", "Phone call"]] as const).map(([canal, canalEn]) => (
                     <label key={canal} className="contact-check">
                       <input
                         type="checkbox"
@@ -315,12 +338,12 @@ export default function Contact() {
                         value={canal}
                         defaultChecked={canal === "WhatsApp"}
                       />
-                      <span>{canal}</span>
+                      <span>{t(canal, canalEn)}</span>
                     </label>
                   ))}
                 </fieldset>
                 <label className="contact-form__message">
-                  Mensagem
+                  {t("Mensagem", "Message")}
                   <textarea
                     name="mensagem"
                     required
@@ -329,11 +352,11 @@ export default function Contact() {
                   />
                 </label>
                 <fieldset className="contact-form__fieldset contact-form__inline">
-                  <legend>Gostaria de receber a nossa newsletter?</legend>
-                  {["Sim", "Não"].map(opcao => (
+                  <legend>{t("Gostaria de receber a nossa newsletter?", "Would you like to receive our newsletter?")}</legend>
+                  {([["Sim", "Yes"], ["Não", "No"]] as const).map(([opcao, opcaoEn]) => (
                     <label key={opcao} className="contact-check">
                       <input type="radio" name="newsletter" value={opcao} />
-                      <span>{opcao}</span>
+                      <span>{t(opcao, opcaoEn)}</span>
                     </label>
                   ))}
                 </fieldset>
@@ -346,7 +369,7 @@ export default function Contact() {
                     {...invalid("aceite")}
                   />
                   <span>
-                    Li e aceito a{" "}
+                    {t("Li e aceito a", "I have read and accept the")}{" "}
                     <button
                       type="button"
                       className="text-link"
@@ -358,7 +381,7 @@ export default function Contact() {
                         dialog?.showModal();
                       }}
                     >
-                      Política de privacidade
+                      {t("Política de privacidade", "Privacy policy")}
                     </button>
                     .
                   </span>
@@ -376,11 +399,14 @@ export default function Contact() {
                   disabled={submitting || !ready}
                   aria-describedby="contact-errors"
                 >
-                  {submitting ? "Enviando…" : "Enviar mensagem"}
+                  {submitting ? t("Enviando…", "Sending…") : t("Enviar mensagem", "Send message")}
                 </button>
                 {/* Frase do topo movida para junto do envio (Denys, 17/11: "boa, mas não no melhor lugar"). */}
                 <p className="contact-retorno">
-                  Um especialista retorna pelo canal que você escolheu.
+                  {t(
+                    "Um especialista retorna pelo canal que você escolheu.",
+                    "A specialist will get back to you through the channel you chose."
+                  )}
                 </p>
               </form>
             )}
@@ -392,14 +418,16 @@ export default function Contact() {
       <section className="contact-strip" aria-labelledby="contato-direto">
         <div className="wrap">
           <h2 id="contato-direto" className="contact-strip-title">
-            Fale direto com cada empresa
+            {t("Fale direto com cada empresa", "Contact each company directly")}
           </h2>
           {/* 18/11: duas colunas (e-mail por empresa | escritórios), ícone e cor de cada marca, endereço em linhas. */}
           <div className="contato-direto">
             <div>
-              <p className="contato-direto-rotulo">Por e-mail</p>
+              <p className="contato-direto-rotulo">{t("Por e-mail", "By email")}</p>
               <ul className="contato-empresas">
-                {EMAILS.map(([empresa, frentes, email, icone, cor]) => (
+                {EMAILS.map(([empresa, frentesPt, email, icone, cor], index) => {
+                  const frentes = t<string>(frentesPt, EMAILS_FRENTES_EN[index]);
+                  return (
                   <li
                     key={email}
                     style={{ "--marca": cor } as React.CSSProperties}
@@ -417,13 +445,14 @@ export default function Contact() {
                       </a>
                     </div>
                   </li>
-                ))}
+                  );
+                })}
               </ul>
             </div>
             <div>
-              <p className="contato-direto-rotulo">Escritórios</p>
+              <p className="contato-direto-rotulo">{t("Escritórios", "Offices")}</p>
               <div className="contato-escritorios">
-                {ESCRITORIOS.map(([tipo, cidade, linhas, mapa]) => (
+                {t<readonly (readonly [string, string, readonly string[], string])[]>(ESCRITORIOS, ESCRITORIOS_EN).map(([tipo, cidade, linhas, mapa]) => (
                   <div key={cidade} className="contato-escritorio">
                     <span className="contato-escritorio-tipo">{tipo}</span>
                     <h3>{cidade}</h3>
@@ -434,10 +463,10 @@ export default function Contact() {
                     </address>
                     <a href={mapa} target="_blank" rel="noopener">
                       <PinoIcone />
-                      Como chegar
+                      {t("Como chegar", "Get directions")}
                       <span className="sr-only">
                         {" "}
-                        (abre o mapa em nova aba)
+                        {t("(abre o mapa em nova aba)", "(opens the map in a new tab)")}
                       </span>
                     </a>
                   </div>
@@ -495,6 +524,35 @@ const ESCRITORIOS = [
       "CEP 04543-011",
     ],
     "https://www.google.com/maps/search/?api=1&query=Av.+Presidente+Juscelino+Kubitschek+1455+S%C3%A3o+Paulo+SP",
+  ],
+] as const;
+
+const EMAILS_FRENTES_EN = [
+  "Corporate Risks and Real Estate",
+  "Cargo insurance, international and domestic",
+  "Health, dental, life and benefits",
+];
+
+const ESCRITORIOS_EN = [
+  [
+    "Head office",
+    "São Bernardo do Campo",
+    [
+      "Rua José Versolato, 101, 12th floor, Tower A",
+      "Centro, São Bernardo do Campo/SP",
+      "Postal code (CEP) 09750-730",
+    ],
+    ESCRITORIOS[0][3],
+  ],
+  [
+    "Branch",
+    "Faria Lima, São Paulo",
+    [
+      "Av. Presidente Juscelino Kubitschek, 1455, 4th floor",
+      "São Paulo/SP",
+      "Postal code (CEP) 04543-011",
+    ],
+    ESCRITORIOS[1][3],
   ],
 ] as const;
 

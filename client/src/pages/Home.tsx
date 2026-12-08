@@ -5,19 +5,21 @@ import ProofBand from "../components/ProofBand";
 import { HomeRadar } from "../components/Radar";
 import Projeto365 from "../components/Projeto365";
 import { ProcessSection } from "../components/ProcessDiagram";
+import { useI18n } from "../i18n";
 
 export default function Home() {
+  const { t } = useI18n();
   return (
     <>
       <Hero
-        title="Todo negócio relevante carrega risco."
-        statement="A estratégia faz a diferença."
-        description="Seguros e gestão de riscos para todos os riscos corporativos."
+        title={t("Todo negócio relevante carrega risco.", "Every significant business carries risk.")}
+        statement={t("A estratégia faz a diferença.", "Strategy makes the difference.")}
+        description={t("Seguros e gestão de riscos para todos os riscos corporativos.", "Insurance and risk management for every corporate risk.")}
         className="home-hero"
       >
-        <Button>Falar com um especialista</Button>
+        <Button>{t("Falar com um especialista", "Talk to a specialist")}</Button>
         <Button href="https://wa.me/5541963491818" secondary>
-          Falar no WhatsApp
+          {t("Falar no WhatsApp", "Chat on WhatsApp")}
         </Button>
       </Hero>
       {/* 18/11: seção 'Quando a operação evolui' removida a pedido do usuário; números ganham título próprio. */}

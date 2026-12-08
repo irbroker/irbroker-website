@@ -3,6 +3,7 @@ import type { PartnerLogo } from "../data/partners";
 import type { CSSProperties } from "react";
 import AnimatedHeading from "./AnimatedHeading";
 import { Editorial } from "./SiteLayout";
+import { useI18n } from "../i18n";
 
 type LogoGridProps = {
   logos: PartnerLogo[];
@@ -32,24 +33,25 @@ function LogoGrid({ logos, label, gridClass }: LogoGridProps) {
 }
 
 export default function PartnerLogos() {
+  const { t } = useI18n();
   return (
     <section className="partners-section wrap">
       {/* Clientes antes das seguradoras (pedido do usuário, 18/11). */}
       <Editorial className="logo-band">
-        <AnimatedHeading>Empresas que confiam na irbroker.</AnimatedHeading>
+        <AnimatedHeading>{t("Empresas que confiam na irbroker.", "Companies that trust irbroker.")}</AnimatedHeading>
         <LogoGrid
           logos={clientLogos}
-          label="Clientes"
+          label={t("Clientes", "Clients")}
           gridClass="grid-clients"
         />
       </Editorial>
       <Editorial className="logo-band">
         <AnimatedHeading>
-          Alternativas entre as principais seguradoras.
+          {t("Alternativas entre as principais seguradoras.", "Options across the leading insurers.")}
         </AnimatedHeading>
         <LogoGrid
           logos={insurerLogos}
-          label="Seguradoras parceiras"
+          label={t("Seguradoras parceiras", "Partner insurers")}
           gridClass="grid-insurers"
         />
       </Editorial>

@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { areaVideos, brand, brandDimensions, media } from '../data/media';
-import { verticals } from '../data/content';
+import { useDados } from '../data/idioma';
+import { useI18n } from '../i18n';
 import { srcset } from '../data/variantes';
 import HeroTitle from './HeroTitle';
 import AnimatedHeading from './AnimatedHeading';
@@ -9,6 +10,7 @@ import HeroVideo from './HeroVideo';
 import { Breadcrumb } from './SiteLayout';
 
 export function Hero({ image = 'hero', title, label, description, statement, children, className = '', brand: verticalBrand }: { image?: keyof typeof media; title: string; statement?: string; label?: string; description?: string; children?: ReactNode; className?: string; brand?: 'comex' | 'wellcare' }) {
+  const { t } = useI18n();
   const comex = verticalBrand === 'comex';
   const home = className.includes('home-hero');
   const areaVideo = !home && !comex && image in areaVideos ? areaVideos[image as keyof typeof areaVideos] : undefined;
@@ -19,7 +21,7 @@ export function Hero({ image = 'hero', title, label, description, statement, chi
     {(home || comex || areaVideo) && <HeroVideo kind={comex ? 'comex' : areaVideo ? 'area' : 'home'} video={areaVideo} />}
     <div className="hero-shade" aria-hidden="true" />
     <div className="wrap hero-content">
-      {!home && label && <Breadcrumb className="hero-kicker" items={[{ label: 'Soluções' }, { label }]} />}
+      {!home && label && <Breadcrumb className="hero-kicker" items={[{ label: t('Soluções', 'Solutions') }, { label }]} />}
       {verticalBrand && <div className={`bridge-wordmark ${verticalBrand}`}><img className="bridge-logo" src={brand[verticalBrand]} alt={label} width={brandDimensions[verticalBrand].width} height={brandDimensions[verticalBrand].height} /></div>}
       {home ? <HeroTitle title={title} /> : <h1>{title}</h1>}
       {/* 26/11: a 2ª frase do topo vira frase de apoio, para o título caber em duas linhas também no celular. */}
@@ -31,6 +33,8 @@ export function Hero({ image = 'hero', title, label, description, statement, chi
 }
 
 export function Verticals({ compact = false }: { compact?: boolean }) {
+  const { t, l } = useI18n();
+  const { verticals } = useDados();
   const panels = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [desktop, setDesktop] = useState<boolean | null>(null);
@@ -77,16 +81,16 @@ export function Verticals({ compact = false }: { compact?: boolean }) {
   }
 
   return <section id="verticais" className={`verticals-section ${compact ? 'verticals-compact' : ''}`}>
-    <div className="wrap verticals-heading"><AnimatedHeading>Especialização onde o risco exige profundidade.</AnimatedHeading></div>
-    <div ref={panels} id="painel-verticais" className="vertical-panels" role="region" aria-label="Especialidades do Grupo irbroker" tabIndex={0} onMouseLeave={() => setHovered(null)}>
-      {verticals.map((vertical, index) => <motion.a className={`vertical-panel panel-${vertical.imageKey} ${vertical.bridge ? `panel-${vertical.bridge}` : ''} ${expanded === index ? 'panel-active' : ''}`} href={`/${vertical.slug}`} key={vertical.slug} aria-label={vertical.name} initial={false} animate={desktop === null ? {} : { flexGrow: desktop ? (expanded === index ? 2.4 : 1) : 0 }} transition={{ duration: reduced ? 0 : .5, ease: 'easeOut' }} onMouseEnter={() => setHovered(index)} onFocus={() => setFocused(index)} onBlur={() => setFocused(null)}>
+    <div className="wrap verticals-heading"><AnimatedHeading>{t('Especialização onde o risco exige profundidade.', 'Specialization where risk demands depth.')}</AnimatedHeading></div>
+    <div ref={panels} id="painel-verticais" className="vertical-panels" role="region" aria-label={t('Especialidades do Grupo irbroker', 'irbroker Group specialties')} tabIndex={0} onMouseLeave={() => setHovered(null)}>
+      {verticals.map((vertical, index) => <motion.a className={`vertical-panel panel-${vertical.imageKey} ${vertical.bridge ? `panel-${vertical.bridge}` : ''} ${expanded === index ? 'panel-active' : ''}`} href={l(`/${vertical.slug}`)} key={vertical.slug} aria-label={vertical.name} initial={false} animate={desktop === null ? {} : { flexGrow: desktop ? (expanded === index ? 2.4 : 1) : 0 }} transition={{ duration: reduced ? 0 : .5, ease: 'easeOut' }} onMouseEnter={() => setHovered(index)} onFocus={() => setFocused(index)} onBlur={() => setFocused(null)}>
         <img className="panel-photo" src={media[vertical.imageKey].src} srcSet={srcset(media[vertical.imageKey].src)} sizes="(max-width: 767px) 90vw, 50vw" alt="" width={media[vertical.imageKey].width} height={media[vertical.imageKey].height} loading="lazy" />
         <span className="panel-shade" aria-hidden="true" />
         {!vertical.bridge && <div className="panel-brand"><span className="panel-assinatura">irbroker</span></div>}
         {vertical.bridge && <div className="panel-brand"><img className={`panel-logo ${vertical.bridge}`} src={brand[vertical.bridge]} alt="" width={brandDimensions[vertical.bridge].width} height={brandDimensions[vertical.bridge].height} loading="lazy" /></div>}
-        <div className="panel-copy"><h3>{vertical.name}</h3><div className="panel-details" aria-hidden={desktop === true && expanded !== index ? true : undefined}><p>{vertical.tagline}</p><span className="panel-link">Conhecer</span></div></div>
+        <div className="panel-copy"><h3>{vertical.name}</h3><div className="panel-details" aria-hidden={desktop === true && expanded !== index ? true : undefined}><p>{vertical.tagline}</p><span className="panel-link">{t('Conhecer', 'Learn more')}</span></div></div>
       </motion.a>)}
     </div>
-    <div className="vertical-indicator wrap" role="group" aria-label="Escolher especialidade">{verticals.map((vertical, index) => <button key={vertical.slug} type="button" aria-label={vertical.name} aria-controls="painel-verticais" aria-current={active === index ? 'true' : undefined} onClick={() => showPanel(index)}><span aria-hidden="true" /></button>)}</div>
+    <div className="vertical-indicator wrap" role="group" aria-label={t('Escolher especialidade', 'Choose a specialty')}>{verticals.map((vertical, index) => <button key={vertical.slug} type="button" aria-label={vertical.name} aria-controls="painel-verticais" aria-current={active === index ? 'true' : undefined} onClick={() => showPanel(index)}><span aria-hidden="true" /></button>)}</div>
   </section>;
 }

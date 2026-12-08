@@ -1,5 +1,6 @@
-import { orderedRadar, type RadarNote } from "../data/radar";
-import { verticals } from "../data/content";
+import { type RadarNote } from "../data/radar";
+import { useDados } from "../data/idioma";
+import { formatDate, useI18n } from "../i18n";
 
 /** Âncora estável de cada nota (título sem acentos), usada pela home e pela lista de /conteudos. */
 export function radarId(note: RadarNote) {
@@ -16,13 +17,14 @@ export function radarId(note: RadarNote) {
 }
 
 export function RadarMeta({ note }: { note: RadarNote }) {
+  const { lang } = useI18n();
   const date = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(note.data);
   return (
     <div className="content-meta">
       <span>{note.frente}</span>
       <span aria-hidden="true">·</span>
       {date ? (
-        <time dateTime={`${date[3]}-${date[2]}-${date[1]}`}>{note.data}</time>
+        <time dateTime={`${date[3]}-${date[2]}-${date[1]}`}>{formatDate(lang, note.data)}</time>
       ) : (
         <span>{note.data}</span>
       )}
@@ -37,21 +39,23 @@ function RadarBody({
   note: RadarNote;
   showFront: boolean;
 }) {
+  const { t, l } = useI18n();
+  const { verticals } = useDados();
   return (
     <>
       <p className="radar-summary">{note.resumo}</p>
       <div className="radar-impact">
-        <p className="radar-impact-label">O que muda para a sua empresa</p>
+        <p className="radar-impact-label">{t("O que muda para a sua empresa", "What changes for your company")}</p>
         <p>{note.oQueMuda}</p>
       </div>
       <p className="radar-sources">
-        <span>Fonte: </span>
+        <span>{t("Fonte: ", "Source: ")}</span>
         {note.fontes.map((source, index) => (
           <span key={source.url}>
             {index > 0 && <span aria-hidden="true"> · </span>}
             <a href={source.url} target="_blank" rel="noopener">
               {source.nome}
-              <span className="sr-only"> (abre em nova aba)</span>
+              <span className="sr-only">{t(" (abre em nova aba)", " (opens in a new tab)")}</span>
             </a>
           </span>
         ))}
@@ -59,9 +63,9 @@ function RadarBody({
       {showFront && (
         <a
           className="content-text-link"
-          href={`/${verticals.find(vertical => vertical.name === note.frente)?.slug ?? ""}`}
+          href={l(`/${verticals.find(vertical => vertical.name === note.frente)?.slug ?? ""}`)}
         >
-          Ver {note.frente}
+          {t("Ver ", "See ")}{note.frente}
         </a>
       )}
     </>
@@ -109,12 +113,14 @@ export function RadarList({ notes }: { notes: RadarNote[] }) {
 }
 
 export function FrontRadar({ front }: { front: string }) {
+  const { t } = useI18n();
+  const { orderedRadar } = useDados();
   const notes = orderedRadar.filter(note => note.frente === front);
   if (!notes.length) return null;
   return (
     <section className="front-radar content-surface">
       <div className="wrap">
-        <h2>Radar do mercado</h2>
+        <h2>{t("Radar do mercado", "Market Radar")}</h2>
         <RadarNotes notes={notes} />
       </div>
     </section>
@@ -122,13 +128,15 @@ export function FrontRadar({ front }: { front: string }) {
 }
 
 export function HomeRadar() {
+  const { t, l } = useI18n();
+  const { orderedRadar } = useDados();
   return (
     <section className="home-radar content-surface">
       <div className="wrap">
         <div className="home-radar-heading">
-          <h2>Radar do mercado</h2>
-          <a className="content-text-link" href="/conteudos#radar">
-            Ver o radar completo
+          <h2>{t("Radar do mercado", "Market Radar")}</h2>
+          <a className="content-text-link" href={l("/conteudos#radar")}>
+            {t("Ver o radar completo", "See the full radar")}
           </a>
         </div>
         <div className="home-radar-notes">
@@ -136,7 +144,7 @@ export function HomeRadar() {
             <article key={note.titulo}>
               <RadarMeta note={note} />
               <h3>
-                <a href={`/conteudos#${radarId(note)}`}>{note.titulo}</a>
+                <a href={l(`/conteudos#${radarId(note)}`)}>{note.titulo}</a>
               </h3>
             </article>
           ))}

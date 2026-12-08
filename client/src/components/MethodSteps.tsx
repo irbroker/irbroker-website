@@ -8,6 +8,7 @@ import {
 } from "motion/react";
 import { Editorial } from "./SiteLayout";
 import AnimatedHeading from "./AnimatedHeading";
+import { useI18n } from "../i18n";
 
 // Metodologia do grupo nas palavras do Denys (17/11): vale para a Home e para Quem somos.
 const method = [
@@ -26,16 +27,29 @@ const method = [
   ],
 ];
 
+const methodEn = [
+  ["Understand", "We map the client's operation and understand the particulars of each business."],
+  [
+    "Structure",
+    "We mitigate the risks identified and structure the solution with the insurance and reinsurance market.",
+  ],
+  [
+    "Monitor",
+    "Protection does not end when the policy is issued: we follow changes in the operation, update coverages and provide support with claims and renewals.",
+  ],
+];
+
 const DURACAO = 2.4; // segundos para a linha atravessar os três passos (12/11: mais lento, para ser percebido)
 
 // Momento autoral do site: quando a seção entra na tela, a linha do método se desenha uma vez
 // e acende cada passo ao alcançar o seu nó. Não fixa a rolagem. Sem JS ou com movimento
 // reduzido, os três passos aparecem estáticos e plenos.
 export default function MethodSteps({
-  titulo = "Entender antes de cotar.",
+  titulo,
 }: {
   titulo?: string;
 }) {
+  const { t } = useI18n();
   const line = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const inView = useInView(line, { once: true, amount: 0.5 });
@@ -69,7 +83,7 @@ export default function MethodSteps({
     >
       <div className="wrap">
         <Editorial>
-          <AnimatedHeading>{titulo}</AnimatedHeading>
+          <AnimatedHeading>{titulo ?? t("Entender antes de cotar.", "Understand before quoting.")}</AnimatedHeading>
         </Editorial>
         <div ref={line} className="method-line">
           {animated && (
@@ -79,7 +93,7 @@ export default function MethodSteps({
               style={{ scaleX: drawn }}
             />
           )}
-          {method.map(([title, text], index) => (
+          {t(method, methodEn).map(([title, text], index) => (
             <div
               key={title}
               className={
