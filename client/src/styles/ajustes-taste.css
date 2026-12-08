@@ -629,3 +629,269 @@ h1, h2, h3, .hero-statement {
   .process-resumo-par, .proof-intro { font-size: 17px; }
   .process-flow .process-resumo { margin-top: 40px; }
 }
+
+/* ===== 08/12 · Cabeçalho em 3 camadas (modelo Howden aprovado pelo usuário; item 10) ===== */
+.header-topbar-inner,
+.header-menu-inner {
+  width: min(100% - 144px, 1296px);
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+/* Camada 1: empresas do grupo + Grupo irbroker + idioma. */
+.header-topbar {
+  font-size: 13px;
+  letter-spacing: .01em;
+  border-bottom: 1px solid var(--white-a12);
+}
+.header-topbar-inner {
+  min-height: 36px;
+}
+.grupo-abas,
+.topbar-direita {
+  display: flex;
+  align-items: stretch;
+  align-self: stretch;
+  gap: 28px;
+}
+.grupo-abas a,
+.topbar-direita > a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  opacity: .78;
+  text-decoration: none;
+}
+.grupo-abas a[aria-current] {
+  opacity: 1;
+  font-weight: 600;
+}
+.grupo-abas a[aria-current]::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--accent);
+}
+.seletor-idioma {
+  display: inline-flex;
+  align-items: center;
+}
+.seletor-idioma a {
+  padding: 2px 8px;
+  opacity: .7;
+  text-decoration: none;
+}
+.seletor-idioma a + a {
+  border-left: 1px solid currentColor;
+}
+.seletor-idioma a[aria-current] {
+  opacity: 1;
+  font-weight: 600;
+}
+/* Camada 2: logo + atalhos. */
+.site-header .header-inner {
+  min-height: 76px;
+}
+.header-atalhos {
+  display: flex;
+  gap: 28px;
+  margin-left: auto;
+  font-size: 15px;
+}
+.header-atalhos a {
+  text-decoration: none;
+  opacity: .9;
+}
+@media (hover: hover) and (pointer: fine) {
+  .grupo-abas a:hover, .topbar-direita > a:hover, .seletor-idioma a:hover, .header-atalhos a:hover {
+    opacity: 1;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+  }
+}
+/* Camada 3: menu + "Menu ☰"; o símbolo só aparece com o cabeçalho encolhido. */
+.header-menu {
+  border-block: 1px solid var(--white-a12);
+}
+.header-dark :is(.header-topbar, .header-menu) {
+  border-color: var(--line);
+}
+.header-menu-inner {
+  min-height: 48px;
+  gap: 24px;
+}
+.header-menu-inner > nav {
+  margin-right: auto;
+}
+.header-simbolo {
+  display: none;
+}
+.header-simbolo img {
+  width: auto;
+  height: 30px;
+}
+.menu-tudo-icone {
+  display: inline-block;
+  width: 16px;
+  height: 10px;
+  margin-left: 8px;
+  border-block: 1px solid currentColor;
+  background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
+}
+.menu-tudo .solutions-toggle {
+  display: inline-flex;
+  align-items: center;
+}
+.menu-tudo-painel {
+  position: absolute;
+  top: calc(100% + 13px);
+  right: 0;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 40px;
+  width: min(880px, calc(100vw - 80px));
+  padding: 32px 36px;
+  color: var(--graphite);
+  background: #fff;
+  border-top: 2px solid var(--accent);
+  box-shadow: 0 14px 32px rgba(13, 27, 42, .12);
+}
+.menu-tudo-painel a {
+  display: block;
+  padding: 8px 0;
+  text-decoration: none;
+}
+.menu-tudo-painel a span {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .menu-tudo-painel a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+}
+.menu-tudo-titulo {
+  margin: 0 0 8px;
+  color: var(--teal-dark);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.nav-movel-extra {
+  display: none;
+}
+/* Rolagem: as camadas 1 e 2 saem; fica o menu com o símbolo. */
+@media (min-width: 768px) {
+  .site-header.header-scrolled:not(.menu-open) {
+    height: auto;
+  }
+  .site-header.header-scrolled:not(.menu-open) :is(.header-topbar, .header-inner) {
+    display: none;
+  }
+  .site-header.header-scrolled .header-simbolo {
+    display: flex;
+  }
+  .site-header.header-scrolled .header-menu {
+    border-block: 0;
+  }
+  .site-header.header-scrolled .header-menu-inner {
+    min-height: 64px;
+  }
+  /* Espaço do topo das páginas para o cabeçalho mais alto (112 → 160px). */
+  .hero-content { padding-top: 196px; }
+  .unknown-page { padding-top: 218px; }
+  .content-page-heading { padding-top: 230px; }
+  .guide-heading { padding-top: 228px; }
+}
+@media (max-width: 1100px) {
+  .header-topbar-inner, .header-menu-inner { width: calc(100% - 80px); }
+  .header-atalhos { gap: 20px; }
+}
+/* Celular: logo + Menu, como antes; o resto vai para dentro do menu. */
+@media (max-width: 767px) {
+  .header-topbar, .header-atalhos, .header-simbolo, .menu-tudo {
+    display: none !important;
+  }
+  .header-menu {
+    border: 0;
+  }
+  .header-menu-inner {
+    display: block;
+    width: auto;
+    min-height: 0;
+  }
+  .site-header .header-inner {
+    min-height: var(--header-height);
+  }
+  .nav-movel-extra {
+    display: flex;
+    flex-direction: column;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--white-a19);
+  }
+  .nav-movel-extra .seletor-idioma {
+    padding: 15px 0;
+    font-size: 16px;
+  }
+  .nav-movel-extra .seletor-idioma a:first-child {
+    padding-left: 0;
+  }
+}
+
+/* ===== 08/12 · Assinatura no rodapé, modelo Aon Insights (item 15) ===== */
+.newsletter-compacta {
+  display: block;
+  max-width: 400px;
+  margin-top: 28px;
+  padding: 0;
+  background: none;
+}
+.newsletter-compacta-texto {
+  margin: 0 0 18px;
+  color: var(--footer-muted, var(--on-dark-muted));
+  font-size: 15px;
+  line-height: 1.55;
+}
+.newsletter-compacta .newsletter-linha {
+  display: flex;
+  gap: 16px;
+  align-items: flex-end;
+}
+.newsletter-compacta input[type="email"] {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  border-radius: 0;
+  font: inherit;
+  font-size: 15px;
+}
+.newsletter-compacta input[type="email"]::placeholder {
+  color: inherit;
+  opacity: .75;
+}
+.newsletter-compacta .button-outline {
+  flex: none;
+  min-height: 44px;
+  padding-inline: 24px;
+}
+.newsletter-compacta .newsletter-aceite {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--footer-muted, var(--on-dark-muted));
+}
+.newsletter-compacta .newsletter-ok,
+.newsletter-compacta .newsletter-erro {
+  margin-top: 10px;
+  font-size: 14px;
+}

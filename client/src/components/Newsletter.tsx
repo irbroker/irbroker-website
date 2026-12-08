@@ -3,7 +3,8 @@ import { useRef, useState, type FormEvent } from 'react';
 // Cadastro na newsletter (18/11): e-mail + consentimento; vai para o fluxo "Site irbroker | Newsletter" no n8n.
 const NEWSLETTER_ENDPOINT = 'https://n8n.syravel.com/webhook/irb-site-newsletter-0d0c8e06';
 
-export default function Newsletter({ origem }: { origem: string }) {
+// compacta (08/12): versão do rodapé no modelo do Aon Insights — frase curta, e-mail sublinhado e botão contornado.
+export default function Newsletter({ origem, compacta = false }: { origem: string; compacta?: boolean }) {
   const [estado, setEstado] = useState<'livre' | 'enviando' | 'ok' | 'erro'>('livre');
   const [erro, setErro] = useState('');
   const t0 = useRef<number | null>(null);
@@ -30,20 +31,22 @@ export default function Newsletter({ origem }: { origem: string }) {
     }
   }
 
-  return <div className="newsletter">
-    <div className="newsletter-texto">
-      <h2>Receba as notícias do mercado por e-mail.</h2>
-      <p>O Radar do mercado e os guias do Grupo irbroker, direto na sua caixa de entrada.</p>
-    </div>
+  return <div className={compacta ? 'newsletter newsletter-compacta' : 'newsletter'}>
+    {compacta
+      ? <p className="newsletter-compacta-texto">Assine o Market News para receber as notícias do mercado e os guias do Grupo irbroker no seu e-mail.</p>
+      : <div className="newsletter-texto">
+          <h2>Receba as notícias do mercado por e-mail.</h2>
+          <p>O Radar do mercado e os guias do Grupo irbroker, direto na sua caixa de entrada.</p>
+        </div>}
     {estado === 'ok'
       ? <p className="newsletter-ok" role="status">Cadastro feito. Obrigado!</p>
       : <form className="newsletter-form" onSubmit={enviar} onFocus={() => { if (t0.current === null) t0.current = Date.now(); }} noValidate={false}>
           {/* Campo invisível contra robôs: pessoas não o veem nem o preenchem. */}
           <input className="sr-only" type="text" name="site" tabIndex={-1} autoComplete="off" aria-hidden="true" />
           <div className="newsletter-linha">
-            <label className="sr-only" htmlFor={`newsletter-email-${origem}`}>Seu e-mail</label>
-            <input id={`newsletter-email-${origem}`} type="email" name="email" required maxLength={160} placeholder="Seu e-mail" autoComplete="email" />
-            <button className="button button-solid" type="submit" disabled={estado === 'enviando'}>{estado === 'enviando' ? 'Enviando…' : 'Cadastrar'}</button>
+            <label className="sr-only" htmlFor={`newsletter-email-${origem}`}>{compacta ? 'Endereço de e-mail' : 'Seu e-mail'}</label>
+            <input id={`newsletter-email-${origem}`} type="email" name="email" required maxLength={160} placeholder={compacta ? 'Endereço de e-mail' : 'Seu e-mail'} autoComplete="email" />
+            <button className={compacta ? 'button button-outline' : 'button button-solid'} type="submit" disabled={estado === 'enviando'}>{estado === 'enviando' ? 'Enviando…' : compacta ? 'Assine' : 'Cadastrar'}</button>
           </div>
           <label className="newsletter-aceite">
             <input type="checkbox" name="aceite" value="on" required />

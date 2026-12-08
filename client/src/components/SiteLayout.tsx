@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { verticals } from "../data/content";
 import { guides } from "../data/guides";
 import { brand } from "../data/media";
+import Newsletter from "./Newsletter";
 
 export function Header({
   light = true,
@@ -12,9 +13,15 @@ export function Header({
   path?: string;
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [menuAberto, setMenuAberto] = useState<"solucoes" | "sobre" | null>(
-    null
-  );
+  const [menuAberto, setMenuAberto] = useState<
+    "solucoes" | "sobre" | "tudo" | null
+  >(null);
+  // 08/12: aba da empresa do grupo marcada na faixa de cima (cabeçalho em 3 camadas, modelo Howden).
+  const empresa = path.startsWith("/comex-broker")
+    ? "comex"
+    : path.startsWith("/wellcare")
+      ? "wellcare"
+      : "irbroker";
   const solutionsOpen = menuAberto !== null;
   const [headerScrolled, setHeaderScrolled] = useState(false);
   const header = useRef<HTMLElement>(null);
@@ -132,10 +139,34 @@ export function Header({
       ref={header}
       className={`site-header ${headerTone} ${headerScrolled ? "header-scrolled" : ""} ${mobileOpen ? "menu-open" : ""}`}
     >
+      {/* 08/12: cabeçalho em 3 camadas (modelo Howden, aprovado pelo usuário): empresas do grupo, logo + atalhos, menu. */}
+      <div className="header-topbar">
+        <div className="header-topbar-inner">
+          <nav className="grupo-abas" aria-label="Empresas do Grupo irbroker">
+            {GRUPO_ABAS.map(([chave, rotulo, href]) => (
+              <a
+                key={chave}
+                href={href}
+                aria-current={empresa === chave ? "true" : undefined}
+              >
+                {rotulo}
+              </a>
+            ))}
+          </nav>
+          <div className="topbar-direita">
+            <a href="/sobre">Grupo irbroker</a>
+            <SeletorIdioma path={path} />
+          </div>
+        </div>
+      </div>
       <div className="header-inner">
         <a className="wordmark" href="/" aria-label="irbroker">
           <Marca />
         </a>
+        <div className="header-atalhos">
+          <a href="/conteudos#radar">Market News</a>
+          <AbrirLia className="atalho-lia">Fale com a Lia</AbrirLia>
+        </div>
         <button
           className="menu-toggle"
           aria-label="Menu"
@@ -146,118 +177,138 @@ export function Header({
           <span />
           <span />
         </button>
-        <nav
-          id="main-navigation"
-          aria-label="Navegação principal"
-          className={mobileOpen ? "nav-open" : ""}
-          onBlur={event => {
-            if (
-              !event.currentTarget.contains(event.relatedTarget as Node | null)
-            )
-              setMenuAberto(null);
-          }}
-        >
-          {/* Item 30 do relatório (22/11): "Início" antes de Soluções; o logo continua levando à Home. */}
-          <a
-            className="nav-link"
-            href="/"
-            aria-current={path === "/" ? "page" : undefined}
-          >
-            Início
+      </div>
+      <div className="header-menu">
+        <div className="header-menu-inner">
+          <a className="header-simbolo" href="/" aria-label="irbroker, início">
+            <img src={brand.symbol} alt="" width="598" height="698" />
           </a>
-          <div className="solutions-nav">
-            <button
-              className="nav-link solutions-toggle"
-              aria-expanded={menuAberto === "solucoes"}
-              aria-controls="solutions-navigation"
-              onClick={() =>
-                setMenuAberto(menuAberto === "solucoes" ? null : "solucoes")
-              }
-            >
-              Soluções
-              <span className="chevron" aria-hidden="true" />
-            </button>
-            {menuAberto === "solucoes" && (
-              <div id="solutions-navigation" className="solutions-dropdown">
-                {/* Cada especialidade com uma linha do que atende (Denys, 17/11: "tem que estar claro qual a vertical que atende o quê"); sem o rótulo "irbroker" (18/11). */}
-                {verticals
-                  .filter(vertical => !vertical.bridge)
-                  .map(vertical => (
-                    <a
-                      key={vertical.slug}
-                      className="solutions-empresa"
-                      href={`/${vertical.slug}`}
-                      aria-current={
-                        path === `/${vertical.slug}` ? "page" : undefined
-                      }
-                    >
-                      {vertical.name}
-                      <span>{MENU_ESPECIALIDADE[vertical.slug]}</span>
+          <nav
+            id="main-navigation"
+            aria-label="Navegação principal"
+            className={mobileOpen ? "nav-open" : ""}
+            onBlur={event => {
+              if (
+                !event.currentTarget.contains(event.relatedTarget as Node | null)
+              )
+                setMenuAberto(null);
+            }}
+          >
+            {verticals
+              .filter(vertical => !vertical.bridge)
+              .map(vertical => (
+                <a
+                  key={vertical.slug}
+                  className="nav-link"
+                  href={`/${vertical.slug}`}
+                  aria-current={
+                    path === `/${vertical.slug}` ? "page" : undefined
+                  }
+                >
+                  {vertical.name}
+                </a>
+              ))}
+            {/* Sobre com subtópicos, no modelo da WTW (Denys, 17/11). */}
+            <div className="solutions-nav">
+              <button
+                className="nav-link solutions-toggle"
+                aria-expanded={menuAberto === "sobre"}
+                aria-controls="sobre-navigation"
+                aria-current={path === "/sobre" ? "page" : undefined}
+                onClick={() =>
+                  setMenuAberto(menuAberto === "sobre" ? null : "sobre")
+                }
+              >
+                Sobre
+                <span className="chevron" aria-hidden="true" />
+              </button>
+              {menuAberto === "sobre" && (
+                <div id="sobre-navigation" className="solutions-dropdown">
+                  {SOBRE_LINKS.map(([rotulo, href]) => (
+                    <a key={href} href={href}>
+                      {rotulo}
                     </a>
                   ))}
-                {verticals
-                  .filter(vertical => vertical.bridge)
-                  .map(vertical => (
-                    <a
-                      key={vertical.slug}
-                      className="solutions-empresa"
-                      href={`/${vertical.slug}`}
-                      aria-current={
-                        path === `/${vertical.slug}` ? "page" : undefined
-                      }
-                    >
-                      {vertical.name}
-                      <span>{MENU_ESPECIALIDADE[vertical.slug]}</span>
-                    </a>
-                  ))}
-              </div>
-            )}
-          </div>
-          {/* Sobre com subtópicos, no modelo da WTW (Denys, 17/11). */}
-          <div className="solutions-nav">
-            <button
-              className="nav-link solutions-toggle"
-              aria-expanded={menuAberto === "sobre"}
-              aria-controls="sobre-navigation"
-              aria-current={path === "/sobre" ? "page" : undefined}
-              onClick={() =>
-                setMenuAberto(menuAberto === "sobre" ? null : "sobre")
+                </div>
+              )}
+            </div>
+            <a
+              className="nav-link"
+              href="/conteudos"
+              aria-current={
+                path === "/conteudos" || path.startsWith("/conteudos/")
+                  ? "page"
+                  : undefined
               }
             >
-              Sobre
-              <span className="chevron" aria-hidden="true" />
-            </button>
-            {menuAberto === "sobre" && (
-              <div id="sobre-navigation" className="solutions-dropdown">
-                {SOBRE_LINKS.map(([rotulo, href]) => (
-                  <a key={href} href={href}>
+              Conteúdos
+            </a>
+            <a
+              className="nav-link nav-contato"
+              href="/contato"
+              aria-current={path === "/contato" ? "page" : undefined}
+            >
+              Contato
+            </a>
+            {/* Só no menu do celular: o que no computador fica nas duas camadas de cima. */}
+            <div className="nav-movel-extra">
+              {GRUPO_ABAS.filter(([chave]) => chave !== "irbroker").map(
+                ([chave, rotulo, href]) => (
+                  <a key={chave} className="nav-link" href={href}>
                     {rotulo}
                   </a>
-                ))}
+                )
+              )}
+              <a className="nav-link" href="/conteudos#radar">
+                Market News
+              </a>
+              <AbrirLia className="nav-link">Fale com a Lia</AbrirLia>
+              <SeletorIdioma path={path} />
+            </div>
+          </nav>
+          <div className="solutions-nav menu-tudo">
+            <button
+              className="nav-link solutions-toggle"
+              aria-expanded={menuAberto === "tudo"}
+              aria-controls="menu-tudo"
+              onClick={() => setMenuAberto(menuAberto === "tudo" ? null : "tudo")}
+            >
+              Menu
+              <span className="menu-tudo-icone" aria-hidden="true" />
+            </button>
+            {menuAberto === "tudo" && (
+              <div id="menu-tudo" className="menu-tudo-painel">
+                <div>
+                  <p className="menu-tudo-titulo">Soluções</p>
+                  {verticals.map(vertical => (
+                    <a
+                      key={vertical.slug}
+                      className="solutions-empresa"
+                      href={`/${vertical.slug}`}
+                    >
+                      {vertical.name}
+                      <span>{MENU_ESPECIALIDADE[vertical.slug]}</span>
+                    </a>
+                  ))}
+                </div>
+                <div>
+                  <p className="menu-tudo-titulo">Sobre</p>
+                  {SOBRE_LINKS.map(([rotulo, href]) => (
+                    <a key={href} href={href}>
+                      {rotulo}
+                    </a>
+                  ))}
+                </div>
+                <div>
+                  <p className="menu-tudo-titulo">Conteúdos</p>
+                  <a href="/conteudos">Guias</a>
+                  <a href="/conteudos#radar">Market News</a>
+                  <a href="/contato">Contato</a>
+                </div>
               </div>
             )}
           </div>
-          <a
-            className="nav-link"
-            href="/conteudos"
-            aria-current={
-              path === "/conteudos" || path.startsWith("/conteudos/")
-                ? "page"
-                : undefined
-            }
-          >
-            Conteúdos
-          </a>
-          {/* Contato: link no topo (o botão grande do hero já está visível, sem CTA duplicado, decisão de 11/11);
-            vira botão quando o cabeçalho encolhe na rolagem e o botão do topo sai de vista (auditoria Hallmark, 12/11). */}
-          <a
-            className="nav-link nav-contato"
-            href="/contato"
-            aria-current={path === "/contato" ? "page" : undefined}
-          >
-            Contato
-          </a>
-        </nav>
+        </div>
       </div>
       {guide && (
         <motion.span
@@ -694,6 +745,8 @@ export function Footer({ path = "/" }: { path?: string }) {
                   <LinkedInIcon />
                 </a>
               </div>
+              {/* 08/12: assinatura no rodapé (modelo Aon Insights); em Conteúdos já há a versão grande. */}
+              {normalizedPath !== "/conteudos" && <Newsletter origem="rodapé" compacta />}
             </div>
             <nav aria-labelledby="rodape-solucoes">
               <p id="rodape-solucoes" className="footer-titulo">
@@ -828,6 +881,50 @@ const MENU_ESPECIALIDADE: Record<string, string> = {
   "comex-broker": "Especialista em transporte",
   wellcare: "Especialista em saúde e benefícios",
 };
+
+// 08/12: abas da faixa de cima (empresas do Grupo irbroker).
+const GRUPO_ABAS = [
+  ["irbroker", "irbroker", "/"],
+  ["comex", "Comex Broker", "/comex-broker"],
+  ["wellcare", "WellCare Broker", "/wellcare"],
+] as const;
+
+export const LIA_WHATSAPP =
+  "https://wa.me/5541963491818?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20irbroker";
+
+/** Abre a janelinha da Lia quando ela está na página; sem ela (ou sem JS), o link leva direto ao WhatsApp. */
+export function AbrirLia({ className, children }: { className?: string; children: ReactNode }) {
+  return (
+    <a
+      className={className}
+      href={LIA_WHATSAPP}
+      onClick={event => {
+        if (document.documentElement.dataset.lia !== "pronta") return;
+        event.preventDefault();
+        window.dispatchEvent(new Event("lia:abrir"));
+      }}
+    >
+      {children}
+    </a>
+  );
+}
+
+/** PT / EN: leva à mesma página no outro idioma (versão em inglês sob /en). */
+export function SeletorIdioma({ path }: { path: string }) {
+  const ingles = path === "/en" || path.startsWith("/en/");
+  const pt = ingles ? path.replace(/^\/en/, "") || "/" : path;
+  const en = ingles ? path : path === "/" ? "/en" : `/en${path}`;
+  return (
+    <span className="seletor-idioma">
+      <a href={pt} hrefLang="pt-BR" lang="pt-BR" aria-current={ingles ? undefined : "true"}>
+        PT
+      </a>
+      <a href={en} hrefLang="en" lang="en" aria-current={ingles ? "true" : undefined}>
+        EN
+      </a>
+    </span>
+  );
+}
 
 const SOBRE_LINKS = [
   ["Visão geral", "/sobre"],
