@@ -47,14 +47,15 @@ export function Verticals() {
   const { verticals } = useDados();
   const grade = useRef<HTMLUListElement>(null);
   const visivel = useInView(grade, { once: true, amount: 0.3 });
+  const emTela = useInView(grade, { amount: 0.2 }); // item 34: o pulso do cano só corre com a seção na tela
   const reduzido = useReducedMotion();
   const [armado, setArmado] = useState(false);
   useEffect(() => setArmado(!reduzido), [reduzido]);
-  const estado = armado ? (visivel ? ' is-visivel' : ' is-armada') : '';
+  const estado = (armado ? (visivel ? ' is-visivel' : ' is-armada') : '') + (armado && emTela ? ' em-tela' : '');
 
   return <section id="verticais" className="grupo-section">
     <div className="wrap">
-      <AnimatedHeading>{t('Integração onde o negócio exige estratégia.', 'Integration where business demands strategy.')}</AnimatedHeading>
+      <AnimatedHeading>{t(<><strong>Integração</strong> onde o negócio exige <strong>estratégia</strong>.</>, <><strong>Integration</strong> where business demands <strong>strategy</strong>.</>)}</AnimatedHeading>
       <ul ref={grade} className={`grupo-cartoes${estado}`}>
         {verticals.map(vertical => {
           const cartao = CARTOES[vertical.slug];
@@ -75,8 +76,6 @@ export function Verticals() {
           </li>;
         })}
       </ul>
-      {/* A foto do Real Estate é do Wikimedia Commons (CC BY-SA 4.0): crédito obrigatório. */}
-      <p className="grupo-credito">{t('Foto Real Estate: ', 'Real Estate photo: ')}<a href="https://commons.wikimedia.org/wiki/File:Avenida_Faria_Lima_-_S%C3%A3o_Paulo_01.jpg" target="_blank" rel="noopener noreferrer">Mauro Cateb</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></p>
     </div>
   </section>;
 }

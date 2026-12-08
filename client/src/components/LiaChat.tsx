@@ -41,7 +41,8 @@ export default function LiaChat({
   suppressed?: boolean;
 }) {
   const { t } = useI18n();
-  const nomeAssunto = (assunto: string) => t(assunto, ASSUNTOS_EN[assunto] ?? assunto);
+  const nomeAssunto = (assunto: string) =>
+    t(assunto, ASSUNTOS_EN[assunto] ?? assunto);
   const [aberta, setAberta] = useState(false);
   const [convite, setConvite] = useState(false);
   const [mensagens, setMensagens] = useState<Mensagem[]>([]);
@@ -86,7 +87,10 @@ export default function LiaChat({
         setAberta(true);
       } else setConvite(true);
     }
-    document.addEventListener("scroll", rolou, { capture: true, passive: true });
+    document.addEventListener("scroll", rolou, {
+      capture: true,
+      passive: true,
+    });
     return () => document.removeEventListener("scroll", rolou, true);
   }, []);
 
@@ -96,6 +100,40 @@ export default function LiaChat({
     const timer = window.setTimeout(() => setConvite(false), 6000);
     return () => window.clearTimeout(timer);
   }, [convite]);
+
+  // 08/12, item 40 (usuário: "b"): depois de fechada (ou do balão sumir), a Lia volta UMA vez só: 60 s depois ou quando
+  // a pessoa chega perto do fim da página. Não volta se a conversa já começou.
+  const jaApareceu = useRef(false);
+  useEffect(() => {
+    if (aberta || convite) {
+      jaApareceu.current = true;
+      return;
+    }
+    if (!jaApareceu.current || passo !== "nome" || sessionStorage.getItem("lia-reaberta")) return;
+    const desktop = window.matchMedia("(min-width: 768px)").matches;
+    function reabrir() {
+      parar();
+      if (sessionStorage.getItem("lia-reaberta")) return;
+      sessionStorage.setItem("lia-reaberta", "1");
+      if (desktop) {
+        focar.current = false;
+        setAberta(true);
+      } else setConvite(true);
+    }
+    function rolou() {
+      const site = document.querySelector(".site");
+      const y = Math.max(window.scrollY, site?.scrollTop ?? 0);
+      const total = Math.max(document.documentElement.scrollHeight, site?.scrollHeight ?? 0);
+      if (y + window.innerHeight >= total - window.innerHeight * 0.6) reabrir();
+    }
+    const timer = window.setTimeout(reabrir, 60000);
+    document.addEventListener("scroll", rolou, { capture: true, passive: true });
+    function parar() {
+      window.clearTimeout(timer);
+      document.removeEventListener("scroll", rolou, true);
+    }
+    return parar;
+  }, [aberta, convite, passo]);
 
   function falar(textos: string[], depois?: () => void) {
     const pausa = reduzido.current ? 0 : 650;
@@ -202,7 +240,9 @@ export default function LiaChat({
     setErro("");
     if (passo === "nome") {
       if (texto.length < 2)
-        return setErro(t("Pode me dizer o seu nome?", "Could you tell me your name?"));
+        return setErro(
+          t("Pode me dizer o seu nome?", "Could you tell me your name?")
+        );
       responder(texto);
       setDados(d => ({ ...d, nome: texto }));
       setValor("");
@@ -215,7 +255,9 @@ export default function LiaChat({
       ]);
     } else if (passo === "empresa") {
       if (texto.length < 2)
-        return setErro(t("Qual é o nome da empresa?", "What is the company's name?"));
+        return setErro(
+          t("Qual é o nome da empresa?", "What is the company's name?")
+        );
       responder(texto);
       setDados(d => ({ ...d, empresa: texto }));
       setValor("");
@@ -235,7 +277,12 @@ export default function LiaChat({
         );
       } else {
         setPasso("assunto");
-        falar([t("Sobre qual assunto você quer falar?", "Which topic would you like to discuss?")]);
+        falar([
+          t(
+            "Sobre qual assunto você quer falar?",
+            "Which topic would you like to discuss?"
+          ),
+        ]);
       }
     } else if (passo === "celular") {
       const digitos = texto.replace(/\D/g, "");
@@ -255,7 +302,7 @@ export default function LiaChat({
       falar([
         t(
           "Pronto! Toque no botão abaixo e seguimos pelo WhatsApp.",
-          "All set! Tap the button below and we will continue on WhatsApp.",
+          "All set! Tap the button below and we will continue on WhatsApp."
         ),
       ]);
     }
@@ -306,7 +353,10 @@ export default function LiaChat({
                 Lia
               </p>
               <p className="lia-cargo">
-                {t("Assistente comercial do Grupo irbroker", "Sales assistant · irbroker Group")}
+                {t(
+                  "Assistente comercial do Grupo irbroker",
+                  "Sales assistant · irbroker Group"
+                )}
               </p>
             </div>
             <button
@@ -325,14 +375,21 @@ export default function LiaChat({
               </p>
             ))}
             {digitando && (
-              <p className="lia-digitando" aria-label={t("Lia está digitando", "Lia is typing")}>
+              <p
+                className="lia-digitando"
+                aria-label={t("Lia está digitando", "Lia is typing")}
+              >
                 <span />
                 <span />
                 <span />
               </p>
             )}
             {!digitando && passo === "assunto" && (
-              <div className="lia-opcoes" role="group" aria-label={t("Assunto", "Topic")}>
+              <div
+                className="lia-opcoes"
+                role="group"
+                aria-label={t("Assunto", "Topic")}
+              >
                 {ASSUNTOS.map(a => (
                   <button
                     key={a}
@@ -362,7 +419,10 @@ export default function LiaChat({
                   ? t("Seu nome", "Your name")
                   : passo === "empresa"
                     ? t("Sua empresa", "Your company")
-                    : t("Seu celular com DDD", "Your mobile number with area code")}
+                    : t(
+                        "Seu celular com DDD",
+                        "Your mobile number with area code"
+                      )}
               </label>
               <input
                 ref={campo}
@@ -396,7 +456,10 @@ export default function LiaChat({
               )}
               {passo === "celular" && (
                 <p className="lia-aceite">
-                  {t("Ao continuar, você aceita a", "By continuing, you accept the")}{" "}
+                  {t(
+                    "Ao continuar, você aceita a",
+                    "By continuing, you accept the"
+                  )}{" "}
                   <button
                     type="button"
                     className="lia-link"
@@ -423,7 +486,10 @@ export default function LiaChat({
           className="lia-convite"
           onClick={() => setAberta(true)}
         >
-          {t("Olá! Sou a Lia. Posso ajudar a sua empresa?", "Hello! I'm Lia. Can I help your company?")}
+          {t(
+            "Olá! Sou a Lia. Posso ajudar a sua empresa?",
+            "Hello! I'm Lia. Can I help your company?"
+          )}
         </button>
       )}
       <button
@@ -434,7 +500,10 @@ export default function LiaChat({
         aria-label={
           aberta
             ? t("Fechar conversa com a Lia", "Close chat with Lia")
-            : t("Falar com a Lia, assistente comercial", "Talk to Lia, sales assistant")
+            : t(
+                "Falar com a Lia, assistente comercial",
+                "Talk to Lia, sales assistant"
+              )
         }
         onClick={() => {
           focar.current = true;

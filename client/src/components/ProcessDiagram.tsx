@@ -4,6 +4,7 @@ import {
   motion,
   useInView,
   useMotionValue,
+  useMotionValueEvent,
   useReducedMotion,
   useTransform,
   type MotionValue,
@@ -81,12 +82,38 @@ export default function ProcessDiagram({ steps }: { steps: string[][] }) {
     pPecas = faixa(0.3, 0.72),
     pLinha2 = faixa(0.64, 0.86),
     pFim = faixa(0.8, 1);
-  const tealX = useTransform(pPecas, [0, 1], [-140, 0]),
-    tealY = useTransform(pPecas, [0, 1], [-60, 0]),
-    tealR = useTransform(pPecas, [0, 1], [-25, 0]);
-  const amarX = useTransform(pPecas, [0, 1], [140, 0]),
-    amarY = useTransform(pPecas, [0, 1], [60, 0]),
-    amarR = useTransform(pPecas, [0, 1], [25, 0]);
+  // 08/12, item 39 (usuário: "quando rolar ela conectar e desconectar"): depois de montado, as peças se afastam conforme o
+  // símbolo sai do meio da tela e se encaixam de novo quando ele volta ao meio (até 60% do afastamento inicial).
+  const simbolo = useRef<HTMLDivElement>(null);
+  const afastamentoRolagem = useMotionValue(0);
+  const [encaixado, setEncaixado] = useState(true);
+  useEffect(() => {
+    if (!anima || !montado) return;
+    function medir() {
+      const caixa = simbolo.current?.getBoundingClientRect();
+      if (!caixa) return;
+      const distancia = Math.abs((caixa.top + caixa.height / 2) / window.innerHeight - 0.5); // 0 = meio da tela
+      afastamentoRolagem.set(Math.min(1, Math.max(0, (distancia - 0.12) / 0.3)));
+    }
+    medir();
+    document.addEventListener("scroll", medir, { capture: true, passive: true });
+    window.addEventListener("resize", medir);
+    return () => {
+      document.removeEventListener("scroll", medir, true);
+      window.removeEventListener("resize", medir);
+    };
+  }, [anima, montado, afastamentoRolagem]);
+  const afastamento = useTransform<number, number>(
+    [pPecas, afastamentoRolagem],
+    ([p, r]) => Math.max(1 - p, 0.6 * r)
+  );
+  useMotionValueEvent(afastamento, "change", v => setEncaixado(v < 0.04));
+  const tealX = useTransform(afastamento, [0, 1], [0, -140]),
+    tealY = useTransform(afastamento, [0, 1], [0, -60]),
+    tealR = useTransform(afastamento, [0, 1], [0, -25]);
+  const amarX = useTransform(afastamento, [0, 1], [0, 140]),
+    amarY = useTransform(afastamento, [0, 1], [0, 60]),
+    amarR = useTransform(afastamento, [0, 1], [0, 25]);
   const subida = (p: MotionValue<number>) => ({
     opacity: p,
     y: useTransform(p, [0, 1], [16, 0]),
@@ -96,7 +123,7 @@ export default function ProcessDiagram({ steps }: { steps: string[][] }) {
   const um = useTransform(scrollYProgress, () => 1);
   // No celular, .process-flow intercala nome e texto (CSS order); no desktop, diagrama e textos ficam em faixas.
   return (
-    <div ref={diagram} className={`process-flow${montado ? " is-montado" : ""}`}>
+    <div ref={diagram} className={`process-flow${montado ? " is-montado" : ""}${montado && !encaixado ? " is-desconectado" : ""}`}>
       <div
         className="process-diagram"
         role="group"
@@ -109,7 +136,7 @@ export default function ProcessDiagram({ steps }: { steps: string[][] }) {
           <h3>{t("Empresa", "Company")}</h3>
         </motion.div>
         <Linha progresso={anima ? pLinha1 : um} />
-        <div className="process-node process-symbol">
+        <div ref={simbolo} className="process-node process-symbol">
           {anima ? (
             <span
               className="process-symbol-pecas"

@@ -20,9 +20,7 @@ export default function Home() {
         className="home-hero"
       >
         <Button>{t("Falar com um especialista", "Talk to a specialist")}</Button>
-        <Button href="https://wa.me/5541963491818" secondary>
-          {t("Falar no WhatsApp", "Chat on WhatsApp")}
-        </Button>
+        {/* 08/12, item 41: sem "Falar no WhatsApp" no topo; a Lia (canto da tela) já leva ao WhatsApp com os dados da pessoa. */}
       </Hero>
       {/* 18/11: seção 'Quando a operação evolui' removida a pedido do usuário; números ganham título próprio. */}
       <ProcessSection />

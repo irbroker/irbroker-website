@@ -549,6 +549,7 @@ const REDES = {
 
 export function Footer({ path = "/" }: { path?: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const creditos = useRef<HTMLDialogElement>(null); // 08/12, item 36: créditos das fotos (licença CC BY-SA exige)
   const { t, l } = useI18n();
   const { verticals, guides } = useDados();
   const normalizedPath = normalizeSitePath(path);
@@ -670,6 +671,16 @@ export function Footer({ path = "/" }: { path?: string }) {
                     {t("Política de privacidade", "Privacy policy")}
                   </button>
                 </li>
+                <li>
+                  <button
+                    className="footer-editorial-link footer-policy"
+                    type="button"
+                    aria-haspopup="dialog"
+                    onClick={() => creditos.current?.showModal()}
+                  >
+                    {t("Créditos das imagens", "Image credits")}
+                  </button>
+                </li>
               </ul>
             </nav>
             {/* No Contato os escritórios já estão na página, com mapa: o rodapé não repete (decisão de 18/11). */}
@@ -724,6 +735,41 @@ export function Footer({ path = "/" }: { path?: string }) {
         </button>
         <h2 id="privacy-policy-title">{t("Política de privacidade", "Privacy policy")}</h2>
         <p>[A PREENCHER]</p>
+      </dialog>
+      {/* Fotos com licença Creative Commons exigem crédito ao autor; as do Pexels, Pixabay e Unsplash não. */}
+      <dialog
+        className="privacy-dialog"
+        data-lenis-prevent
+        ref={creditos}
+        aria-labelledby="image-credits-title"
+        onClick={event => {
+          if (event.target === event.currentTarget) creditos.current?.close();
+        }}
+      >
+        <button
+          className="dialog-close"
+          autoFocus
+          aria-label={t("Fechar", "Close")}
+          onClick={() => creditos.current?.close()}
+        >
+          ×
+        </button>
+        <h2 id="image-credits-title">{t("Créditos das imagens", "Image credits")}</h2>
+        <p>
+          {t("Torres da Avenida Faria Lima (Real Estate): ", "Avenida Faria Lima towers (Real Estate): ")}
+          <a href="https://commons.wikimedia.org/wiki/File:Avenida_Faria_Lima_-_S%C3%A3o_Paulo_01.jpg" target="_blank" rel="noopener noreferrer">Mauro Cateb</a>
+          {t(", Wikimedia Commons, licença ", ", Wikimedia Commons, license ")}
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+          {t("; recortada e com tratamento de cor.", "; cropped and color-graded.")}
+        </p>
+        <p>
+          {t("Baleia diante das torres da Faria Lima (Sobre): ", "Whale sculpture on Faria Lima (About): ")}
+          <a href="https://commons.wikimedia.org/wiki/File:Avenida_Brigadeiro_Faria_Lima6.jpg" target="_blank" rel="noopener noreferrer">Agent010</a>
+          {t(", Wikimedia Commons, licença ", ", Wikimedia Commons, license ")}
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+          {t("; redimensionada e recortada.", "; resized and cropped.")}
+        </p>
+        <p>{t("Demais fotos e vídeos: Pexels, Pixabay e Unsplash, sob as licenças de cada banco.", "Other photos and videos: Pexels, Pixabay and Unsplash, under each library's license.")}</p>
       </dialog>
       <aside aria-label={t("Contato rápido", "Quick contact")}>
         {/* 08/12: a Lia no lugar do botão flutuante do WhatsApp (item 9). */}
