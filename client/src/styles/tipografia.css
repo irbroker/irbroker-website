@@ -160,6 +160,12 @@ body .contato-escritorio h3 {
 body .about-numeros dt {
   font-size: var(--t-secao);
 }
+@media (max-width: 767px) {
+  /* 08/12: "+R$ 700 mi" e "+500 mil m²" estouravam a coluna no celular. */
+  body .about-numeros dt {
+    font-size: 26px;
+  }
+}
 body .trigger-copy .trigger-list h3,
 body .home-radar-notes h3,
 body .home-radar-notes h3 a,

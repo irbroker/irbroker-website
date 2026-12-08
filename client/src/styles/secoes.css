@@ -470,7 +470,7 @@ p {
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 359px) {
   .trigger-list {
     grid-template-columns: 1fr;
     gap: 0;
@@ -648,7 +648,7 @@ p {
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 359px) {
   .process-node h3 {
     font-size: 22px;
   }
@@ -1595,4 +1595,26 @@ p {
   font-size: 14px;
   font-weight: 600;
   color: var(--teal-dark);
+}
+/* 08/12 (v19): rótulos "Aplicações" e "Soluções irbroker" acima das listas de cada frente. */
+.solution-grid .solucao-rotulo {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.solution-grid .solucao-decisores {
+  margin-top: 14px;
+  font-weight: 500;
+  line-height: 1.55;
+}
+.solution-grid .solucao-item {
+  white-space: nowrap;
+}
+@media (max-width: 359px) {
+  /* "Carta Fidejussória e Título de Capitalização" não cabe inteiro numa linha estreita. */
+  .solution-grid .solucao-item {
+    white-space: normal;
+  }
 }

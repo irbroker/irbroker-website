@@ -50,22 +50,27 @@ const verticalData: Vertical[] = [
       "Administradoras de condomínios",
     ],
     solutions: [
-      // Mesma lista do Sobre, a do Denys (17/11): garantias, property e RC (E&O e D&O entram em RC).
-      // Item 29 (22/11): papel das garantias nas obrigações contratuais e financeiras, sujeito à análise da seguradora.
+      // 08/12: as 3 frentes do institucional v19 (slides 7–9): título, frase, aplicações Real Estate e soluções irbroker.
       [
         "Garantias",
-        "Segurança para contratos, obrigações e compromissos empresariais. Incorporação, construção, permuta, Built to Suit, sale & leaseback e locações.",
+        "Segurança para contratos, obrigações e compromissos empresariais.",
         "chave",
+        "Incorporação · Construção · Permuta · Built to Suit · Sale & Leaseback · Locações",
+        "Garantia do Licitante · Garantia de Execução · Garantia de Antecipação de Pagamento · Garantias Contratuais · Garantia de Manutenção · Garantia Judicial · Garantia Judicial Fiscal · Garantia Trabalhista · Seguro Fiança · Carta Fidejussória e Título de Capitalização",
       ],
       [
         "Riscos Patrimoniais",
-        "Proteção para os ativos que sustentam o negócio. Lajes corporativas, condomínios logísticos, galpões, data centers e ativos geradores de renda.",
+        "Proteção para os ativos que sustentam o negócio.",
         "predio",
+        "Lajes Corporativas · Condomínios Logísticos · Galpões · Data Centers · Ativos Geradores de Renda",
+        "Programas Patrimoniais · Lucros Cessantes · Seguro de Equipamentos · Empresarial · Property · Programas Patrimoniais Especializados",
       ],
       [
         "Linhas Financeiras e Responsabilidades",
-        "Proteção para decisões, responsabilidades e continuidade dos negócios. Proprietários, investidores, incorporadoras, administradoras e locadores.",
+        "Proteção para decisões, responsabilidades e continuidade dos negócios.",
         "balanca",
+        "Proprietários · Investidores · Incorporadoras · Administradoras · Locadores",
+        "D&O · E&O · Cyber · Responsabilidade Civil Geral · RC Produtos · RC Profissional · RC Proprietário · RC Locatário",
       ],
     ],
     signals: [
@@ -109,41 +114,27 @@ const verticalData: Vertical[] = [
     // 23/11: "Para quem é" unificado em Soluções (texto do usuário); cada cartão traz público e decisores, sem rótulos.
     audience: [],
     solutions: [
-      // Lista do Denys (16/11 e 17/11): ambiental fica dentro de RC, sem destaque separado.
+      // 08/12: as 3 frentes do institucional v19 (slides 7–9): título, frase, aplicações Corporate e soluções irbroker.
       [
-        "Seguro Garantia",
-        "Garantia contratual e judicial, no lugar de caução e depósito.",
+        "Garantias",
+        "Segurança para contratos, obrigações e compromissos empresariais.",
         "garantia",
-        "Fornecedoras e prestadoras de serviços em licitações e contratos de grande porte; empresas com processos judiciais que querem liberar caixa.",
-        "CFO, jurídico, diretoria de contratos.",
+        "Prestação de Serviços · Fornecimento · Contratos Empresariais · Demandas Judiciais",
+        "Garantia do Licitante · Garantia de Execução · Garantia de Antecipação de Pagamento · Garantias Contratuais · Garantia de Manutenção · Garantia Judicial · Garantia Judicial Fiscal · Garantia Trabalhista · Seguro Fiança · Carta Fidejussória e Título de Capitalização",
       ],
       [
-        "Patrimonial e Property",
-        "Proteção do patrimônio e da operação, de pequenas a grandes empresas.",
+        "Riscos Patrimoniais",
+        "Proteção para os ativos que sustentam o negócio.",
         "predio",
-        "Indústrias, comércio, varejo, centros logísticos e imóveis corporativos.",
-        "Sócios, CFO, gestores de risco.",
+        "Indústrias · Centros de Distribuição · Escritórios · Operações Comerciais",
+        "Programas Patrimoniais · Lucros Cessantes · Seguro de Equipamentos · Empresarial · Property · Programas Patrimoniais Especializados",
       ],
       [
-        "D&O, E&O e Cyber",
-        "Proteção dos gestores, dos serviços profissionais e contra riscos cibernéticos.",
+        "Linhas Financeiras e Responsabilidades",
+        "Proteção para decisões, responsabilidades e continuidade dos negócios.",
         "financeiro",
-        "Conselheiros e diretores (D&O); consultorias, escritórios, engenharia, saúde e tecnologia (E&O); fintechs, e-commerce e saúde (Cyber).",
-        "C-level, jurídico, TI e segurança da informação.",
-      ],
-      [
-        "Responsabilidade Civil",
-        "Danos a terceiros causados pela atividade da empresa, inclusive ambientais.",
-        "balanca",
-        "Indústria, química, energia, mineração, agro, construção e transporte.",
-        "Gestores de risco, compliance, diretoria operacional.",
-      ],
-      [
-        "Demais Produtos",
-        "Outras linhas para a operação, como engenharia, conforme a análise de cada caso.",
-        "chave",
-        "Construtoras, incorporadoras e empresas de infraestrutura e montagem, além de operações com necessidades específicas.",
-        "Diretoria e gestão de projetos.",
+        "Empresas de Serviços · Indústrias · Comércio · Operações Corporativas",
+        "D&O · E&O · Cyber · Responsabilidade Civil Geral · RC Produtos · RC Profissional · RC Proprietário · RC Locatário",
       ],
     ],
     signals: [
@@ -389,9 +380,9 @@ export type PageMeta = {
 
 const metadata: Record<string, PageMeta> = {
   "/": {
-    title: "Corretora de seguros corporativos em São Paulo | irbroker",
+    title: "Real Estate & Corporate Risk em São Paulo | irbroker",
     description:
-      "Corretora de seguros para empresas em São Paulo e São Bernardo do Campo: riscos corporativos, mercado imobiliário, transporte de cargas e benefícios.",
+      "Corretora especializada em Real Estate & Corporate Risk: garantias, riscos patrimoniais, linhas financeiras e responsabilidades para empresas.",
     imageKey: "hero",
   },
   "/comex-broker": {
@@ -407,21 +398,21 @@ const metadata: Record<string, PageMeta> = {
     imageKey: "wellcare",
   },
   "/real-estate": {
-    title: "Seguros para fundos imobiliários e incorporadoras | irbroker",
+    title: "Seguros para o mercado imobiliário | irbroker",
     description:
-      "Garantias, seguros patrimoniais, linhas financeiras, RC Profissional e D&O para fundos imobiliários, incorporadoras, construtoras e condomínios.",
+      "Proteção para quem constrói valor no mercado imobiliário: garantias, riscos patrimoniais, linhas financeiras e responsabilidades.",
     imageKey: "construction",
   },
   "/corporate": {
-    title: "Seguro empresarial, garantia e D&O em São Paulo | irbroker",
+    title: "Seguro garantia, patrimonial e D&O para empresas | irbroker",
     description:
-      "Seguro garantia, patrimonial, D&O, E&O, cyber e responsabilidade civil para empresas de todos os portes e seus gestores. Fale com a irbroker.",
+      "Proteção para empresas, operações e ativos corporativos: garantias, riscos patrimoniais, linhas financeiras e responsabilidades.",
     imageKey: "corporate",
   },
   "/sobre": {
-    title: "Quem somos: corretora de seguros para empresas | irbroker",
+    title: "Quem somos: Real Estate & Corporate Risk | irbroker",
     description:
-      "Corretora de seguros para empresas, com equipe de longa experiência no mercado segurador e escritórios em São Bernardo do Campo e na Faria Lima (SP).",
+      "Corretora especializada em Real Estate & Corporate Risk, dedicada a proteger o patrimônio, as operações, as responsabilidades e os resultados das empresas.",
     imageKey: "about",
   },
   "/conteudos": {

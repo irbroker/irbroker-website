@@ -22,39 +22,25 @@ const verticalDataEn: Vertical[] = [
     audience: [],
     solutions: [
       [
-        "Surety Bonds",
-        "Contract and judicial surety, in place of cash collateral and court deposits.",
+        "Guarantees",
+        "Security for contracts, obligations and business commitments.",
         "garantia",
-        "Suppliers and service providers in public tenders and large contracts; companies in litigation looking to free up cash.",
-        "CFO, legal, contracts management.",
+        "Service Provision · Supply · Business Contracts · Litigation",
+        "Bid Bond · Performance Bond · Advance Payment Bond · Contract Guarantees · Maintenance Bond · Judicial Guarantee · Tax Judicial Guarantee · Labor Appeal Guarantee · Rent Guarantee Insurance · Letter of Guarantee and Capitalization Bond",
       ],
       [
-        "Property",
-        "Protection of assets and operations, from small businesses to large corporations.",
+        "Property Risks",
+        "Protection for the assets that sustain the business.",
         "predio",
-        "Industry, retail, logistics centers and corporate real estate.",
-        "Partners, CFO, risk managers.",
+        "Industries · Distribution Centers · Offices · Commercial Operations",
+        "Property Programs · Business Interruption · Equipment Insurance · Commercial Package · Property · Specialized Property Programs",
       ],
       [
-        "D&O, E&O and Cyber",
-        "Protection for executives, for professional services and against cyber risks.",
+        "Financial Lines and Liability",
+        "Protection for decisions, liabilities and business continuity.",
         "financeiro",
-        "Board members and officers (D&O); consultancies, law firms, engineering, healthcare and technology (E&O); fintechs, e-commerce and healthcare (Cyber).",
-        "C-level, legal, IT and information security.",
-      ],
-      [
-        "Liability",
-        "Third-party damage caused by the company's activities, including environmental damage.",
-        "balanca",
-        "Industry, chemicals, energy, mining, agribusiness, construction and transportation.",
-        "Risk managers, compliance, operations leadership.",
-      ],
-      [
-        "Other Lines",
-        "Further lines for the operation, such as engineering risks, subject to case-by-case analysis.",
-        "chave",
-        "Builders, developers, infrastructure and assembly companies, and operations with specific needs.",
-        "Senior management and project management.",
+        "Service Companies · Industries · Retail · Corporate Operations",
+        "D&O · E&O · Cyber · General Liability · Product Liability · Professional Liability · Property Owner's Liability · Tenant's Liability",
       ],
     ],
     signals: [
@@ -107,18 +93,24 @@ const verticalDataEn: Vertical[] = [
     solutions: [
       [
         "Guarantees",
-        "Security for contracts, obligations and business commitments. Development, construction, land swaps, Built to Suit, sale & leaseback and leases.",
+        "Security for contracts, obligations and business commitments.",
         "chave",
+        "Development · Construction · Land Swaps · Built to Suit · Sale & Leaseback · Leases",
+        "Bid Bond · Performance Bond · Advance Payment Bond · Contract Guarantees · Maintenance Bond · Judicial Guarantee · Tax Judicial Guarantee · Labor Appeal Guarantee · Rent Guarantee Insurance · Letter of Guarantee and Capitalization Bond",
       ],
       [
         "Property Risks",
-        "Protection for the assets that sustain the business. Corporate office floors, logistics parks, warehouses, data centers and income-generating assets.",
+        "Protection for the assets that sustain the business.",
         "predio",
+        "Corporate Office Floors · Logistics Parks · Warehouses · Data Centers · Income-Generating Assets",
+        "Property Programs · Business Interruption · Equipment Insurance · Commercial Package · Property · Specialized Property Programs",
       ],
       [
         "Financial Lines and Liability",
-        "Protection for decisions, liabilities and business continuity. Owners, investors, developers, property managers and landlords.",
+        "Protection for decisions, liabilities and business continuity.",
         "balanca",
+        "Owners · Investors · Developers · Property Managers · Landlords",
+        "D&O · E&O · Cyber · General Liability · Product Liability · Professional Liability · Property Owner's Liability · Tenant's Liability",
       ],
     ],
     signals: [
@@ -329,9 +321,9 @@ export const routesEn: SiteRoute[] = [
 // Chave = caminho sem o /en.
 const metadataEn: Record<string, PageMeta> = {
   "/": {
-    title: "Corporate insurance broker in São Paulo, Brazil | irbroker",
+    title: "Real Estate & Corporate Risk in São Paulo | irbroker",
     description:
-      "Insurance broker for companies in São Paulo and São Bernardo do Campo: corporate risks, real estate, cargo insurance and employee benefits.",
+      "Broker specialized in Real Estate & Corporate Risk: guarantees, property risks, financial lines and liability for companies.",
     imageKey: "hero",
   },
   "/comex-broker": {
@@ -347,21 +339,21 @@ const metadataEn: Record<string, PageMeta> = {
     imageKey: "wellcare",
   },
   "/real-estate": {
-    title: "Insurance for real estate funds and developers | irbroker",
+    title: "Insurance for the real estate market | irbroker",
     description:
-      "Guarantees, property insurance, financial lines, professional liability and D&O for real estate funds, developers, builders and condominiums.",
+      "Protection for those who build value in real estate: guarantees, property risks, financial lines and liability.",
     imageKey: "construction",
   },
   "/corporate": {
-    title: "Commercial insurance, surety and D&O in São Paulo | irbroker",
+    title: "Surety, property and D&O insurance for companies | irbroker",
     description:
-      "Surety bonds, property, D&O, E&O, cyber and liability insurance for companies of all sizes and their executives. Talk to irbroker.",
+      "Protection for companies, operations and corporate assets: guarantees, property risks, financial lines and liability.",
     imageKey: "corporate",
   },
   "/sobre": {
-    title: "About us: insurance broker for companies | irbroker",
+    title: "About us: Real Estate & Corporate Risk | irbroker",
     description:
-      "Insurance broker for companies, with a team of long experience in the insurance market and offices in São Bernardo do Campo and Faria Lima (São Paulo).",
+      "Broker specialized in Real Estate & Corporate Risk, dedicated to protecting companies' assets, operations, liabilities and results.",
     imageKey: "about",
   },
   "/conteudos": {

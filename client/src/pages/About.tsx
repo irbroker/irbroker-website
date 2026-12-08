@@ -9,19 +9,19 @@ import { media } from '../data/media';
 import { srcset } from '../data/variantes';
 import { useI18n } from '../i18n';
 
-// Números já aprovados no site (Denys, 16/11; usuário, 11/11).
+// 08/12: os 4 números do institucional v19 (slide 3), na ordem e com o texto dele.
 // 18/11: cada número aparece uma vez na página (os 95% ficam em Diferenciais; seguradoras e anos saíram do texto).
 const NUMEROS = [
   ['+R$ 15 bi', 'em patrimônio segurado'],
   ['+R$ 700 mi', 'em garantias estruturadas'],
-  ['+20', 'seguradoras e resseguradoras parceiras'],
+  ['+500 mil m²', 'de área segurada'],
   ['+20 anos', 'de experiência dos profissionais'],
 ];
 
 // História em etapas, do texto do Denys (17/11); sem datas, que não foram informadas.
 const HISTORIA = [
-  { nome: 'Real Estate', texto: 'A irbroker nasce para atender o mercado imobiliário, com uma forma consultiva, ética e transparente de fazer negócio.', icone: 'predio', cor: 'var(--teal)', href: '/real-estate', itens: ['Garantias contratuais e financeiras', 'Property e lajes comerciais', 'Responsabilidade civil'] },
-  { nome: 'Riscos Corporativos', texto: 'Identificamos as lacunas do mercado corporativo e constituímos a unidade Riscos Corporativos.', icone: 'balanca', cor: 'var(--teal)', href: '/corporate', itens: ['Seguro Garantia', 'Patrimonial e Property', 'D&O, E&O e Cyber', 'Responsabilidade Civil', 'Demais Produtos'] },
+  { nome: 'Real Estate', texto: 'A irbroker nasce para atender o mercado imobiliário, com uma forma consultiva, ética e transparente de fazer negócio.', icone: 'predio', cor: 'var(--teal)', href: '/real-estate', itens: ['Garantias', 'Riscos Patrimoniais', 'Linhas Financeiras e Responsabilidades'] },
+  { nome: 'Riscos Corporativos', texto: 'Identificamos as lacunas do mercado corporativo e constituímos a unidade Riscos Corporativos.', icone: 'balanca', cor: 'var(--teal)', href: '/corporate', itens: ['Garantias', 'Riscos Patrimoniais', 'Linhas Financeiras e Responsabilidades'] },
   { nome: 'Comex Broker', texto: 'Criamos a Comex Broker para atender às necessidades do transporte de cargas, internacional e nacional.', icone: 'navio', cor: 'var(--comex-gold)', href: '/comex-broker' },
   { nome: 'WellCare Broker', texto: 'Com a WellCare Broker, o grupo passa a cuidar também de saúde e benefícios.', icone: 'saude', cor: 'var(--wellcare-blue)', href: '/wellcare' },
 ] as const;
@@ -37,13 +37,13 @@ const diferenciais = [
 const NUMEROS_EN = [
   ['+R$ 15 bn', 'in insured assets'],
   ['+R$ 700 m', 'in structured guarantees'],
-  ['+20', 'partner insurers and reinsurers'],
+  ['+500,000 m²', 'of insured area'],
   ['+20 years', "of our professionals' experience"],
 ];
 
 const HISTORIA_EN = [
-  { nome: 'Real Estate', texto: 'irbroker was founded to serve the real estate market, with a consultative, ethical and transparent way of doing business.', icone: 'predio', cor: 'var(--teal)', href: '/real-estate', itens: ['Contract and financial guarantees', 'Property and commercial office floors', 'Liability'] },
-  { nome: 'Corporate Risks', texto: 'We identified the gaps in the corporate market and established the Corporate Risks unit.', icone: 'balanca', cor: 'var(--teal)', href: '/corporate', itens: ['Surety Bonds', 'Property', 'D&O, E&O and Cyber', 'Liability', 'Other Lines'] },
+  { nome: 'Real Estate', texto: 'irbroker was founded to serve the real estate market, with a consultative, ethical and transparent way of doing business.', icone: 'predio', cor: 'var(--teal)', href: '/real-estate', itens: ['Guarantees', 'Property Risks', 'Financial Lines and Liability'] },
+  { nome: 'Corporate Risks', texto: 'We identified the gaps in the corporate market and established the Corporate Risks unit.', icone: 'balanca', cor: 'var(--teal)', href: '/corporate', itens: ['Guarantees', 'Property Risks', 'Financial Lines and Liability'] },
   { nome: 'Comex Broker', texto: 'We created Comex Broker to meet the needs of cargo transportation, international and domestic.', icone: 'navio', cor: 'var(--comex-gold)', href: '/comex-broker' },
   { nome: 'WellCare Broker', texto: 'With WellCare Broker, the group also covers health and benefits.', icone: 'saude', cor: 'var(--wellcare-blue)', href: '/wellcare' },
 ] as const;
@@ -77,13 +77,12 @@ export default function About() {
   const historia = t<readonly (typeof HISTORIA[number] | typeof HISTORIA_EN[number])[]>(HISTORIA, HISTORIA_EN).map(etapa => ({ ...etapa, href: l(etapa.href) }));
   const difs = t<readonly (typeof diferenciais[number] | typeof diferenciaisEn[number])[]>(diferenciais, diferenciaisEn);
   return <>
-    <section className="photo-hero vertical-hero about-hero photo-about"><img className="hero-photo" src={media.about.src} srcSet={srcset(media.about.src)} sizes="100vw" alt="" aria-hidden="true" width={media.about.width} height={media.about.height} fetchPriority="high" /><div className="hero-shade" aria-hidden="true" /><p className="photo-credit">{t('Foto: ', 'Photo: ')}<a href="https://commons.wikimedia.org/wiki/File:Avenida_Brigadeiro_Faria_Lima6.jpg" target="_blank" rel="noopener noreferrer">Agent010</a>, <a href={t('https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br', 'https://creativecommons.org/licenses/by-sa/4.0/deed.en')} target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></p><div className="wrap hero-content"><Breadcrumb className="hero-kicker" items={[{ label: t('Sobre', 'About') }]} /><h1>{t('Corretora consultiva de seguros e benefícios para empresas.', 'Consultative insurance and benefits broker for companies.')}</h1></div></section>
+    <section className="photo-hero vertical-hero about-hero photo-about"><img className="hero-photo" src={media.about.src} srcSet={srcset(media.about.src)} sizes="100vw" alt="" aria-hidden="true" width={media.about.width} height={media.about.height} fetchPriority="high" /><div className="hero-shade" aria-hidden="true" /><p className="photo-credit">{t('Foto: ', 'Photo: ')}<a href="https://commons.wikimedia.org/wiki/File:Avenida_Brigadeiro_Faria_Lima6.jpg" target="_blank" rel="noopener noreferrer">Agent010</a>, <a href={t('https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br', 'https://creativecommons.org/licenses/by-sa/4.0/deed.en')} target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></p><div className="wrap hero-content"><Breadcrumb className="hero-kicker" items={[{ label: t('Sobre', 'About') }]} /><h1>{t('Proteção para além das apólices.', 'Protection beyond policies.')}</h1></div></section>
     {/* 18/11: Quem somos enxuto + números; história em linha do tempo; especialidades numa seção própria, em cartões. Textos do Denys mantidos. */}
     <section className="section wrap about-intro">
       {/* Rodada 2 de 08/12 (item 28g): slide 2 do institucional v19, palavra por palavra. */}
       <div className="about-quem-somos">
         <p className="about-rotulo">{t('Quem somos', 'Who we are')}</p>
-        <h2 className="about-title">{t('Proteção para além das apólices.', 'Protection beyond policies.')}</h2>
       </div>
       <div className="about-intro-body">
         <div className="about-quem-somos-texto">
