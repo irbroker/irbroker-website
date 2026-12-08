@@ -54,7 +54,7 @@ export default function ProcessDiagram({ steps }: { steps: string[][] }) {
     <Linha progresso={anima ? pLinha2 : um} />
     <motion.div className="process-node" style={anima ? sFim : undefined}><h3>Seguradoras</h3><p className="process-legenda">produtos e apólices</p></motion.div>
     </div>
-    <motion.p className="process-resumo" style={anima ? { opacity: pFim } : undefined}>{steps[0][1]}</motion.p>
+    <motion.p className="process-resumo" style={anima ? { opacity: pFim } : undefined}>{steps[0][1].split('\n\n').map((paragrafo, i) => <span key={i} className={i ? 'process-resumo-par' : 'process-resumo-lead'}>{paragrafo}</span>)}</motion.p>
   </div>;
 }
 

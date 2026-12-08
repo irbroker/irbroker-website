@@ -49,12 +49,12 @@ export const media = {
     height: 1080,
   },
   forest: {
-    // Pexels 7645660 (quadro do vídeo floresta-sol), a mesma cena do Projeto 365 nos vídeos institucionais (Denys, 17/11).
-    src: "/media/floresta-sol_9f28641d.webp",
+    // 08/12: a foto do Projeto 365 dos institucionais (Comex v29 slide 12, irbroker v19 slide 14), Pixabay 3409907, pedido do usuário.
+    src: "/media/copas-arvores_3409907.webp",
     ogSrc: "/media/og/forest.jpg",
-    alt: "Floresta com o sol entrando entre os troncos.",
+    alt: "Copas de árvores vistas de baixo, contra o céu.",
     width: 1920,
-    height: 1080,
+    height: 1329,
   },
   about: {
     // Wikimedia Commons, "Avenida Brigadeiro Faria Lima6", Agent010, CC BY-SA 4.0 (crédito obrigatório: legenda no topo do Sobre e CREDITOS.md)

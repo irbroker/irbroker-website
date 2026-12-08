@@ -20,10 +20,10 @@
   --muted: #4F5866; /* metadados */
   --muted-cool: #C2C8D0; /* rodapé */
   --sage-dark: #4F5866;
-  --steel: #737A78; /* borda do WhatsApp */
-  --field-line: #767C77; /* fio dos campos do formulário (3,88:1 sobre o papel) */
+  --steel: #706B60; /* borda do WhatsApp */
+  --field-line: #7A7266; /* fio dos campos do formulário (3,88:1 sobre o papel) */
   --connector: #B8A889; /* conector do diagrama */
-  --indicator: #7D847F; /* indicador móvel das frentes (3,48:1 sobre o papel) */
+  --indicator: #6B6357; /* indicador móvel das frentes (3,48:1 sobre o papel) */
   --on-dark-muted: #C2C8D0;
   --on-dark-soft: #C6CAC8;
   --on-dark-lead: #D9DCDA;
@@ -39,7 +39,8 @@
   --comex-gold-light: #D6B57A; /* hover do botão Comex */
   --comex-body: #CED3D7; /* Comex Broker */
   --comex-gold-dark: #7F622B; /* dourado sobre branco (faixas claras da Comex, 22/11) */
-  --clear-band: #F4F0E9; /* azul muito claro das faixas alternadas (relatório 22/11) */
+  --clear-band: #F4F0E9;
+  --paper-wellcare: #F4F5F5; /* fundo da página WellCare, fora da paleta Comex (08/12) */ /* azul muito claro das faixas alternadas (relatório 22/11) */
   /* Cores claras resolvidas na raiz, para as faixas claras desfazerem o tema escuro do Radar (22/11). */
   --muted-root: var(--muted);
   --ink-soft-root: var(--ink-soft);

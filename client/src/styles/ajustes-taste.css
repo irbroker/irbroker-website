@@ -544,3 +544,88 @@ button, .button, summary, .contact-option, .vertical-indicator button, .menu-tog
     font-size: 34px;
   }
 }
+
+/* ===== Rodada 08/12 (PENDENCIAS-2026-11-26.md, itens 1–7, 13 e 14) ===== */
+/* 1. Ouro sobre fundo claro não passa (1,95:1): sinais e ícones em bronze (5,2:1). Nas faixas escuras da Comex e da WellCare, o acento da marca. */
+.faq-list summary::after,
+.about-icon {
+  color: var(--teal-dark);
+}
+:is(.theme-comex, .theme-wellcare) .faq-list summary::after {
+  color: var(--accent);
+}
+/* 2. Celular: o título do topo volta a ser o maior da página (antes 23px, menor que os títulos de seção). */
+@media (max-width: 767px) {
+  .vertical-hero .hero-content h1,
+  .contents-hero .hero-content h1,
+  .contact-hero h1,
+  .about-hero .hero-content h1 {
+    font-size: 29px !important;
+  }
+  main section:not(.photo-hero) h2:not(.footer-closure) {
+    font-size: 23px;
+  }
+}
+/* 3. Trilha sobre a foto: sombra do véu atrás das letras para ler sobre qualquer parte da imagem. */
+.photo-hero .breadcrumb {
+  text-shadow: 0 1px 3px rgba(var(--veu), .9), 0 0 12px rgba(var(--veu), .6);
+}
+/* 4. A página da WellCare não herda o fundo pedra da paleta Comex. */
+html:has(.site-wellcare) {
+  background: var(--paper-wellcare);
+}
+/* 6 e 7. Sem palavra sozinha na última linha e títulos com linhas equilibradas. */
+p, li, dd, figcaption {
+  text-wrap: pretty;
+}
+h1, h2, h3, .hero-statement {
+  text-wrap: balance;
+}
+/* 13. Texto sob o diagrama: mesmas palavras; o 1º parágrafo como abertura, fio ouro antes. */
+.process-flow .process-resumo {
+  white-space: normal;
+  max-width: 54ch;
+  margin-top: 72px;
+}
+.process-resumo::before,
+.proof-intro::before {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 1px;
+  margin: 0 auto 28px;
+  background: var(--accent);
+}
+.process-resumo-lead,
+.process-resumo-par {
+  display: block;
+}
+.process-resumo-lead {
+  color: var(--graphite);
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 300;
+  font-size: clamp(21px, 1.7vw, 25px);
+  line-height: 1.45;
+}
+.process-resumo-par {
+  margin-top: 28px;
+  color: var(--ink-soft);
+  font-size: 19px;
+  line-height: 1.65;
+}
+/* 14. Textos de abertura dos números: maiores, mais escuros, linha mais curta e mais respiro. */
+.proof-intro {
+  max-width: 56ch;
+  margin-top: 28px;
+  color: var(--ink-soft);
+  font-size: 20px;
+  line-height: 1.65;
+}
+.proof-numbers .proof-number-row {
+  margin-top: 64px;
+}
+@media (max-width: 767px) {
+  .process-resumo-lead { font-size: 20px; }
+  .process-resumo-par, .proof-intro { font-size: 17px; }
+  .process-flow .process-resumo { margin-top: 40px; }
+}
