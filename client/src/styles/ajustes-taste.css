@@ -1680,3 +1680,35 @@ main section.metodologia h2 {
 @media (prefers-reduced-motion: reduce) {
   .metodologia-linha-q::before, .metodologia-linha-q dt, .metodologia-linha-q dd { transition: none !important; transform: none !important; opacity: 1 !important; }
 }
+
+/* ===== 08/12 · TESTE pedido pelo usuário: Metodologia com fundo ouro (#C9A15A) =====
+   Texto marinho (7,2:1) e ardósia (6,1:1); fios e destaque em marinho. Para voltar ao marinho, apagar este bloco. */
+.metodologia {
+  color: var(--graphite);
+  background: var(--accent);
+}
+main section.metodologia h2,
+.metodologia .metodologia-titulo,
+.metodologia-perguntas dt {
+  color: var(--graphite);
+}
+.metodologia .metodologia-quebra {
+  color: var(--graphite);
+  font-weight: 400;
+}
+.metodologia-perguntas dd {
+  color: var(--graphite-soft);
+}
+.metodologia-perguntas > div {
+  border-bottom-color: rgba(13, 27, 42, .22);
+}
+.metodologia-linha-q::before {
+  background: var(--graphite);
+}
+.metodologia .metodologia-titulo::after {
+  background: rgba(13, 27, 42, .25);
+}
+.metodologia-skyline {
+  background: var(--graphite) !important;
+  opacity: .12 !important;
+}
