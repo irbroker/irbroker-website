@@ -117,11 +117,11 @@ export default function LiaChat({
       falar(
         t(
           [
-            "Olá! Sou a Lia, assistente comercial virtual do Grupo irbroker.",
+            "Olá! Sou a Lia, assistente comercial do Grupo irbroker.",
             "Para eu já chegar com tudo pronto no WhatsApp, me conta rapidinho: qual é o seu nome?",
           ],
           [
-            "Hello! I'm Lia, the irbroker Group's virtual sales assistant.",
+            "Hello! I'm Lia, the irbroker Group's sales assistant.",
             "So I can have everything ready when we move to WhatsApp, may I have your name?",
           ]
         )

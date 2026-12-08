@@ -2061,3 +2061,22 @@ main section.metodologia h2 {
 @media (max-width: 1023px) {
   .linhas-cabeca { grid-template-columns: minmax(0, 1fr); gap: 28px; }
 }
+
+/* 08/12 (usuário: "começando com azul e finalizando no dourado"): véu do topo da Home em degradê marinho → ouro.
+   Marinho denso atrás do texto (contraste do título igual ao véu anterior); ouro translúcido só à direita, sobre o vídeo. */
+.home-hero .hero-shade {
+  background:
+    linear-gradient(180deg, rgba(13, 27, 42, .78) 0, rgba(13, 27, 42, .5) 120px, rgba(13, 27, 42, 0) 300px),
+    linear-gradient(90deg, rgba(13, 27, 42, .86) 0%, rgba(13, 27, 42, .78) 42%, rgba(42, 52, 58, .5) 62%, rgba(201, 161, 90, .38) 86%, rgba(201, 161, 90, .5) 100%);
+}
+@media (max-width: 767px) {
+  /* Celular: o texto ocupa a tela toda; marinho em cima e no meio, ouro só como brilho no pé. */
+  .home-hero .hero-shade {
+    background: linear-gradient(180deg, rgba(13, 27, 42, .72) 0%, rgba(13, 27, 42, .7) 62%, rgba(80, 72, 58, .62) 85%, rgba(201, 161, 90, .45) 100%);
+  }
+}
+
+/* 08/12: no celular, duas colunas (~123px úteis) não cabem "Desenvolvimento"/"Responsabilidades": uma coluna só. */
+@media (max-width: 560px) {
+  .linha-indice, .linha-regua { grid-template-columns: minmax(0, 1fr); }
+}
