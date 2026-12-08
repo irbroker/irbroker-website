@@ -2020,3 +2020,23 @@ main section.metodologia h2 {
   .linha-texto { flex: 1; }
   .linha-indice, .linha-regua { margin-top: 32px; }
 }
+/* 08/12 · Foto sem borda (usuário: "mais elegante, sem borda, mais moderno"): a foto se dissolve no marinho
+   na parte de baixo e nas laterais; o rótulo e o título sobem para a área da transição. */
+.linha-foto {
+  aspect-ratio: 4 / 3;
+  margin-bottom: clamp(-120px, -7vw, -64px);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 45%, rgba(0, 0, 0, .55) 72%, transparent 100%),
+    linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(180deg, #000 0%, #000 45%, rgba(0, 0, 0, .55) 72%, transparent 100%),
+    linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-composite: intersect;
+}
+.linha-foto img {
+  filter: saturate(.85) contrast(1.05);
+}
+.linha-negocio .linha-rotulo,
+.linha-negocio h3 {
+  position: relative;
+  z-index: 1;
+}
