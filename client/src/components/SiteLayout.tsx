@@ -807,13 +807,13 @@ function Marca() {
 const MENU_ESPECIALIDADE: Record<string, string> = {
   corporate: "Especialista em riscos corporativos",
   "real-estate": "Especialista no mercado imobiliário",
-  "comex-broker": "Especialista em transporte",
+  "comex-broker": "Especialista em comércio exterior", // 08/12, item 50
   wellcare: "Especialista em saúde e benefícios",
 };
 const MENU_ESPECIALIDADE_EN: Record<string, string> = {
   corporate: "Corporate risk specialist",
   "real-estate": "Real estate specialist",
-  "comex-broker": "Cargo insurance specialist",
+  "comex-broker": "Foreign trade specialist",
   wellcare: "Health and benefits specialist",
 };
 

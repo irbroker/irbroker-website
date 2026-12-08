@@ -196,7 +196,7 @@
 /* Relatório 22/11 (itens 20 e 23): Comex e WellCare alternam faixas. Topo com vídeo, "Para quem é" claro,
    Soluções na cor da marca, Sinais claro, Perguntas na cor da marca, Guias e Radar claros.
    As faixas claras ocupam a largura toda (sombra + clip-path) sem mexer na grade .wrap. */
-:is(.theme-comex, .theme-wellcare) :is(.audience-section, .signals-section, .guias-tema, .front-radar) {
+:is(.theme-comex, .theme-wellcare) :is(.audience-section, .signals-section, .guias-tema, .front-radar, .comex-claro) {
   /* 26/11: fundo de largura total por pseudo-elemento (antes sombra + clip-path, lido como sombra). */
   position: relative;
   isolation: isolate;
@@ -209,11 +209,11 @@
   --ink-soft: var(--ink-soft-root);
   --muted: var(--muted-root);
 }
-.theme-comex :is(.audience-section, .signals-section, .guias-tema, .front-radar) {
+.theme-comex :is(.audience-section, .signals-section, .guias-tema, .front-radar, .comex-claro) {
   color: var(--comex-navy);
   --accent: var(--comex-gold-dark);
 }
-.theme-wellcare :is(.audience-section, .signals-section, .guias-tema, .front-radar) {
+.theme-wellcare :is(.audience-section, .signals-section, .guias-tema, .front-radar, .comex-claro) {
   color: var(--wellcare-navy);
   --accent: var(--wellcare-blue);
 }
@@ -229,7 +229,7 @@
   max-height: 68px;
 }
 
-:is(.theme-comex, .theme-wellcare) :is(.audience-section, .signals-section, .guias-tema, .front-radar)::before {
+:is(.theme-comex, .theme-wellcare) :is(.audience-section, .signals-section, .guias-tema, .front-radar, .comex-claro)::before {
   content: '';
   position: absolute;
   inset: 0 calc(50% - 50vw);

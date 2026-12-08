@@ -5,7 +5,7 @@ import { useI18n, type Lang } from '../i18n';
 // [mais, unidade antes, valor, unidade depois, título, descrição]. Textos do usuário (18/11).
 // Rodada 2 de 08/12 (item 28b): os 4 números do slide 3 do institucional v19, com o texto e a ordem da v19;
 // os 3 números extras do site ficam (decisão do usuário: "NÃO" para tirar).
-type Numero = readonly [string, string, number, string, string, string];
+export type Numero = readonly [string, string, number, string, string, string];
 const escala: Numero[] = [
   ['+', 'R$', 15, 'bi', 'em patrimônio segurado', 'Volume total de ativos protegidos pela nossa plataforma consultiva.'],
   ['+', 'R$', 700, 'mi', 'em garantias estruturadas', 'Portfólio robusto de seguros garantia estruturados para operações críticas.'],
@@ -52,7 +52,7 @@ function Contador({ valor }: { valor: number }) {
   return <span ref={ref}>{mostrado.toLocaleString(LOCALE[lang])}</span>;
 }
 
-function Linha({ itens, classe }: { itens: Numero[]; classe: string }) {
+export function Linha({ itens, classe }: { itens: Numero[]; classe: string }) {
   const { lang } = useI18n();
   return <div className={`proof-number-row ${classe}`}>{itens.map(([mais, antes, valor, depois, titulo, texto]) => <div className="proof-number" key={titulo}>
     <strong>
@@ -64,7 +64,7 @@ function Linha({ itens, classe }: { itens: Numero[]; classe: string }) {
       {depois && <span className={`proof-sinal${depois === '%' ? '' : ' proof-unidade'}`} aria-hidden="true">{depois === '%' ? '%' : <>&nbsp;{depois}</>}</span>}
     </strong>
     <h3>{titulo}</h3>
-    <p>{texto}</p>
+    {texto && <p>{texto}</p>}
   </div>)}</div>;
 }
 

@@ -1,4 +1,5 @@
 import type { NomeIcone } from "../components/IconeSolucao";
+import type { Numero } from "../components/ProofBand";
 import { guides } from "./guides";
 
 export type VerticalImageKey =
@@ -28,7 +29,8 @@ export const acceptanceNote =
 
 // 08/12 (item 31, opção A): tabela "Principais exposições → Soluções irbroker" dos slides 7–9 da v19, palavra por palavra.
 // Chave = título da frente. Cada linha: exposições (Property agrupa 5) → solução. Igual nas páginas Corporate e Real Estate.
-export type TabelaFrente = { linhas: [string[], string][]; nota: string };
+// Solução em lista (Comex, slide 7): o 1º item é o nome; os seguintes, linhas de detalhe.
+export type TabelaFrente = { linhas: [string[], string | string[]][]; nota?: string };
 const NOTA_MODALIDADES = "E outras modalidades estruturadas conforme o contrato e a operação.";
 export const exposicoesV19: Record<string, TabelaFrente> = {
   Garantias: {
@@ -71,6 +73,121 @@ export const exposicoesV19: Record<string, TabelaFrente> = {
     nota: NOTA_MODALIDADES,
   },
 };
+
+/** Uma aba de soluções (painel com foto, frase, textos, aplicações e tabela). Usada pela irbroker e pela Comex. */
+export type AbaSolucao = { titulo: string; frase: string; icone: NomeIcone; foto: string; textos?: string[]; aplicacoes?: [string, string]; tabela: TabelaFrente };
+
+// 08/12, item 50 (usuário: "pode seguir"): seções da página Comex com o texto literal do institucional v29 aprovado pelo Denys
+// (slides 3, 4, 5–7, 9 e 13). Única troca: "Nacional e Internacional" do slide 5 vira "Internacional e Nacional" (regra de 12/11).
+export const comexV29 = {
+  tecnologia: {
+    rotulo: "O que nos torna diferentes",
+    titulo: "Mais do que seguro de Transporte: Conhecimento e tecnologia para a sua operação",
+    texto: "Integramos conhecimento e tecnologia para proteger operações logísticas e cadeias de suprimento de ponta a ponta.",
+    subtitulo: "Tecnologia Proprietária Aplicada à Gestão de Riscos",
+    itens: [
+      "Averbação integrada",
+      "Emissão automática de certificados",
+      "Cotação automática para embarques avulsos",
+      "Painéis de controle gerencial",
+      "Indicadores de custos e operações",
+      "Acompanhamento de processos e conformidade",
+      "Redução de erros e retrabalho operacional",
+      "Mais governança, rastreabilidade e controle",
+    ],
+  },
+  rota: {
+    rotulo: "Para quem entregamos valor",
+    titulo: "Uma única operação. Diferentes agentes. Múltiplos riscos.",
+    textos: [
+      "Uma única operação pode envolver múltiplos agentes, diferentes responsabilidades e riscos distribuídos ao longo de toda a cadeia logística.",
+      "A Comex Broker entende e apoia empresas na identificação, avaliação, tratamento e gestão dos riscos que acompanham a movimentação de mercadorias da origem ao destino, construindo soluções securitárias sob medida.",
+    ],
+    // Uma etapa por público de `audience`, na mesma ordem.
+    etapas: ["Origem", "Trânsito internacional", "Desembaraço aduaneiro", "Transporte nacional", "Destino"],
+  },
+  perfis: {
+    rotulo: "Soluções por perfil de operação",
+    cabecalho: "Estratégia de proteção Comex Broker",
+    abas: [
+      {
+        titulo: "Embarcadores e Proprietários da Carga",
+        frase: "A proteção da carga começa antes do embarque.",
+        textos: [
+          "Entender responsabilidades, coberturas e exposições é tão importante quanto garantir a movimentação da mercadoria.",
+          "Embarcadores estão expostos a riscos que podem gerar perdas financeiras significativas e impactar a continuidade das operações. A proteção efetiva resulta da combinação entre cobertura adequada, responsabilidades bem definidas e gestão contínua dos riscos.",
+        ],
+        icone: "navio",
+        foto: "comex-perfil-embarcadores",
+        tabela: {
+          linhas: [
+            [["Danos, avarias e perdas de mercadorias em trânsito"], "Seguro de Transporte Internacional e Nacional, por meio de apólices abertas ou embarques avulsos, estruturado de acordo com o perfil da carga e da operação."],
+            [["Riscos de crédito nas operações comerciais"], "Seguro de Crédito e apoio na avaliação das exposições financeiras da cadeia comercial."],
+            [["Falhas operacionais, embarques sem cobertura e inconsistências de informações"], "Averbação eletrônica integrada, validações operacionais e monitoramento contínuo das movimentações seguradas."],
+            [["Baixa visibilidade sobre riscos, custos e desempenho das operações"], "Painéis gerenciais com indicadores de embarques, custos, exposições, processos e utilização das apólices."],
+            [["Processos manuais, retrabalho e risco de erros administrativos"], "Tecnologia proprietária para emissão automática de certificados, gestão de cartas-protesto, controles operacionais e automação dos processos de seguro."],
+          ],
+        },
+      },
+      {
+        titulo: "Agentes da cadeia logística",
+        frase: "Agentes de Carga, NVOCCs e Despachantes Aduaneiros.",
+        textos: [
+          "A coordenação de operações internacionais envolve responsabilidades profissionais, contratuais e operacionais. A Comex Broker combina soluções para proteger a atividade desses prestadores de serviços e oferecer segurança adicional às operações de seus clientes.",
+        ],
+        icone: "maleta",
+        foto: "comex-perfil-agentes",
+        tabela: {
+          linhas: [
+            [["Erros, omissões e falhas na prestação dos serviços logísticos"], "Seguro de Responsabilidade Civil Profissional (E&O), com coberturas para prejuízos decorrentes de falhas operacionais e documentais."],
+            [["Danos, avarias e perdas de mercadorias sob sua gestão ou contratação"], "Seguro de Responsabilidade Civil do Agente de Carga e coberturas complementares para operações logísticas."],
+            [["Perdas e danos às mercadorias em operações de importação e exportação"], "Seguro de Transporte Internacional, com apólices abertas ou avulsas, conforme a frequência e o perfil das operações."],
+            [["Exigências e obrigações perante autoridades aduaneiras"], "Garantia Aduaneira para atendimento às exigências e compromissos assumidos nas operações de comércio exterior."],
+            [["Baixa visibilidade sobre riscos, processos e operações seguradas"], "Painéis gerenciais com indicadores de exposições, movimentações e performance operacional."],
+            [["Processos manuais sujeitos a retrabalho e erros operacionais"], "Tecnologia proprietária para automação de certificados, gestão documental, cartas-protesto e controles operacionais."],
+          ],
+        },
+      },
+      {
+        titulo: "Transportadores",
+        frase: "Transportadores rodoviários de cargas e operadores logísticos.",
+        textos: [
+          "Transportadores rodoviários e operadores logísticos estão expostos a riscos que podem comprometer suas cargas e operações. A Comex Broker estrutura soluções integradas de seguros para proteger as responsabilidades das empresas, as mercadorias transportadas e a continuidade dos negócios ao longo de toda a cadeia logística.",
+        ],
+        icone: "caminhao",
+        foto: "comex-perfil-transportadores",
+        tabela: {
+          linhas: [
+            [["Acidentes, tombamentos, colisões e danos às cargas durante o transporte"], ["Seguro de Responsabilidade Civil do Transportador (RCTR-C)", "Coberturas adequadas aos riscos da operação"]],
+            [["Roubo, furto e desaparecimento de mercadorias durante o transporte"], ["Seguro de Responsabilidade Civil por Desaparecimento de Carga (RC-DC)", "Conforme o perfil operacional e as condições contratadas"]],
+            [["Danos a terceiros, falhas operacionais e responsabilidades nas atividades logísticas"], ["RC-V, RC Operações e E&O", "Circulação dos veículos e prestação dos serviços logísticos"]],
+            [["Vazamentos, derramamentos e contaminação no transporte ou nas operações logísticas"], ["Responsabilidade Civil Ambiental (RCA)", "Reclamações por danos ambientais de eventos cobertos", "Custos de contenção e remediação, quando contratados"]],
+            [["Danos, perdas ou avarias em mercadorias armazenadas, movimentadas ou distribuídas"], ["Seguro de transporte e coberturas de responsabilidade civil", "Armazenagem, movimentação e distribuição, conforme os riscos"]],
+          ],
+        },
+      },
+    ] as AbaSolucao[],
+  },
+  numeros: {
+    rotulo: "Nossa estrutura · Números",
+    titulo: "O Grupo irbroker em números.",
+    texto: "A Comex Broker conta com a estrutura, o relacionamento com o mercado segurador e a experiência do Grupo irbroker.",
+    itens: [
+      ["+", "R$", 15, "bi", "em patrimônio segurado", ""],
+      ["+", "R$", 700, "mi", "em garantias", ""],
+      ["+", "", 20, "", "seguradoras e resseguradoras parceiras", ""],
+      ["+", "", 20, "anos", "de mercado dos profissionais", ""],
+    ] as Numero[],
+  },
+  diagnostico: {
+    rotulo: "Contato",
+    titulo: "Diagnóstico de riscos para o seu negócio.",
+    texto: "Uma análise especializada para avaliar exposições, responsabilidades, coberturas e processos que impactam a segurança da sua operação.",
+    itens: ["Exposições", "Responsabilidades", "Coberturas", "Processos"],
+    convite: "Convidamos você para uma reunião de diagnóstico para discutir os riscos que realmente importam para o seu negócio.",
+  },
+};
+export type ComexV29 = typeof comexV29;
 
 const verticalData: Vertical[] = [
   {
@@ -161,8 +278,9 @@ const verticalData: Vertical[] = [
     name: "Comex Broker",
     // Textos do usuário (18/11); "internacional e nacional" na ordem da regra de 12/11.
     tagline: "Gestão de riscos para comércio exterior e logística.",
-    // 02/12: slogan, apresentação e públicos do institucional Comex v29 aprovado pelo Denys (slides 1, 2 e 4). Só texto; layout e fotos iguais.
-    title: "Seguros e gestão de riscos para quem opera globalmente.",
+    // 02/12: slogan, apresentação e públicos do institucional Comex v29 aprovado pelo Denys (slides 1, 2 e 4).
+    // 08/12, item 50: título sem ponto final, como no slide 1.
+    title: "Seguros e gestão de riscos para quem opera globalmente",
     intro:
       "A Comex Broker, empresa do Grupo irbroker, é uma corretora de seguros especializada na gestão de riscos do comércio exterior que estrutura soluções de proteção para empresas que operam além das fronteiras.",
     audience: [
@@ -172,25 +290,28 @@ const verticalData: Vertical[] = [
       "Transportadores rodoviários de carga e operadores logísticos",
       "Importadores, Compradores e Destinatários",
     ],
+    // 08/12, item 50: nomes e ordem do cartão Comex do slide 8 (painel do menu); textos dos slides 6, 5 e 7.
+    // Na página, Soluções são as abas por perfil (comexV29.perfis).
     solutions: [
       [
-        "Seguro de Transporte Nacional e Internacional",
-        "Por meio de apólices abertas ou embarques avulsos, estruturado de acordo com o perfil da carga e da operação.",
+        "Seguro internacional de cargas",
+        "Com apólices abertas ou avulsas, conforme a frequência e o perfil das operações.",
         "navio",
       ],
       [
-        "RCTR-C, RC-DC e RC-V",
-        "Os três seguros obrigatórios do transportador rodoviário de cargas.",
+        "Seguro de transporte nacional",
+        "Por meio de apólices abertas ou embarques avulsos, estruturado de acordo com o perfil da carga e da operação.",
         "caminhao",
       ],
       [
-        "Tecnologia proprietária",
-        "Para emissão automática de certificados, gestão de cartas-protesto, controles operacionais e automação dos processos de seguro.",
-        "certificado",
+        "RCTR-C, RC-DC e RC-V",
+        "Seguro de Responsabilidade Civil do Transportador (RCTR-C), Seguro de Responsabilidade Civil por Desaparecimento de Carga (RC-DC) e RC-V, conforme o perfil operacional e as condições contratadas.",
+        "balanca",
       ],
     ],
     imageKey: "port",
     bridge: "comex",
+    acceptance: "Coberturas e aceitação dependem da análise de cada seguradora.", // slide 13 da v29
   },
   {
     slug: "wellcare",

@@ -1,8 +1,9 @@
 import { Fragment, useRef, useState, type KeyboardEvent } from 'react';
 import { Hero } from '../components/Photography';
 import { Button, Editorial } from '../components/SiteLayout';
-import { exposicoesV19, type TabelaFrente, type Vertical } from '../data/content';
-import { exposicoesV19En } from '../data/content.en';
+import { comexV29, exposicoesV19, type AbaSolucao, type TabelaFrente, type Vertical } from '../data/content';
+import { comexV29En, exposicoesV19En } from '../data/content.en';
+import { ComexDiagnostico, ComexNumeros, ComexRota, ComexTecnologia } from '../components/ComexV29';
 import { useDados } from '../data/idioma';
 import { useI18n } from '../i18n';
 import { FrontRadar } from '../components/Radar';
@@ -16,17 +17,27 @@ export default function VerticalPage({ vertical }: { vertical: Vertical }) {
   // 08/12 (item 31): nas páginas da irbroker cada frente traz a tabela exposição → solução da v19; a linha de aplicação é a da página.
   const tabelas = bridge ? undefined : t(exposicoesV19, exposicoesV19En);
   const linha = vertical.slug === 'real-estate' ? 'Real Estate' : 'Corporate';
+  // 08/12, item 50: a página Comex segue o institucional v29 (tecnologia, rota, perfis em abas, números e diagnóstico).
+  const comex = bridge === 'comex' ? t(comexV29, comexV29En) : undefined;
+  const abas: AbaSolucao[] | undefined = comex ? comex.perfis.abas : tabelas && vertical.solutions.filter(([titulo]) => tabelas[titulo]).map(([titulo, frase, icone, publico], i) => ({
+    titulo, frase, icone, foto: FOTOS_FRENTES[i], tabela: tabelas[titulo],
+    aplicacoes: publico ? [`${t('Aplicações', 'Applications')} · ${linha}`, publico] : undefined,
+  }));
   const cta = bridge ? t(`Falar com a ${vertical.name}`, `Talk to ${vertical.name}`) : t(`Falar sobre ${vertical.name}`, `Talk about ${vertical.name}`); // mesmo rótulo do convite no fim da página (18/11)
+  const guiasTema = <section className="section wrap guias-tema"><Editorial label={t("Guias sobre o tema", "Guides on this topic")}><ul>{guides.filter(guia => guia.frente === vertical.name).map(guia => <li key={guia.slug}><a href={l(guia.slug)}><img className="guia-tema-foto" src={guia.imagem.src} srcSet={srcset(guia.imagem.src, 1280)} sizes="(max-width: 767px) 100vw, 320px" alt={guia.imagem.alt} width="1280" height="800" loading="lazy" /><strong>{guia.titulo}</strong><span>{guia.linhaFina}</span></a></li>)}</ul></Editorial></section>;
   return <div className={`vertical-page ${bridge ? `theme-${bridge}` : ''}`}>
     <Hero image={vertical.imageKey} title={vertical.title} label={vertical.name} description={vertical.intro} className="vertical-hero" brand={bridge}><Button href={`/contato?frente=${encodeURIComponent(vertical.name)}`}>{cta}</Button></Hero>
-    {vertical.audience.length > 0 && <section className="section wrap audience-section"><Editorial label={t("Para quem é", "Who it is for")}><ul className="audience-list">{vertical.audience.map(item => <li key={item}>{item}</li>)}</ul></Editorial></section>}
-    {vertical.solutions.length > 0 && (tabelas
-      ? <SolucoesAbas vertical={vertical} tabelas={tabelas} linha={linha} />
+    {comex && <ComexTecnologia dados={comex.tecnologia} />}
+    {comex ? <ComexRota dados={comex.rota} publicos={vertical.audience} /> : vertical.audience.length > 0 && <section className="section wrap audience-section"><Editorial label={t("Para quem é", "Who it is for")}><ul className="audience-list">{vertical.audience.map(item => <li key={item}>{item}</li>)}</ul></Editorial></section>}
+    {vertical.solutions.length > 0 && (abas
+      ? <SolucoesAbas abas={abas} rotulo={comex ? comex.perfis.rotulo : t('Nossas soluções', 'Our solutions')} cabecalho={comex ? comex.perfis.cabecalho : t('Soluções irbroker', 'irbroker solutions')} />
       : <section id="solucoes" className="section solutions-section"><div className="wrap"><Editorial label={t("Soluções", "Solutions")}><ul className="solution-grid">{vertical.solutions.map(([titulo, texto, icone, publico, decisores]) => <li key={titulo}><IconeSolucao nome={icone} /><h3>{titulo}</h3><p>{texto}</p>{publico && <p className="solucao-publico"><span className="solucao-rotulo">{t("Aplicações", "Applications")}</span>{itensSolucao(publico)}</p>}{decisores && <p className="solucao-decisores"><span className="solucao-rotulo">{t("Soluções irbroker", "irbroker solutions")}</span>{itensSolucao(decisores)}</p>}</li>)}</ul></Editorial></div></section>)}
     {/* 08/12, item 42 (usuário: "remover", "de onde estiver"): saiu a seção "Sinais de que é hora de revisar"; o aviso de aceitação foi para o fim de Soluções. */}
     {/* 08/12, item 49 (usuário: "remover de vez, olhar onde estiver e remover"): sem Perguntas frequentes. */}
-    {guides.some(guia => guia.frente === vertical.name) && <section className="section wrap guias-tema"><Editorial label={t("Guias sobre o tema", "Guides on this topic")}><ul>{guides.filter(guia => guia.frente === vertical.name).map(guia => <li key={guia.slug}><a href={l(guia.slug)}><img className="guia-tema-foto" src={guia.imagem.src} srcSet={srcset(guia.imagem.src, 1280)} sizes="(max-width: 767px) 100vw, 320px" alt={guia.imagem.alt} width="1280" height="800" loading="lazy" /><strong>{guia.titulo}</strong><span>{guia.linhaFina}</span></a></li>)}</ul></Editorial></section>}
+    {comex && <ComexNumeros dados={comex.numeros} />}
+    {guides.some(guia => guia.frente === vertical.name) && guiasTema}
     <FrontRadar front={vertical.name} />
+    {comex && <ComexDiagnostico dados={comex.diagnostico} />}
   </div>;
 }
 
@@ -36,14 +47,15 @@ function itensSolucao(lista: string) {
 }
 
 // Tabela dos slides 7–9: exposições à esquerda, solução irbroker à direita; um grupo (Property) ocupa várias linhas.
-function TabelaExposicoes({ tabela }: { tabela: TabelaFrente }) {
+// Comex (slide 7): a solução pode vir em lista, nome + linhas de detalhe.
+function TabelaExposicoes({ tabela, cabecalho }: { tabela: TabelaFrente; cabecalho: string }) {
   const { t } = useI18n();
   return <div className="exposicoes">
     <table>
-      <thead><tr><th scope="col">{t("Principais exposições", "Main exposures")}</th><th scope="col">{t("Soluções irbroker", "irbroker solutions")}</th></tr></thead>
-      <tbody>{tabela.linhas.map(([exposicoes, solucao]) => <tr key={solucao} className={exposicoes.length > 1 ? 'exposicoes-grupo' : undefined}><td>{exposicoes.length > 1 ? <ul>{exposicoes.map(item => <li key={item}>{item}</li>)}</ul> : exposicoes[0]}</td><td>{solucao}</td></tr>)}</tbody>
+      <thead><tr><th scope="col">{t("Principais exposições", "Main exposures")}</th><th scope="col">{cabecalho}</th></tr></thead>
+      <tbody>{tabela.linhas.map(([exposicoes, solucao]) => { const [nome, ...detalhes] = typeof solucao === 'string' ? [solucao] : solucao; return <tr key={nome} className={exposicoes.length > 1 ? 'exposicoes-grupo' : undefined}><td>{exposicoes.length > 1 ? <ul>{exposicoes.map(item => <li key={item}>{item}</li>)}</ul> : exposicoes[0]}</td><td>{nome}{detalhes.map(detalhe => <span key={detalhe} className="exposicoes-detalhe">{detalhe}</span>)}</td></tr>; })}</tbody>
     </table>
-    <p className="exposicoes-nota">{tabela.nota}</p>
+    {tabela.nota && <p className="exposicoes-nota">{tabela.nota}</p>}
   </div>;
 }
 
@@ -52,11 +64,10 @@ function TabelaExposicoes({ tabela }: { tabela: TabelaFrente }) {
 // Os 3 painéis ficam no HTML (só os inativos escondidos), para busca e leitores de tela.
 const FOTOS_FRENTES = ['frente-garantias', 'frente-patrimoniais', 'frente-financeiras'];
 
-function SolucoesAbas({ vertical, tabelas, linha }: { vertical: Vertical; tabelas: Record<string, TabelaFrente>; linha: string }) {
-  const { t } = useI18n();
+// 08/12, item 50: genérico; a Comex passa os 3 perfis dos slides 5–7 (com textos de abertura e sem aplicações).
+function SolucoesAbas({ abas: frentes, rotulo, cabecalho }: { abas: AbaSolucao[]; rotulo: string; cabecalho: string }) {
   const [ativa, setAtiva] = useState(0);
   const abas = useRef<(HTMLButtonElement | null)[]>([]);
-  const frentes = vertical.solutions.filter(([titulo]) => tabelas[titulo]);
   function teclas(evento: KeyboardEvent<HTMLDivElement>) {
     const destino = { ArrowRight: ativa + 1, ArrowLeft: ativa - 1, Home: 0, End: frentes.length - 1 }[evento.key];
     if (destino === undefined) return;
@@ -67,16 +78,17 @@ function SolucoesAbas({ vertical, tabelas, linha }: { vertical: Vertical; tabela
   }
   return <section id="solucoes" className="section solutions-section solucoes-abas">
     <div className="wrap">
-      <div className="abas-frentes" role="tablist" aria-label={t('Nossas soluções', 'Our solutions')} onKeyDown={teclas}>
-        {frentes.map(([titulo, , icone], i) => <button key={titulo} ref={el => { abas.current[i] = el; }} type="button" role="tab" id={`aba-frente-${i}`} aria-selected={i === ativa} aria-controls={`painel-frente-${i}`} tabIndex={i === ativa ? 0 : -1} onClick={() => setAtiva(i)}><span className="aba-numero">{String(i + 1).padStart(2, '0')}</span><IconeSolucao nome={icone} /><span className="aba-nome">{titulo}</span></button>)}
+      <div className="abas-frentes" role="tablist" aria-label={rotulo} onKeyDown={teclas}>
+        {frentes.map(({ titulo, icone }, i) => <button key={titulo} ref={el => { abas.current[i] = el; }} type="button" role="tab" id={`aba-frente-${i}`} aria-selected={i === ativa} aria-controls={`painel-frente-${i}`} tabIndex={i === ativa ? 0 : -1} onClick={() => setAtiva(i)}><span className="aba-numero">{String(i + 1).padStart(2, '0')}</span><IconeSolucao nome={icone} /><span className="aba-nome">{titulo}</span></button>)}
       </div>
-      {frentes.map(([titulo, texto, , publico], i) => <div key={titulo} className="painel-frente" role="tabpanel" id={`painel-frente-${i}`} aria-labelledby={`aba-frente-${i}`} hidden={i !== ativa}>
-        <div className="painel-foto"><img src={`/media/${FOTOS_FRENTES[i]}.webp`} srcSet={`/media/${FOTOS_FRENTES[i]}-480.webp 480w, /media/${FOTOS_FRENTES[i]}.webp 880w`} sizes="(max-width: 1023px) 100vw, 36vw" alt="" width="880" height="1100" loading="lazy" /></div>
+      {frentes.map(({ titulo, frase, foto, textos, aplicacoes, tabela }, i) => <div key={titulo} className="painel-frente" role="tabpanel" id={`painel-frente-${i}`} aria-labelledby={`aba-frente-${i}`} hidden={i !== ativa}>
+        <div className="painel-foto"><img src={`/media/${foto}.webp`} srcSet={`/media/${foto}-480.webp 480w, /media/${foto}.webp 880w`} sizes="(max-width: 1023px) 100vw, 36vw" alt="" width="880" height="1100" loading="lazy" /></div>
         <div className="painel-texto">
-          <p className="painel-rotulo">{t('Nossas soluções', 'Our solutions')} · {titulo}</p>
-          <h2>{texto}</h2>
-          {publico && <p className="painel-aplicacoes"><span>{t('Aplicações', 'Applications')} · {linha}</span>{itensSolucao(publico)}</p>}
-          <TabelaExposicoes tabela={tabelas[titulo]} />
+          <p className="painel-rotulo">{rotulo} · {titulo}</p>
+          <h2>{frase}</h2>
+          {textos?.map(texto => <p key={texto} className="painel-intro">{texto}</p>)}
+          {aplicacoes && <p className="painel-aplicacoes"><span>{aplicacoes[0]}</span>{itensSolucao(aplicacoes[1])}</p>}
+          <TabelaExposicoes tabela={tabela} cabecalho={cabecalho} />
         </div>
       </div>)}
     </div>

@@ -6,6 +6,7 @@ import {
   type SiteRoute,
   type Vertical,
   type TabelaFrente,
+  type ComexV29,
 } from "./content";
 import { guidesEn } from "./guides.en";
 
@@ -53,6 +54,115 @@ export const exposicoesV19En: Record<string, TabelaFrente> = {
       [["Tenants"], "Tenant's Liability"],
     ],
     nota: NOTE_TYPES_EN,
+  },
+};
+
+// Inglês de comexV29 (content.ts; mesma ordem). Tradução sóbria; a v29 só tem em inglês o slogan.
+export const comexV29En: ComexV29 = {
+  tecnologia: {
+    rotulo: "What sets us apart",
+    titulo: "More than cargo insurance: knowledge and technology for your operation",
+    texto: "We combine knowledge and technology to protect logistics operations and supply chains end to end.",
+    subtitulo: "Proprietary Technology Applied to Risk Management",
+    itens: [
+      "Integrated shipment declarations",
+      "Automatic certificate issuance",
+      "Automatic quotes for single shipments",
+      "Management dashboards",
+      "Cost and operations indicators",
+      "Process and compliance monitoring",
+      "Fewer errors and less operational rework",
+      "More governance, traceability and control",
+    ],
+  },
+  rota: {
+    rotulo: "Who we deliver value to",
+    titulo: "One operation. Different agents. Multiple risks.",
+    textos: [
+      "A single operation can involve multiple agents, different responsibilities and risks distributed along the entire logistics chain.",
+      "Comex Broker understands and supports companies in identifying, assessing, treating and managing the risks that accompany the movement of goods from origin to destination, building tailored insurance solutions.",
+    ],
+    etapas: ["Origin", "International transit", "Customs clearance", "Domestic transport", "Destination"],
+  },
+  perfis: {
+    rotulo: "Solutions by operation profile",
+    cabecalho: "Comex Broker protection strategy",
+    abas: [
+      {
+        titulo: "Shippers and Cargo Owners",
+        frase: "Cargo protection starts before shipment.",
+        textos: [
+          "Understanding responsibilities, coverage and exposures is as important as ensuring the movement of the goods.",
+          "Shippers are exposed to risks that can cause significant financial losses and affect business continuity. Effective protection comes from combining adequate coverage, well-defined responsibilities and ongoing risk management.",
+        ],
+        icone: "navio",
+        foto: "comex-perfil-embarcadores",
+        tabela: {
+          linhas: [
+            [["Damage to and loss of goods in transit"], "International and Domestic Cargo Insurance, through open covers or single-shipment policies, structured according to the cargo and operation profile."],
+            [["Credit risk in commercial transactions"], "Credit Insurance and support in assessing the financial exposures of the commercial chain."],
+            [["Operational failures, uninsured shipments and inconsistent information"], "Integrated electronic shipment declarations, operational validations and ongoing monitoring of insured movements."],
+            [["Low visibility of risks, costs and operational performance"], "Management dashboards with indicators on shipments, costs, exposures, processes and policy use."],
+            [["Manual processes, rework and risk of administrative errors"], "Proprietary technology for automatic certificate issuance, letter of protest management, operational controls and automation of insurance processes."],
+          ],
+        },
+      },
+      {
+        titulo: "Logistics chain agents",
+        frase: "Freight Forwarders, NVOCCs and Customs Brokers.",
+        textos: [
+          "Coordinating international operations involves professional, contractual and operational responsibilities. Comex Broker combines solutions to protect the business of these service providers and to provide additional security to their clients' operations.",
+        ],
+        icone: "maleta",
+        foto: "comex-perfil-agentes",
+        tabela: {
+          linhas: [
+            [["Errors, omissions and failures in providing logistics services"], "Professional Liability Insurance (E&O), covering losses arising from operational and documentation failures."],
+            [["Damage to and loss of goods under their management or contracting"], "Freight Forwarder Liability Insurance and complementary coverage for logistics operations."],
+            [["Loss of and damage to goods in import and export operations"], "International Cargo Insurance, with open covers or single-shipment policies, according to the frequency and profile of the operations."],
+            [["Requirements and obligations before customs authorities"], "Customs Bonds to meet the requirements and commitments undertaken in foreign trade operations."],
+            [["Low visibility of risks, processes and insured operations"], "Management dashboards with indicators on exposures, movements and operational performance."],
+            [["Manual processes prone to rework and operational errors"], "Proprietary technology for certificate automation, document management, letters of protest and operational controls."],
+          ],
+        },
+      },
+      {
+        titulo: "Carriers",
+        frase: "Road cargo carriers and logistics operators.",
+        textos: [
+          "Road carriers and logistics operators are exposed to risks that can compromise their cargo and operations. Comex Broker structures integrated insurance solutions to protect companies' liabilities, the goods transported and business continuity along the entire logistics chain.",
+        ],
+        icone: "caminhao",
+        foto: "comex-perfil-transportadores",
+        tabela: {
+          linhas: [
+            [["Accidents, overturns, collisions and damage to cargo during transport"], ["Road Carrier Liability Insurance (RCTR-C)", "Coverage suited to the risks of the operation"]],
+            [["Theft and disappearance of goods during transport"], ["Cargo Disappearance Liability Insurance (RC-DC)", "According to the operational profile and the contracted terms"]],
+            [["Third-party damage, operational failures and liabilities in logistics activities"], ["RC-V, Operations Liability and E&O", "Vehicle use and provision of logistics services"]],
+            [["Leaks, spills and contamination in transport or logistics operations"], ["Environmental Liability (RCA)", "Claims for environmental damage from covered events", "Containment and remediation costs, when contracted"]],
+            [["Damage to or loss of goods stored, handled or distributed"], ["Cargo insurance and liability coverage", "Storage, handling and distribution, according to the risks"]],
+          ],
+        },
+      },
+    ],
+  },
+  numeros: {
+    rotulo: "Our structure · Numbers",
+    titulo: "The irbroker Group in numbers.",
+    texto: "Comex Broker relies on the structure, insurance market relationships and experience of the irbroker Group.",
+    itens: [
+      ["+", "R$", 15, "bn", "in insured assets", ""],
+      ["+", "R$", 700, "m", "in guarantees", ""],
+      ["+", "", 20, "", "partner insurers and reinsurers", ""],
+      ["+", "", 20, "years", "of our professionals' market experience", ""],
+    ],
+  },
+  diagnostico: {
+    rotulo: "Contact",
+    titulo: "Risk assessment for your business.",
+    texto: "A specialist analysis to assess the exposures, responsibilities, coverage and processes that affect the security of your operation.",
+    itens: ["Exposures", "Responsibilities", "Coverage", "Processes"],
+    convite: "We invite you to an assessment meeting to discuss the risks that really matter to your business.",
   },
 };
 
@@ -133,7 +243,7 @@ const verticalDataEn: Vertical[] = [
     slug: "comex-broker",
     name: "Comex Broker",
     tagline: "Risk management for foreign trade and logistics.",
-    title: "Insurance and risk management for companies that operate globally.",
+    title: "Insurance and risk management for companies that operate globally",
     intro:
       "Comex Broker, an irbroker Group company, is an insurance broker specialized in foreign trade risk management, structuring protection for companies that operate across borders.",
     audience: [
@@ -145,23 +255,24 @@ const verticalDataEn: Vertical[] = [
     ],
     solutions: [
       [
-        "International and Domestic Cargo Insurance",
-        "Through open covers or single-shipment policies, structured according to the cargo and operation profile.",
+        "International cargo insurance",
+        "With open covers or single-shipment policies, according to the frequency and profile of the operations.",
         "navio",
       ],
       [
-        "RCTR-C, RC-DC and RC-V",
-        "The three mandatory insurance coverages for road cargo carriers in Brazil.",
+        "Domestic cargo insurance",
+        "Through open covers or single-shipment policies, structured according to the cargo and operation profile.",
         "caminhao",
       ],
       [
-        "Proprietary technology",
-        "For automatic certificate issuance, letter of protest management, operational controls and automation of insurance processes.",
-        "certificado",
+        "RCTR-C, RC-DC and RC-V",
+        "Road Carrier Liability Insurance (RCTR-C), Cargo Disappearance Liability Insurance (RC-DC) and RC-V, according to the operational profile and the contracted terms.",
+        "balanca",
       ],
     ],
     imageKey: "port",
     bridge: "comex",
+    acceptance: "Coverage and acceptance are subject to each insurer's analysis.",
   },
   {
     slug: "wellcare",

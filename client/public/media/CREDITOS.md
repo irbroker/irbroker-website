@@ -68,3 +68,11 @@ Fotos de 26/11/2026 (relatório de ajustes, item 13): guia do transportador com 
 | linha-realestate-faria.webp e linha-realestate-faria-640.webp (Home, bloco Real Estate) | Wikimedia Commons, "Avenida Faria Lima - São Paulo 01" (mesma foto do painel Real Estate do slide 10 do institucional irbroker v19, com o tratamento de cor do institucional) | Mauro Cateb | https://commons.wikimedia.org/wiki/File:Avenida_Faria_Lima_-_S%C3%A3o_Paulo_01.jpg | CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/); recortada 16:10 e tratada; crédito em "Créditos das imagens" no rodapé (item 36) |
 | grupo-corporate, grupo-realestate, grupo-comex (Home, seção das empresas; .webp e -480.webp) | Fotos do slide 10 do institucional irbroker v19, tom do grupo: Pexels 30254621, Wikimedia Commons "Avenida Faria Lima - São Paulo 01" (Mauro Cateb), Pexels 12530458 | — / Mauro Cateb / — | https://www.pexels.com · https://commons.wikimedia.org/wiki/File:Avenida_Faria_Lima_-_S%C3%A3o_Paulo_01.jpg | Licença Pexels; CC BY-SA 4.0 (crédito em "Créditos das imagens" no rodapé) |
 | grupo-wellcare.webp e -480.webp (Home, cartão WellCare) | Pexels 3038455 (família de mãos dadas no parque), a mesma do slide 5 do institucional WellCare Broker, tratamento natural | — | https://www.pexels.com/photo/3038455/ | Licença Pexels (uso comercial livre) |
+
+## Página Comex Broker, perfis em abas (08/12/2026, item 50)
+
+| Arquivo | Fonte | Página | Licença |
+|---|---|---|---|
+| comex-perfil-embarcadores.webp e -480.webp | Foto do slide 5 do institucional Comex v29 (Pexels 4483772, armazém), versão tratada "mix" da v29 (img/fotos-proc/mix-px-4483772.jpg), recorte 4:5 no centro | https://www.pexels.com/photo/4483772/ | Licença Pexels (uso comercial livre) |
+| comex-perfil-agentes.webp e -480.webp | Foto do slide 6 da v29 (Pexels 16229885, porto à noite), mix-px-16229885.jpg, recorte 4:5 no centro | https://www.pexels.com/photo/16229885/ | Licença Pexels |
+| comex-perfil-transportadores.webp e -480.webp | Foto do slide 7 da v29 (Pexels 34480654, rodovia à noite), mix-px-34480654.jpg, recorte 4:5 a 70% da altura (object-position do slide) | https://www.pexels.com/photo/34480654/ | Licença Pexels |
