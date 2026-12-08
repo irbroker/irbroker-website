@@ -207,13 +207,8 @@ const verticalDataEn: Vertical[] = [
     title: "Protection for those who build value in real estate.",
     intro:
       "Throughout the real estate cycle, a single asset goes through different phases, involves multiple parties and is exposed to risks that can affect investments, operations, revenue and asset value.",
-    audience: [
-      "Real estate funds and investors",
-      "Developers and builders",
-      "Property owners and managers",
-      "Logistics parks and office towers",
-      "Property management companies",
-    ],
+    // 08/12 (usuário: "remover esse aqui"): sem "Para quem é"; os perfis já estão em "Aplicações" das Soluções.
+    audience: [],
     solutions: [
       [
         "Guarantees",

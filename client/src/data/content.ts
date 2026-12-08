@@ -221,13 +221,8 @@ const verticalData: Vertical[] = [
       // Relatório 22/11 (item 27): tipos de ativo citados explicitamente.
       "Ao longo do ciclo imobiliário, um mesmo ativo passa por diferentes fases, envolve múltiplos participantes e está sujeito a riscos capazes de impactar investimentos, operações, receitas e valorização patrimonial.",
     // Relatório 22/11 (item 28): sai "escritórios de advocacia" (serviços profissionais já estão em Riscos Corporativos).
-    audience: [
-      "Fundos imobiliários e investidores",
-      "Incorporadoras e construtoras",
-      "Proprietários e gestores de imóveis",
-      "Condomínios logísticos e torres de escritórios",
-      "Administradoras de condomínios",
-    ],
+    // 08/12 (usuário: "remover esse aqui"): sem "Para quem é"; os perfis já estão em "Aplicações" das Soluções.
+    audience: [],
     solutions: [
       // 08/12: as 3 frentes do institucional v19 (slides 7–9): título, frase, aplicações Real Estate e soluções irbroker.
       [
