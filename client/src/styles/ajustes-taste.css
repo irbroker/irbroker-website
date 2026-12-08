@@ -2273,7 +2273,8 @@ main section.metodologia h2 {
 /* 47: texto sob o título no topo das frentes ("o texto está bom", só a apresentação): maior, Montserrat leve,
    fio ouro à esquerda, largura que quebra em linhas equilibradas, mais respiro do título. */
 .vertical-hero .hero-content h1 { max-width: 26ch; text-wrap: balance; }
-.vertical-hero .hero-description {
+.vertical-hero .hero-description,
+.home-hero .hero-description {
   margin-top: clamp(22px, 2vw, 32px);
   padding-left: 20px;
   border-left: 2px solid var(--accent);
@@ -2321,3 +2322,8 @@ main section.metodologia h2 {
   .painel-frente .exposicoes td + td, .painel-frente .exposicoes th + th { padding-left: 24px; }
   .painel-frente .exposicoes td + td::before { left: 2px; }
 }
+/* 08/12 (usuário: "aqui a mesma fonte da página inicial" / "as mesmas fontes e componentes daqui"): título do topo das frentes
+   no mesmo tamanho do título da Home; o texto do topo da Home ganhou o estilo do das frentes (regra acima, fio ouro). */
+.vertical-hero .hero-content h1 { font-size: clamp(34px, 3.95vw, 54px); line-height: 1.12; letter-spacing: -.02em; }
+@media (max-width: 1023px) { .vertical-hero .hero-content h1 { font-size: 40px; } }
+@media (max-width: 767px) { .vertical-hero .hero-content h1 { font-size: 30px; } }
