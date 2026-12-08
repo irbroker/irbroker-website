@@ -19,8 +19,6 @@ export type Vertical = {
   solutions: [string, string, NomeIcone, string?, string?][]; // 4º e 5º: público e decisores (Corporate, 23/11)
   imageKey: VerticalImageKey;
   bridge?: "comex" | "wellcare";
-  /** Perguntas frequentes da página (base: cérebro da Lia, 12/11/2026). */
-  faq?: [string, string][];
   /** Nota de aceitação própria (saúde: quem aceita é a operadora). */
   acceptance?: string;
 };
@@ -118,28 +116,6 @@ const verticalData: Vertical[] = [
         "D&O · E&O · Cyber · Responsabilidade Civil Geral · RC Produtos · RC Profissional · RC Proprietário · RC Locatário",
       ],
     ],
-    faq: [
-      [
-        "A irbroker faz seguro garantia para obras e contratos imobiliários?",
-        "Sim. Trabalhamos com garantias contratuais para obras, incorporações e contratos de locação, além de fiança locatícia e título de capitalização. A aceitação e as condições dependem da análise da seguradora sobre a empresa e o contrato.",
-      ],
-      [
-        "O que é o título de capitalização usado no aluguel?",
-        "É um título com regras próprias que pode ser usado como garantia no contrato de locação. Em geral o valor fica aplicado durante o contrato e pode ser resgatado no final, conforme as regras do título. Não é seguro, e vale comparar com as outras garantias.",
-      ],
-      [
-        "Dá para usar seguro no lugar do fiador na locação?",
-        "Sim. A fiança locatícia substitui o fiador ou o depósito caução e garante ao proprietário o aluguel e os encargos previstos no contrato. A aprovação depende da análise de quem aluga.",
-      ],
-      [
-        "O seguro garantia cobre danos à obra?",
-        "Não, são proteções diferentes. A garantia de execução cobre o cumprimento do contrato; danos à própria obra são tema do seguro de riscos de engenharia, e danos a vizinhos e terceiros, da responsabilidade civil de obras.",
-      ],
-      [
-        "A irbroker atende fundos imobiliários e condomínios logísticos?",
-        "Sim. Fundos e investidores, incorporadoras, construtoras, condomínios logísticos e torres de escritórios estão entre os perfis que atendemos, com garantias, seguro patrimonial e responsabilidades.",
-      ],
-    ],
     imageKey: "construction",
   },
   {
@@ -177,32 +153,6 @@ const verticalData: Vertical[] = [
         "D&O · E&O · Cyber · Responsabilidade Civil Geral · RC Produtos · RC Profissional · RC Proprietário · RC Locatário",
       ],
     ],
-    faq: [
-      [
-        "O que é o seguro D&O?",
-        "É o seguro de responsabilidade de diretores e administradores por atos de gestão. Protege o patrimônio pessoal dos gestores, com custos de defesa e indenizações conforme a apólice.",
-      ],
-      [
-        "Qual a diferença entre RC geral e D&O?",
-        "O RC geral responde por danos a terceiros causados pela atividade da empresa. O D&O protege os gestores por reclamações ligadas a decisões de gestão. São riscos diferentes, e um não substitui o outro.",
-      ],
-      [
-        "O que o seguro de riscos cibernéticos costuma cobrir?",
-        "Em geral, as consequências de incidentes como vazamento de dados ou ataque: custos de resposta e recuperação e reclamações de terceiros, conforme a apólice. O desenho muda bastante de uma empresa para outra.",
-      ],
-      [
-        "Qual a diferença entre garantia de proposta e garantia de execução?",
-        "A de proposta acompanha a participação na licitação. A de execução garante que o contrato será cumprido depois de assinado. O edital ou o contrato diz qual é exigida e em que condições.",
-      ],
-      [
-        "O seguro garantia pode substituir um depósito judicial?",
-        "A garantia judicial existe para ser usada no processo no lugar de depósito ou penhora, conforme o que o juízo aceitar. Se cabe no seu processo depende da análise do caso.",
-      ],
-      [
-        "A irbroker atende pequenas e médias empresas?",
-        "Sim. Trabalhamos com seguro empresarial e patrimonial para pequenas, médias e grandes empresas, além das linhas de responsabilidade e garantias.",
-      ],
-    ],
     imageKey: "corporate",
   },
   {
@@ -236,32 +186,6 @@ const verticalData: Vertical[] = [
         "Tecnologia proprietária",
         "Para emissão automática de certificados, gestão de cartas-protesto, controles operacionais e automação dos processos de seguro.",
         "certificado",
-      ],
-    ],
-    faq: [
-      [
-        "A Comex Broker faz frete ou despacho aduaneiro?",
-        "Não. A Comex Broker é corretora de seguros, empresa do Grupo irbroker, e cuida do seguro de transporte de cargas, internacional e nacional. Frete e despacho ficam com transportadoras, agentes de carga e despachantes.",
-      ],
-      [
-        "Comprei em CIF. Minha carga já está protegida?",
-        "No CIF quem contrata o seguro é o vendedor, e a regra pede apenas uma cobertura mínima, mais restrita. Se o embarque está protegido, e em que condições, depende da apólice que foi feita.",
-      ],
-      [
-        "Comprei em FOB. Preciso contratar seguro?",
-        "No FOB o seguro não está entre as obrigações do vendedor, e o risco passa ao comprador em um ponto da viagem. Contratar é decisão de quem compra, e muitos importadores preferem ter apólice própria.",
-      ],
-      [
-        "Quais seguros a transportadora rodoviária precisa ter?",
-        "Desde a Lei 14.599/2023, o RCTR-C, o RC-DC e o RC-V são os três seguros obrigatórios do transportador rodoviário de cargas, cada um para um risco diferente.",
-      ],
-      [
-        "O RCTR-C cobre roubo de carga?",
-        "Não. O RCTR-C responde por danos à carga em acidentes com o veículo, como colisão, tombamento ou incêndio. Roubo e furto são assunto do RC-DC.",
-      ],
-      [
-        "O que é averbação?",
-        "É a comunicação de cada embarque à seguradora, com os dados da carga. Embarque não averbado, ou averbado fora do prazo, pode ficar sem proteção.",
       ],
     ],
     imageKey: "port",
@@ -303,28 +227,6 @@ const verticalData: Vertical[] = [
         "Vale-refeição, vale-alimentação e bem-estar",
         "Benefícios do dia a dia da equipe.",
         "refeicao",
-      ],
-    ],
-    faq: [
-      [
-        "A WellCare Broker é uma operadora de plano de saúde?",
-        "Não. A WellCare Broker é corretora, empresa de benefícios do Grupo irbroker. Entende o perfil da equipe, busca alternativas junto às operadoras e seguradoras e acompanha a empresa depois da contratação.",
-      ],
-      [
-        "O que é carência?",
-        "É o período depois da contratação em que alguns procedimentos ainda não podem ser usados. O prazo muda conforme o procedimento e o contrato.",
-      ],
-      [
-        "O que é coparticipação?",
-        "É quando o colaborador paga uma parte da consulta ou do exame no momento em que usa. Muitas empresas adotam para equilibrar o custo do plano.",
-      ],
-      [
-        "Seguro de vida é a mesma coisa que plano de saúde?",
-        "Não. O plano de saúde cuida das despesas com atendimento médico; o seguro de vida é uma proteção financeira para a família em caso de morte ou invalidez, conforme a apólice.",
-      ],
-      [
-        "Dá para incluir dependentes no plano da empresa?",
-        "Em geral os planos empresariais permitem dependentes, mas quem pode entrar depende das regras de cada contrato.",
       ],
     ],
     imageKey: "wellcare",

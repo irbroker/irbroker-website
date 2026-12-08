@@ -11,7 +11,7 @@ const PUBLISHED = "2026-11-09";
 export function structuredData(fullPath: string, origin: string, image: string) {
   // Página em inglês (/en/...): mesmos dados, textos de content.en.ts e guides.en.ts.
   const { lang, path } = splitLang(fullPath);
-  const { guides, verticals } = dados(lang);
+  const { guides } = dados(lang);
   const en = lang === "en";
   const abs = (value: string) => new URL(value, `${origin}/`).href;
   const orgId = `${origin}/#organizacao`;
@@ -69,18 +69,6 @@ export function structuredData(fullPath: string, origin: string, image: string) 
       item: abs(item.path),
     })),
   });
-
-  // Perguntas frequentes da especialidade: o mesmo texto que aparece na página.
-  const faq = verticals.find(item => `/${item.slug}` === path)?.faq;
-  if (faq)
-    graph.push({
-      "@type": "FAQPage",
-      mainEntity: faq.map(([pergunta, resposta]) => ({
-        "@type": "Question",
-        name: pergunta,
-        acceptedAnswer: { "@type": "Answer", text: resposta },
-      })),
-    });
 
   if (guide) {
     const publisher = {

@@ -88,32 +88,6 @@ const verticalDataEn: Vertical[] = [
         "D&O · E&O · Cyber · General Liability · Product Liability · Professional Liability · Property Owner's Liability · Tenant's Liability",
       ],
     ],
-    faq: [
-      [
-        "What is D&O insurance?",
-        "Directors and officers liability insurance covers executives for management decisions. It protects their personal assets, with defense costs and indemnities as set out in the policy.",
-      ],
-      [
-        "What is the difference between general liability and D&O?",
-        "General liability responds to third-party damage caused by the company's activities. D&O protects executives against claims arising from management decisions. They are different risks, and one does not replace the other.",
-      ],
-      [
-        "What does cyber insurance usually cover?",
-        "Typically, the consequences of incidents such as data breaches or attacks: response and recovery costs and third-party claims, as set out in the policy. The structure varies considerably from one company to another.",
-      ],
-      [
-        "What is the difference between a bid bond and a performance bond?",
-        "A bid bond supports participation in a tender. A performance bond guarantees that the contract will be fulfilled once signed. The tender or the contract states which one is required and on what terms.",
-      ],
-      [
-        "Can a surety bond replace a court deposit?",
-        "Judicial surety exists to be used in legal proceedings in place of a cash deposit or attachment, as accepted by the court. Whether it applies to your case depends on its analysis.",
-      ],
-      [
-        "Does irbroker serve small and mid-sized companies?",
-        "Yes. We place commercial and property insurance for small, mid-sized and large companies, as well as liability lines and surety bonds.",
-      ],
-    ],
     imageKey: "corporate",
   },
   {
@@ -153,28 +127,6 @@ const verticalDataEn: Vertical[] = [
         "D&O · E&O · Cyber · General Liability · Product Liability · Professional Liability · Property Owner's Liability · Tenant's Liability",
       ],
     ],
-    faq: [
-      [
-        "Does irbroker place surety bonds for construction and real estate contracts?",
-        "Yes. We work with contract surety for construction, development and lease agreements, as well as rent guarantee insurance and capitalization bonds. Acceptance and terms depend on the insurer's analysis of the company and the contract.",
-      ],
-      [
-        "What is a capitalization bond used in leases?",
-        "It is a financial instrument with its own rules that can be used as the guarantee in a lease agreement. The amount generally remains invested for the term of the lease and can be redeemed at the end, according to the bond's rules. It is not insurance, and it is worth comparing with the other guarantees.",
-      ],
-      [
-        "Can insurance replace a guarantor in a lease?",
-        "Yes. Rent guarantee insurance replaces the personal guarantor or the cash deposit and guarantees the landlord the rent and charges set out in the contract. Approval depends on the analysis of the tenant.",
-      ],
-      [
-        "Does a surety bond cover damage to the construction works?",
-        "No, these are different protections. A performance bond covers fulfillment of the contract; damage to the works themselves falls under engineering (construction all risks) insurance, and damage to neighbors and third parties under construction liability insurance.",
-      ],
-      [
-        "Does irbroker serve real estate funds and logistics parks?",
-        "Yes. Funds and investors, developers, builders, logistics parks and office towers are among the profiles we serve, with guarantees, property insurance and liability lines.",
-      ],
-    ],
     imageKey: "construction",
   },
   {
@@ -206,32 +158,6 @@ const verticalDataEn: Vertical[] = [
         "Proprietary technology",
         "For automatic certificate issuance, letter of protest management, operational controls and automation of insurance processes.",
         "certificado",
-      ],
-    ],
-    faq: [
-      [
-        "Does Comex Broker handle freight or customs clearance?",
-        "No. Comex Broker is an insurance broker, an irbroker Group company, focused on cargo insurance, international and domestic. Freight and customs clearance are handled by carriers, freight forwarders and customs brokers.",
-      ],
-      [
-        "I bought on CIF terms. Is my cargo already protected?",
-        "Under CIF, the seller buys the insurance, and the rule only requires minimum, more restricted cover. Whether the shipment is protected, and on what terms, depends on the policy that was placed.",
-      ],
-      [
-        "I bought on FOB terms. Do I need to buy insurance?",
-        "Under FOB, insurance is not among the seller's obligations, and the risk passes to the buyer at a point in the voyage. Buying cover is the buyer's decision, and many importers prefer to have their own policy.",
-      ],
-      [
-        "What insurance does a road carrier need to have?",
-        "Since Law 14.599/2023, RCTR-C, RC-DC and RC-V are the three mandatory insurance coverages for road cargo carriers in Brazil, each for a different risk.",
-      ],
-      [
-        "Does RCTR-C cover cargo theft?",
-        "No. RCTR-C responds to damage to the cargo in accidents involving the vehicle, such as collision, rollover or fire. Robbery and theft fall under RC-DC.",
-      ],
-      [
-        "What is a shipment declaration?",
-        "It is the notice of each shipment to the insurer, with the cargo details. A shipment that is not declared, or declared late, may be left without cover.",
       ],
     ],
     imageKey: "port",
@@ -267,28 +193,6 @@ const verticalDataEn: Vertical[] = [
         "Meal and food vouchers and well-being",
         "Everyday benefits for the team.",
         "refeicao",
-      ],
-    ],
-    faq: [
-      [
-        "Is WellCare Broker a health plan operator?",
-        "No. WellCare Broker is a broker, the irbroker Group's benefits company. It understands the team's profile, seeks alternatives with health plan operators and insurers, and supports the company after placement.",
-      ],
-      [
-        "What is a waiting period?",
-        "It is the period after enrollment during which some procedures are not yet available. The length varies by procedure and by contract.",
-      ],
-      [
-        "What is co-payment?",
-        "It is when the employee pays part of the consultation or test at the time of use. Many companies adopt it to balance the cost of the plan.",
-      ],
-      [
-        "Is life insurance the same as a health plan?",
-        "No. A health plan covers medical care expenses; life insurance is financial protection for the family in the event of death or disability, as set out in the policy.",
-      ],
-      [
-        "Can dependents be included in the company plan?",
-        "Corporate plans generally allow dependents, but eligibility depends on the rules of each contract.",
       ],
     ],
     imageKey: "wellcare",
