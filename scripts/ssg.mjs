@@ -6,7 +6,8 @@ const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "
 const publicDirectory = path.join(projectRoot, "dist", "public");
 const templatePath = path.join(publicDirectory, "index.html");
 const { renderPage, paths, redirects, SITE_ORIGIN } = await import("../dist/ssr/ssg.js");
-const LASTMOD = "2026-11-11";
+// lastmod do sitemap: data do build (guias usam a própria data, lida do JSON-LD do artigo).
+const BUILD_DATE = new Date().toLocaleDateString("sv-SE"); // AAAA-MM-DD no fuso local (toISOString seria UTC)
 
 function escapeHtml(value) {
   return String(value)
@@ -131,16 +132,29 @@ function xmlEscape(value) {
     .replace(/'/g, "&apos;");
 }
 
+// Home = origem sem barra final (mesma forma do canonical e do JSON-LD); demais rotas = origem + caminho.
+const absoluteUrl = (origin, p) => (p === "/" ? origin : new URL(p, `${origin}/`).toString());
+
 function buildSitemap(origin) {
   const header = '<?xml version="1.0" encoding="UTF-8"?>';
   const entries = paths
-    .filter((routePath) => !routePath.includes("?") && !renderPage(routePath).noindex)
-    .map((routePath) => {
-      const url = routePath === "/" ? origin : new URL(routePath, `${origin}/`).toString();
-      return `  <url><loc>${xmlEscape(url)}</loc><lastmod>${LASTMOD}</lastmod></url>`;
+    .filter((routePath) => !routePath.includes("?"))
+    .map((routePath) => [routePath, renderPage(routePath, origin)])
+    .filter(([, page]) => !page.noindex)
+    .map(([routePath, page]) => {
+      const article = page.jsonLd?.["@graph"]?.find((node) => node["@type"] === "Article");
+      const lastmod = article?.dateModified ?? BUILD_DATE;
+      const alternates = [
+        ["pt-BR", page.alternates.pt],
+        ["en", page.alternates.en],
+        ["x-default", page.alternates.pt],
+      ]
+        .map(([lang, p]) => `\n    <xhtml:link rel="alternate" hreflang="${lang}" href="${xmlEscape(absoluteUrl(origin, p))}" />`)
+        .join("");
+      return `  <url>\n    <loc>${xmlEscape(absoluteUrl(origin, routePath))}</loc>\n    <lastmod>${lastmod}</lastmod>${alternates}\n  </url>`;
     })
     .join("\n");
-  return `${header}\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
+  return `${header}\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries}\n</urlset>\n`;
 }
 
 function buildRobots(origin) {

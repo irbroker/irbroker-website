@@ -459,7 +459,7 @@ export type PageMeta = {
 
 const metadata: Record<string, PageMeta> = {
   "/": {
-    title: "Real Estate & Corporate Risk em São Paulo | irbroker",
+    title: "Corretora de seguros empresariais e imobiliários em SP | irbroker",
     description:
       "Corretora especializada em Real Estate & Corporate Risk: garantias, riscos patrimoniais, linhas financeiras e responsabilidades para empresas.",
     imageKey: "hero",
@@ -525,7 +525,7 @@ const guideImageKeys: Record<string, PageImageKey> = {
 
 for (const guide of guides) {
   metadata[guide.slug] = {
-    title: `${guide.seoTitle ?? guide.titulo} | irbroker`,
+    title: `${guide.seoTitle ?? guide.titulo} | ${guide.frente === "Real Estate" ? "irbroker" : guide.frente}`,
     description: guide.seoDescription ?? guide.linhaFina,
     imageKey: guideImageKeys[guide.frente] ?? "hero",
     ogType: "article",

@@ -35,7 +35,8 @@ export default function App({ path: fullPath = "/" }: { path?: string }) {
         <a className="skip-link" href="#conteudo">
           {lang === "en" ? "Skip to content" : "Pular para o conteúdo"}
         </a>
-        <Header path={normalized} light={!guide && !notFound} />
+        {/* 404: seletor PT/EN leva à home de cada idioma, não a /404. */}
+        <Header path={notFound ? "/" : normalized} light={!guide && !notFound} />
         <main id="conteudo" tabIndex={-1}>
           {normalized === "/" ? (
             <Home />

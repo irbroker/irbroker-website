@@ -370,7 +370,7 @@ export const routesEn: SiteRoute[] = [
 // Chave = caminho sem o /en.
 const metadataEn: Record<string, PageMeta> = {
   "/": {
-    title: "Real Estate & Corporate Risk in São Paulo | irbroker",
+    title: "Corporate & real estate insurance broker in São Paulo | irbroker",
     description:
       "Broker specialized in Real Estate & Corporate Risk: guarantees, property risks, financial lines and liability for companies.",
     imageKey: "hero",
@@ -434,7 +434,7 @@ const guideImageKeys: Record<string, PageMeta["imageKey"]> = {
 };
 for (const guide of guidesEn) {
   metadataEn[guide.slug] = {
-    title: `${guide.seoTitle ?? guide.titulo} | irbroker`,
+    title: `${guide.seoTitle ?? guide.titulo} | ${guide.frente === "Real Estate" ? "irbroker" : guide.frente}`,
     description: guide.seoDescription ?? guide.linhaFina,
     imageKey: guideImageKeys[guide.frente] ?? "hero",
     ogType: "article",
