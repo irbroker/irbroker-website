@@ -21,7 +21,7 @@ export const radarEn: RadarNote[] = [
   {
     frente: "Comex Broker",
     data: "01/07/2026",
-    imagem: "/media/radar-antt_16150345.webp",
+    imagem: "/media/radar-antt-rodovia_34298466.webp",
     titulo:
       "Automatic verification of mandatory carrier insurance enters production at ANTT",
     resumo:
