@@ -56,6 +56,8 @@ export function Verticals() {
   return <section id="verticais" className="grupo-section">
     <div className="wrap">
       <AnimatedHeading>{t(<><strong>Integração</strong> onde o negócio exige <strong>estratégia</strong>.</>, <><strong>Integration</strong> where business demands <strong>strategy</strong>.</>)}</AnimatedHeading>
+      {/* R8 (Denys 09/12): dizer que são empresas independentes do grupo, especializadas por segmento. */}
+      <p className="grupo-subtitulo">{t('Empresas independentes do Grupo irbroker, cada uma especializada no segmento que atende.', 'Independent irbroker Group companies, each specialized in the segment it serves.')}</p>
       <ul ref={grade} className={`grupo-cartoes${estado}`}>
         {verticals.map(vertical => {
           const cartao = CARTOES[vertical.slug];

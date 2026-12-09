@@ -329,7 +329,7 @@ const verticalData: Vertical[] = [
     slug: "comex-broker",
     name: "Comex Broker",
     // Textos do usuário (18/11); "internacional e nacional" na ordem da regra de 12/11.
-    tagline: "Gestão de riscos para comércio exterior e logística.",
+    tagline: "Soluções de seguros para a cadeia logística do comércio exterior.", // R8 (Denys 09/12): explícito, sem "gestão"
     // 02/12: slogan, apresentação e públicos do institucional Comex v29 aprovado pelo Denys (slides 1, 2 e 4).
     // 08/12, item 50: título sem ponto final, como no slide 1.
     title: "Seguros e gestão de riscos para quem opera globalmente",
@@ -371,7 +371,7 @@ const verticalData: Vertical[] = [
     name: "WellCare Broker",
     // 08/12, item 56: textos do institucional WellCare v33 (não validado formalmente): tagline do cartão do slide 8,
     // título do slide 1, intro da 1ª frase do slide 2.
-    tagline: "Saúde, vida, previdência e benefícios corporativos.",
+    tagline: "Seguro saúde, vida, previdência e benefícios corporativos.", // R8 (Denys 09/12)
     title: "Inteligência para cuidar de pessoas. Estratégia para sustentar resultados.",
     intro: "A WellCare Broker é uma consultoria especializada em saúde corporativa, benefícios e proteção de pessoas.",
     // 08/12, item 56: sem "Para quem é", como no Real Estate (item 52).

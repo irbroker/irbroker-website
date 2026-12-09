@@ -2594,3 +2594,6 @@ main section.metodologia h2 {
 .diferenciais-etapas p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--graphite); }
 @media (max-width: 1199px) { .diferenciais-etapas { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 32px; } }
 @media (max-width: 767px) { .diferenciais-etapas { grid-template-columns: minmax(0, 1fr); row-gap: 8px; } }
+/* R8: frase sob o título da faixa das empresas; o título perde a margem de baixo para a frase ficar colada nele. */
+.grupo-section h2:has(+ .grupo-subtitulo) { margin-bottom: 16px; }
+.grupo-subtitulo { max-width: 60ch; margin: 0 0 clamp(44px, 4vw, 64px); color: color-mix(in srgb, var(--paper) 80%, transparent); font-size: var(--t-texto, 18px); line-height: 1.6; }

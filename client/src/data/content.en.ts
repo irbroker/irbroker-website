@@ -271,7 +271,7 @@ const verticalDataEn: Vertical[] = [
   {
     slug: "comex-broker",
     name: "Comex Broker",
-    tagline: "Risk management for foreign trade and logistics.",
+    tagline: "Insurance solutions for the foreign trade supply chain.",
     title: "Insurance and risk management for companies that operate globally",
     // Denys 09/12 (D5): Denys's wording.
     intro:
@@ -307,7 +307,7 @@ const verticalDataEn: Vertical[] = [
   {
     slug: "wellcare",
     name: "WellCare Broker",
-    tagline: "Health, life, pension and corporate benefits.",
+    tagline: "Health, life, pension and corporate benefits insurance.",
     title: "Intelligence to care for people. Strategy to sustain results.",
     intro: "WellCare Broker is a consultancy specialized in corporate health, benefits and people protection.",
     audience: [],
