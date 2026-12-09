@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "montserrat",
+        "createdAt": "2026-11-27T00:16:17.906Z",
+        "reason": "Montserrat é a fonte de marca do Grupo irbroker (institucional v4, usada também na Comex); escolha da marca, não padrão de IA"
+      }
+    ]
+  }
+}

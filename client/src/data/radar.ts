@@ -28,7 +28,7 @@ export const radar: RadarNote[] = [
   {
     "frente": "Comex Broker",
     "data": "01/07/2026",
-    "imagem": "/media/radar-antt_16150345.webp",
+    "imagem": "/media/radar-antt-rodovia_34298466.webp",
     "titulo": "Verificação automática dos seguros obrigatórios entrou na fase de produção na ANTT",
     "resumo": "Pelo cronograma da ANTT, o sistema que recebe das seguradoras os dados do RCTR-C, do RC-DC e do RC-V passou do período de homologação para o ambiente de produção a partir de 1º de julho de 2026, para inscrição e manutenção do RNTRC. Segundo a agência, o descumprimento das regras de comprovação pode levar à suspensão do RNTRC.",
     "oQueMuda": "A comprovação deixa de depender de papel. Se uma das três apólices vencer ou não estiver vinculada ao RNTRC, a falha aparece no cruzamento de dados. Vale conferir vigência e vínculo das três antes da próxima renovação.",
@@ -44,7 +44,7 @@ export const radar: RadarNote[] = [
     ]
   },
   {
-    "frente": "Corporate",
+    "frente": "Riscos Corporativos",
     "data": "19/08/2026",
     "imagem": "/media/radar-norma_6d23d579.webp",
     "titulo": "Nova norma dos seguros de danos vale para contratos formados ou renovados a partir de 5 de janeiro de 2027",
@@ -76,7 +76,7 @@ export const radar: RadarNote[] = [
     ]
   },
   {
-    "frente": "Corporate",
+    "frente": "Riscos Corporativos",
     "data": "10/06/2026",
     "imagem": "/media/radar-tcu_19f43e5a.webp",
     "titulo": "TCU aponta como indevida a exigência simultânea de garantia de execução e de seguro-garantia com cláusula de retomada",

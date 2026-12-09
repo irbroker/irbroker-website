@@ -1,4 +1,5 @@
 import type { NomeIcone } from "../components/IconeSolucao";
+import type { Numero } from "../components/ProofBand";
 import { guides } from "./guides";
 
 export type VerticalImageKey =
@@ -16,12 +17,9 @@ export type Vertical = {
   intro?: string;
   audience: string[];
   /** [título, uma linha, ícone] (12/11: grade com ícones de traço). */
-  solutions: [string, string, NomeIcone][];
-  signals: string[];
+  solutions: [string, string, NomeIcone, string?, string?][]; // 4º e 5º: público e decisores (Corporate, 23/11)
   imageKey: VerticalImageKey;
   bridge?: "comex" | "wellcare";
-  /** Perguntas frequentes da página (base: cérebro da Lia, 12/11/2026). */
-  faq?: [string, string][];
   /** Nota de aceitação própria (saúde: quem aceita é a operadora). */
   acceptance?: string;
 };
@@ -29,154 +27,371 @@ export type Vertical = {
 export const acceptanceNote =
   "Disponibilidade, aceitação e coberturas dependem da análise de cada seguradora.";
 
+// 08/12 (item 31, opção A): tabela "Principais exposições → Soluções irbroker" dos slides 7–9 da v19, palavra por palavra.
+// Chave = título da frente. Cada linha: exposições (Property agrupa 5) → solução. Igual nas páginas Corporate e Real Estate.
+// Solução em lista (Comex, slide 7): o 1º item é o nome; os seguintes, linhas de detalhe.
+// colunas (WellCare v33): cabeçalhos próprios no lugar de "Principais exposições → cabeçalho da aba"; com 1 (ou 0, sem cabeçalho),
+// a tabela tem uma coluna só, a da solução (listas dos slides 5–7 da WellCare).
+export type TabelaFrente = { linhas: [string[], string | string[]][]; nota?: string; colunas?: string[] };
+const NOTA_MODALIDADES = "E outras modalidades estruturadas conforme o contrato e a operação.";
+// 08/12 (usuário: "separar, quero ver como fica no site"; "os que tiverem em comum, mantém nos dois"): cada página mostra só as
+// linhas da tabela v19 que tocam a sua linha de negócio (ver PROPOSTA-DIVISAO-SOLUCOES.md). Por posição, para valer em PT e EN:
+// número = linha da tabela; "4.1" = 2º item do grupo da linha 4 (Property). Ordem das frentes: Garantias, Patrimoniais, Financeiras.
+// A validar com o Denys: o v19 não separa as soluções por linha.
+const DIVISAO_LINHAS: Record<string, (number | string)[][]> = {
+  corporate: [[0, 1, 2, 3, 5, 6, 7], [0, 1, 2, 3, "4.0", "4.3"], [0, 1, 2, 3, 4, 5]],
+  "real-estate": [[1, 2, 3, 4, 8, 9], [0, 1, "4.0", "4.1", "4.2", "4.4", 5], [0, 3, 5, 6, 7]],
+};
+export function tabelaDaLinha(tabela: TabelaFrente, slug: string, frente: number): TabelaFrente {
+  const manter = DIVISAO_LINHAS[slug]?.[frente];
+  if (!manter) return tabela;
+  const linhas = tabela.linhas.flatMap(([exposicoes, solucao], i): TabelaFrente["linhas"] => {
+    if (manter.includes(i)) return [[exposicoes, solucao]];
+    const itens = exposicoes.filter((_, j) => manter.includes(`${i}.${j}`));
+    return itens.length ? [[itens, solucao]] : [];
+  });
+  return { ...tabela, linhas };
+}
+
+export const exposicoesV19: Record<string, TabelaFrente> = {
+  Garantias: {
+    linhas: [
+      [["Participação em licitações"], "Garantia do Licitante"],
+      [["Execução contratual"], "Garantia de Execução"],
+      [["Adiantamento de pagamentos"], "Garantia de Antecipação de Pagamento"],
+      [["Retenção de pagamentos"], "Garantias Contratuais"],
+      [["Manutenção corretiva"], "Garantia de Manutenção"],
+      [["Processos judiciais"], "Garantia Judicial"],
+      [["Processos tributários"], "Garantia Judicial Fiscal"],
+      [["Depósitos recursais"], "Garantia Trabalhista"],
+      [["Locações corporativas"], "Seguro Fiança"],
+      [["Operações imobiliárias estruturadas"], "Carta Fidejussória e Título de Capitalização"],
+    ],
+    nota: NOTA_MODALIDADES,
+  },
+  "Riscos Patrimoniais": {
+    linhas: [
+      [["Danos físicos aos ativos"], "Programas Patrimoniais"],
+      [["Interrupção das operações"], "Lucros Cessantes"],
+      [["Equipamentos críticos"], "Seguro de Equipamentos"],
+      [["Escritórios corporativos"], "Empresarial"],
+      [["Incêndio e eventos naturais", "Lajes comerciais", "Condomínios logísticos", "Centros de distribuição", "Galpões e armazéns"], "Property"],
+      [["Data Centers"], "Programas Patrimoniais Especializados"],
+    ],
+    nota: "E programas patrimoniais especializados para ativos e operações de maior complexidade.",
+  },
+  "Linhas Financeiras e Responsabilidades": {
+    linhas: [
+      [["Responsabilidade de administradores e conselheiros"], "D&O"],
+      [["Erros profissionais"], "E&O"],
+      [["Riscos cibernéticos"], "Cyber"],
+      [["Danos causados a terceiros"], "Responsabilidade Civil Geral"],
+      [["Responsabilidade por produtos"], "RC Produtos"],
+      [["Prestação de serviços"], "RC Profissional"],
+      [["Proprietários de imóveis"], "RC Proprietário"],
+      [["Locatários de imóvel"], "RC Locatário"],
+    ],
+    nota: NOTA_MODALIDADES,
+  },
+};
+
+/** Uma aba de soluções (painel com foto, frase, textos, aplicações e tabela). Usada pela irbroker, pela Comex e pela WellCare (mais de uma tabela). */
+export type AbaSolucao = { titulo: string; frase: string; icone: NomeIcone; foto: string; textos?: string[]; aplicacoes?: [string, string]; tabela: TabelaFrente | TabelaFrente[] };
+
+// 08/12, item 50 (usuário: "pode seguir"): seções da página Comex com o texto literal do institucional v29 aprovado pelo Denys
+// (slides 3, 4, 5–7, 9 e 13). Única troca: "Nacional e Internacional" do slide 5 vira "Internacional e Nacional" (regra de 12/11).
+export const comexV29 = {
+  // 08/12 (usuário: "remover"): saíram as seções de tecnologia (slide 3) e da rota (slide 4) da página Comex.
+  perfis: {
+    rotulo: "Soluções por perfil de operação",
+    cabecalho: "Estratégia de proteção Comex Broker",
+    abas: [
+      {
+        titulo: "Embarcadores e Proprietários da Carga",
+        frase: "A proteção da carga começa antes do embarque.",
+        textos: [
+          "Entender responsabilidades, coberturas e exposições é tão importante quanto garantir a movimentação da mercadoria.",
+          "Embarcadores estão expostos a riscos que podem gerar perdas financeiras significativas e impactar a continuidade das operações. A proteção efetiva resulta da combinação entre cobertura adequada, responsabilidades bem definidas e gestão contínua dos riscos.",
+        ],
+        icone: "navio",
+        foto: "comex-perfil-embarcadores",
+        tabela: {
+          linhas: [
+            [["Danos, avarias e perdas de mercadorias em trânsito"], "Seguro de Transporte Internacional e Nacional, por meio de apólices abertas ou embarques avulsos, estruturado de acordo com o perfil da carga e da operação."],
+            [["Riscos de crédito nas operações comerciais"], "Seguro de Crédito e apoio na avaliação das exposições financeiras da cadeia comercial."],
+            [["Falhas operacionais, embarques sem cobertura e inconsistências de informações"], "Averbação eletrônica integrada, validações operacionais e monitoramento contínuo das movimentações seguradas."],
+            [["Baixa visibilidade sobre riscos, custos e desempenho das operações"], "Painéis gerenciais com indicadores de embarques, custos, exposições, processos e utilização das apólices."],
+            [["Processos manuais, retrabalho e risco de erros administrativos"], "Tecnologia proprietária para emissão automática de certificados, gestão de cartas-protesto, controles operacionais e automação dos processos de seguro."],
+          ],
+        },
+      },
+      {
+        titulo: "Agentes da cadeia logística",
+        frase: "Agentes de Carga, NVOCCs e Despachantes Aduaneiros.",
+        textos: [
+          "A coordenação de operações internacionais envolve responsabilidades profissionais, contratuais e operacionais. A Comex Broker combina soluções para proteger a atividade desses prestadores de serviços e oferecer segurança adicional às operações de seus clientes.",
+        ],
+        icone: "maleta",
+        foto: "comex-perfil-agentes",
+        tabela: {
+          linhas: [
+            [["Erros, omissões e falhas na prestação dos serviços logísticos"], "Seguro de Responsabilidade Civil Profissional (E&O), com coberturas para prejuízos decorrentes de falhas operacionais e documentais."],
+            [["Danos, avarias e perdas de mercadorias sob sua gestão ou contratação"], "Seguro de Responsabilidade Civil do Agente de Carga e coberturas complementares para operações logísticas."],
+            [["Perdas e danos às mercadorias em operações de importação e exportação"], "Seguro de Transporte Internacional, com apólices abertas ou avulsas, conforme a frequência e o perfil das operações."],
+            [["Exigências e obrigações perante autoridades aduaneiras"], "Garantia Aduaneira para atendimento às exigências e compromissos assumidos nas operações de comércio exterior."],
+            [["Baixa visibilidade sobre riscos, processos e operações seguradas"], "Painéis gerenciais com indicadores de exposições, movimentações e performance operacional."],
+            [["Processos manuais sujeitos a retrabalho e erros operacionais"], "Tecnologia proprietária para automação de certificados, gestão documental, cartas-protesto e controles operacionais."],
+          ],
+        },
+      },
+      {
+        titulo: "Transportadores",
+        frase: "Transportadores rodoviários de cargas e operadores logísticos.",
+        textos: [
+          "Transportadores rodoviários e operadores logísticos estão expostos a riscos que podem comprometer suas cargas e operações. A Comex Broker estrutura soluções integradas de seguros para proteger as responsabilidades das empresas, as mercadorias transportadas e a continuidade dos negócios ao longo de toda a cadeia logística.",
+        ],
+        icone: "caminhao",
+        foto: "comex-perfil-transportadores",
+        tabela: {
+          linhas: [
+            [["Acidentes, tombamentos, colisões e danos às cargas durante o transporte"], ["Seguro de Responsabilidade Civil do Transportador (RCTR-C)", "Coberturas adequadas aos riscos da operação"]],
+            [["Roubo, furto e desaparecimento de mercadorias durante o transporte"], ["Seguro de Responsabilidade Civil por Desaparecimento de Carga (RC-DC)", "Conforme o perfil operacional e as condições contratadas"]],
+            [["Danos a terceiros, falhas operacionais e responsabilidades nas atividades logísticas"], ["RC-V, RC Operações e E&O", "Circulação dos veículos e prestação dos serviços logísticos"]],
+            [["Vazamentos, derramamentos e contaminação no transporte ou nas operações logísticas"], ["Responsabilidade Civil Ambiental (RCA)", "Reclamações por danos ambientais de eventos cobertos", "Custos de contenção e remediação, quando contratados"]],
+            [["Danos, perdas ou avarias em mercadorias armazenadas, movimentadas ou distribuídas"], ["Seguro de transporte e coberturas de responsabilidade civil", "Armazenagem, movimentação e distribuição, conforme os riscos"]],
+          ],
+        },
+      },
+    ] as AbaSolucao[],
+  },
+  // 08/12 (usuário: "remover, pois já tem no início"): sem a faixa de números na página Comex (estão na Home).
+  // 08/12 (usuário: "remover"): sem o bloco de diagnóstico; o fechamento "Vamos conversar" já convida para o contato.
+};
+export type ComexV29 = typeof comexV29;
+
+// 08/12, item 56 (usuário: "agora vamos atualizar com base a WellCare os dados, fazer"): soluções da página WellCare com o texto
+// literal do institucional WellCare v33 (slides 4–7; TEXTO-INSTITUCIONAL-WELLCARE-V33.md). A v33 ainda NÃO foi validada formalmente.
+// Sem tecnologia (slide 3), números (9), clientes/parceiros (10–11), Projeto 365 (12) nem diagnóstico (13), como na Comex.
+export const wellcareV33 = {
+  rotulo: "Nossas soluções",
+  cabecalho: "Como a WellCare atua",
+  abas: [
+    {
+      titulo: "Saúde Corporativa",
+      frase: "Gestão da saúde baseada em evidências.",
+      textos: ["A saúde corporativa hoje influencia produtividade, absenteísmo, retenção e sustentabilidade financeira."],
+      aplicacoes: ["Soluções", "Planos de Saúde Corporativos · Planos Odontológicos · Gestão de Sinistralidade · Consultoria Estratégica de Benefícios"],
+      icone: "saude",
+      foto: "wellcare-aba-saude-corporativa",
+      tabela: {
+        colunas: ["Principais desafios", "Como a WellCare atua"],
+        linhas: [
+          [["Crescimento dos custos assistenciais"], "Gestão e monitoramento de indicadores"],
+          [["Alta sinistralidade"], "Acompanhamento contínuo e planos de ação"],
+          [["Baixa adesão preventiva"], "Programas de conscientização e prevenção"],
+          [["Pouca visibilidade sobre utilização"], "Dashboards gerenciais e inteligência analítica"],
+          [["Renovações complexas"], "Estratégia de mercado e negociação técnica"],
+        ],
+      },
+    },
+    {
+      titulo: "Proteção e Benefícios",
+      frase: "Segurança para as pessoas. Sustentabilidade para a organização.",
+      textos: ["Estruturamos programas que fortalecem a proposta de valor das empresas para seus colaboradores, apoiando atração, retenção e engajamento de talentos."],
+      icone: "familia",
+      foto: "wellcare-aba-protecao-beneficios",
+      tabela: [
+        { colunas: ["Proteção"], linhas: [[[], "Vida em Grupo"], [[], "Acidentes Pessoais"], [[], "Previdência Corporativa"]] },
+        { colunas: ["Benefícios"], linhas: [[[], "Vale-Refeição"], [[], "Vale-Alimentação"], [[], "Programas de Bem-Estar"]] },
+      ],
+    },
+    {
+      titulo: "Saúde Mental e Riscos Psicossociais",
+      frase: "Da assistência à prevenção.",
+      textos: ["A NR-1 ampliou a atenção aos riscos psicossociais. Mais do que cumprir a norma, as empresas precisam entender o que afeta a saúde e o desempenho das equipes."],
+      icone: "mente",
+      foto: "wellcare-aba-saude-mental",
+      tabela: {
+        colunas: ["Como a WellCare apoia essa agenda"],
+        linhas: [
+          [[], ["Diagnóstico da população", "Mapeamento de indicadores e fatores de atenção."]],
+          [[], ["Educação e conscientização", "Ações voltadas à saúde mental, bem-estar e prevenção."]],
+          [[], ["Monitoramento contínuo", "Acompanhamento da evolução dos indicadores da população."]],
+          [[], ["Integração com programas corporativos", "Apoio às iniciativas de saúde, qualidade de vida e gestão de pessoas."]],
+          [[], ["Inteligência para decisão", "Informações estruturadas para RH, lideranças e diretoria."]],
+        ],
+      },
+    },
+    {
+      // Slide 7 (rótulo "Day Health", sem "Nossas soluções"): entra como 4ª aba para não perder o programa; a confirmar com o usuário.
+      titulo: "Day Health",
+      frase: "Cuidar é um processo contínuo.",
+      textos: ["O Day Health promove ações permanentes de conscientização, prevenção e promoção da saúde nas empresas."],
+      icone: "ciclo",
+      foto: "wellcare-aba-day-health",
+      tabela: {
+        colunas: [],
+        linhas: [
+          [[], "Educação em Saúde"],
+          [[], "Uso Consciente dos Benefícios"],
+          [[], "Hábitos Saudáveis"],
+          [[], "Antecipação de Riscos"],
+          [[], "Promoção do Bem-Estar"],
+          [[], "Monitoramento de Indicadores"],
+          [[], "Evolução Contínua dos Programas"],
+        ],
+      },
+    },
+  ] as AbaSolucao[],
+};
+export type WellcareV33 = typeof wellcareV33;
+
 const verticalData: Vertical[] = [
   {
     slug: "real-estate",
     name: "Real Estate",
-    tagline: "Mercado imobiliário: do terreno ao ativo em operação.",
-    title: "Seguros para o mercado imobiliário.",
+    // Textos do usuário (18/11).
+    // Relatório 22/11 (item 03), aplicado a pedido do usuário em 26/11.
+    // 02/12: textos do institucional irbroker v10 (Corporate + Real Estate, slides 4, 6–9). Só texto; layout e fotos iguais.
+    tagline: "Gestão de riscos para ativos e operações imobiliárias.",
+    title: "Proteção para quem constrói valor no mercado imobiliário.",
     intro:
-      "A irbroker Real Estate atende o mercado imobiliário: garantias e proteção patrimonial para quem investe, incorpora, constrói e opera imóveis.",
-    audience: [
-      "Fundos imobiliários e investidores",
-      "Incorporadoras e construtoras",
-      "Condomínios logísticos e torres de escritórios",
-      "Administradoras de condomínios",
-      "Escritórios de advocacia (demandas patrimoniais e tributárias)",
-    ],
+      // Relatório 22/11 (item 27): tipos de ativo citados explicitamente.
+      "Ao longo do ciclo imobiliário, um mesmo ativo passa por diferentes fases, envolve múltiplos participantes e está sujeito a riscos capazes de impactar investimentos, operações, receitas e valorização patrimonial.",
+    // Relatório 22/11 (item 28): sai "escritórios de advocacia" (serviços profissionais já estão em Riscos Corporativos).
+    // 08/12 (usuário: "remover esse aqui"): sem "Para quem é"; os perfis já estão em "Aplicações" das Soluções.
+    audience: [],
     solutions: [
-      ["Garantias contratuais", "Seguro garantia, fiança locatícia e título de capitalização.", "chave"],
-      ["Seguros patrimoniais", "Grandes riscos (property), condomínios e risco de engenharia.", "predio"],
-      ["Linhas financeiras", "Soluções para riscos financeiros de fundos e empreendimentos.", "financeiro"],
-      ["RC Profissional (E&O) e D&O", "Responsabilidade dos profissionais e dos gestores.", "balanca"],
-    ],
-    signals: [
-      "Contrato de obra ou de locação exigindo garantia",
-      "Aditivo que aumentou o valor do contrato",
-      "Fiador que desistiu ou caução travando o caixa",
-    ],
-    faq: [
-      ["A irbroker faz seguro garantia para obras e contratos imobiliários?", "Sim. Trabalhamos com garantias contratuais para obras, incorporações e contratos de locação, além de fiança locatícia e título de capitalização. A aceitação e as condições dependem da análise da seguradora sobre a empresa e o contrato."],
-      ["O que é o título de capitalização usado no aluguel?", "É um título com regras próprias que pode ser usado como garantia no contrato de locação. Em geral o valor fica aplicado durante o contrato e pode ser resgatado no final, conforme as regras do título. Não é seguro, e vale comparar com as outras garantias."],
-      ["Dá para usar seguro no lugar do fiador na locação?", "Sim. A fiança locatícia substitui o fiador ou o depósito caução e garante ao proprietário o aluguel e os encargos previstos no contrato. A aprovação depende da análise de quem aluga."],
-      ["O seguro garantia cobre danos à obra?", "Não, são proteções diferentes. A garantia de execução cobre o cumprimento do contrato; danos à própria obra são tema do seguro de riscos de engenharia, e danos a vizinhos e terceiros, da responsabilidade civil de obras."],
-      ["A irbroker atende fundos imobiliários e condomínios logísticos?", "Sim. Fundos e investidores, incorporadoras, construtoras, condomínios logísticos e torres de escritórios estão entre os perfis que atendemos, com garantias, seguro patrimonial e responsabilidades."],
+      // 08/12: as 3 frentes do institucional v19 (slides 7–9): título, frase, aplicações Real Estate e soluções irbroker.
+      [
+        "Garantias",
+        "Segurança para contratos, obrigações e compromissos empresariais.",
+        "chave",
+        "Incorporação · Construção · Permuta · Built to Suit · Sale & Leaseback · Locações",
+        "Garantia do Licitante · Garantia de Execução · Garantia de Antecipação de Pagamento · Garantias Contratuais · Garantia de Manutenção · Garantia Judicial · Garantia Judicial Fiscal · Garantia Trabalhista · Seguro Fiança · Carta Fidejussória e Título de Capitalização",
+      ],
+      [
+        "Riscos Patrimoniais",
+        "Proteção para os ativos que sustentam o negócio.",
+        "predio",
+        "Lajes Corporativas · Condomínios Logísticos · Galpões · Data Centers · Ativos Geradores de Renda",
+        "Programas Patrimoniais · Lucros Cessantes · Seguro de Equipamentos · Empresarial · Property · Programas Patrimoniais Especializados",
+      ],
+      [
+        "Linhas Financeiras e Responsabilidades",
+        "Proteção para decisões, responsabilidades e continuidade dos negócios.",
+        "balanca",
+        "Proprietários · Investidores · Incorporadoras · Administradoras · Locadores",
+        "D&O · E&O · Cyber · Responsabilidade Civil Geral · RC Produtos · RC Profissional · RC Proprietário · RC Locatário",
+      ],
     ],
     imageKey: "construction",
   },
   {
     slug: "corporate",
-    name: "Corporate",
-    tagline: "Seguros para a empresa e para quem a dirige.",
-    title: "Seguros para a empresa e para quem a dirige.",
+    name: "Riscos Corporativos",
+    // Textos do usuário (18/11).
+    // 02/12: textos do institucional irbroker v10 (Corporate + Real Estate, slides 4, 6–9). Só texto; layout e fotos iguais.
+    tagline: "Gestão de riscos corporativos e operações.",
+    // 08/12, item 46 (usuário; slide 6 da v19). A frase antiga segue nas linhas de negócio da Home.
+    title: "Soluções estruturadas para diferentes perfis de risco.",
     intro:
-      "A irbroker Corporate atende o mercado corporativo, de pequenas a grandes empresas.",
-    audience: [
-      "Empresas que fecham contratos com o poder público ou grandes clientes",
-      "Sócios, diretoria e conselhos",
-      "Empresas de serviços profissionais",
-      "Indústrias e operações com risco ambiental",
-    ],
+      "Uma organização está sujeita a riscos de diferentes naturezas que podem impactar seus resultados, sua continuidade e sua capacidade de crescimento.",
+    // 23/11: "Para quem é" unificado em Soluções (texto do usuário); cada cartão traz público e decisores, sem rótulos.
+    audience: [],
     solutions: [
-      ["Seguro garantia", "Garantia contratual e judicial, no lugar de caução e depósito.", "garantia"],
-      ["Patrimonial e empresarial", "Proteção do patrimônio e da operação, inclusive para PMEs.", "predio"],
-      ["Linhas financeiras", "Soluções para riscos financeiros da empresa.", "financeiro"],
-      ["RC, E&O e D&O", "Responsabilidade civil da empresa, dos profissionais e dos gestores.", "balanca"],
-      ["Cyber, ambiental e engenharia", "Riscos cibernéticos, ambientais e de obras.", "cadeado"],
-    ],
-    signals: [
-      "Conselho, investidor ou novo sócio pedindo D&O",
-      "Edital ou cliente grande exigindo garantia, RC ou seguro de riscos cibernéticos",
-      "Depósito judicial travando o caixa",
-    ],
-    faq: [
-      ["O que é o seguro D&O?", "É o seguro de responsabilidade de diretores e administradores por atos de gestão. Protege o patrimônio pessoal dos gestores, com custos de defesa e indenizações conforme a apólice."],
-      ["Qual a diferença entre RC geral e D&O?", "O RC geral responde por danos a terceiros causados pela atividade da empresa. O D&O protege os gestores por reclamações ligadas a decisões de gestão. São riscos diferentes, e um não substitui o outro."],
-      ["O que o seguro de riscos cibernéticos costuma cobrir?", "Em geral, as consequências de incidentes como vazamento de dados ou ataque: custos de resposta e recuperação e reclamações de terceiros, conforme a apólice. O desenho muda bastante de uma empresa para outra."],
-      ["Qual a diferença entre garantia de proposta e garantia de execução?", "A de proposta acompanha a participação na licitação. A de execução garante que o contrato será cumprido depois de assinado. O edital ou o contrato diz qual é exigida e em que condições."],
-      ["O seguro garantia pode substituir um depósito judicial?", "A garantia judicial existe para ser usada no processo no lugar de depósito ou penhora, conforme o que o juízo aceitar. Se cabe no seu processo depende da análise do caso."],
-      ["A irbroker atende pequenas e médias empresas?", "Sim. Trabalhamos com seguro empresarial e patrimonial para pequenas, médias e grandes empresas, além das linhas de responsabilidade e garantias."],
+      // 08/12: as 3 frentes do institucional v19 (slides 7–9): título, frase, aplicações Corporate e soluções irbroker.
+      [
+        "Garantias",
+        "Segurança para contratos, obrigações e compromissos empresariais.",
+        "garantia",
+        "Prestação de Serviços · Fornecimento · Contratos Empresariais · Demandas Judiciais",
+        "Garantia do Licitante · Garantia de Execução · Garantia de Antecipação de Pagamento · Garantias Contratuais · Garantia de Manutenção · Garantia Judicial · Garantia Judicial Fiscal · Garantia Trabalhista · Seguro Fiança · Carta Fidejussória e Título de Capitalização",
+      ],
+      [
+        "Riscos Patrimoniais",
+        "Proteção para os ativos que sustentam o negócio.",
+        "predio",
+        "Indústrias · Centros de Distribuição · Escritórios · Operações Comerciais",
+        "Programas Patrimoniais · Lucros Cessantes · Seguro de Equipamentos · Empresarial · Property · Programas Patrimoniais Especializados",
+      ],
+      [
+        "Linhas Financeiras e Responsabilidades",
+        "Proteção para decisões, responsabilidades e continuidade dos negócios.",
+        "financeiro",
+        "Empresas de Serviços · Indústrias · Comércio · Operações Corporativas",
+        "D&O · E&O · Cyber · Responsabilidade Civil Geral · RC Produtos · RC Profissional · RC Proprietário · RC Locatário",
+      ],
     ],
     imageKey: "corporate",
   },
   {
     slug: "comex-broker",
     name: "Comex Broker",
-    tagline: "Seguro e gestão de riscos para o transporte de cargas, internacional e nacional.",
-    title: "O seguro da carga, do porto à estrada.",
+    // Textos do usuário (18/11); "internacional e nacional" na ordem da regra de 12/11.
+    tagline: "Gestão de riscos para comércio exterior e logística.",
+    // 02/12: slogan, apresentação e públicos do institucional Comex v29 aprovado pelo Denys (slides 1, 2 e 4).
+    // 08/12, item 50: título sem ponto final, como no slide 1.
+    title: "Seguros e gestão de riscos para quem opera globalmente",
     intro:
-      "Seguro e gestão de riscos para o transporte de cargas, internacional e nacional. Para quem importa, exporta, embarca e transporta. Empresa de seguro de transporte do Grupo irbroker.",
+      "A Comex Broker, empresa do Grupo irbroker, é uma corretora de seguros especializada na gestão de riscos do comércio exterior que estrutura soluções de proteção para empresas que operam além das fronteiras.",
     audience: [
-      "Importadores, exportadores e tradings",
-      "Agentes de carga e despachantes aduaneiros",
-      "Embarcadores e indústrias",
-      "Transportadoras e operadores logísticos",
+      "Embarcadores, Exportadores e Tradings",
+      "Agentes de Carga (Freight Forwarders), NVOCCs e Operadores Multimodais (OTM)",
+      "Despachantes Aduaneiros e Consultorias de Comércio Exterior",
+      "Transportadores rodoviários de carga e operadores logísticos",
+      "Importadores, Compradores e Destinatários",
     ],
+    // 08/12, item 50: nomes e ordem do cartão Comex do slide 8 (painel do menu); textos dos slides 6, 5 e 7.
+    // Na página, Soluções são as abas por perfil (comexV29.perfis).
     solutions: [
-      ["Transporte internacional e nacional", "Seguro da carga na importação, na exportação e nas rotas pelo país.", "navio"],
-      ["RCTR-C, RC-DC e RC-V", "Os três seguros obrigatórios do transportador rodoviário de cargas.", "caminhao"],
-      ["Certificado na hora", "Certificado do embarque emitido assim que as informações chegam.", "certificado"],
-    ],
-    signals: [
-      "Novas origens, destinos ou mercadorias",
-      "Nova rota, novo tipo de carga ou frota maior",
-      "Compra em CIF sem saber o que o seguro do fornecedor cobre",
-      "Dúvida se toda carga está averbada, com limite acima da carga mais cara",
-    ],
-    faq: [
-      ["A Comex Broker faz frete ou despacho aduaneiro?", "Não. A Comex Broker é corretora de seguros, empresa do Grupo irbroker, e cuida do seguro de transporte de cargas, internacional e nacional. Frete e despacho ficam com transportadoras, agentes de carga e despachantes."],
-      ["Comprei em CIF. Minha carga já está protegida?", "No CIF quem contrata o seguro é o vendedor, e a regra pede apenas uma cobertura mínima, mais restrita. Se o embarque está protegido, e em que condições, depende da apólice que foi feita."],
-      ["Comprei em FOB. Preciso contratar seguro?", "No FOB o seguro não está entre as obrigações do vendedor, e o risco passa ao comprador em um ponto da viagem. Contratar é decisão de quem compra, e muitos importadores preferem ter apólice própria."],
-      ["Quais seguros a transportadora rodoviária precisa ter?", "Desde a Lei 14.599/2023, o RCTR-C, o RC-DC e o RC-V são os três seguros obrigatórios do transportador rodoviário de cargas, cada um para um risco diferente."],
-      ["O RCTR-C cobre roubo de carga?", "Não. O RCTR-C responde por danos à carga em acidentes com o veículo, como colisão, tombamento ou incêndio. Roubo e furto são assunto do RC-DC."],
-      ["O que é averbação?", "É a comunicação de cada embarque à seguradora, com os dados da carga. Embarque não averbado, ou averbado fora do prazo, pode ficar sem proteção."],
+      [
+        "Seguro internacional de cargas",
+        "Com apólices abertas ou avulsas, conforme a frequência e o perfil das operações.",
+        "navio",
+      ],
+      [
+        "Seguro de transporte nacional",
+        "Por meio de apólices abertas ou embarques avulsos, estruturado de acordo com o perfil da carga e da operação.",
+        "caminhao",
+      ],
+      [
+        "RCTR-C, RC-DC e RC-V",
+        "Seguro de Responsabilidade Civil do Transportador (RCTR-C), Seguro de Responsabilidade Civil por Desaparecimento de Carga (RC-DC) e RC-V, conforme o perfil operacional e as condições contratadas.",
+        "balanca",
+      ],
     ],
     imageKey: "port",
     bridge: "comex",
+    acceptance: "Coberturas e aceitação dependem da análise de cada seguradora.", // slide 13 da v29
   },
   {
     slug: "wellcare",
     name: "WellCare Broker",
-    // Slogan da WellCare Broker aprovado pelo usuário em 12/11/2026.
-    tagline: "Por pessoas, para pessoas, através de pessoas.",
-    title: "Por pessoas, para pessoas, através de pessoas.",
-    intro:
-      "Saúde, odonto, vida, previdência e benefícios da equipe, da escolha à renovação. Empresa de benefícios do Grupo irbroker.",
-    audience: [
-      "Empresas de todos os portes",
-      "RH e gestão de benefícios",
-      "Diretoria e financeiro",
-      "Pessoas e famílias",
-    ],
-    // Direção de 11/11 (seção 4). Previdência e o nome do benefício de bem-estar seguem "a confirmar" e ficam de fora.
+    // 08/12, item 56: textos do institucional WellCare v33 (não validado formalmente): tagline do cartão do slide 8,
+    // título do slide 1, intro da 1ª frase do slide 2.
+    tagline: "Saúde, vida, previdência e benefícios corporativos.",
+    title: "Inteligência para cuidar de pessoas. Estratégia para sustentar resultados.",
+    intro: "A WellCare Broker é uma consultoria especializada em saúde corporativa, benefícios e proteção de pessoas.",
+    // 08/12, item 56: sem "Para quem é", como no Real Estate (item 52).
+    audience: [],
+    // Painel do menu: os 5 nomes do slide 13 da v33; na página, Soluções são as abas (wellcareV33).
     solutions: [
-      ["Saúde corporativa e individual", "Planos para a equipe da empresa e para pessoas e famílias.", "saude"],
-      ["Odontologia", "Planos odontológicos para colaboradores e dependentes.", "dente"],
-      ["Vida em grupo e acidentes pessoais", "Proteção financeira para a família do colaborador.", "familia"],
-      ["Previdência", "Planos para o futuro da equipe.", "previdencia"],
-      ["Vale-refeição, vale-alimentação e bem-estar", "Benefícios do dia a dia da equipe.", "refeicao"],
-    ],
-    signals: [
-      "Aviso de reajuste ou aniversário do contrato",
-      "Equipe nova em outra cidade",
-      "Pedido de odonto, dependentes ou vida em grupo",
-    ],
-    faq: [
-      ["A WellCare Broker é uma operadora de plano de saúde?", "Não. A WellCare Broker é corretora, empresa de benefícios do Grupo irbroker. Entende o perfil da equipe, busca alternativas junto às operadoras e seguradoras e acompanha a empresa depois da contratação."],
-      ["O que é carência?", "É o período depois da contratação em que alguns procedimentos ainda não podem ser usados. O prazo muda conforme o procedimento e o contrato."],
-      ["O que é coparticipação?", "É quando o colaborador paga uma parte da consulta ou do exame no momento em que usa. Muitas empresas adotam para equilibrar o custo do plano."],
-      ["Seguro de vida é a mesma coisa que plano de saúde?", "Não. O plano de saúde cuida das despesas com atendimento médico; o seguro de vida é uma proteção financeira para a família em caso de morte ou invalidez, conforme a apólice."],
-      ["Dá para incluir dependentes no plano da empresa?", "Em geral os planos empresariais permitem dependentes, mas quem pode entrar depende das regras de cada contrato."],
+      ["Saúde", "Planos de Saúde Corporativos", "saude"],
+      ["Odontológico", "Planos Odontológicos", "dente"],
+      ["Vida em Grupo", "Vida em Grupo · Acidentes Pessoais", "familia"],
+      ["Previdência", "Previdência Corporativa", "previdencia"],
+      ["Benefícios", "Vale-Refeição · Vale-Alimentação · Programas de Bem-Estar", "refeicao"],
     ],
     imageKey: "wellcare",
     bridge: "wellcare",
-    acceptance: "Disponibilidade, aceitação e coberturas dependem da análise de cada seguradora ou operadora.",
+    acceptance: "Coberturas e aceitação dependem da análise de cada operadora e seguradora.", // slide 13 da v33
   },
 ];
 
-/** Ordem de exibição (decisão do usuário em 12/11/2026): Comex Broker, WellCare Broker, Corporate e Real Estate.
+/** Ordem de exibição (Denys, 17/11/2026): as unidades da irbroker primeiro (Riscos Corporativos, Real Estate), depois Comex Broker e WellCare Broker.
  *  Vale para os cards da Home, o menu, o rodapé, o formulário de contato e os filtros de Conteúdos. */
-const ORDEM = ["comex-broker", "wellcare", "corporate", "real-estate"];
+const ORDEM = ["corporate", "real-estate", "comex-broker", "wellcare"];
 export const verticals: Vertical[] = ORDEM.map(slug => {
   const vertical = verticalData.find(item => item.slug === slug);
   if (!vertical) throw new Error(`Especialidade sem dados: ${slug}`);
@@ -187,6 +402,9 @@ export const verticals: Vertical[] = ORDEM.map(slug => {
 export const redirects: Record<string, string> = {
   "/transporte-de-cargas": "/comex-broker",
   "/construcao-e-imoveis": "/real-estate",
+  // Página Sobre removida em 09/12/2026.
+  "/sobre": "/",
+  "/en/sobre": "/en",
 };
 const frontAliases: Record<string, string> = {
   "Transporte de cargas": "Comex Broker",
@@ -195,7 +413,7 @@ const frontAliases: Record<string, string> = {
 };
 /** Nome da frente vindo de ?frente= (aceita os nomes antigos); "" se não for uma frente. */
 export function frontName(value: string | null): string {
-  const name = value ? frontAliases[value] ?? value : "";
+  const name = value ? (frontAliases[value] ?? value) : "";
   return verticals.some(vertical => vertical.name === name) ? name : "";
 }
 
@@ -206,14 +424,31 @@ export type SiteRoute = {
 
 export const routes: SiteRoute[] = [
   { path: "/", title: "Home" },
-  ...verticals.map(vertical => ({ path: `/${vertical.slug}`, title: vertical.name })),
-  { path: "/sobre", title: "Sobre" },
-  { path: "/conteudos", title: "Conteúdos" },
-  ...guides.map((guide) => ({ path: guide.slug, title: guide.titulo, front: guide.frente })).sort((a, b) => verticals.findIndex(item => item.name === a.front) - verticals.findIndex(item => item.name === b.front)).map(({path, title}) => ({path, title})),
+  ...verticals.map(vertical => ({
+    path: `/${vertical.slug}`,
+    title: vertical.name,
+  })),
+  { path: "/conteudos", title: "Notícias e Insights" },
+  ...guides
+    .map(guide => ({
+      path: guide.slug,
+      title: guide.titulo,
+      front: guide.frente,
+    }))
+    .sort(
+      (a, b) =>
+        verticals.findIndex(item => item.name === a.front) -
+        verticals.findIndex(item => item.name === b.front)
+    )
+    .map(({ path, title }) => ({ path, title })),
   { path: "/contato", title: "Contato" },
 ];
 
-type PageImageKey = VerticalImageKey | "hero" | "about" | "comexHero" | "contents";
+type PageImageKey =
+  | VerticalImageKey
+  | "hero"
+  | "comexHero"
+  | "contents";
 
 export type PageMeta = {
   title: string;
@@ -225,13 +460,13 @@ export type PageMeta = {
 
 const metadata: Record<string, PageMeta> = {
   "/": {
-    title: "Corretora de seguros corporativos em São Paulo | irbroker",
+    title: "Corretora de seguros empresariais e imobiliários em SP | irbroker",
     description:
-      "Corretora de seguros para empresas em São Paulo (Faria Lima) e São Bernardo do Campo: transporte de cargas, benefícios, corporate e mercado imobiliário.",
+      "Corretora especializada em Real Estate & Corporate Risk: garantias, riscos patrimoniais, linhas financeiras e responsabilidades para empresas.",
     imageKey: "hero",
   },
   "/comex-broker": {
-    title: "Seguro de transporte de cargas internacional e nacional | Comex Broker",
+    title: "Seguro de carga internacional e nacional | Comex Broker",
     description:
       "Seguro e gestão de riscos para o transporte de cargas, internacional e nacional, de importadores e exportadores a transportadoras. RCTR-C, RC-DC e RC-V.",
     imageKey: "comexHero",
@@ -239,31 +474,25 @@ const metadata: Record<string, PageMeta> = {
   "/wellcare": {
     title: "Plano de saúde e benefícios empresariais | WellCare Broker",
     description:
-      "Plano de saúde, odonto, vida em grupo, acidentes pessoais e previdência para empresas, da escolha à renovação. A WellCare Broker é a empresa de benefícios do Grupo irbroker.",
+      "Plano de saúde empresarial, odonto, vida em grupo e previdência, da escolha à renovação. WellCare Broker, empresa de benefícios do Grupo irbroker.",
     imageKey: "wellcare",
   },
   "/real-estate": {
-    title: "Seguros para o mercado imobiliário: Real Estate | irbroker",
+    title: "Seguros para o mercado imobiliário | irbroker",
     description:
-      "Garantias, seguros patrimoniais, linhas financeiras, RC Profissional e D&O para fundos imobiliários, incorporadoras, construtoras e condomínios.",
+      "Proteção para quem constrói valor no mercado imobiliário: garantias, riscos patrimoniais, linhas financeiras e responsabilidades.",
     imageKey: "construction",
   },
   "/corporate": {
-    title: "Seguro empresarial, D&O e responsabilidade civil | irbroker",
+    title: "Seguro garantia, patrimonial e D&O para empresas | irbroker",
     description:
-      "Seguro garantia, patrimonial e empresarial, linhas financeiras, RC, D&O, cyber, ambiental e engenharia para pequenas, médias e grandes empresas e para os seus gestores.",
+      "Proteção para empresas, operações e ativos corporativos: garantias, riscos patrimoniais, linhas financeiras e responsabilidades.",
     imageKey: "corporate",
-  },
-  "/sobre": {
-    title: "Quem somos: corretora de seguros para empresas | irbroker",
-    description:
-      "Corretora de seguros para empresas, com equipe de longa experiência no mercado segurador e escritórios em São Bernardo do Campo e na Faria Lima (SP).",
-    imageKey: "about",
   },
   "/conteudos": {
     title: "Radar do mercado e guias de seguros para empresas | irbroker",
     description:
-      "Notícias do mercado segurador e guias de seguros para empresas, por especialidade do Grupo irbroker: transporte de cargas, benefícios, corporate e mercado imobiliário.",
+      "Guias e notícias de seguros para empresas: riscos corporativos, mercado imobiliário, transporte de cargas e benefícios, por especialidade do Grupo irbroker.",
     imageKey: "contents",
   },
   "/contato": {
@@ -277,7 +506,8 @@ const metadata: Record<string, PageMeta> = {
 /** Rota desconhecida: gerada como 404.html, com noindex e sem canonical. */
 export const notFoundMeta: PageMeta = {
   title: "Página não encontrada | irbroker",
-  description: "A página procurada não existe ou mudou de endereço. Acesse a home ou uma das especialidades do Grupo irbroker.",
+  description:
+    "A página procurada não existe ou mudou de endereço. Acesse a home ou uma das especialidades do Grupo irbroker.",
   imageKey: "hero",
   noindex: true,
 };
@@ -290,7 +520,7 @@ const guideImageKeys: Record<string, PageImageKey> = {
 
 for (const guide of guides) {
   metadata[guide.slug] = {
-    title: `${guide.seoTitle ?? guide.titulo} | irbroker`,
+    title: `${guide.seoTitle ?? guide.titulo} | ${guide.frente === "Real Estate" ? "irbroker" : guide.frente}`,
     description: guide.seoDescription ?? guide.linhaFina,
     imageKey: guideImageKeys[guide.frente] ?? "hero",
     ogType: "article",

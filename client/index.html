@@ -2,15 +2,16 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#1F2225" />
     <link rel="icon" type="image/png" href="/media/irbroker-simbolo_4433011c.png" />
     <link rel="apple-touch-icon" href="/media/irbroker-simbolo_4433011c.png" />
     <!-- title, description, canonical, og:*, twitter:* e JSON-LD são injetados por rota (scripts/ssg.mjs; no dev, scripts/editorialSsg.ts). -->
     <title>irbroker</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&family=Figtree:wght@300;400;500;600&family=Montserrat:wght@300;400;500&family=Source+Sans+3:wght@300;400;500;600&family=Source+Serif+4:wght@300;400&display=swap" rel="stylesheet" />
+    <!-- Fontes no próprio site (18/11): sem esperar o Google; pré-carrega as duas usadas no topo. -->
+    <link rel="preload" href="/fonts/montserrat-latin-a5ec5492.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jost-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/sourcesans3-latin-114a0e5e.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/src/styles/index.css" />
   </head>
   <body>

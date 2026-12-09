@@ -4,15 +4,17 @@ import fs from "node:fs";
 import path from "node:path";
 import { defineConfig, type Plugin } from "vite";
 import { routes } from "./client/src/data/content";
+import { routesEn } from "./client/src/data/content.en";
 import {
   injectEditorialPage,
+  injectLang,
   injectNotFoundPage,
   isHtmlRouteRequest,
   normalizeRoutePath,
 } from "./scripts/editorialSsg";
 
 function vitePluginEditorialSsg(): Plugin {
-  const knownPaths = new Set(routes.map((route) => route.path));
+  const knownPaths = new Set([...routes, ...routesEn].map((route) => route.path));
   const templatePath = path.resolve(import.meta.dirname, "client", "index.html");
 
   return {
@@ -38,15 +40,22 @@ function vitePluginEditorialSsg(): Plugin {
                 description: string;
                 image: string;
                 ogType?: 'website' | 'article';
+                lang: string;
+                alternates: { pt: string; en: string };
               };
             };
             const page = ssg.renderPage(requestUrl);
-            renderedHtml = injectEditorialPage(transformedTemplate, page.body, {
-              title: page.title,
-              description: page.description,
-              image: page.image,
-              ogType: page.ogType,
-            });
+            renderedHtml = injectLang(
+              injectEditorialPage(transformedTemplate, page.body, {
+                title: page.title,
+                description: page.description,
+                image: page.image,
+                ogType: page.ogType,
+              }),
+              page.lang,
+              page.alternates,
+              `http://${req.headers.host ?? "localhost"}`,
+            );
           } else {
             renderedHtml = injectNotFoundPage(transformedTemplate);
           }
@@ -73,7 +82,7 @@ const plugins = [
   tailwindcss(),
 ];
 
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   plugins,
   resolve: {
     alias: {
@@ -86,6 +95,18 @@ export default defineConfig({
   build: {
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,
+    // A16 (auditoria 08/12): bibliotecas em arquivos próprios, baixados em paralelo e guardados em cache entre
+    // versões do site. Só no build do navegador; o SSR da geração estática continua num arquivo.
+    rollupOptions: isSsrBuild
+      ? undefined
+      : {
+          output: {
+            manualChunks(id: string) {
+              if (!id.includes("node_modules")) return;
+              return /[\/](motion|motion-dom|motion-utils|framer-motion|lenis)[\/]/.test(id) ? "movimento" : "react";
+            },
+          },
+        },
   },
   server: {
     host: true,
@@ -94,4 +115,4 @@ export default defineConfig({
       deny: ["**/.*"],
     },
   },
-});
+}));

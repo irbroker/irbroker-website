@@ -1,0 +1,2553 @@
+/* Ajustes de acabamento (26/11, pedido do usuário: aplicar a revisão da taste-skill).
+   Arquivo carregado por último: tira ornamentos (fios finos, sombras, vidro, rótulos em caixa alta),
+   firma a escala de texto e corrige o título do topo. Nenhum texto, número ou marca muda aqui.
+   Para desfazer a rodada inteira, basta remover o @import em index.css. */
+
+/* 1. Título do topo da Home em duas linhas no computador: a medida de 840px quebrava a 1ª frase. */
+.home-hero .hero-content h1.hero-title {
+  max-width: none;
+  font-size: clamp(40px, 4.1vw, 64px);
+}
+
+/* 2. Sem sombra em texto nem vidro no cabeçalho: legibilidade fica com o véu da foto e com fundo sólido. */
+.video-hero .hero-description,
+.video-hero .hero-content *,
+.panel-copy,
+.panel-copy * {
+  text-shadow: none !important;
+}
+.site-header.header-scrolled {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: var(--graphite);
+}
+
+/* 3. Fios finos fora de formulários saem; a separação passa a ser espaço ou degrau de tom. */
+.site-header .header-inner,
+.logo-band + .logo-band,
+.proof-band,
+.proof-numbers,
+.proof-number,
+.proof-numbers .proof-number:nth-child(n+2),
+.proof-bloco + .proof-bloco,
+.front-radar,
+.home-radar,
+.home-radar-notes article,
+.home-radar-notes article:last-child,
+.other-guides,
+.guide-list-item,
+.guide-list-item:last-child,
+.radar-note,
+.radar-list > li,
+.radar-list > li:last-child,
+.content-filters,
+.trigger-list article,
+.audience-list li + li,
+.signals-list li,
+.about-areas a,
+.about-values article,
+.about-valores li,
+.solution-list li,
+.solution-list li:last-child,
+.faq-list,
+.faq-list details,
+.solution-grid li,
+.solution-grid .solucao-publico,
+.about-diferenciais-grid article,
+.guias-tema a,
+.about-numeros div,
+.contato-empresas > li + li,
+.footer-editorial-closure,
+.footer-cols:first-child,
+.footer-colunas,
+.footer-legal {
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+  border-left: 0 !important;
+}
+/* Entre os painéis das especialidades, um vão do fundo no lugar do fio. */
+.vertical-panel {
+  border-right: 3px solid var(--graphite) !important;
+}
+
+/* Listas que dependiam do fio: ganham ar entre os itens. */
+.radar-list > li,
+.home-radar-notes article,
+.radar-note {
+  padding-block: 22px;
+}
+.audience-list li,
+.signals-list li {
+  padding-block: 10px;
+}
+/* Perguntas frequentes: cada pergunta numa faixa de tom, sem linha. */
+.faq-list details {
+  margin-bottom: 8px;
+  padding-inline: 20px;
+  background: rgba(13, 27, 42, .04);
+}
+:is(.theme-comex, .theme-wellcare) .faq-list details {
+  background: rgba(255, 255, 255, .06);
+}
+/* Soluções: o público vem depois de um respiro maior, não de um fio. */
+.solution-grid .solucao-publico {
+  margin-top: 20px;
+  padding-top: 0;
+}
+/* Os dois blocos de números se separam por espaço (o fio saiu). */
+.proof-bloco + .proof-bloco {
+  margin-top: 0;
+  padding-top: 120px;
+}
+
+/* Título do diagrama em duas linhas: a medida de 22ch o partia em três. */
+.process-section .process-heading h2 {
+  max-width: 32ch;
+}
+
+/* 4. Rótulos em caixa alta espaçada viram texto normal e legível. */
+.footer-titulo,
+.about-grupo-rotulo,
+.contato-direto-rotulo {
+  font-size: 15px !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+/* 5. Escala de texto mais enxuta (a Home usava 21 tamanhos).
+   Títulos de seção num tamanho só; legendas e notas sobem para 14 ou 16px. */
+main section:not(.photo-hero) h2:not(.footer-closure) {
+  font-size: clamp(32px, 3.2vw, 46px);
+}
+.proof-number-row .proof-number p {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.panel-link,
+.footer-titulo,
+.footer-colunas a,
+.footer-editorial-link {
+  font-size: 16px !important;
+}
+.footer-nowrap,
+.site-footer p {
+  font-size: max(14px, 1em);
+}
+
+/* Títulos das páginas internas em duas linhas no computador (a medida de 915px partia em três). */
+.vertical-hero .hero-content h1 {
+  max-width: 1120px;
+}
+/* Barra fixa do celular sem fio no topo: o fundo escuro já a separa. */
+.barra-contato {
+  border-top: 0 !important;
+}
+
+/* ===== 3ª rodada (26/11, usuário: "fazer as restantes ok essas que dependem de mim") ===== */
+
+/* Véu dos painéis das especialidades em grafite neutro (antes puxava para o marinho de cada marca). */
+.vertical-panel,
+.panel-comex,
+.panel-wellcare {
+  --veu: 22, 24, 26;
+}
+
+@media (max-width: 767px) {
+  /* Especialidades empilhadas no celular: sem carrossel cortado na borda. */
+  .vertical-panels {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3px;
+    overflow: visible;
+    scroll-snap-type: none;
+    padding-inline: 22px;
+  }
+  .vertical-panel {
+    flex: none;
+    width: auto;
+    min-width: 0;
+    min-height: 360px;
+    border-right: 0 !important;
+  }
+  .vertical-indicator {
+    display: none !important;
+  }
+
+  /* Títulos no celular: a 1ª frase do topo em destaque, a 2ª como linha de apoio; seções num corpo menor. */
+  .home-hero .hero-content h1.hero-title {
+    font-size: 32px;
+    letter-spacing: -.02em;
+  }
+  .vertical-hero .hero-content h1,
+  .contact-hero h1,
+  .contents-hero h1 {
+    font-size: 28px;
+  }
+  main section:not(.photo-hero) h2:not(.footer-closure) {
+    font-size: 26px;
+  }
+}
+
+/* Título do Projeto 365 cabe em duas linhas na coluna de texto. */
+.project-copy h2 {
+  font-size: clamp(28px, 2.5vw, 38px) !important;
+}
+/* Tablet: o título de duas frases do topo e o das especialidades num corpo que mantém duas linhas por frase. */
+@media (min-width: 768px) and (max-width: 1100px) {
+  .home-hero .hero-content h1.hero-title {
+    font-size: 34px;
+  }
+  .verticals-heading h2 {
+    font-size: 28px !important;
+  }
+}
+@media (max-width: 767px) {
+  .verticals-heading h2,
+  .process-section .process-heading h2 {
+    font-size: 22px !important;
+  }
+}
+.project-copy h2 {
+  max-width: none !important;
+}
+@media (max-width: 767px) {
+  .process-section .process-heading h2,
+  .verticals-heading h2 {
+    max-width: none !important;
+  }
+}
+
+/* ===== 4ª rodada (26/11, usuário: "corrigir os problemas garves ok") ===== */
+
+/* Frases de apoio: a 2ª frase dos títulos de duas frases, logo abaixo do título, na mesma família e mais leve. */
+.hero-statement,
+.verticals-statement {
+  margin: 10px 0 0;
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 300;
+  font-size: clamp(22px, 2.5vw, 36px);
+  line-height: 1.2;
+  letter-spacing: -.01em;
+}
+.hero-statement {
+  color: var(--white);
+  margin-bottom: 8px;
+}
+.verticals-statement {
+  color: var(--graphite);
+  text-align: center;
+}
+/* Com uma frase só, o título do topo volta ao corpo de destaque. */
+.home-hero .hero-content h1.hero-title {
+  font-size: clamp(40px, 4.4vw, 66px);
+}
+
+/* Os números começam longe dos painéis: seções claramente separadas. */
+.proof-numbers {
+  padding-top: 170px;
+}
+
+@media (max-width: 767px) {
+  .home-hero .hero-content h1.hero-title {
+    font-size: 28px;
+  }
+  .hero-statement,
+  .verticals-statement {
+    font-size: 20px;
+  }
+  .process-section .process-heading h2 {
+    font-size: 20px !important;
+  }
+  .proof-numbers {
+    padding-top: 110px;
+  }
+}
+/* Título das especialidades: uma frase só, cabe numa linha no computador. */
+.verticals-heading h2 {
+  max-width: none !important;
+}
+.verticals-heading {
+  display: block !important;
+  text-align: center;
+}
+
+/* ===== 5ª rodada (26/11, usuário: "fazer as demais correções") ===== */
+
+/* Sinais: lista à esquerda, foto da especialidade à direita (sem metade vazia). */
+.signals-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  gap: 64px;
+  align-items: start;
+}
+.signals-foto {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+/* Guias sobre o tema: foto de cada guia ao lado do título. */
+.guias-tema a {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: 32px;
+  row-gap: 8px;
+  padding-block: 18px;
+}
+.guia-tema-foto {
+  grid-row: 1 / span 2;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+/* Radar das especialidades: foto da notícia acima do título. */
+.radar-note-foto {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  margin-bottom: 20px;
+}
+@media (max-width: 767px) {
+  .signals-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .guias-tema a {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .guia-tema-foto {
+    grid-row: auto;
+  }
+  .vertical-hero .hero-content h1 {
+    font-size: 24px;
+  }
+}
+
+/* Entrada ao rolar, só com CSS e ligada à rolagem: onde o navegador não suporta, nada fica escondido. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .solution-grid li,
+    .signals-list li,
+    .audience-list li,
+    .faq-list details,
+    .guias-tema li,
+    .radar-note,
+    .signals-foto,
+    .about-values article,
+    .contato-empresas > li {
+      animation: entrar-ao-rolar var(--ease-out) both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 25%;
+    }
+  }
+}
+@keyframes entrar-ao-rolar {
+  from { opacity: .4; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ===== 6ª rodada (26/11): páginas internas ===== */
+
+/* Topo das páginas internas e de Conteúdos: medida inteira e corpo que mantém duas linhas. */
+.vertical-hero .hero-content h1,
+.contents-hero .hero-content h1 {
+  max-width: none;
+  font-size: clamp(34px, 3.3vw, 46px);
+}
+/* Véu do topo em grafite neutro também na Comex e na WellCare. */
+.theme-comex .photo-hero,
+.theme-wellcare .photo-hero {
+  --veu: 22, 24, 26;
+}
+/* Conteúdos: área e tempo de leitura depois do título do guia em destaque; título num corpo que cabe. */
+.guide-featured-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.guide-featured-copy h2 { order: 1; font-size: clamp(28px, 2.6vw, 38px) !important; }
+.guide-featured-copy .content-meta { order: 2; margin-top: 10px; }
+.guide-featured-copy > p:not(.content-meta) { order: 3; }
+.guide-featured-copy .button { order: 4; }
+/* Sobre: sem sombra em texto e cartões sem contorno fino (degrau de tom no lugar). */
+.photo-credit,
+.about-hero * {
+  text-shadow: none !important;
+}
+.diferencial {
+  border: 0 !important;
+  border-top: 3px solid var(--teal) !important;
+}
+.diferencial-locais {
+  border-top: 0 !important;
+}
+/* Entrada suave também em Conteúdos e no Sobre; o "Revelar" do Sobre não deixa mais o conteúdo invisível. */
+.revelar-armado > * {
+  opacity: .4 !important;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .guide-card,
+    .guide-featured-photo,
+    .radar-list > li,
+    .historia-lista > li,
+    .about-valores li,
+    .contact-form,
+    .contato-escritorio {
+      animation: entrar-ao-rolar var(--ease-out) both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 25%;
+    }
+  }
+}
+/* O corpo das páginas internas volta a ser menor no tablet e no celular (a regra acima vale para o computador). */
+@media (max-width: 1100px) {
+  .vertical-hero .hero-content h1,
+  .contents-hero .hero-content h1 {
+    font-size: 30px;
+  }
+}
+@media (max-width: 767px) {
+  .vertical-hero .hero-content h1,
+  .contents-hero .hero-content h1,
+  .contact-hero h1,
+  .about-hero .hero-content h1 {
+    font-size: 23px !important;
+  }
+}
+.guide-featured-copy h2 {
+  font-size: clamp(24px, 2.1vw, 30px) !important;
+  max-width: none !important;
+}
+/* Conteúdos: mais espaço antes do Radar e da newsletter (as notas do bloco anterior colavam no título seguinte). */
+.contents-page .radar-section,
+.contents-page section:has(> .wrap > h2),
+.newsletter {
+  margin-top: 64px;
+}
+/* Contato: cartões de empresa sem contorno fino; o selecionado ganha borda de 2px. */
+.contact-form-column .contact-option {
+  border: 0 !important;
+  background: var(--clear-band) !important;
+}
+.contact-form-column .contact-option.is-selected {
+  box-shadow: inset 0 0 0 2px var(--teal-dark) !important;
+  background: var(--white) !important;
+}
+
+/* ===== Celular nativo (26/11, skill mobile-native de Emil Kowalski) ===== */
+/* Toque sem o atraso de 300ms e sem selecionar o rótulo ao segurar; só em controles, nunca no texto. */
+a, button, summary, label, [role="button"] {
+  touch-action: manipulation;
+}
+button, .button, summary, .contact-option, .vertical-indicator button, .menu-toggle {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+/* Resposta no momento do toque (o hover agora só existe com mouse). */
+.button,
+.whatsapp-link,
+.barra-contato a,
+.contact-option {
+  transition: transform 100ms var(--ease-out), background-color 160ms ease, border-color 160ms ease;
+}
+.button:active,
+.whatsapp-link:active,
+.barra-contato a:active,
+.contact-option:active {
+  transform: scale(.97);
+  transition-duration: 160ms;
+}
+
+/* ===== Revisão de animações (26/11, skill review-animations de Emil Kowalski) ===== */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1); /* curva forte de saída (STANDARDS.md) */
+}
+/* Itens lado a lado na mesma linha entram em sequência curta, não todos de uma vez. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .solution-grid li:nth-child(3n+2),
+    .guide-card:nth-child(3n+2) { animation-range: entry 9% cover 29%; }
+    .solution-grid li:nth-child(3n),
+    .guide-card:nth-child(3n) { animation-range: entry 13% cover 33%; }
+  }
+  /* Movimento reduzido: só o esmaecer, sem deslocamento. */
+  @media (prefers-reduced-motion: reduce) {
+    .solution-grid li, .signals-list li, .audience-list li, .faq-list details, .guias-tema li, .radar-note,
+    .signals-foto, .guide-card, .radar-list > li, .contact-form {
+      animation: esmaecer-ao-rolar linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 20%;
+    }
+  }
+}
+@keyframes esmaecer-ao-rolar {
+  from { opacity: .4; }
+  to { opacity: 1; }
+}
+
+/* ===== Correções da auditoria /impeccable (26/11) ===== */
+/* Alvos de toque de 44px no celular: links de rodapé, filtros, "Ver …" e trilha de navegação.
+   A área cresce para dentro (padding + margem negativa), sem mudar o desenho. */
+@media (pointer: coarse) {
+  .footer-colunas a,
+  .footer-policy,
+  .breadcrumb a,
+  .content-filters a,
+  .content-text-link,
+  .contato-empresas a,
+  .contato-escritorio a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .footer-colunas ul {
+    gap: 0 !important;
+  }
+}
+/* Cartões de empresa do Contato: tom da marca no fundo no lugar da faixa lateral colorida. */
+.contato-empresas > li {
+  border-left: 0 !important;
+  background: color-mix(in srgb, var(--marca) 7%, transparent);
+}
+.contato-empresas > li + li {
+  margin-top: 8px;
+}
+/* Sem contorno fino em volta do grupo: os cartões já se separam pelo tom. */
+.contato-empresas {
+  border: 0 !important;
+}
+
+/* ===== Comentários da Paula no storyboard (02/12) ===== */
+/* Topo da Home: a 2ª frase no mesmo corpo da 1ª. */
+.home-hero .hero-statement {
+  font-size: clamp(40px, 4.4vw, 66px);
+  letter-spacing: inherit;
+}
+/* Diagrama: texto em dois parágrafos. */
+.process-resumo {
+  white-space: pre-line;
+}
+@media (max-width: 767px) {
+  .home-hero .hero-statement {
+    font-size: 28px;
+  }
+}
+@media (min-width: 768px) and (max-width: 1100px) {
+  .home-hero .hero-statement {
+    font-size: 34px;
+  }
+}
+
+/* ===== Rodada 08/12 (PENDENCIAS-2026-11-26.md, itens 1–7, 13 e 14) ===== */
+/* 1. Ouro sobre fundo claro não passa (1,95:1): sinais e ícones em bronze (5,2:1). Nas faixas escuras da Comex e da WellCare, o acento da marca. */
+.faq-list summary::after,
+.about-icon {
+  color: var(--teal-dark);
+}
+:is(.theme-comex, .theme-wellcare) .faq-list summary::after {
+  color: var(--accent);
+}
+/* 2. Celular: o título do topo volta a ser o maior da página (antes 23px, menor que os títulos de seção). */
+@media (max-width: 767px) {
+  .vertical-hero .hero-content h1,
+  .contents-hero .hero-content h1,
+  .contact-hero h1,
+  .about-hero .hero-content h1 {
+    font-size: 29px !important;
+  }
+  main section:not(.photo-hero) h2:not(.footer-closure) {
+    font-size: 23px;
+  }
+}
+/* 3. Trilha sobre a foto: sombra do véu atrás das letras para ler sobre qualquer parte da imagem. */
+.photo-hero .breadcrumb {
+  text-shadow: 0 1px 3px rgba(var(--veu), .9), 0 0 12px rgba(var(--veu), .6);
+}
+/* 4. A página da WellCare não herda o fundo pedra da paleta Comex. */
+html:has(.site-wellcare) {
+  background: var(--paper-wellcare);
+}
+/* 6 e 7. Sem palavra sozinha na última linha e títulos com linhas equilibradas. */
+p, li, dd, figcaption {
+  text-wrap: pretty;
+}
+h1, h2, h3, .hero-statement {
+  text-wrap: balance;
+}
+/* 13. Texto sob o diagrama: mesmas palavras; o 1º parágrafo como abertura, fio ouro antes. */
+.process-flow .process-resumo {
+  white-space: normal;
+  max-width: 54ch;
+  margin-top: 72px;
+}
+.process-resumo::before,
+.proof-intro::before {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 1px;
+  margin: 0 auto 28px;
+  background: var(--accent);
+}
+.process-resumo-lead,
+.process-resumo-par {
+  display: block;
+}
+.process-resumo-lead {
+  color: var(--graphite);
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 300;
+  font-size: clamp(21px, 1.7vw, 25px);
+  line-height: 1.45;
+}
+.process-resumo-par {
+  margin-top: 28px;
+  color: var(--ink-soft);
+  font-size: 19px;
+  line-height: 1.65;
+}
+/* 14. Textos de abertura dos números: maiores, mais escuros, linha mais curta e mais respiro. */
+.proof-intro {
+  max-width: 56ch;
+  margin-top: 28px;
+  color: var(--ink-soft);
+  font-size: 20px;
+  line-height: 1.65;
+}
+.proof-numbers .proof-number-row {
+  margin-top: 64px;
+}
+@media (max-width: 767px) {
+  .process-resumo-lead { font-size: 20px; }
+  .process-resumo-par, .proof-intro { font-size: 17px; }
+  .process-flow .process-resumo { margin-top: 40px; }
+}
+
+/* ===== 08/12 · Cabeçalho em 3 camadas (modelo Howden aprovado pelo usuário; item 10) ===== */
+.header-topbar-inner,
+.header-menu-inner {
+  width: min(100% - 144px, 1296px);
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+/* Camada 1: empresas do grupo + Grupo irbroker + idioma. */
+.header-topbar {
+  font-size: 13px;
+  letter-spacing: .01em;
+  border-bottom: 1px solid var(--white-a12);
+}
+.header-topbar-inner {
+  min-height: 36px;
+}
+.grupo-abas,
+.topbar-direita {
+  display: flex;
+  align-items: stretch;
+  align-self: stretch;
+  gap: 28px;
+}
+.grupo-abas a,
+.topbar-direita > a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  opacity: .78;
+  text-decoration: none;
+}
+.grupo-abas a[aria-current] {
+  opacity: 1;
+  font-weight: 600;
+}
+.grupo-abas a[aria-current]::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--accent);
+}
+.seletor-idioma {
+  display: inline-flex;
+  align-items: center;
+}
+.seletor-idioma a {
+  padding: 2px 8px;
+  opacity: .7;
+  text-decoration: none;
+}
+.seletor-idioma a + a {
+  border-left: 1px solid currentColor;
+}
+.seletor-idioma a[aria-current] {
+  opacity: 1;
+  font-weight: 600;
+}
+/* Camada 2: logo + atalhos. */
+.site-header .header-inner {
+  min-height: 76px;
+}
+.header-atalhos {
+  display: flex;
+  gap: 28px;
+  margin-left: auto;
+  font-size: 15px;
+}
+.header-atalhos a {
+  text-decoration: none;
+  opacity: .9;
+}
+@media (hover: hover) and (pointer: fine) {
+  .grupo-abas a:hover, .topbar-direita > a:hover, .seletor-idioma a:hover, .header-atalhos a:hover {
+    opacity: 1;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+  }
+}
+/* Camada 3: menu + "Menu ☰"; o símbolo só aparece com o cabeçalho encolhido. */
+.header-menu {
+  border-block: 1px solid var(--white-a12);
+}
+.header-dark :is(.header-topbar, .header-menu) {
+  border-color: var(--line);
+}
+.header-menu-inner {
+  min-height: 48px;
+  gap: 24px;
+}
+.header-menu-inner > nav {
+  margin-right: auto;
+}
+.header-simbolo {
+  display: none;
+}
+.header-simbolo img {
+  width: auto;
+  height: 30px;
+}
+.menu-tudo-icone {
+  display: inline-block;
+  width: 16px;
+  height: 10px;
+  margin-left: 8px;
+  border-block: 1px solid currentColor;
+  background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
+}
+.menu-tudo .solutions-toggle {
+  display: inline-flex;
+  align-items: center;
+}
+.menu-tudo-painel {
+  position: absolute;
+  top: calc(100% + 13px);
+  right: 0;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr; /* 09/12: coluna Sobre removida */
+  gap: 40px;
+  width: min(640px, calc(100vw - 80px));
+  padding: 32px 36px;
+  color: var(--graphite);
+  background: #fff;
+  border-top: 2px solid var(--accent);
+  box-shadow: 0 14px 32px rgba(13, 27, 42, .12);
+}
+.menu-tudo-painel a {
+  display: block;
+  padding: 8px 0;
+  text-decoration: none;
+}
+.menu-tudo-painel a span {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .menu-tudo-painel a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+}
+.menu-tudo-titulo {
+  margin: 0 0 8px;
+  color: var(--teal-dark);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.nav-movel-extra {
+  display: none;
+}
+/* Rolagem: as camadas 1 e 2 saem; fica o menu com o símbolo. */
+@media (min-width: 768px) {
+  .site-header.header-scrolled:not(.menu-open) {
+    height: auto;
+  }
+  .site-header.header-scrolled:not(.menu-open) :is(.header-topbar, .header-inner) {
+    display: none;
+  }
+  .site-header.header-scrolled .header-simbolo {
+    display: flex;
+  }
+  .site-header.header-scrolled .header-menu {
+    border-block: 0;
+  }
+  .site-header.header-scrolled .header-menu-inner {
+    min-height: 64px;
+  }
+  /* Espaço do topo das páginas para o cabeçalho mais alto (112 → 160px). */
+  .hero-content { padding-top: 196px; }
+  .unknown-page { padding-top: 218px; }
+  .content-page-heading { padding-top: 230px; }
+  .guide-heading { padding-top: 228px; }
+}
+@media (max-width: 1100px) {
+  .header-topbar-inner, .header-menu-inner { width: calc(100% - 80px); }
+  .header-atalhos { gap: 20px; }
+}
+/* Celular: logo + Menu, como antes; o resto vai para dentro do menu. */
+@media (max-width: 767px) {
+  .header-topbar, .header-atalhos, .header-simbolo, .menu-tudo {
+    display: none !important;
+  }
+  .header-menu {
+    border: 0;
+  }
+  .header-menu-inner {
+    display: block;
+    width: auto;
+    min-height: 0;
+  }
+  .site-header .header-inner {
+    min-height: var(--header-height);
+  }
+  .nav-movel-extra {
+    display: flex;
+    flex-direction: column;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--white-a19);
+  }
+  .nav-movel-extra .seletor-idioma {
+    padding: 15px 0;
+    font-size: 16px;
+  }
+  .nav-movel-extra .seletor-idioma a:first-child {
+    padding-left: 0;
+  }
+}
+
+/* ===== 08/12 · Assinatura no rodapé, modelo Aon Insights (item 15) ===== */
+.newsletter-compacta {
+  display: block;
+  max-width: 400px;
+  margin-top: 28px;
+  padding: 0;
+  background: none;
+}
+.newsletter-compacta-texto {
+  margin: 0 0 18px;
+  color: var(--footer-muted, var(--on-dark-muted));
+  font-size: 15px;
+  line-height: 1.55;
+}
+.newsletter-compacta .newsletter-linha {
+  display: flex;
+  gap: 16px;
+  align-items: flex-end;
+}
+.newsletter-compacta input[type="email"] {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  border-radius: 0;
+  font: inherit;
+  font-size: 15px;
+}
+.newsletter-compacta input[type="email"]::placeholder {
+  color: inherit;
+  opacity: .75;
+}
+.newsletter-compacta .button-outline {
+  flex: none;
+  min-height: 44px;
+  padding-inline: 24px;
+}
+.newsletter-compacta .newsletter-aceite {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--footer-muted, var(--on-dark-muted));
+}
+.newsletter-compacta .newsletter-ok,
+.newsletter-compacta .newsletter-erro {
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+/* ===== 08/12 · Lia no canto da tela (item 9) ===== */
+.lia {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  font-size: 15px;
+}
+.lia-botao {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--graphite);
+  box-shadow: 0 6px 18px rgba(13, 27, 42, .25);
+}
+.lia-botao img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.lia-online {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--white);
+  border-radius: 50%;
+  background: #2f9e5b;
+}
+.lia-botao:focus-visible,
+.lia button:focus-visible,
+.lia input:focus-visible,
+.lia a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.lia-convite {
+  max-width: 240px;
+  padding: 12px 16px;
+  color: var(--graphite);
+  background: var(--white);
+  border: 0;
+  border-radius: 14px 14px 4px 14px;
+  box-shadow: 0 8px 24px rgba(13, 27, 42, .18);
+  text-align: left;
+  line-height: 1.4;
+}
+.lia-janela {
+  display: flex;
+  flex-direction: column;
+  width: min(360px, calc(100vw - 32px));
+  max-height: min(560px, calc(100dvh - 120px));
+  overflow: hidden;
+  color: var(--graphite);
+  background: var(--white);
+  border-radius: 14px;
+  box-shadow: 0 18px 48px rgba(13, 27, 42, .28);
+}
+.lia-topo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 14px 14px 16px;
+  color: var(--paper);
+  background: var(--graphite);
+  border-bottom: 2px solid var(--accent);
+}
+.lia-topo img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.lia-topo > div {
+  flex: 1;
+  min-width: 0;
+}
+.lia-nome {
+  margin: 0;
+  font-weight: 600;
+  font-size: 16px;
+}
+.lia-cargo {
+  margin: 2px 0 0;
+  font-size: 13px;
+  opacity: .8;
+}
+.lia-fechar {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: 0;
+  font-size: 26px;
+  line-height: 1;
+}
+.lia-conversa {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  overflow-y: auto;
+  background: var(--clear-band);
+}
+.lia-msg {
+  max-width: 85%;
+  margin: 0;
+  padding: 10px 14px;
+  line-height: 1.45;
+  border-radius: 14px;
+}
+.lia-msg-lia {
+  align-self: flex-start;
+  background: var(--white);
+  border-bottom-left-radius: 4px;
+}
+.lia-msg-voce {
+  align-self: flex-end;
+  color: var(--paper);
+  background: var(--graphite);
+  border-bottom-right-radius: 4px;
+}
+.lia-digitando {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 12px 14px;
+  align-self: flex-start;
+  background: var(--white);
+  border-radius: 14px;
+}
+.lia-digitando span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--muted);
+  animation: lia-ponto 1s ease-in-out infinite;
+}
+.lia-digitando span:nth-child(2) { animation-delay: .15s; }
+.lia-digitando span:nth-child(3) { animation-delay: .3s; }
+@keyframes lia-ponto {
+  0%, 100% { opacity: .3; }
+  50% { opacity: 1; }
+}
+.lia-opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+.lia-opcoes button {
+  min-height: 44px;
+  padding: 8px 14px;
+  color: var(--graphite);
+  background: var(--white);
+  border: 1px solid var(--graphite);
+  border-radius: 22px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .lia-opcoes button:hover { color: var(--paper); background: var(--graphite); }
+}
+.lia-whatsapp {
+  align-self: flex-start;
+  margin-top: 6px;
+}
+.lia-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
+  background: var(--white);
+  border-top: 1px solid var(--line);
+}
+.lia-form input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 14px;
+  color: var(--graphite);
+  background: var(--white);
+  border: 1px solid var(--field-line);
+  border-radius: 22px;
+  font: inherit;
+}
+.lia-form button[type="submit"] {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--graphite);
+  background: var(--accent);
+  border: 0;
+  border-radius: 50%;
+  font-size: 20px;
+}
+.lia-form button:disabled,
+.lia-form input:disabled {
+  opacity: .5;
+}
+.lia-erro,
+.lia-aceite {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 13px;
+}
+.lia-erro {
+  color: var(--error);
+}
+.lia-aceite {
+  color: var(--muted);
+}
+.lia-link {
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  font: inherit;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lia-digitando span { animation: none; opacity: .7; }
+}
+@media (max-width: 767px) {
+  .lia { right: 16px; bottom: 84px; } /* acima da barra de contato do celular */
+  .lia-janela { max-height: calc(100dvh - 180px); }
+}
+
+/* ===== Rodada 2 de 08/12 (PENDENCIAS-2026-11-26.md, itens 16–28) ===== */
+/* 16–18. Sem a faixa de cima; linha do logo compacta, com Newsletter e PT | EN à direita. Logo do institucional v19. */
+.site-header .header-inner {
+  min-height: 68px;
+}
+.wordmark {
+  gap: 12px;
+}
+.marca-simbolo {
+  height: 42px;
+}
+.marca-nome {
+  font-size: 34px;
+}
+.header-atalhos {
+  align-items: center;
+  gap: 24px;
+  font-size: 14px;
+}
+.header-atalhos .seletor-idioma a:last-child {
+  padding-right: 0;
+}
+.footer-editorial-legal-brand .marca-simbolo {
+  height: 34px;
+}
+.footer-editorial-legal-brand .marca-nome {
+  font-size: 27px;
+}
+#newsletter {
+  scroll-margin-top: 140px;
+}
+@media (max-width: 767px) {
+  .marca-simbolo {
+    height: 36px;
+  }
+  .marca-nome {
+    font-size: 28px;
+  }
+}
+
+/* 19. Menu: as 4 empresas (painel com os principais produtos) + divisor + Conteúdos, Sobre, Contato em botão contornado. */
+@media (min-width: 768px) {
+  .header-menu-inner > nav {
+    align-self: stretch;
+    gap: 28px;
+  }
+  .nav-empresa {
+    position: relative;
+    display: flex;
+    align-items: center;
+    align-self: stretch;
+  }
+  .nav-divisor {
+    width: 1px;
+    height: 18px;
+    background: currentColor;
+    opacity: .35;
+  }
+  .empresa-painel {
+    position: absolute;
+    top: 100%;
+    left: -24px;
+    z-index: 40;
+    width: 340px;
+    padding: 20px 24px 22px;
+    color: var(--graphite);
+    background: var(--white);
+    border-top: 2px solid var(--accent);
+    box-shadow: 0 14px 32px rgba(13, 27, 42, .12);
+  }
+  .empresa-painel-tagline {
+    margin: 0 0 8px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .empresa-painel ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .empresa-painel li a {
+    display: block;
+    padding: 11px 8px;
+    margin-inline: -8px;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.35;
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+    transition: background-color 160ms ease;
+  }
+  .empresa-painel li a span {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 400;
+  }
+  .empresa-painel-ver {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 6px;
+    color: var(--teal-dark);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .empresa-painel a:focus-visible {
+    outline: 2px solid var(--teal-dark);
+    outline-offset: 2px;
+  }
+  .site-header .nav-contato,
+  .site-header.header-scrolled .nav-contato {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 18px;
+    color: var(--accent);
+    background: transparent;
+    border: 1px solid var(--accent);
+    font-weight: 600;
+  }
+  .site-header .nav-contato::after {
+    display: none;
+  }
+  /* Sobre fundo claro (guias, 404), ouro não passa como texto: bronze. */
+  .site-header.header-dark:not(.header-scrolled) .nav-contato {
+    color: var(--teal-dark);
+    border-color: var(--teal-dark);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+  .empresa-painel li a:hover {
+    background: var(--clear-band);
+  }
+  .site-header .nav-contato:hover,
+  .site-header.header-scrolled .nav-contato:hover {
+    color: var(--graphite);
+    background: var(--accent);
+  }
+  .site-header.header-dark:not(.header-scrolled) .nav-contato:hover {
+    color: var(--paper);
+    background: var(--teal-dark);
+  }
+}
+@media (min-width: 768px) and (max-width: 1200px) {
+  .header-menu-inner > nav {
+    gap: 18px;
+  }
+  .header-menu-inner .nav-link {
+    font-size: 15px;
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .nav-divisor {
+    display: none;
+  }
+  .header-menu-inner > nav {
+    gap: 12px;
+  }
+  .header-menu-inner .nav-link {
+    font-size: 14px;
+  }
+  .site-header .nav-contato {
+    padding: 0 12px;
+  }
+}
+@media (max-width: 767px) {
+  .nav-divisor,
+  .empresa-painel {
+    display: none !important;
+  }
+}
+/* Topo das páginas: cabeçalho mais baixo sem a faixa de cima (160 → 116px). */
+@media (min-width: 768px) {
+  .hero-content { padding-top: 156px; }
+  .unknown-page { padding-top: 174px; }
+  .content-page-heading { padding-top: 186px; }
+  .guide-heading { padding-top: 184px; }
+}
+
+/* 23–24. Topo da Home: assinatura em ouro espaçado; as duas frases no mesmo corpo, menor, na metade esquerda. */
+.hero-assinatura {
+  margin: 0 0 22px;
+  color: var(--accent);
+  font-family: 'Jost', 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: .24em;
+  line-height: 1.4;
+}
+.home-hero .hero-content h1.hero-title {
+  max-width: 13.5em;
+  font-size: clamp(34px, 3.95vw, 54px);
+  line-height: 1.12;
+}
+.home-hero .hero-description {
+  margin-top: 32px;
+  max-width: 40ch;
+}
+.home-hero .hero-actions {
+  margin-top: 44px;
+}
+@media (min-width: 768px) and (max-width: 1100px) {
+  .home-hero .hero-content h1.hero-title {
+    font-size: 40px;
+  }
+}
+@media (max-width: 767px) {
+  .home-hero .hero-content h1.hero-title {
+    font-size: 30px;
+  }
+  .hero-assinatura {
+    margin-bottom: 16px;
+    font-size: 11px;
+    letter-spacing: .2em;
+  }
+  .home-hero .hero-description {
+    margin-top: 22px;
+  }
+  .home-hero .hero-actions {
+    margin-top: 30px;
+  }
+}
+
+/* 27. O que nos torna diferentes + Metodologia irbroker (slide 4 do v19): faixa ouro, texto grafite (7,2:1). */
+.metodologia {
+  padding-block: clamp(72px, 9vw, 128px);
+  overflow: hidden;
+  color: var(--graphite);
+  background: var(--accent);
+}
+.metodologia-rotulo {
+  margin: 0 0 24px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+main section.metodologia h2 {
+  max-width: none;
+  color: var(--graphite);
+  font-size: clamp(28px, 2.9vw, 40px);
+}
+.metodologia .metodologia-quebra {
+  display: block;
+  color: inherit;
+}
+.metodologia-texto {
+  max-width: 62ch;
+  margin: 32px 0 0;
+  font-size: 19px;
+  line-height: 1.6;
+}
+.metodologia-texto strong {
+  font-weight: 600;
+}
+.metodologia-skyline {
+  justify-self: end;
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+}
+main section.metodologia .metodologia-titulo {
+  max-width: none;
+  margin: 0 0 40px;
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+/* Linha que liga as etapas: do centro do 1º círculo ao centro do 5º. Estática sem JS e com movimento reduzido. */
+@media (max-width: 1023px) {
+  .metodologia-skyline {
+    justify-self: start;
+    max-width: 320px;
+  }
+}
+/* Celular: etapas empilhadas, ligadas por uma linha vertical que desce etapa por etapa. */
+@media (max-width: 767px) {
+  .metodologia-texto {
+    font-size: 17px;
+  }
+  .metodologia-skyline {
+    max-width: 240px;
+  }
+  main section.metodologia .metodologia-titulo {
+    font-size: 22px;
+  }
+}
+
+/* 28e. Projeto 365: rótulo do slide 13. */
+.project-copy .project-rotulo {
+  margin: 0 0 16px;
+  color: var(--leaf);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+/* 28g. Sobre, Quem somos (slide 2): rótulo + título + os 4 parágrafos. */
+.about-rotulo {
+  margin: 0 0 16px;
+  color: var(--teal-dark);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+.about-quem-somos-texto p + p {
+  margin-top: 18px;
+}
+.about-quem-somos-texto strong {
+  font-weight: 500;
+}
+
+/* 28i. Fechamento das páginas da irbroker (slide 14): título, texto, as 4 frentes e o convite. */
+
+/* 28b. Números: os 4 da v19 em 4 colunas; os 3 extras em 3 colunas. */
+.proof-numbers .proof-escala.proof-quatro {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.proof-numbers .proof-escala.proof-quatro strong {
+  font-size: clamp(44px, 4vw, 64px);
+}
+.proof-numbers .proof-apoio.proof-tres {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 767px) {
+  .proof-numbers .proof-escala.proof-quatro,
+  .proof-numbers .proof-apoio.proof-tres {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .proof-numbers .proof-escala.proof-quatro .proof-number:nth-child(3) {
+    grid-column: auto;
+  }
+  .proof-numbers .proof-escala.proof-quatro strong {
+    font-size: 34px;
+  }
+  .proof-numbers .proof-apoio.proof-tres .proof-number:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* 08/12: Newsletter em linha própria no rodapé: frase à esquerda, campo e botão à direita. */
+.footer-newsletter {
+  padding-block: 32px;
+  border-top: 1px solid var(--footer-rule, var(--white-a12));
+}
+.footer-newsletter .newsletter-compacta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 16px 48px;
+  align-items: end;
+  max-width: none;
+  margin: 0;
+}
+.footer-newsletter .newsletter-compacta-texto {
+  margin: 0;
+  max-width: 46ch;
+  font-size: 16px;
+}
+.footer-newsletter .newsletter-form {
+  max-width: 560px;
+  justify-self: end;
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .footer-newsletter .newsletter-compacta { grid-template-columns: 1fr; }
+  .footer-newsletter .newsletter-form { justify-self: stretch; }
+}
+
+/* ===== 08/12 · Metodologia refeita (usuário: "parece que só bateu um print colado; tem que ser bem profissional") =====
+   Marinho como base (o sistema do site), ouro só como acento; skyline em ouro como textura saindo da borda;
+   tipografia na escala dos outros títulos; etapas com ícone em contorno ouro e linha dourada. Textos do v19 intactos. */
+.metodologia {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(88px, 10vw, 144px);
+  color: var(--paper);
+  background: var(--graphite);
+}
+.metodologia-intro {
+  max-width: 760px;
+}
+.metodologia-rotulo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--accent);
+  font-size: 13px;
+}
+.metodologia-rotulo::before {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: var(--accent);
+}
+main section.metodologia h2 {
+  color: var(--paper);
+  font-size: clamp(32px, 3.4vw, 50px);
+  line-height: 1.15;
+  letter-spacing: -.02em;
+}
+.metodologia .metodologia-quebra {
+  color: var(--accent);
+}
+.metodologia-texto {
+  color: var(--on-dark-lead);
+  font-size: clamp(18px, 1.35vw, 20px);
+}
+.metodologia-texto strong {
+  color: var(--paper);
+  font-weight: 600;
+}
+/* Skyline: ouro em baixa opacidade, ancorado no canto superior direito e saindo da borda. */
+.metodologia-skyline {
+  position: absolute;
+  z-index: -1;
+  top: clamp(40px, 6vw, 88px);
+  right: max(-40px, calc(50% - 50vw));
+  width: min(52vw, 760px);
+  aspect-ratio: 540 / 440;
+  max-width: none;
+  background: var(--accent);
+  opacity: .28;
+  -webkit-mask: url('/media/skyline-sp-pontilhado.svg') right top / contain no-repeat;
+  mask: url('/media/skyline-sp-pontilhado.svg') right top / contain no-repeat;
+}
+.metodologia-titulo {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 0 0 48px;
+  color: var(--paper);
+  font-size: clamp(20px, 1.6vw, 24px);
+  font-weight: 500;
+}
+.metodologia-titulo::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--white-a19);
+}
+@media (max-width: 767px) {
+  .metodologia-skyline {
+    top: auto;
+    bottom: 0;
+    width: 90vw;
+    opacity: .14;
+  }
+}
+
+/* 08/12: respiro do título da metodologia e uma linha só acima da Newsletter. */
+.metodologia .metodologia-titulo {
+  margin-top: clamp(48px, 5vw, 72px) !important;
+}
+.metodologia-so-etapas .metodologia-titulo {
+  margin-top: 0 !important;
+}
+.footer-newsletter {
+  border-top: 0;
+  padding-top: 8px;
+}
+
+/* ===== 08/12 · Metodologia pelas perguntas do cliente (opção A) =====
+   Editorial: pergunta grande à esquerda, o que a irbroker faz à direita, fio ouro entre as linhas. Sem ícones, sem diagrama. */
+.metodologia-grade {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: start;
+}
+.metodologia-intro {
+  position: sticky;
+  top: 112px;
+}
+.metodologia-so-etapas .metodologia-titulo {
+  margin-top: 0 !important;
+}
+.metodologia-so-etapas .metodologia-titulo::after {
+  display: none;
+}
+.metodologia-perguntas {
+  margin: 0;
+  border-top: 1px solid var(--accent);
+}
+.metodologia-perguntas > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 12px 32px;
+  padding-block: 28px;
+  border-bottom: 1px solid var(--white-a19);
+}
+.metodologia-perguntas dt {
+  color: var(--paper);
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 300;
+  font-size: clamp(20px, 1.7vw, 26px);
+  line-height: 1.3;
+  letter-spacing: -.01em;
+}
+.metodologia-perguntas dd {
+  margin: 0;
+  color: var(--on-dark-lead);
+  font-size: 17px;
+  line-height: 1.55;
+}
+@media (max-width: 1023px) {
+  .metodologia-grade { grid-template-columns: minmax(0, 1fr); }
+  .metodologia-intro { position: static; }
+}
+@media (max-width: 767px) {
+  .metodologia-perguntas > div { grid-template-columns: minmax(0, 1fr); padding-block: 22px; }
+  .metodologia-perguntas dt { font-size: 21px; }
+  .metodologia-perguntas dd { font-size: 16px; }
+}
+
+/* Animação das perguntas: fio ouro desenhando (0–700ms), pergunta (150ms) e resposta (350ms) subindo 12px. */
+.metodologia-perguntas { border-top-color: transparent; }
+.metodologia-linha-q { position: relative; }
+.metodologia-linha-q::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--accent);
+  transform-origin: left;
+}
+.metodologia-linha-q:not(:first-child)::before { opacity: .55; }
+.metodologia-linha-q.is-armada::before { transform: scaleX(0); }
+.metodologia-linha-q.is-armada dt,
+.metodologia-linha-q.is-armada dd { opacity: 0; transform: translateY(12px); }
+.metodologia-linha-q.is-visivel::before { transform: scaleX(1); transition: transform 700ms cubic-bezier(.33, 1, .68, 1); }
+.metodologia-linha-q.is-visivel dt,
+.metodologia-linha-q.is-visivel dd { opacity: 1; transform: none; transition: opacity 500ms ease, transform 500ms cubic-bezier(.33, 1, .68, 1); }
+.metodologia-linha-q.is-visivel dt { transition-delay: 150ms; }
+.metodologia-linha-q.is-visivel dd { transition-delay: 350ms; }
+@media (prefers-reduced-motion: reduce) {
+  .metodologia-linha-q::before, .metodologia-linha-q dt, .metodologia-linha-q dd { transition: none !important; transform: none !important; opacity: 1 !important; }
+}
+
+/* ===== 08/12 · TESTE pedido pelo usuário: Metodologia com fundo ouro (#C9A15A) =====
+   Texto marinho (7,2:1) e ardósia (6,1:1); fios e destaque em marinho. Para voltar ao marinho, apagar este bloco. */
+.metodologia {
+  color: var(--graphite);
+  background: var(--accent);
+}
+main section.metodologia h2,
+.metodologia .metodologia-titulo,
+.metodologia-perguntas dt {
+  color: var(--graphite);
+}
+.metodologia .metodologia-quebra {
+  color: var(--graphite);
+  font-weight: 400;
+}
+.metodologia-perguntas dd {
+  color: var(--graphite-soft);
+}
+.metodologia-perguntas > div {
+  border-bottom-color: rgba(13, 27, 42, .22);
+}
+.metodologia-linha-q::before {
+  background: var(--graphite);
+}
+.metodologia .metodologia-titulo::after {
+  background: rgba(13, 27, 42, .25);
+}
+.metodologia-skyline {
+  background: var(--graphite) !important;
+  opacity: .12 !important;
+}
+
+/* 08/12 · Menu no modelo da Howden: barra ouro de 3px na base da linha do menu ao passar o mouse e na página atual. */
+.header-menu .nav-link::after {
+  height: 3px;
+  bottom: -13px;
+}
+.header-menu .nav-empresa-link {
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+.header-menu .nav-empresa-link[aria-expanded="true"]::after {
+  transform: scaleX(1);
+}
+@media (max-width: 767px) {
+  .header-menu .nav-link::after { height: 1px; bottom: 7px; }
+}
+
+
+/* ===== 08/12 · Diagrama Empresa → irbroker → Seguradoras refeito (usuário: "melhorar isso tudo") =====
+   Linhas longas e firmes em bronze, símbolo maior, nomes com mais presença, texto como abertura, sem ornamento;
+   animação disparada (não presa à rolagem) e um pulso ouro que percorre as linhas depois de montado. */
+.process-section .process-heading h2 {
+  max-width: 30ch;
+  font-size: clamp(30px, 3vw, 46px);
+}
+.process-diagram {
+  grid-template-columns: minmax(140px, auto) minmax(80px, 1fr) auto minmax(80px, 1fr) minmax(140px, auto);
+  column-gap: clamp(20px, 3vw, 40px);
+  margin-top: clamp(56px, 6vw, 88px);
+}
+.process-node h3 {
+  font-size: clamp(30px, 2.8vw, 44px);
+  white-space: nowrap;
+}
+.process-symbol img,
+.process-symbol-pecas {
+  width: clamp(110px, 10vw, 150px);
+  height: auto;
+  aspect-ratio: 598 / 698;
+}
+.process-connector {
+  color: var(--teal-dark);
+  height: 2px;
+  overflow: visible;
+}
+.process-pulso {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  margin-top: -4.5px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0;
+  pointer-events: none;
+}
+.process-flow.is-montado .process-connector:nth-child(2) .process-pulso {
+  animation: process-pulso 1.1s cubic-bezier(.45, 0, .55, 1) 1 both;
+}
+.process-flow.is-montado .process-connector:nth-child(4) .process-pulso {
+  animation: process-pulso 1.1s cubic-bezier(.45, 0, .55, 1) .9s 1 both;
+}
+@keyframes process-pulso {
+  0% { left: 0; opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { left: calc(100% - 9px); opacity: 0; }
+}
+.process-flow .process-resumo::before {
+  display: none;
+}
+.process-flow .process-resumo {
+  max-width: 46ch;
+  margin-top: clamp(48px, 5vw, 72px);
+}
+.process-resumo-lead {
+  color: var(--graphite);
+  font-size: clamp(21px, 1.8vw, 27px);
+  line-height: 1.45;
+}
+@media (prefers-reduced-motion: reduce) {
+  .process-pulso { display: none; }
+}
+@media (max-width: 767px) {
+  .process-node h3 { font-size: 30px; }
+  .process-pulso { display: none; }
+}
+/* 08/12: em telas largas a seção ficava pequena e o texto espremido (largura em "ch" medida na letra menor do <p>).
+   Largura do texto em px e escala maior para título, nomes e símbolo em telas grandes. */
+.process-flow .process-resumo {
+  max-width: 820px;
+}
+.process-section .process-heading h2 {
+  max-width: 22em;
+  font-size: clamp(30px, 3vw, 58px);
+}
+.process-node h3 {
+  font-size: clamp(30px, 2.8vw, 56px);
+}
+.process-symbol img,
+.process-symbol-pecas {
+  width: clamp(110px, 10vw, 190px);
+}
+.process-resumo-lead {
+  font-size: clamp(21px, 1.7vw, 32px);
+}
+/* 08/12 · Metodologia em tela larga (usuário: "dá para melhorar?"): título no topo, perguntas em uma linha,
+   respostas com peso parecido, skyline sob o título (sai de trás da lista, onde parecia sujeira no ouro). */
+.metodologia-grade {
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr);
+  align-items: start;
+}
+.metodologia-intro {
+  position: sticky;
+  top: 120px;
+}
+main section.metodologia h2 {
+  font-size: clamp(32px, 3.2vw, 60px);
+}
+.metodologia-perguntas > div {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 12px clamp(24px, 3vw, 56px);
+  padding-block: clamp(24px, 2.2vw, 36px);
+  align-items: baseline;
+}
+.metodologia-perguntas dt {
+  font-size: clamp(21px, 1.75vw, 34px);
+}
+.metodologia-perguntas dd {
+  color: var(--graphite);
+  font-size: clamp(16px, 1.1vw, 21px);
+  line-height: 1.5;
+}
+.metodologia-skyline {
+  top: auto !important;
+  bottom: 0 !important;
+  left: max(0px, calc(50% - 50vw)) !important;
+  right: auto !important;
+  width: min(40vw, 720px) !important;
+  opacity: .14 !important;
+  -webkit-mask-position: left bottom !important;
+  mask-position: left bottom !important;
+}
+@media (max-width: 1023px) {
+  .metodologia-grade { grid-template-columns: minmax(0, 1fr); }
+  .metodologia-intro { position: static; }
+  .metodologia-skyline { width: 90vw !important; opacity: .08 !important; }
+}
+@media (max-width: 767px) {
+  .metodologia-perguntas > div { grid-template-columns: minmax(0, 1fr); }
+}
+/* 08/12 · ajuste fino das proporções em tela larga (a área útil vai até 1296px). */
+.metodologia-grade {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+}
+main section.metodologia h2 {
+  font-size: clamp(32px, 2.9vw, 50px);
+}
+.metodologia-perguntas dt {
+  font-size: clamp(21px, 1.6vw, 28px);
+}
+.metodologia-perguntas dd {
+  font-size: clamp(16px, 1.05vw, 19px);
+}
+@media (max-width: 1023px) {
+  .metodologia-grade { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ===== 08/12 · Painéis das 4 empresas, lado a lado (o 2×2 foi descartado pelo usuário) =====
+   irbroker com símbolo + nome, como os logos da Comex e da WellCare; véu marinho na metade de baixo para o texto
+   ler sobre qualquer foto; abertura ao passar o mouse mais contida (2,4 → 1,7) e foto que aproxima de leve. */
+.panel-assinatura {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Jost', 'Montserrat', sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.panel-assinatura img {
+  width: auto;
+  height: 30px;
+}
+.vertical-panel .panel-shade {
+  background: linear-gradient(0deg, rgba(13, 27, 42, .9) 0%, rgba(13, 27, 42, .6) 32%, rgba(13, 27, 42, .1) 62%, rgba(13, 27, 42, .35) 100%) !important;
+}
+.vertical-panel .panel-photo {
+  transition: transform 900ms cubic-bezier(.33, 1, .68, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .vertical-panel:hover .panel-photo { transform: scale(1.05); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vertical-panel .panel-photo { transition: none; }
+  .vertical-panel:hover .panel-photo { transform: none; }
+}
+.vertical-panel .panel-assinatura img {
+  position: static;
+  inset: auto;
+  object-fit: contain;
+}
+.vertical-panel .panel-shade {
+  background: linear-gradient(0deg, rgba(13, 27, 42, .9) 0%, rgba(13, 27, 42, .6) 32%, rgba(13, 27, 42, .1) 62%, rgba(13, 27, 42, .18) 100%) !important;
+}
+
+/* ===== 08/12 · Duas linhas de negócio (slide 5 do v19) =====
+   Fundo claro alternando com a faixa ouro; duas colunas com fio vertical; Corporate como índice 3×2 (dimensões sem
+   ordem), Real Estate como régua do ciclo imobiliário (fases em sequência) que se desenha ao aparecer. */
+.linhas-negocio { padding-block: clamp(88px, 9vw, 140px); }
+.linhas-cabeca { max-width: 860px; }
+.linhas-cabeca h2 { max-width: none; font-size: clamp(30px, 2.9vw, 50px); }
+.linhas-cabeca p { margin: 24px 0 0; color: var(--ink-soft); font-size: clamp(17px, 1.2vw, 20px); line-height: 1.65; }
+.linhas-cabeca strong { color: var(--graphite); font-weight: 600; }
+.linhas-grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  margin-top: clamp(56px, 6vw, 88px);
+  border-top: 1px solid var(--line);
+}
+.linha-negocio { padding: clamp(36px, 3.5vw, 56px) clamp(28px, 4vw, 64px) 0 0; }
+.linha-negocio + .linha-negocio { padding-left: clamp(28px, 4vw, 64px); padding-right: 0; border-left: 1px solid var(--line); }
+.linha-rotulo { margin: 0 0 18px; color: var(--teal-dark); font-size: 13px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+.linha-negocio h3 { margin: 0; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-weight: 300; font-size: clamp(22px, 1.9vw, 32px); line-height: 1.25; }
+.linha-texto { margin: 16px 0 0; max-width: 52ch; color: var(--ink-soft); font-size: clamp(16px, 1.05vw, 18px); line-height: 1.6; }
+/* Corporate: índice de dimensões. */
+.linha-indice { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 24px; margin: 40px 0 0; padding: 0; list-style: none; }
+.linha-indice li { padding: 18px 0; border-top: 1px solid var(--accent); font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: clamp(16px, 1.2vw, 21px); color: var(--graphite); }
+/* Real Estate: régua do ciclo. */
+.linha-regua { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 40px 0 0; padding: 0; list-style: none; counter-reset: fase; }
+.linha-regua::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--accent); transform-origin: left; }
+.linha-regua li { position: relative; padding-top: 22px; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: clamp(13px, .95vw, 16px); color: var(--graphite); counter-increment: fase; }
+.linha-regua li::before { content: ''; position: absolute; top: -5px; left: 0; width: 1px; height: 12px; background: var(--graphite); }
+.linha-regua li::after { content: '0' counter(fase); position: absolute; top: -26px; left: 0; color: var(--teal-dark); font-size: 12px; letter-spacing: .08em; }
+/* Animação ao aparecer. */
+.linha-regua.is-armada::before { transform: scaleX(0); }
+.linha-regua.is-armada li, .linha-indice.is-armada li { opacity: 0; transform: translateY(10px); }
+.linha-regua.is-visivel::before { transform: scaleX(1); transition: transform 1100ms cubic-bezier(.33, 1, .68, 1); }
+.linha-regua.is-visivel li, .linha-indice.is-visivel li { opacity: 1; transform: none; transition: opacity 500ms ease, transform 500ms cubic-bezier(.33, 1, .68, 1); }
+.linha-regua.is-visivel li:nth-child(1), .linha-indice.is-visivel li:nth-child(1) { transition-delay: 150ms; }
+.linha-regua.is-visivel li:nth-child(2), .linha-indice.is-visivel li:nth-child(2) { transition-delay: 300ms; }
+.linha-regua.is-visivel li:nth-child(3), .linha-indice.is-visivel li:nth-child(3) { transition-delay: 450ms; }
+.linha-regua.is-visivel li:nth-child(4), .linha-indice.is-visivel li:nth-child(4) { transition-delay: 600ms; }
+.linha-regua.is-visivel li:nth-child(5), .linha-indice.is-visivel li:nth-child(5) { transition-delay: 750ms; }
+.linha-regua.is-visivel li:nth-child(6), .linha-indice.is-visivel li:nth-child(6) { transition-delay: 900ms; }
+@media (max-width: 1023px) {
+  .linhas-grade { grid-template-columns: minmax(0, 1fr); }
+  .linha-negocio, .linha-negocio + .linha-negocio { padding: 36px 0 0; border-left: 0; }
+  .linha-negocio + .linha-negocio { margin-top: 36px; border-top: 1px solid var(--line); }
+}
+@media (max-width: 767px) {
+  .linha-indice { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .linha-regua { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 40px; }
+  .linha-regua::before { display: none; }
+  .linha-regua li { border-top: 2px solid var(--accent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .linha-regua::before, .linha-regua li, .linha-indice li { transition: none !important; transform: none !important; opacity: 1 !important; }
+}
+/* Ajuste: régua em 2 linhas de 3 (cada fase com seu trecho de fio), simétrica ao índice do Corporate; palavras sem encavalar. */
+.linha-regua { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 24px; }
+.linha-regua::before { display: none; }
+.linha-regua li { padding-top: 18px; border-top: 2px solid var(--accent); font-size: clamp(15px, 1.05vw, 18px); }
+.linha-regua li::before { top: -7px; }
+.linha-regua li::after { top: -28px; }
+.linha-regua.is-armada li { opacity: 0; transform: translateY(10px); }
+.linha-indice li { font-size: clamp(15px, 1.05vw, 18px); overflow-wrap: anywhere; }
+.linha-indice, .linha-regua { margin-top: 48px; }
+
+/* ===== 08/12 · Linhas de negócio refeitas (usuário: "precisa melhorar e muito") =====
+   Faixa marinho; dois blocos com foto grande no topo (fotos do institucional), conteúdo embaixo, itens em 2 colunas. */
+.linhas-negocio { background: var(--graphite); color: var(--paper); }
+.linhas-cabeca h2 { color: var(--paper); }
+.linhas-cabeca p { color: var(--on-dark-lead); }
+.linhas-cabeca strong { color: var(--accent); }
+.linhas-grade { gap: clamp(24px, 3vw, 48px); border-top: 0; }
+.linha-negocio, .linha-negocio + .linha-negocio { padding: 0; border-left: 0; }
+.linha-foto { overflow: hidden; aspect-ratio: 16 / 10; margin-bottom: clamp(28px, 2.6vw, 40px); }
+.linha-foto img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 900ms cubic-bezier(.33, 1, .68, 1); }
+@media (hover: hover) and (pointer: fine) { .linha-negocio:hover .linha-foto img { transform: scale(1.04); } }
+.linha-rotulo { color: var(--accent); }
+.linha-negocio h3 { color: var(--paper); }
+.linha-texto { color: var(--on-dark-lead); }
+.linha-indice, .linha-regua { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin-top: 32px; }
+.linha-indice li, .linha-regua li { position: relative; padding: 14px 0 14px 34px; border-top: 1px solid var(--white-a19) !important; color: var(--paper); font-size: clamp(16px, 1.1vw, 19px); }
+.linha-indice li::before { content: ''; position: absolute; left: 0; top: 50%; width: 18px; height: 1px; background: var(--accent); }
+.linha-regua li::before { display: none; }
+.linha-regua li::after { content: '0' counter(fase); position: absolute; left: 0; top: 50%; transform: translateY(-50%); color: var(--accent); font-size: 13px; letter-spacing: .06em; }
+@media (max-width: 1023px) {
+  .linha-negocio + .linha-negocio { margin-top: 56px; border-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .linha-foto img { transition: none; }
+  .linha-negocio:hover .linha-foto img { transform: none; }
+}
+/* As listas das duas colunas começam na mesma altura (os textos têm tamanhos diferentes). */
+@media (min-width: 1024px) {
+  .linhas-grade { align-items: stretch; }
+  .linha-negocio { display: flex; flex-direction: column; }
+  .linha-texto { flex: 1; }
+  .linha-indice, .linha-regua { margin-top: 32px; }
+}
+/* 08/12 · Foto sem borda (usuário: "mais elegante, sem borda, mais moderno"): a foto se dissolve no marinho
+   na parte de baixo e nas laterais; o rótulo e o título sobem para a área da transição. */
+.linha-foto {
+  aspect-ratio: 4 / 3;
+  margin-bottom: clamp(-120px, -7vw, -64px);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 45%, rgba(0, 0, 0, .55) 72%, transparent 100%),
+    linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(180deg, #000 0%, #000 45%, rgba(0, 0, 0, .55) 72%, transparent 100%),
+    linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-composite: intersect;
+}
+.linha-foto img {
+  filter: saturate(.85) contrast(1.05);
+}
+.linha-negocio .linha-rotulo,
+.linha-negocio h3 {
+  position: relative;
+  z-index: 1;
+}
+/* 08/12 · Cabeçalho das linhas de negócio: título à esquerda, texto à direita, alinhados pela base, fio ouro acima do texto. */
+.linhas-cabeca {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 96px);
+  align-items: end;
+  max-width: none;
+}
+.linhas-cabeca h2 {
+  font-size: clamp(32px, 3.2vw, 58px);
+  line-height: 1.12;
+}
+.linhas-cabeca p {
+  margin: 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--accent);
+  font-size: clamp(17px, 1.25vw, 21px);
+}
+@media (max-width: 1023px) {
+  .linhas-cabeca { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+}
+
+/* 08/12 (usuário: "começando com azul e finalizando no dourado"): véu do topo da Home em degradê marinho → ouro.
+   Marinho denso atrás do texto (contraste do título igual ao véu anterior); ouro translúcido só à direita, sobre o vídeo. */
+.home-hero .hero-shade {
+  background:
+    linear-gradient(180deg, rgba(13, 27, 42, .78) 0, rgba(13, 27, 42, .5) 120px, rgba(13, 27, 42, 0) 300px),
+    linear-gradient(90deg, rgba(13, 27, 42, .86) 0%, rgba(13, 27, 42, .78) 42%, rgba(42, 52, 58, .5) 60%, rgba(201, 161, 90, .5) 80%, rgba(201, 161, 90, .64) 100%); /* item 38: ouro "pouquinho mais forte" (antes .38/.5 a 86%) */
+}
+@media (max-width: 767px) {
+  /* Celular: o texto ocupa a tela toda; marinho em cima e no meio, ouro só como brilho no pé. */
+  .home-hero .hero-shade {
+    background: linear-gradient(180deg, rgba(13, 27, 42, .72) 0%, rgba(13, 27, 42, .7) 62%, rgba(80, 72, 58, .62) 85%, rgba(201, 161, 90, .55) 100%);
+  }
+}
+
+/* 08/12: no celular, duas colunas (~123px úteis) não cabem "Desenvolvimento"/"Responsabilidades": uma coluna só. */
+@media (max-width: 560px) {
+  .linha-indice, .linha-regua { grid-template-columns: minmax(0, 1fr); }
+}
+/* Crédito da foto do Real Estate (licença CC BY-SA exige). */
+.linha-credito { margin: 28px 0 0; font-size: 12px; color: rgba(255, 255, 255, .62); }
+.linha-credito a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+/* 08/12, item 32 (usuário: "o branco quero o mesmo do institucional... em tudo"): blocos que eram branco puro passam à pedra
+   do institucional v19 (#ECE7DF = --paper; na WellCare o --paper dela). Ficam brancos só os campos de digitação e a janela da Lia. */
+.contact-form-column .contact-option.is-selected,
+.contact-form-column .contact-form,
+.contact-card,
+.contato-empresas,
+.contato-escritorio,
+.menu-tudo-painel,
+.empresa-painel,
+.solutions-dropdown,
+.about-cartoes > li > a,
+.diferencial {
+  background: var(--paper) !important;
+}
+
+/* 08/12, item 31 (opção A): páginas Corporate e Real Estate com a tabela dos slides 7–9 da v19.
+   Uma frente por linha (cabeçalho à esquerda, tabela à direita); fios finos, sem caixas (como o institucional). */
+.exposicoes table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.45; }
+.exposicoes th { padding: 0 0 10px; text-align: left; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--teal-dark); border-bottom: 1px solid var(--graphite); }
+.exposicoes td { padding: 9px 0; border-bottom: 1px solid var(--line); color: var(--ink-soft); vertical-align: middle; }
+.exposicoes td + td, .exposicoes th + th { padding-left: 20px; border-left: 1px solid var(--line); }
+.exposicoes td + td { color: var(--graphite); font-weight: 600; }
+.exposicoes ul { margin: 0; padding: 0; list-style: none; }
+.exposicoes ul li + li { margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--line); }
+.exposicoes .exposicoes-grupo td + td { border-left: 2px solid var(--accent); }
+.exposicoes-nota { margin-top: 12px !important; font-size: 13px !important; color: var(--ink-soft) !important; }
+@media (max-width: 1023px) {
+}
+@media (max-width: 767px) {
+  .exposicoes table { font-size: 14px; }
+  .exposicoes td + td, .exposicoes th + th { padding-left: 12px; }
+}
+
+/* 08/12, item 30: seção das 4 empresas como o slide 10 da v19. Faixa marinho; "cano" ouro ligando os cartões (linha + ponto +
+   haste por cartão); Corporate e Real Estate em destaque (borda e texto ouro); Comex e WellCare com borda discreta. */
+.grupo-section { padding: clamp(80px, 8vw, 128px) 0; background: var(--graphite); color: var(--paper); }
+.grupo-section h2 { color: var(--paper); margin: 0 0 clamp(44px, 4vw, 64px); }
+.grupo-cartoes { --gap: clamp(16px, 1.8vw, 28px); --cano: 40px; position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); margin: 0; padding: var(--cano) 0 0; list-style: none; }
+/* fio horizontal: do centro do 1º ao centro do último cartão */
+.grupo-cartoes::before { content: ''; position: absolute; top: 0; left: calc((100% - 3 * var(--gap)) / 8); right: calc((100% - 3 * var(--gap)) / 8); height: 2px; background: var(--accent); transform-origin: left; }
+.grupo-cartao { position: relative; }
+.grupo-cartao::before { content: ''; position: absolute; left: 50%; top: calc(-1 * var(--cano)); width: 1px; height: var(--cano); background: var(--accent); opacity: .7; }
+.grupo-cartao::after { content: ''; position: absolute; left: calc(50% - 5px); top: calc(-1 * var(--cano) - 4px); width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.grupo-cartao a { display: flex; flex-direction: column; height: 100%; border: 1px solid rgba(236, 231, 223, .16); background: #13243A; color: inherit; text-decoration: none; transition: border-color 200ms ease-out; }
+.grupo-irbroker a { border-color: var(--accent); }
+.grupo-foto { position: relative; display: block; aspect-ratio: 4 / 3; } /* sem overflow oculto: o ícone avança sobre o texto, como no slide */
+.grupo-foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.grupo-icone { position: absolute; right: 14px; bottom: -20px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--accent); background: #13243A; color: var(--accent); }
+.grupo-icone .solucao-icone { width: 22px; height: 22px; }
+.grupo-texto { display: flex; flex-direction: column; gap: 18px; padding: 30px 22px 28px; }
+.grupo-marca { display: flex; align-items: center; gap: 8px; font-family: 'Jost', 'Montserrat', sans-serif; font-size: 20px; color: var(--paper); }
+.grupo-marca img { width: 18px; height: auto; }
+.grupo-linha { margin-left: 6px; padding-left: 12px; border-left: 1px solid rgba(236, 231, 223, .4); font-family: 'Montserrat', sans-serif; font-size: 14px; }
+.grupo-logo { display: block; width: auto; height: 30px; max-width: 100%; object-fit: contain; object-position: left; }
+.grupo-logo.wellcare { height: 24px; }
+.grupo-tagline { font-family: 'Montserrat', sans-serif; font-size: clamp(16px, 1.15vw, 19px); line-height: 1.4; color: var(--paper); }
+.grupo-irbroker .grupo-tagline { color: var(--accent); }
+.grupo-credito { margin-top: 28px; font-size: 12px; color: rgba(236, 231, 223, .6); }
+.grupo-credito a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .grupo-cartao a:hover { border-color: var(--accent); }
+}
+.grupo-cartao a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+/* entrada: o cano se desenha e os cartões descem em sequência */
+.grupo-cartoes.is-armada::before { transform: scaleX(0); }
+.grupo-cartoes.is-armada .grupo-cartao { opacity: 0; transform: translateY(14px); }
+.grupo-cartoes.is-visivel::before { transform: scaleX(1); transition: transform 1100ms cubic-bezier(.33, 1, .68, 1); }
+.grupo-cartoes.is-visivel .grupo-cartao { opacity: 1; transform: none; transition: opacity 600ms ease, transform 600ms cubic-bezier(.33, 1, .68, 1); }
+.grupo-cartoes.is-visivel .grupo-cartao:nth-child(2) { transition-delay: 120ms; }
+.grupo-cartoes.is-visivel .grupo-cartao:nth-child(3) { transition-delay: 240ms; }
+.grupo-cartoes.is-visivel .grupo-cartao:nth-child(4) { transition-delay: 360ms; }
+@media (max-width: 1023px) {
+  /* 2×2: o cano horizontal some; cada cartão fica ligado ao fio vertical à esquerda */
+  .grupo-cartoes { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; padding-top: 0; }
+  .grupo-cartoes::before, .grupo-cartao::before, .grupo-cartao::after { display: none; }
+}
+@media (max-width: 767px) {
+  .grupo-cartoes { grid-template-columns: minmax(0, 1fr); padding-left: 22px; }
+  .grupo-cartoes::before { display: block; top: 8px; bottom: 8px; left: 4px; right: auto; width: 2px; height: auto; transform-origin: top; }
+  .grupo-cartoes.is-armada::before { transform: scaleY(0); }
+  .grupo-cartoes.is-visivel::before { transform: scaleY(1); }
+  .grupo-cartao::after { display: block; left: -23px; top: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .grupo-cartoes::before, .grupo-cartao { transition: none !important; transform: none !important; opacity: 1 !important; }
+}
+/* As linhas de negócio (marinho) vêm logo antes: as duas faixas viram uma só, sem somar os respiros. */
+.linhas-negocio + .grupo-section { padding-top: clamp(24px, 2.5vw, 40px); }
+/* Os itens do grupo Property não herdam o cartão antigo (.solution-grid li: recuo, fio e animação ao rolar). */
+/* Mesma divisão de colunas nas três tabelas da página. */
+.exposicoes table { table-layout: fixed; }
+.exposicoes th:first-child { width: 52%; }
+
+/* 08/12 (usuário: "deixar as caixas maiores para aumentar a imagem"): faixa dos cartões mais larga que o texto da página
+   (até 1600px) e foto 4:3 no lugar de 16:10. */
+@media (min-width: 1024px) {
+  .grupo-section .grupo-cartoes { width: min(1600px, calc(100vw - 64px)); margin-left: 50%; transform: translateX(-50%); }
+  .grupo-section .grupo-credito { width: min(1600px, calc(100vw - 64px)); margin-left: 50%; transform: translateX(-50%); }
+  .grupo-texto { padding: 34px 28px 32px; }
+  .grupo-tagline { font-size: clamp(17px, 1.2vw, 21px); }
+}
+.grupo-section .grupo-credito { text-align: left; }
+
+/* ===== Rodada 4 de 08/12 (itens 33–41) ===== */
+/* 33: negrito nas palavras-chave do título das empresas (usuário: "negrito em pontos estratégicos"). */
+.grupo-section h2 strong { font-weight: 600; }
+/* 35: ícones do Instagram e do LinkedIn no rodapé maiores ("muito pequeno"): 20 → 28px, alvo 48px, dourado ao passar o mouse. */
+.footer-social { gap: 8px; }
+.footer-social-link { width: 48px; height: 48px; }
+.footer-social-link svg { width: 28px; height: 28px; }
+.footer-marca .footer-social { margin: 20px 0 0 -10px; }
+@media (hover: hover) and (pointer: fine) { .footer-social-link:hover { color: var(--accent); } }
+/* 34: depois de montado, um pulso ouro corre pelo cano (esquerda → direita) e, ao passar por cada haste, ela brilha e o
+   ícone do cartão acende. Ciclo de 6 s, só com a seção na tela (.em-tela) e só com o cano horizontal (≥1024px). */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .grupo-cartoes { --x0: calc((100% - 3 * var(--gap)) / 8); }
+  .grupo-cartoes::after { content: ''; position: absolute; top: -4px; left: var(--x0); width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: #F6E2B4; box-shadow: 0 0 14px 5px rgba(221, 187, 118, .75); opacity: 0; pointer-events: none; }
+  .grupo-cartoes.is-visivel.em-tela::after { animation: grupo-pulso 6s 1.4s infinite cubic-bezier(.45, 0, .55, 1); }
+  .grupo-cartoes.is-visivel.em-tela .grupo-cartao::before { animation: grupo-haste 6s infinite; }
+  .grupo-cartoes.is-visivel.em-tela .grupo-icone { animation: grupo-icone 6s infinite; }
+  /* o pulso passa pelo cartão i em 0,8 s × i (o trajeto todo leva 40% de 6 s) */
+  .grupo-cartoes .grupo-cartao:nth-child(1) { --t: 1.4s; }
+  .grupo-cartoes .grupo-cartao:nth-child(2) { --t: 2.2s; }
+  .grupo-cartoes .grupo-cartao:nth-child(3) { --t: 3s; }
+  .grupo-cartoes .grupo-cartao:nth-child(4) { --t: 3.8s; }
+  .grupo-cartoes .grupo-cartao::before, .grupo-cartoes .grupo-icone { animation-delay: var(--t) !important; }
+  /* hover: o cartão sobe de leve e a haste acende */
+  .grupo-cartao a { transition: border-color 200ms ease-out, transform 300ms cubic-bezier(.33, 1, .68, 1); }
+  .grupo-cartao:hover a { transform: translateY(-4px); }
+  .grupo-cartao:hover::before { opacity: 1; }
+}
+@keyframes grupo-pulso {
+  0% { left: var(--x0); opacity: 0; }
+  3% { opacity: 1; }
+  40% { left: calc(100% - var(--x0)); opacity: 1; }
+  46%, 100% { left: calc(100% - var(--x0)); opacity: 0; }
+}
+@keyframes grupo-haste {
+  0%, 100% { opacity: .7; box-shadow: none; }
+  3% { opacity: 1; box-shadow: 0 0 8px 1px rgba(221, 187, 118, .8); }
+  10% { opacity: .7; box-shadow: none; }
+}
+@keyframes grupo-icone {
+  0%, 4%, 100% { background: #13243A; color: var(--accent); }
+  7%, 13% { background: var(--accent); color: #13243A; }
+  20% { background: #13243A; color: var(--accent); }
+}
+/* 37: listas das linhas de negócio com mais peso ("precisamos melhorar").
+   Corporate = índice 3×2 (dimensões sem ordem): fio ouro curto acima de cada nome.
+   Real Estate = linha do tempo do ciclo em 2 trechos de 3 (01→03, 04→06): fio ouro com ponto em cada marco, número e nome. */
+.linhas-negocio .linha-indice,
+.linhas-negocio .linha-regua { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 24px; }
+.linhas-negocio .linha-indice li,
+.linhas-negocio .linha-regua li { padding: 20px 0 0; border-top: 0 !important; font-size: clamp(17px, 1.25vw, 20px); line-height: 1.3; color: var(--paper); }
+.linhas-negocio .linha-indice li::before { left: 0; top: 0; width: 28px; height: 2px; background: var(--accent); }
+.linhas-negocio .linha-regua li { padding-top: 46px; }
+.linhas-negocio .linha-regua li::before {
+  display: block; content: ''; position: absolute; top: 0; left: 0; right: -24px; width: auto; height: 10px; /* width: regra antiga fixava 1px */
+  background: radial-gradient(circle 4.5px at 5px 5px, var(--accent) 95%, transparent 100%) no-repeat,
+    linear-gradient(var(--accent), var(--accent)) 0 4.5px / 100% 1px no-repeat;
+}
+.linhas-negocio .linha-regua li:nth-child(3n)::before { right: 0; }
+.linhas-negocio .linha-regua li::after { top: 20px; left: 0; transform: none; font-size: 13px; letter-spacing: .08em; color: var(--accent); }
+@media (max-width: 560px) {
+  /* celular: Corporate em uma coluna; Real Estate vira linha do tempo vertical */
+  .linhas-negocio .linha-indice, .linhas-negocio .linha-regua { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .linhas-negocio .linha-regua li { padding: 0 0 0 46px; min-height: 26px; }
+  .linhas-negocio .linha-regua li::before, .linhas-negocio .linha-regua li:nth-child(3n)::before {
+    top: 6px; bottom: -30px; left: 0; right: auto; width: 10px; height: auto;
+    background: radial-gradient(circle 4.5px at 5px 5px, var(--accent) 95%, transparent 100%) no-repeat,
+      linear-gradient(var(--accent), var(--accent)) 4.5px 0 / 1px 100% no-repeat;
+  }
+  .linhas-negocio .linha-regua li:last-child::before { bottom: auto; height: 10px; }
+  .linhas-negocio .linha-regua li::after { top: 3px; left: 20px; }
+}
+/* 39: peças separadas = linhas apagadas; ao reencaixar, o pulso ouro corre de novo (animation: none → reinicia). */
+.process-connector { transition: opacity 300ms ease-out; }
+.process-flow.is-desconectado .process-connector { opacity: .3; }
+.process-flow.is-desconectado .process-pulso { animation: none !important; }
+/* 42: aviso de aceitação no fim de Soluções (saiu com a seção "Sinais"), discreto como antes. */
+.solutions-section .acceptance-note { margin-top: 48px; font-size: 13px; line-height: 1.5; color: var(--ink-soft); max-width: 60ch; }
+
+/* ===== Rodada 5 de 08/12 (itens 43–48) ===== */
+/* 44: aviso de aceitação no rodapé, em linha discreta sob o CNPJ. */
+.footer-legal { flex-wrap: wrap; }
+.footer-aviso { flex-basis: 100%; margin: 4px 0 0; font-size: 12px; opacity: .7; }
+/* 47: texto sob o título no topo das frentes ("o texto está bom", só a apresentação): maior, Montserrat leve,
+   fio ouro à esquerda, largura que quebra em linhas equilibradas, mais respiro do título. */
+.vertical-hero .hero-content h1 { max-width: 26ch; text-wrap: balance; }
+.vertical-hero .hero-description,
+.home-hero .hero-description {
+  margin-top: clamp(22px, 2vw, 32px);
+  padding-left: 20px;
+  border-left: 2px solid var(--accent);
+  max-width: 44ch;
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 300;
+  font-size: clamp(17px, 1.35vw, 21px);
+  line-height: 1.55;
+  text-wrap: pretty;
+  text-shadow: 0 1px 12px rgba(13, 27, 42, .45);
+}
+/* 43: Soluções em abas, cada painel como os slides 7–9 (foto alta + rótulo + frase + aplicações + tabela). Padrão de
+   relatório: fios finos, sem caixas, hierarquia por tipografia. */
+.solucoes-abas .abas-frentes { display: flex; gap: clamp(20px, 3vw, 48px); margin-bottom: clamp(40px, 4vw, 64px); border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+.solucoes-abas .abas-frentes button { display: flex; align-items: center; gap: 12px; flex: none; padding: 0 0 18px; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: none; color: var(--ink-soft); font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: clamp(15px, 1.15vw, 18px); cursor: pointer; transition: color 200ms ease-out, border-color 200ms ease-out; }
+.solucoes-abas .abas-frentes .solucao-icone { width: 30px; height: 30px; color: currentColor; }
+.solucoes-abas .abas-frentes button[aria-selected="true"] { color: var(--graphite); border-bottom-color: var(--accent); }
+.solucoes-abas .abas-frentes button[aria-selected="true"] .solucao-icone { color: var(--teal-dark); }
+@media (hover: hover) and (pointer: fine) { .solucoes-abas .abas-frentes button:hover { color: var(--graphite); } }
+.solucoes-abas .abas-frentes button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.painel-frente { display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1.4fr); gap: clamp(40px, 5vw, 88px); align-items: start; }
+.painel-frente[hidden] { display: none; }
+.painel-foto { position: sticky; top: 110px; aspect-ratio: 4 / 5; overflow: hidden; }
+.painel-foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.painel-rotulo { margin: 0 0 16px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--teal-dark); }
+.painel-texto h2 { margin: 0; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-weight: 300; font-size: clamp(28px, 2.6vw, 44px); line-height: 1.15; text-wrap: balance; color: var(--graphite); }
+.painel-aplicacoes { margin: 28px 0 36px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.6; color: var(--ink-soft); }
+.painel-aplicacoes > span:first-child { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--teal-dark); }
+.painel-aplicacoes .solucao-item { white-space: nowrap; }
+/* tabela: a solução vem depois de uma seta fina em bronze (exposição → solução), sem o fio vertical */
+.painel-frente .exposicoes td + td, .painel-frente .exposicoes th + th { border-left: 0; padding-left: 34px; position: relative; }
+.painel-frente .exposicoes td + td::before { content: '→'; position: absolute; left: 6px; top: 50%; transform: translateY(-50%); color: var(--teal-dark); font-weight: 400; }
+.painel-frente .exposicoes .exposicoes-grupo td + td { border-left: 0; }
+.painel-frente .exposicoes .exposicoes-grupo td:first-child { border-right: 2px solid var(--accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .painel-frente:not([hidden]) { animation: painel-entra 450ms cubic-bezier(.33, 1, .68, 1) both; }
+}
+@keyframes painel-entra { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (max-width: 1023px) {
+  .painel-frente { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .painel-foto { position: static; aspect-ratio: 16 / 9; }
+}
+@media (max-width: 560px) {
+  .solucoes-abas .abas-frentes button span { white-space: nowrap; }
+  .painel-frente .exposicoes td + td, .painel-frente .exposicoes th + th { padding-left: 24px; }
+  .painel-frente .exposicoes td + td::before { left: 2px; }
+}
+/* 08/12 (usuário: "aqui a mesma fonte da página inicial" / "as mesmas fontes e componentes daqui"): título do topo das frentes
+   no mesmo tamanho do título da Home; o texto do topo da Home ganhou o estilo do das frentes (regra acima, fio ouro). */
+.vertical-hero .hero-content h1 { font-size: clamp(34px, 3.95vw, 54px); line-height: 1.12; letter-spacing: -.02em; }
+@media (max-width: 1023px) { .vertical-hero .hero-content h1 { font-size: 40px; } }
+@media (max-width: 767px) { .vertical-hero .hero-content h1 { font-size: 30px; } }
+/* 08/12 (usuário: "melhorar" as abas): 3 colunas iguais na largura toda, número + ícone + nome, barra ouro em cima da ativa
+   (como o menu do site), fio fino separando as colunas. No celular continuam roláveis. */
+@media (min-width: 768px) {
+  .solucoes-abas .abas-frentes { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: visible; }
+  .solucoes-abas .abas-frentes button { position: relative; display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 14px; margin: 0; padding: 26px 24px 24px; border: 0; text-align: left; font-size: clamp(16px, 1.25vw, 20px); line-height: 1.25; }
+  .solucoes-abas .abas-frentes button + button { border-left: 1px solid var(--line); }
+  .solucoes-abas .abas-frentes button::before { content: ''; position: absolute; top: -1px; left: 0; right: 0; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 300ms cubic-bezier(.33, 1, .68, 1); }
+  .solucoes-abas .abas-frentes button[aria-selected="true"]::before { transform: scaleX(1); }
+  .solucoes-abas .abas-frentes button[aria-selected="true"] { background: rgba(13, 27, 42, .035); }
+}
+.solucoes-abas .aba-numero { font-size: 12px; letter-spacing: .1em; color: var(--teal-dark); }
+@media (prefers-reduced-motion: reduce) { .solucoes-abas .abas-frentes button::before { transition: none; } }
+
+/* ===== 08/12, item 50: página Comex no texto do institucional v29 (componente ComexV29 + abas por perfil) =====
+   Relatório de consultoria na identidade Comex: rótulo Cinzel ouro, título leve, fios finos, sem caixas nem ícones em círculo.
+   Faixas: tecnologia e diagnóstico no marinho; rota e números claros (.comex-claro, em marcas.css); perfis no marinho. */
+.comex-rotulo { margin: 0 0 18px; font-family: 'Cinzel', serif; font-size: 14px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.comex-secao h2 { max-width: 26ch; margin: 0; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-weight: 300; text-wrap: balance; }
+.comex-texto, .comex-textos p { max-width: 62ch; margin-top: 24px; font-size: clamp(17px, 1.25vw, 20px); line-height: 1.6; color: var(--body); text-wrap: pretty; }
+.comex-textos p + p { margin-top: 16px; }
+/* slide 3: os 8 recursos da tecnologia proprietária, 4 × 2, fio ouro curto sobre cada um */
+.comex-subtitulo { margin: clamp(56px, 5vw, 80px) 0 0; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: clamp(19px, 1.5vw, 23px); font-weight: 400; line-height: 1.3; }
+.comex-itens { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 32px; margin: 28px 0 0; padding: 0; list-style: none; }
+.comex-itens li { position: relative; padding: 22px 0 28px; border-top: 1px solid var(--line); font-size: clamp(16px, 1.15vw, 18px); line-height: 1.4; }
+.comex-itens li::before { content: ''; position: absolute; top: -1px; left: 0; width: 28px; height: 2px; background: var(--accent); }
+/* slide 4: a rota da carga como linha do tempo (como o ciclo Real Estate da Home): fio ouro, ponto, número, etapa e público */
+.rota-linha { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 24px; margin: clamp(48px, 5vw, 72px) 0 0; padding: 0; list-style: none; counter-reset: etapa; }
+.rota-linha li { position: relative; padding-top: 46px; counter-increment: etapa; }
+.rota-linha li::before {
+  content: ''; position: absolute; top: 0; left: 0; right: -24px; height: 10px;
+  background: radial-gradient(circle 4.5px at 5px 5px, var(--accent) 95%, transparent 100%) no-repeat,
+    linear-gradient(var(--accent), var(--accent)) 0 4.5px / 100% 1px no-repeat;
+}
+.rota-linha li:last-child::before { right: auto; width: 10px; }
+.rota-linha li::after { content: '0' counter(etapa); position: absolute; top: 20px; left: 0; font-size: 13px; letter-spacing: .08em; color: var(--accent); }
+.rota-etapa { display: block; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: clamp(17px, 1.25vw, 20px); font-weight: 500; line-height: 1.3; color: var(--graphite); }
+.rota-publico { display: block; margin-top: 10px; font-size: 15px; line-height: 1.5; color: var(--ink-soft); }
+/* slides 5–7: as abas da irbroker no marinho da Comex */
+.theme-comex .solucoes-abas { --graphite: var(--paper); --ink-soft: var(--body); --teal-dark: var(--accent); }
+.theme-comex .solucoes-abas .abas-frentes button[aria-selected="true"] { background: rgba(236, 231, 223, .05); }
+.theme-comex .painel-rotulo { font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: .14em; color: var(--accent); }
+/* 08/12, item 56: as mesmas abas no azul-noite da WellCare (ciano de destaque, Figtree; sem a pedra da irbroker) */
+.theme-wellcare .solucoes-abas { --graphite: var(--white); --ink-soft: var(--body); --teal-dark: var(--accent); }
+.theme-wellcare .solucoes-abas .abas-frentes button { font-family: 'Figtree', sans-serif; }
+.theme-wellcare .solucoes-abas .abas-frentes button[aria-selected="true"] { background: rgba(255, 255, 255, .05); }
+.theme-wellcare .painel-texto h2 { font-family: 'Figtree', sans-serif; font-weight: 300; letter-spacing: -.01em; }
+/* tabelas de uma coluna (listas dos slides 5–7 da v33) e mais de uma tabela por aba */
+.exposicoes-uma th:first-child { width: auto; }
+.exposicoes-uma td { color: var(--graphite); font-weight: 500; }
+.exposicoes + .exposicoes { margin-top: 36px; }
+.painel-intro { max-width: 62ch; margin-top: 20px; font-size: 17px; line-height: 1.6; color: var(--ink-soft); text-wrap: pretty; }
+.painel-intro + .painel-intro { margin-top: 12px; }
+.painel-intro + .exposicoes { margin-top: 36px; }
+.exposicoes-detalhe { display: block; margin-top: 4px; font-size: 14px; font-weight: 400; line-height: 1.45; color: var(--ink-soft); }
+/* slide 9: a faixa de números da Home, só com os 4 da v29 Comex */
+.comex-numeros.proof-numbers { padding-block: 112px; border: 0; }
+.comex-numeros .proof-sinal { color: var(--accent); }
+.comex-numeros + .guias-tema { padding-top: 32px; }
+/* slide 13: diagnóstico; as 4 dimensões numa régua de fios, o convite com fio ouro à esquerda */
+.diagnostico-itens { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 40px 0 0; padding: 0; list-style: none; border-block: 1px solid var(--line); }
+.diagnostico-itens li { padding: 22px 24px; font-size: clamp(17px, 1.3vw, 21px); font-weight: 300; }
+.diagnostico-itens li:first-child { padding-left: 0; }
+.diagnostico-itens li + li { border-left: 1px solid var(--line); }
+.diagnostico-convite { max-width: 52ch; margin-top: 36px; padding-left: 20px; border-left: 2px solid var(--accent); font-size: clamp(18px, 1.4vw, 22px); font-weight: 300; line-height: 1.5; }
+@media (max-width: 1023px) {
+  .comex-itens { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* rota vertical: ponto e fio à esquerda, número ao lado do ponto */
+  .rota-linha { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .rota-linha li { padding: 0 0 0 46px; }
+  .rota-linha li::before {
+    top: 6px; bottom: -34px; left: 0; right: auto; width: 10px; height: auto;
+    background: radial-gradient(circle 4.5px at 5px 5px, var(--accent) 95%, transparent 100%) no-repeat,
+      linear-gradient(var(--accent), var(--accent)) 4.5px 0 / 1px 100% no-repeat;
+  }
+  .rota-linha li:last-child::before { bottom: auto; height: 10px; }
+  .rota-linha li::after { top: 3px; left: 18px; font-size: 12px; }
+}
+@media (max-width: 767px) {
+  .comex-numeros.proof-numbers { padding-block: 72px; }
+  .diagnostico-itens { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .diagnostico-itens li { padding: 16px 0; }
+  .diagnostico-itens li + li { border-left: 0; }
+  .diagnostico-itens li:nth-child(even) { padding-left: 16px; border-left: 1px solid var(--line); }
+  .diagnostico-itens li:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+@media (max-width: 560px) {
+  .comex-itens { grid-template-columns: minmax(0, 1fr); }
+  .comex-itens li { padding: 16px 0 18px; }
+}
+/* Celular: os nomes dos perfis da Comex são longos; as abas empilham (sem rolagem lateral nem nome cortado). */
+@media (max-width: 767px) {
+  :is(.theme-comex, .theme-wellcare) .solucoes-abas .abas-frentes { flex-direction: column; gap: 0; overflow: visible; border-top: 1px solid var(--line); }
+  :is(.theme-comex, .theme-wellcare) .solucoes-abas .abas-frentes button { padding: 14px 0; margin: 0; border-bottom: 1px solid var(--line); text-align: left; }
+  :is(.theme-comex, .theme-wellcare) .solucoes-abas .abas-frentes button:last-child { border-bottom-color: transparent; }
+  :is(.theme-comex, .theme-wellcare) .solucoes-abas .abas-frentes button[aria-selected="true"] { border-bottom: 2px solid var(--accent); }
+  :is(.theme-comex, .theme-wellcare) .solucoes-abas .abas-frentes button span { white-space: normal; }
+}
+.exposicoes table:not(:has(thead)) { border-top: 1px solid var(--graphite); }
+
+/* ===== Auditoria geral 08/12 (A1, A4–A9, A15): fios finos no lugar de caixas, ícones e véus fracos ===== */
+/* A1: aviso legal do rodapé sem transparência (dava 3,7:1 no rodapé claro da WellCare); mesma cor da linha do CNPJ,
+   que já passa nos dois rodapés (escuro da irbroker/Comex, claro da WellCare). Fica discreto pelo corpo de 12px. */
+.footer-aviso { opacity: 1; color: inherit; }
+
+/* A4: Nossa história em lista editorial; fio fino acima de cada empresa, sem ícones nem linha ligando. */
+.historia-lista { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 40px; margin: 0; padding: 0; list-style: none; }
+.historia-lista > li { padding-top: 24px; border-top: 1px solid var(--line); }
+.historia-lista h3 { margin: 0 0 12px; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: 24px; font-weight: 400; }
+.historia-lista p { margin: 0; color: var(--body); font-size: 16px; line-height: 1.6; }
+.historia-itens { margin: 12px 0 0; padding-left: 18px; color: var(--body); font-size: 14px; line-height: 1.7; }
+.historia-link {
+  display: inline-block; margin-top: 14px; font-weight: 600; font-size: 15px;
+  color: color-mix(in srgb, var(--marca) 62%, #000); /* cor da marca escurecida: 4,5:1 sobre o papel */
+  text-decoration: underline; text-underline-offset: 4px;
+}
+@media (max-width: 1099px) { .historia-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; } }
+@media (max-width: 767px) { .historia-lista { grid-template-columns: minmax(0, 1fr); row-gap: 32px; } }
+
+/* A8: diferenciais em lista com fios (título à esquerda, texto à direita), sem ícones nem cartões. */
+.diferenciais-lista { margin: 48px 0 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
+.diferenciais-lista > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 16px 40px; padding: 28px 0; border-top: 1px solid var(--line); }
+.diferenciais-lista h3 { margin: 0; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: 22px; font-weight: 400; }
+.diferenciais-lista p { margin: 0; max-width: 60ch; color: var(--body); line-height: 1.6; }
+.diferenciais-lista .diferencial-numero { margin-top: 14px; }
+.diferenciais-lista .diferencial-numero strong { font-size: 40px; }
+.diferenciais-lista .diferencial-locais { margin: 12px 0 0; padding: 0; border: 0; font-weight: 600; }
+/* Valores: uma coluna, nome à esquerda e frase à direita, fio fino entre eles. */
+.about-valores ul { grid-template-columns: minmax(0, 1fr); gap: 0; border-bottom: 1px solid var(--white-a19); }
+.about-valores li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 8px 40px; align-items: baseline; padding-block: 18px; border-top: 1px solid var(--white-a19) !important; }
+.about-valores li span { margin-top: 0; }
+@media (max-width: 767px) {
+  .diferenciais-lista > li, .about-valores li { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* A9: os números da Home numa faixa só, alinhada à esquerda; fio fino acima de cada número. */
+.numeros-grupo { padding-block: 120px; background: var(--paper); }
+.numeros-grupo-cabeca p { max-width: 52ch; }
+.numeros-grupo-cabeca h2 { margin: 0; }
+.numeros-grupo-cabeca p, .numeros-grupo-sub p { margin: 16px 0 0; color: var(--ink-soft); font-size: var(--t-texto, 18px); line-height: 1.6; }
+.numeros-grupo .numeros-grupo-linha { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px 40px; margin-top: 56px; }
+.numeros-grupo .numeros-grupo-contents { display: contents; }
+.numeros-grupo .proof-number,
+.numeros-grupo .proof-number:nth-child(n),
+.numeros-grupo-sub { padding: 24px 0 0; border: 0 !important; border-top: 1px solid var(--graphite-a18) !important; text-align: left; }
+.numeros-grupo .proof-number strong { display: block; font-size: clamp(40px, 3.6vw, 56px); }
+.numeros-grupo .numeros-grupo-apoio .proof-number strong { font-size: clamp(34px, 2.9vw, 44px); }
+.numeros-grupo .proof-number h3 { margin: 16px 0 8px; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: 19px; font-weight: 500; }
+.numeros-grupo .proof-number p { max-width: 30ch; margin: 0; color: var(--body); font-size: 15px; line-height: 1.55; }
+.numeros-grupo-subtitulo { margin: 0; color: var(--graphite) !important; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: 22px !important; font-weight: 400; line-height: 1.3 !important; }
+.numeros-grupo-sub p + p { font-size: 15px; }
+@media (max-width: 1099px) {
+  .numeros-grupo .numeros-grupo-linha { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .numeros-grupo-sub { grid-column: 1 / -1; }
+}
+@media (max-width: 767px) {
+  .numeros-grupo { padding-block: 72px; }
+  .numeros-grupo .numeros-grupo-linha { gap: 32px 20px; margin-top: 40px; }
+  .numeros-grupo .proof-number strong { font-size: 32px !important; }
+  .numeros-grupo .proof-number h3 { font-size: 17px; }
+}
+
+/* A5–A7: Contato sem moldura no formulário; opções de empresa com fio de 1px e marca de escolha; erros junto do campo. */
+.contact-page .contact-form-wrap .contact-form,
+.contact-form-column .contact-form { padding: 0 !important; border: 0 !important; background: none !important; }
+.contact-form-column .contact-option {
+  position: relative;
+  padding-right: 40px !important;
+  border: 1px solid var(--field-line) !important; /* 3,9:1: contorno visível de controle */
+  background: none !important;
+}
+.contact-form-column .contact-option::after {
+  content: ''; position: absolute; top: 14px; right: 14px; width: 14px; height: 14px;
+  border: 1px solid var(--field-line); border-radius: 50%;
+}
+.contact-form-column .contact-option.is-selected {
+  border-color: var(--teal-dark) !important;
+  box-shadow: inset 0 0 0 1px var(--teal-dark) !important;
+  background: var(--white) !important;
+}
+.contact-form-column .contact-option.is-selected::after { border-color: var(--teal-dark); background: radial-gradient(circle, var(--teal-dark) 0 4px, transparent 4.5px); }
+@media (hover: hover) and (pointer: fine) { .contact-form-column .contact-option:hover { border-color: var(--teal-dark) !important; } }
+.campo-erro { display: block; margin-top: 6px; color: var(--error-dark); font-size: 14px; line-height: 1.4; }
+.contact-form [aria-invalid="true"]:not([type="radio"]):not([type="checkbox"]) { border-color: var(--error-dark) !important; }
+.contact-form__options:has([aria-invalid="true"]) .contact-option { border-color: var(--error-dark) !important; }
+/* E-mails e escritórios: sem fundo, borda ou círculo; um fio fino separa cada item. */
+.contato-empresas, .contato-escritorio { background: none !important; border: 0 !important; }
+.contato-empresas > li,
+.contato-empresas > li + li { margin-top: 0; padding: 20px 0; background: none; border: 0 !important; border-top: 1px solid var(--line) !important; }
+.contato-escritorios { gap: 0; }
+.contato-escritorio { padding: 20px 0; border-top: 1px solid var(--line) !important; }
+.contato-escritorio-tipo { padding: 0; border-radius: 0; background: none; }
+
+/* A15: celular, a trilha sobre a foto das frentes pede véu mais escuro no topo (Corporate dava 4,0:1). */
+@media (max-width: 767px) {
+  .vertical-hero .hero-shade {
+    background: linear-gradient(180deg, rgba(var(--veu), .8) 0, rgba(var(--veu), .74) 200px, rgba(var(--veu), .62) 320px, rgba(var(--veu), .6) 100%);
+  }
+}
+/* A14: cartão da Comex na Home com o logo sem "CORRETORA DE SEGUROS" (nome 35% maior no próprio SVG) e um pouco mais alto. */
+.grupo-logo.comex { height: 36px; }
+/* 08/12, Sobre (S8): Quem somos em coluna única, título alinhado ao texto. */
+.about-intro { display: block; }
+.about-intro .about-title { margin-bottom: clamp(24px, 2.4vw, 36px); }
+.about-intro .about-quem-somos-texto { max-width: 70ch; }
+.about-intro .about-intro-body { display: block; }
+/* Missão e Visão (marinho) encostam no fechamento (marinho): sem somar os dois respiros. */
+.about-values { padding-bottom: clamp(24px, 2.5vw, 40px) !important; border-bottom: 1px solid rgba(236, 231, 223, .14); }
+/* 08/12, Radar do mercado (Home e frentes): cartões com foto, empresa · data, título e "Ler a nota"; fios finos, sem caixas. */
+.radar-cartoes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 2.4vw, 40px); margin-top: clamp(28px, 2.6vw, 40px); }
+.radar-cartoes article, .radar-cartoes article:last-child { display: block; padding: 0; border: 0; grid-template-columns: none; }
+.radar-cartao { display: flex; flex-direction: column; gap: 12px; height: 100%; padding-top: 18px; border-top: 1px solid var(--line); color: inherit; text-decoration: none; }
+.radar-cartao img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 6px; }
+.radar-cartoes .content-meta { margin: 0; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--teal-dark); }
+.radar-cartoes .radar-cartao h3 { margin: 0; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-weight: 400; font-size: clamp(17px, 1.3vw, 21px); line-height: 1.35; color: var(--graphite); text-wrap: pretty; }
+.radar-cartao-ler { margin-top: auto; padding-top: 6px; font-size: 14px; color: var(--graphite); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) { .radar-cartao:hover h3 { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; } }
+.radar-cartao:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+@media (max-width: 900px) { .radar-cartoes { grid-template-columns: minmax(0, 1fr); } .radar-cartao img { aspect-ratio: 16 / 9; } }
+/* nas páginas Comex e WellCare o radar fica sobre fundo escuro: título e chamada claros */
+:is(.theme-comex, .theme-wellcare) .radar-cartoes .radar-cartao h3, :is(.theme-comex, .theme-wellcare) .radar-cartao-ler { color: var(--paper); }
+.radar-cartoes .radar-cartao img { height: auto !important; aspect-ratio: 16 / 10 !important; max-height: none; }
+/* Sobre: o 2º parágrafo do topo continua o 1º, sob o mesmo fio ouro. */
+.about-hero .hero-description { margin-bottom: 0; }
+.about-hero .hero-description-2 { margin-top: 0; padding-top: 14px; }

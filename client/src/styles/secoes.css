@@ -76,7 +76,7 @@ p {
   left: 0;
 }
 .method-line h3 {
-  font-family: 'Source Serif 4', Georgia, serif;
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
   font-weight: 300;
   font-size: 34px;
   margin-bottom: 18px;
@@ -100,7 +100,7 @@ p {
 /* 12/11: título e texto entram quando a linha alcança o nó; o nó solta um anel uma vez; traço sob o título no hover. */
 .method-step h3,
 .method-step p {
-  opacity: .25;
+  opacity: .7; /* 18/11: antes .25; com .7 o texto passa de 4,5:1 antes da animação chegar */
   transform: translateY(14px);
   transition: opacity 700ms cubic-bezier(.16, 1, .3, 1), transform 700ms cubic-bezier(.16, 1, .3, 1);
 }
@@ -142,9 +142,9 @@ p {
   transform-origin: left center;
   transition: transform 400ms cubic-bezier(.16, 1, .3, 1);
 }
-.method-line > div:hover h3::after {
+@media (hover: hover) and (pointer: fine) { .method-line > div:hover h3::after {
   transform: scaleX(1);
-}
+} }
 .method-step .method-node {
   background: var(--on-dark-muted);
   z-index: 1;
@@ -212,7 +212,7 @@ p {
   padding: 0;
 }
 .audience-list li {
-  font-family: 'Source Serif 4', serif;
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
   font-weight: 300;
   font-size: 32px;
   line-height: 1.3;
@@ -224,7 +224,7 @@ p {
 .signals-list li {
   border-bottom: 1px solid var(--line);
   font-size: 24px;
-  font-family: 'Source Serif 4', serif;
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
   font-weight: 300;
   padding-block: 23px;
   line-height: 1.4;
@@ -239,12 +239,12 @@ p {
   color: var(--body);
 }
 .large-body {
-  font-family: 'Source Serif 4', serif;
-  font-weight: 300;
+  font-family: 'Source Sans 3', sans-serif; /* 18/11: parágrafos longos na fonte de leitura; Montserrat fica nos títulos */
+  font-weight: 400;
 }
 /* Sobre: títulos grandes e ícones de traço (o rótulo pequeno do Editorial ficou fraco aqui, pedido de 09/11). */
 .about-title {
-  font-family: 'Source Serif 4', Georgia, serif;
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
   font-size: clamp(32px, 3.4vw, 46px);
   font-weight: 400;
   line-height: 1.1;
@@ -278,16 +278,20 @@ p {
 }
 .about-areas strong {
   display: block;
-  font-family: 'Source Serif 4', serif;
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
   font-weight: 400;
   font-size: 24px;
 }
-.about-areas a:hover strong,
 .about-areas a:focus-visible strong {
   text-decoration: underline;
   text-decoration-color: var(--teal);
   text-underline-offset: 4px;
 }
+@media (hover: hover) and (pointer: fine) { .about-areas a:hover strong {
+  text-decoration: underline;
+  text-decoration-color: var(--teal);
+  text-underline-offset: 4px;
+} }
 .about-areas span {
   display: block;
   margin-top: 6px;
@@ -299,6 +303,27 @@ p {
   .about-areas {
     grid-template-columns: 1fr;
   }
+}
+.about-grupo + .about-grupo {
+  margin-top: 8px;
+}
+.about-grupo-rotulo {
+  margin: 32px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--teal-dark, var(--body));
+}
+.about-grupo-rotulo + .about-areas {
+  margin-top: 12px;
+}
+.about-itens {
+  margin: 0 0 18px;
+  padding-left: 18px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--body);
 }
 .about-offices {
   display: grid;
@@ -354,7 +379,7 @@ p {
 .about-values-text {
   margin: 0;
   max-width: 30ch;
-  font-family: 'Source Serif 4', Georgia, serif;
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
   font-size: clamp(26px, 2.4vw, 34px);
   font-weight: 300;
   line-height: 1.3;
@@ -445,7 +470,7 @@ p {
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 359px) {
   .trigger-list {
     grid-template-columns: 1fr;
     gap: 0;
@@ -482,7 +507,7 @@ p {
   padding: 30px 0 32px;
 }
 .trigger-copy .trigger-list h3 {
-  font-family: 'Source Serif 4', serif;
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
   font-size: 27px;
   font-weight: 300;
   max-width: none;
@@ -515,7 +540,7 @@ p {
   min-height: 140px;
 }
 .process-node h3 {
-  font-family: 'Source Serif 4', serif;
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
   font-size: 38px;
   font-weight: 300;
 }
@@ -623,7 +648,7 @@ p {
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 359px) {
   .process-node h3 {
     font-size: 22px;
   }
@@ -669,7 +694,7 @@ p {
 .solution-list li {
   border-top: 1px solid var(--line);
   padding-block: 25px;
-  font-family: 'Source Serif 4', Georgia, serif;
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
   font-size: 30px;
   font-weight: 300;
   line-height: 1.3;
@@ -774,10 +799,12 @@ p {
   text-underline-offset: 5px;
   transition: text-decoration-color 160ms ease-out;
 }
-.trigger-link:hover,
 .trigger-list article.is-active .trigger-link {
   text-decoration-color: var(--teal);
 }
+@media (hover: hover) and (pointer: fine) { .trigger-link:hover {
+  text-decoration-color: var(--teal);
+} }
 /* Telas largas: os quatro casos em duas colunas, sem sobra à direita do texto. */
 @media (min-width: 1200px) {
   .trigger-copy .trigger-list {
@@ -803,7 +830,7 @@ p {
   justify-content: space-between;
   gap: 24px;
   padding-block: 22px;
-  font-family: 'Source Serif 4', Georgia, serif;
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
   font-size: clamp(20px, 1.8vw, 24px);
   font-weight: 400;
   line-height: 1.35;
@@ -888,7 +915,7 @@ p {
 }
 .solution-grid h3 {
   margin-top: 18px;
-  font-family: 'Source Serif 4', Georgia, serif;
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
   font-size: 24px;
   font-weight: 400;
   line-height: 1.25;
@@ -922,3 +949,472 @@ p {
   }
 }
 
+
+/* Riscos Corporativos no slide: enquadra o rosto da executiva, não a mesa (17/11). */
+.trigger-photo-sticky .foto-corporateCase {
+  object-position: 12% 30%;
+}
+
+/* Nossos diferenciais (Sobre, 17/11): quatro colunas com fio no topo, como o método. */
+.about-diferenciais-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 48px;
+}
+.about-diferenciais-grid article {
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.about-diferenciais-grid h3 {
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.25;
+}
+.about-diferenciais-grid p {
+  margin-top: 14px;
+  color: var(--body);
+  line-height: 1.6;
+}
+@media (max-width: 1099px) {
+  .about-diferenciais-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  .about-diferenciais-grid { grid-template-columns: 1fr; gap: 8px; margin-top: 32px; }
+}
+
+/* Valores (17/11): ocupam a largura toda abaixo de Missão e Visão, em cinco colunas curtas. */
+.about-valores {
+  grid-column: 1 / -1;
+}
+.about-valores ul {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.about-valores strong {
+  display: block;
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+}
+.about-valores span {
+  display: block;
+  margin-top: 10px;
+  color: var(--on-photo, var(--paper));
+  opacity: .82;
+  line-height: 1.55;
+}
+@media (max-width: 1099px) {
+  .about-valores ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  .about-valores ul { grid-template-columns: 1fr; gap: 20px; }
+}
+
+.about-intro-body .large-body + .large-body {
+  margin-top: 18px;
+}
+
+/* 5 soluções (Riscos Corporativos): 3 em cima e 2 embaixo, sem célula vazia (18/11). */
+@media (min-width: 960px) {
+  .solution-grid:has(> li:nth-child(5):last-child) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .solution-grid:has(> li:nth-child(5):last-child) > li {
+    grid-column: span 2;
+  }
+  .solution-grid:has(> li:nth-child(5):last-child) > li:nth-child(n+4) {
+    grid-column: span 3;
+  }
+}
+
+/* Guias sobre o tema, nas páginas das especialidades (18/11). */
+.guias-tema ul {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.guias-tema a {
+  display: grid;
+  gap: 6px;
+  padding-block: 20px;
+  border-top: 1px solid var(--line);
+  color: inherit;
+  text-decoration: none;
+}
+.guias-tema strong {
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+}
+@media (hover: hover) and (pointer: fine) { .guias-tema a:hover strong {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 5px;
+} }
+.guias-tema span {
+  color: var(--body);
+  max-width: 70ch;
+}
+.guide-area {
+  margin-top: 14px;
+  font-size: 15px;
+}
+.guide-area a {
+  text-decoration: underline;
+  text-decoration-color: var(--teal);
+  text-underline-offset: 4px;
+}
+
+/* ===== Sobre reorganizado (18/11) ===== */
+/* Quem somos: texto curto + quatro números. */
+.about-numeros {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin: 40px 0 0;
+}
+.about-numeros div {
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.about-numeros dt {
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  font-size: clamp(28px, 2.6vw, 38px);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--teal-dark);
+  white-space: nowrap;
+}
+.about-numeros dd {
+  margin: 8px 0 0;
+  color: var(--body);
+  font-size: 15px;
+  line-height: 1.45;
+}
+/* Nossa história (A4 08/12: a lista editorial fica em ajustes-taste.css). */
+.about-historia .about-title,
+.about-estrutura .about-title {
+  margin-bottom: 40px;
+}
+.linha-tempo-fecho {
+  margin: 48px 0 0;
+  max-width: 40ch;
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 300;
+  line-height: 1.35;
+}
+/* Como o grupo se organiza: cartões clicáveis. */
+.about-estrutura-intro {
+  margin: -24px 0 8px;
+  color: var(--body);
+  font-size: 18px;
+}
+.about-cartoes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.about-cartoes > li > a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 28px 30px;
+  background: #fff;
+  border: 1px solid var(--line);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+.about-cartoes > li > a:focus-visible {
+  border-color: var(--teal);
+  box-shadow: 0 10px 30px rgba(13, 27, 42, .08);
+}
+@media (hover: hover) and (pointer: fine) { .about-cartoes > li > a:hover {
+  border-color: var(--teal);
+  box-shadow: 0 10px 30px rgba(13, 27, 42, .08);
+} }
+.about-cartoes strong {
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+}
+.about-cartoes > li > a > span {
+  margin-top: 8px;
+  color: var(--body);
+  line-height: 1.55;
+}
+.about-cartoes .about-itens {
+  margin: 14px 0 0;
+}
+.about-cartao-link {
+  margin-top: auto;
+  padding-top: 18px;
+  color: var(--teal-dark);
+  font-style: normal;
+  font-weight: 600;
+  font-size: 15px;
+}
+.about-estrutura .about-grupo + .about-grupo {
+  margin-top: 32px;
+}
+.about-estrutura .about-grupo-rotulo {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 15px;
+}
+/* Missão, Visão e Valores: rótulos legíveis e valores com mais corpo. */
+.about-values-label {
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.about-valores strong {
+  font-size: 21px;
+}
+.about-valores span {
+  font-size: 16px;
+}
+.about-valores li {
+  padding-top: 18px;
+  border-top: 1px solid var(--white-a19);
+}
+.about-values article.about-valores {
+  border-top: 0;
+}
+@media (max-width: 1099px) {
+  .about-numeros {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767px) {
+  .about-cartoes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .about-numeros dt {
+    font-size: 26px;
+  }
+}
+
+/* Três diferenciais (18/11, sem repetir a especialidade já mostrada em "Como o grupo se organiza"). */
+.about-diferenciais-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 1099px) {
+  .about-diferenciais-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  .about-diferenciais-grid { grid-template-columns: 1fr; }
+}
+
+/* Números do Quem somos em 2 x 2 (a coluna de texto não comporta 4 lado a lado). */
+.about-numeros {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 560px;
+}
+
+
+/* Diferenciais em cartões com elemento visual (18/11). */
+.about-diferenciais-grid {
+  gap: 20px;
+}
+.diferencial {
+  display: flex;
+  flex-direction: column;
+  padding: 32px 30px 30px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--teal);
+}
+.about-diferenciais-grid .diferencial {
+  padding-top: 32px;
+}
+.diferencial-visual {
+  display: flex;
+  align-items: flex-end;
+  min-height: 64px;
+  margin-bottom: 22px;
+  --icone: var(--teal-dark);
+}
+.diferencial-visual .solucao-icone {
+  width: 48px;
+  height: 48px;
+}
+.diferencial-numero {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0;
+}
+.diferencial-numero strong {
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 64px;
+  font-weight: 300;
+  line-height: .9;
+  color: var(--teal-dark);
+  letter-spacing: -.02em;
+}
+.diferencial-numero span {
+  color: var(--body);
+  font-size: 15px;
+}
+.diferencial h3 {
+  margin: 0 0 10px;
+}
+.diferencial > p {
+  margin: 0;
+}
+.diferencial-locais {
+  display: grid;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+  font-size: 15px;
+  font-weight: 600;
+}
+.diferencial-locais li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.diferencial-pino {
+  width: 18px;
+  height: 18px;
+  color: var(--teal-dark);
+  flex: 0 0 auto;
+}
+/* Revelar em sequência (componente Revelar). */
+.revelar-armado > * {
+  opacity: 0;
+  transform: translateY(18px);
+}
+.revelar-visivel > * {
+  opacity: 1;
+  transform: none;
+  transition: opacity 600ms ease-out, transform 600ms ease-out;
+}
+.revelar-visivel > :nth-child(2) { transition-delay: 180ms; }
+.revelar-visivel > :nth-child(3) { transition-delay: 360ms; }
+.revelar-visivel > :nth-child(4) { transition-delay: 540ms; }
+.about-diferenciais-grid .diferencial {
+  border-top: 3px solid var(--teal);
+}
+
+/* Diagrama: um parágrafo único no lugar dos três textos curtos (18/11). */
+.process-resumo {
+  max-width: 62ch;
+  margin: 40px auto 0;
+  color: var(--body);
+  font-size: var(--t-texto, 18px);
+  line-height: 1.65;
+  text-align: center;
+}
+.process-flow .process-resumo {
+  grid-column: 1 / -1;
+  order: 99; /* sempre depois do diagrama (no celular a grade reordena os itens) */
+}
+
+/* Seção do diagrama na Home (18/11): título centrado sobre o diagrama, legenda em cada ponta, parágrafo legível. */
+.process-section .process-heading {
+  justify-content: center;
+  text-align: center;
+}
+.process-section .process-heading h2 {
+  max-width: 22ch;
+  margin-inline: auto;
+}
+.process-legenda {
+  margin: 8px 0 0;
+  color: var(--body);
+  font-size: var(--t-rotulo, 14px);
+  letter-spacing: .02em;
+}
+.process-symbol {
+  position: relative;
+}
+.process-legenda-centro {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 6px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.process-flow .process-resumo {
+  max-width: 58ch;
+  margin-top: 64px;
+  color: var(--ink-soft, var(--graphite));
+  font-size: 20px;
+  line-height: 1.6;
+}
+@media (max-width: 767px) {
+  .process-legenda-centro {
+    position: static;
+    transform: none;
+  }
+  .process-flow .process-resumo {
+    font-size: 17px;
+    margin-top: 32px;
+  }
+}
+.process-diagram .process-node:not(.process-symbol) {
+  flex-direction: column;
+  text-align: center;
+}
+@media (max-width: 767px) {
+  .process-diagram .process-symbol {
+    flex-direction: column;
+  }
+}
+
+/* 23/11: Riscos Corporativos com "Para quem é" dentro de cada solução. Sem rótulos: o público vem
+   abaixo de um filete e os decisores em seguida, menores e na cor de destaque. */
+.solution-grid .solucao-publico {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  color: var(--ink-soft);
+  max-width: none; /* o filete acompanha a largura do cartão */
+}
+.solution-grid .solucao-decisores {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--teal-dark);
+}
+/* 08/12 (v19): rótulos "Aplicações" e "Soluções irbroker" acima das listas de cada frente. */
+.solution-grid .solucao-rotulo {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.solution-grid .solucao-decisores {
+  margin-top: 14px;
+  font-weight: 500;
+  line-height: 1.55;
+}
+.solution-grid .solucao-item {
+  white-space: nowrap;
+}
+@media (max-width: 359px) {
+  /* "Carta Fidejussória e Título de Capitalização" não cabe inteiro numa linha estreita. */
+  .solution-grid .solucao-item {
+    white-space: normal;
+  }
+}

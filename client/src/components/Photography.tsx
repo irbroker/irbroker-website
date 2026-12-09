@@ -1,25 +1,31 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { useInView, useReducedMotion } from 'motion/react';
 import { areaVideos, brand, brandDimensions, media } from '../data/media';
-import { verticals } from '../data/content';
+import { useDados } from '../data/idioma';
+import { useI18n } from '../i18n';
+import { srcset } from '../data/variantes';
 import HeroTitle from './HeroTitle';
 import AnimatedHeading from './AnimatedHeading';
 import HeroVideo from './HeroVideo';
+import IconeSolucao, { type NomeIcone } from './IconeSolucao';
 import { Breadcrumb } from './SiteLayout';
 
 export function Hero({ image = 'hero', title, label, description, children, className = '', brand: verticalBrand }: { image?: keyof typeof media; title: string; label?: string; description?: string; children?: ReactNode; className?: string; brand?: 'comex' | 'wellcare' }) {
+  const { t } = useI18n();
   const comex = verticalBrand === 'comex';
   const home = className.includes('home-hero');
   const areaVideo = !home && !comex && image in areaVideos ? areaVideos[image as keyof typeof areaVideos] : undefined;
   // Com vídeo de área, o pôster do vídeo é a foto de base (celular e movimento reduzido).
   const photo = areaVideo ? { src: areaVideo.poster, width: areaVideo.width, height: areaVideo.height } : media[comex ? 'comexHero' : image];
   return <section className={`photo-hero photo-${image} ${className} ${home || comex || areaVideo ? 'video-hero' : ''} ${verticalBrand ? `brand-${verticalBrand}` : ''}`}>
-    <img className="hero-photo" src={photo.src} alt="" aria-hidden="true" width={photo.width} height={photo.height} fetchPriority="high" />
+    <img className="hero-photo" src={photo.src} srcSet={srcset(photo.src)} sizes="100vw" alt="" aria-hidden="true" width={photo.width} height={photo.height} fetchPriority="high" />
     {(home || comex || areaVideo) && <HeroVideo kind={comex ? 'comex' : areaVideo ? 'area' : 'home'} video={areaVideo} />}
     <div className="hero-shade" aria-hidden="true" />
     <div className="wrap hero-content">
-      {!home && label && <Breadcrumb className="hero-kicker" items={[{ label: 'Soluções' }, { label }]} />}
+      {!home && label && <Breadcrumb className="hero-kicker" items={[{ label: t('Soluções', 'Solutions') }, { label }]} />}
       {verticalBrand && <div className={`bridge-wordmark ${verticalBrand}`}><img className="bridge-logo" src={brand[verticalBrand]} alt={label} width={brandDimensions[verticalBrand].width} height={brandDimensions[verticalBrand].height} /></div>}
+      {/* Rodada 2 de 08/12 (item 24): assinatura da marca, só na Home, como na capa do institucional. */}
+      {home && <p className="hero-assinatura" lang="en">PROTECTING BUSINESS PERFORMANCE</p>}
       {home ? <HeroTitle title={title} /> : <h1>{title}</h1>}
       {description && <p className="hero-description">{description}</p>}
       {children && <div className="hero-actions">{children}</div>}
@@ -27,62 +33,49 @@ export function Hero({ image = 'hero', title, label, description, children, clas
   </section>;
 }
 
-export function Verticals({ compact = false }: { compact?: boolean }) {
-  const panels = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(0);
-  const [desktop, setDesktop] = useState<boolean | null>(null);
-  const [hovered, setHovered] = useState<number | null>(null);
-  const [focused, setFocused] = useState<number | null>(null);
-  const reduced = useReducedMotion();
-  const expanded = hovered ?? focused;
+// 08/12, item 30 (usuário, print do slide 10 da v19: "fazer com as mesmas imagens, colocar aquele cano em cima que liga os
+// fluxos e dar ênfase nas duas principais"): 4 cartões ligados por um fio ouro no alto; as duas linhas da irbroker em destaque.
+const CARTOES: Record<string, { foto: string; icone: NomeIcone; linha?: string }> = {
+  corporate: { foto: 'grupo-corporate', icone: 'maleta', linha: 'Corporate' },
+  'real-estate': { foto: 'grupo-realestate', icone: 'predio', linha: 'Real Estate' },
+  'comex-broker': { foto: 'grupo-comex', icone: 'navio' },
+  wellcare: { foto: 'grupo-wellcare', icone: 'saude' },
+};
 
-  useEffect(() => {
-    const query = window.matchMedia('(min-width: 768px)');
-    const update = () => { setDesktop(query.matches); setHovered(null); setFocused(null); };
-    update();
-    query.addEventListener('change', update);
-    return () => query.removeEventListener('change', update);
-  }, []);
+export function Verticals() {
+  const { t, l } = useI18n();
+  const { verticals } = useDados();
+  const grade = useRef<HTMLUListElement>(null);
+  const visivel = useInView(grade, { once: true, amount: 0.3 });
+  const emTela = useInView(grade, { amount: 0.2 }); // item 34: o pulso do cano só corre com a seção na tela
+  const reduzido = useReducedMotion();
+  const [armado, setArmado] = useState(false);
+  useEffect(() => setArmado(!reduzido), [reduzido]);
+  const estado = (armado ? (visivel ? ' is-visivel' : ' is-armada') : '') + (armado && emTela ? ' em-tela' : '');
 
-  useEffect(() => {
-    const element = panels.current;
-    if (!element) return;
-    const update = () => {
-      const items = Array.from(element.querySelectorAll<HTMLElement>('.vertical-panel'));
-      const first = items[0]?.offsetLeft || 0;
-      let nearest = 0;
-      let distance = Infinity;
-      items.forEach((item, index) => {
-        const delta = Math.abs(item.offsetLeft - first - element.scrollLeft);
-        if (delta < distance) { distance = delta; nearest = index; }
-      });
-      setActive(nearest);
-    };
-    element.addEventListener('scroll', update, { passive: true });
-    const observer = new ResizeObserver(update);
-    observer.observe(element);
-    update();
-    return () => { element.removeEventListener('scroll', update); observer.disconnect(); };
-  }, []);
-
-  function showPanel(index: number) {
-    const element = panels.current;
-    const item = element?.querySelectorAll<HTMLElement>('.vertical-panel')[index];
-    if (!item || !element) return;
-    const first = element.querySelector<HTMLElement>('.vertical-panel')?.offsetLeft || 0;
-    element.scrollTo({ left: item.offsetLeft - first, behavior: reduced ? 'auto' : 'smooth' });
-  }
-
-  return <section id="verticais" className={`verticals-section ${compact ? 'verticals-compact' : ''}`}>
-    <div className="wrap verticals-heading"><AnimatedHeading>Um grupo, quatro especialidades.</AnimatedHeading></div>
-    <div ref={panels} id="painel-verticais" className="vertical-panels" role="region" aria-label="Especialidades do Grupo irbroker" tabIndex={0} onMouseLeave={() => setHovered(null)}>
-      {verticals.map((vertical, index) => <motion.a className={`vertical-panel panel-${vertical.imageKey} ${vertical.bridge ? `panel-${vertical.bridge}` : ''} ${expanded === index ? 'panel-active' : ''}`} href={`/${vertical.slug}`} key={vertical.slug} aria-label={vertical.name} initial={false} animate={desktop === null ? {} : { flexGrow: desktop ? (expanded === index ? 2.4 : 1) : 0 }} transition={{ duration: reduced ? 0 : .5, ease: 'easeOut' }} onMouseEnter={() => setHovered(index)} onFocus={() => setFocused(index)} onBlur={() => setFocused(null)}>
-        <img className="panel-photo" src={media[vertical.imageKey].src} alt="" width={media[vertical.imageKey].width} height={media[vertical.imageKey].height} loading="lazy" />
-        <span className="panel-shade" aria-hidden="true" />
-        {vertical.bridge && <div className="panel-brand"><img className={`panel-logo ${vertical.bridge}`} src={brand[vertical.bridge]} alt={vertical.name} width={brandDimensions[vertical.bridge].width} height={brandDimensions[vertical.bridge].height} loading="lazy" /></div>}
-        <div className="panel-copy"><h3 className={vertical.bridge ? 'sr-only' : undefined}>{vertical.name}</h3><div className="panel-details" aria-hidden={desktop === true && expanded !== index ? true : undefined}><p>{vertical.tagline}</p><span className="panel-link">Conhecer</span></div></div>
-      </motion.a>)}
+  return <section id="verticais" className="grupo-section">
+    <div className="wrap">
+      <AnimatedHeading>{t(<><strong>Integração</strong> onde o negócio exige <strong>estratégia</strong>.</>, <><strong>Integration</strong> where business demands <strong>strategy</strong>.</>)}</AnimatedHeading>
+      <ul ref={grade} className={`grupo-cartoes${estado}`}>
+        {verticals.map(vertical => {
+          const cartao = CARTOES[vertical.slug];
+          if (!cartao) throw new Error(`Cartão do grupo sem foto/ícone: ${vertical.slug}`);
+          return <li key={vertical.slug} className={vertical.bridge ? 'grupo-cartao' : 'grupo-cartao grupo-irbroker'}>
+            <a href={l(`/${vertical.slug}`)}>
+              <span className="grupo-foto">
+                <img src={`/media/${cartao.foto}.webp`} srcSet={`/media/${cartao.foto}-480.webp 480w, /media/${cartao.foto}.webp 960w`} sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 25vw" alt="" width="960" height="720" loading="lazy" />
+                <span className="grupo-icone"><IconeSolucao nome={cartao.icone} /></span>
+              </span>
+              <span className="grupo-texto">
+                {vertical.bridge
+                  ? <img className={`grupo-logo ${vertical.bridge}`} src={vertical.bridge === 'comex' ? brand.comexCartao : brand[vertical.bridge]} alt={vertical.name} width={brandDimensions[vertical.bridge].width} height={brandDimensions[vertical.bridge].height} loading="lazy" />
+                  : <span className="grupo-marca"><img src={brand.symbolSvg} alt="" width="598" height="698" /><span>irbroker</span><span className="grupo-linha">{cartao.linha}</span><span className="sr-only"> · {vertical.name}</span></span>}
+                <span className="grupo-tagline">{vertical.tagline}</span>
+              </span>
+            </a>
+          </li>;
+        })}
+      </ul>
     </div>
-    <div className="vertical-indicator wrap" role="group" aria-label="Escolher especialidade">{verticals.map((vertical, index) => <button key={vertical.slug} type="button" aria-label={vertical.name} aria-controls="painel-verticais" aria-current={active === index ? 'true' : undefined} onClick={() => showPanel(index)}><span aria-hidden="true" /></button>)}</div>
   </section>;
 }

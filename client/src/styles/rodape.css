@@ -54,9 +54,9 @@
   height: 18px;
   flex: 0 0 18px;
 }
-.whatsapp-link:hover {
+@media (hover: hover) and (pointer: fine) { .whatsapp-link:hover {
   border-color: var(--accent);
-}
+} }
 
 .contact-aside__whatsapp {
   display: inline-block;
@@ -89,7 +89,7 @@
   grid-column: span 2;
   min-width: 0;
   color: var(--footer-paper);
-  font-family: 'Source Serif 4', Georgia, serif;
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
   font-size: clamp(40px, 4.2vw, 60px);
   font-weight: 400;
   line-height: 1.12;
@@ -190,9 +190,9 @@
   width: 20px;
   height: 20px;
 }
-.footer-social-link:hover {
+@media (hover: hover) and (pointer: fine) { .footer-social-link:hover {
   color: var(--yellow);
-}
+} }
 
 .footer-legal {
   display: flex;
@@ -210,11 +210,14 @@
   display: inline-flex;
   flex: 0 0 auto;
 }
-.footer-editorial-legal-brand img {
-  display: block;
-  width: auto;
-  height: 24px;
-  max-width: none;
+.footer-editorial-legal-brand .marca-simbolo {
+  height: 32px;
+}
+.footer-editorial-legal-brand .marca-nome {
+  font-size: 20px;
+}
+.footer-editorial-legal-brand .marca-linha {
+  font-size: 7px;
 }
 
 /* Sublinhado amarelo no hover e no foco. */
@@ -234,10 +237,12 @@
   transform-origin: left;
   transition: transform 180ms ease;
 }
-.footer-editorial-link:hover::after,
 .footer-editorial-link:focus-visible::after {
   transform: scaleX(1);
 }
+@media (hover: hover) and (pointer: fine) { .footer-editorial-link:hover::after {
+  transform: scaleX(1);
+} }
 
 @media (max-width: 1100px) {
   .footer-grid {
@@ -383,4 +388,186 @@
   .barra-contato {
     transition: none;
   }
+}
+
+
+/* Newsletter no rodapé (18/11). */
+.newsletter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 24px 48px;
+  align-items: start;
+  padding-block: 40px;
+  border-top: 1px solid var(--footer-rule);
+}
+.newsletter h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--footer-paper);
+}
+.newsletter-texto p {
+  margin: 8px 0 0;
+  color: var(--footer-soft);
+  font-size: 15px;
+}
+.newsletter-linha {
+  display: flex;
+  gap: 12px;
+}
+.newsletter-linha input {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--footer-rule);
+  background: rgba(255, 255, 255, .06);
+  color: var(--footer-paper);
+  font: inherit;
+}
+.newsletter-linha input::placeholder {
+  color: var(--footer-muted);
+}
+.newsletter-aceite {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 12px;
+  color: var(--footer-soft);
+  font-size: 14px;
+  line-height: 1.45;
+  cursor: pointer;
+}
+.newsletter-aceite input {
+  margin: 2px 0 0;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+}
+.newsletter-ok,
+.newsletter-erro {
+  margin: 12px 0 0;
+  font-size: 15px;
+}
+.newsletter-ok {
+  color: var(--footer-paper);
+}
+.newsletter-erro {
+  color: #ffb4a8;
+}
+@media (max-width: 767px) {
+  .newsletter {
+    grid-template-columns: 1fr;
+  }
+  .newsletter-linha {
+    flex-direction: column;
+  }
+}
+
+/* Rodapé em colunas (18/11): marca + redes | Soluções | Institucional | Escritórios; títulos pequenos, endereço curto. */
+.footer-colunas {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1.3fr;
+  gap: 40px;
+  padding-block: 48px 40px;
+  border-top: 1px solid var(--footer-rule);
+}
+.footer-closure + .footer-colunas,
+.footer-grid + .footer-colunas {
+  margin-top: 0;
+}
+.footer-marca .footer-social {
+  margin: 20px 0 0 -12px;
+}
+.footer-titulo {
+  margin: 0 0 16px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.footer-colunas ul {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.footer-colunas .footer-editorial-link {
+  color: var(--footer-soft);
+  font-size: 15px;
+}
+@media (hover: hover) and (pointer: fine) { .footer-colunas .footer-editorial-link:hover {
+  color: var(--footer-paper);
+} }
+.footer-endereco {
+  display: grid;
+  gap: 2px;
+  margin: 0 0 16px;
+  color: var(--footer-soft);
+  font-size: 14px;
+  font-style: normal;
+  line-height: 1.5;
+}
+.footer-endereco strong {
+  color: var(--footer-paper);
+  font-weight: 600;
+}
+.footer-legal {
+  border-top: 1px solid var(--footer-rule);
+  font-size: 13px;
+}
+@media (max-width: 959px) {
+  .footer-colunas {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 559px) {
+  .footer-colunas {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+/* Faixa escura da newsletter em Conteúdos: reaproveita as cores do rodapé. */
+.newsletter-faixa {
+  --footer-paper: var(--paper);
+  --footer-muted: var(--muted-cool);
+  --footer-soft: rgba(245, 244, 241, .78);
+  --footer-rule: rgba(255, 255, 255, .12);
+  background: var(--graphite);
+}
+.newsletter-faixa .newsletter {
+  padding-block: 56px;
+  border-top: 0;
+}
+
+/* Relatório 22/11 (item 32): botão flutuante só com o símbolo do WhatsApp, em círculo, também no computador.
+   O nome continua no aria-label para leitores de tela; o destino do clique não muda. */
+.whatsapp-link {
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .18);
+}
+.whatsapp-link .whatsapp-icon {
+  width: 28px;
+  height: 28px;
+  flex-basis: 28px;
+}
+.whatsapp-link .whatsapp-label {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) { .whatsapp-link:hover {
+  background: #1ebe5b;
+} }
+.whatsapp-link:focus-visible {
+  outline: 2px solid var(--graphite);
+  outline-offset: 3px;
 }

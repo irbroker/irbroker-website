@@ -36,7 +36,7 @@
 .theme-comex h2 {
   font-family: 'Montserrat', sans-serif;
   font-weight: 300;
-  letter-spacing: -.04em;
+  letter-spacing: -.02em;
 }
 .theme-comex,
 .panel-comex {
@@ -65,7 +65,7 @@
 .theme-comex .photo-hero .hero-content h1 {
   font-family: 'Montserrat', sans-serif;
   font-weight: 300;
-  letter-spacing: -.04em;
+  letter-spacing: -.02em;
 }
 .theme-comex .photo-hero .hero-description {
   font-family: 'Montserrat', sans-serif;
@@ -74,7 +74,7 @@
 .theme-wellcare .photo-hero .hero-content h1 {
   font-family: 'Figtree', sans-serif;
   font-weight: 300;
-  letter-spacing: -.04em;
+  letter-spacing: -.02em;
 }
 .theme-wellcare .photo-hero .hero-description {
   font-family: 'Figtree', sans-serif;
@@ -136,22 +136,18 @@
   background: var(--comex-gold);
   color: var(--comex-navy);
 }
-.theme-comex .button-solid:hover,
-.site-comex .site-footer .footer-editorial-closure .button-solid:hover,
-.site-comex .barra-contato .button-solid:hover {
+@media (hover: hover) and (pointer: fine) { .theme-comex .button-solid:hover, .site-comex .site-footer .footer-editorial-closure .button-solid:hover, .site-comex .barra-contato .button-solid:hover {
   background: var(--comex-gold-light);
-}
+} }
 .theme-wellcare .button-solid,
 .site-wellcare .site-footer .footer-editorial-closure .button-solid,
 .site-wellcare .barra-contato .button-solid {
   background: var(--wellcare-blue);
   color: var(--white);
 }
-.theme-wellcare .button-solid:hover,
-.site-wellcare .site-footer .footer-editorial-closure .button-solid:hover,
-.site-wellcare .barra-contato .button-solid:hover {
+@media (hover: hover) and (pointer: fine) { .theme-wellcare .button-solid:hover, .site-wellcare .site-footer .footer-editorial-closure .button-solid:hover, .site-wellcare .barra-contato .button-solid:hover {
   background: var(--wellcare-blue-dark);
-}
+} }
 /* Escurecimento local atrás do título e do subtítulo: leitura estável em quadros claros do vídeo. */
 .video-hero.brand-comex .hero-content::before {
   content: '';
@@ -168,4 +164,75 @@
 }
 .theme-wellcare .faq-list summary {
   font-family: 'Figtree', sans-serif;
+}
+
+/* Radar no fim das páginas Comex e WellCare na identidade de cada marca (18/11: antes voltava ao creme da irbroker). */
+.theme-comex .front-radar,
+.theme-wellcare .front-radar {
+  background: transparent;
+  color: var(--paper);
+  border-top-color: var(--white-a19);
+  --line: var(--white-a19);
+  --graphite-a18: var(--white-a19);
+  --ink-soft: var(--body);
+  --muted: rgba(245, 244, 241, .62);
+  --graphite: var(--paper);
+}
+.theme-comex .front-radar h2 {
+  font-family: 'Cinzel', serif;
+  text-transform: uppercase;
+  font-size: clamp(26px, 2.4vw, 34px);
+  letter-spacing: .04em;
+}
+.theme-wellcare .front-radar h2 {
+  font-family: 'Figtree', sans-serif;
+}
+.theme-comex .front-radar a,
+.theme-wellcare .front-radar a {
+  color: var(--paper);
+  text-decoration-color: var(--accent);
+}
+
+/* Relatório 22/11 (itens 20 e 23): Comex e WellCare alternam faixas. Topo com vídeo, "Para quem é" claro,
+   Soluções na cor da marca, Sinais claro, Perguntas na cor da marca, Guias e Radar claros.
+   As faixas claras ocupam a largura toda (sombra + clip-path) sem mexer na grade .wrap. */
+:is(.theme-comex, .theme-wellcare) :is(.audience-section, .signals-section, .guias-tema, .front-radar, .comex-claro) {
+  /* 26/11: fundo de largura total por pseudo-elemento (antes sombra + clip-path, lido como sombra). */
+  position: relative;
+  isolation: isolate;
+  background: var(--clear-band);
+  color: var(--graphite);
+  --line: var(--stone);
+  --body: var(--slate);
+  --graphite: var(--comex-navy);
+  --graphite-a18: var(--graphite-a18-root);
+  --ink-soft: var(--ink-soft-root);
+  --muted: var(--muted-root);
+}
+.theme-comex :is(.audience-section, .signals-section, .guias-tema, .front-radar, .comex-claro) {
+  color: var(--comex-navy);
+  --accent: var(--comex-gold-dark);
+}
+.theme-wellcare :is(.audience-section, .signals-section, .guias-tema, .front-radar, .comex-claro) {
+  color: var(--wellcare-navy);
+  --accent: var(--wellcare-blue);
+}
+:is(.theme-comex, .theme-wellcare) .front-radar a {
+  color: inherit;
+}
+:is(.theme-comex, .theme-wellcare) .solutions-section {
+  border-block: 0;
+}
+/* Relatório 22/11 (item 22): logo da WellCare um pouco menor no topo; vídeo e tipografia como estão. */
+.bridge-wordmark.wellcare .bridge-logo {
+  width: 250px;
+  max-height: 68px;
+}
+
+:is(.theme-comex, .theme-wellcare) :is(.audience-section, .signals-section, .guias-tema, .front-radar, .comex-claro)::before {
+  content: '';
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  z-index: -1;
+  background: var(--clear-band);
 }

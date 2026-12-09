@@ -14,7 +14,7 @@ body {
 }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 24px;
+  scroll-padding-top: 88px; /* cabeçalho fixo não cobre as seções abertas pelo menu Sobre (17/11) */
 }
 body {
   margin: 0;
@@ -42,10 +42,10 @@ h3 {
 }
 h1,
 h2 {
-  font-family: 'Source Serif 4', Georgia, serif;
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
   font-weight: 300;
   line-height: 1.12;
-  letter-spacing: -.035em;
+  letter-spacing: -.015em;
 }
 h2 {
   font-size: clamp(35px, 4vw, 54px);
@@ -84,7 +84,7 @@ img {
 /* Título de seção do Editorial, acima do conteúdo. */
 .editorial-label {
   margin: 0 0 36px;
-  font-family: 'Source Serif 4', Georgia, serif;
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
   font-size: clamp(32px, 3vw, 44px);
   font-weight: 400;
   line-height: 1.15;
@@ -102,9 +102,9 @@ img {
   transform: scaleX(0);
   transform-origin: left;
 }
-.text-link:hover::after {
+@media (hover: hover) and (pointer: fine) { .text-link:hover::after {
   transform: scaleX(1);
-}
+} }
 .button {
   display: inline-flex;
   align-items: center;
@@ -122,17 +122,17 @@ img {
   background: var(--accent);
   color: var(--graphite);
 }
-.button-solid:hover {
+@media (hover: hover) and (pointer: fine) { .button-solid:hover {
   background: var(--teal-light);
-}
+} }
 .button-outline {
   border-color: var(--paper-a47);
   color: var(--paper);
   background: transparent;
 }
-.button-outline:hover {
+@media (hover: hover) and (pointer: fine) { .button-outline:hover {
   border-color: var(--paper);
-}
+} }
 .section-intro {
   margin-top: 26px;
   color: var(--body);
@@ -269,7 +269,7 @@ main p {
   transition: none;
 }
 .site main h1 {
-  font-family: 'Source Serif 4', Georgia, serif;
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
   font-weight: 400;
 }
 
@@ -300,9 +300,9 @@ a {
     border: 2px solid var(--paper);
     border-radius: 10px;
   }
-  ::-webkit-scrollbar-thumb:hover {
+  @media (hover: hover) and (pointer: fine) { ::-webkit-scrollbar-thumb:hover {
     background: var(--teal);
-  }
+  } }
   /* Firefox (no Chromium, scrollbar-color desligaria o ::-webkit-scrollbar e o hover teal). */
   @supports not selector(::-webkit-scrollbar) {
     html {
@@ -330,9 +330,9 @@ a {
 .breadcrumb a {
   text-decoration: underline;
 }
-.breadcrumb a:hover {
+@media (hover: hover) and (pointer: fine) { .breadcrumb a:hover {
   text-decoration-color: var(--teal);
-}
+} }
 
 /* Troca de página com esmaecimento suave (View Transitions entre documentos; navegador sem suporte troca direto). */
 @view-transition {
@@ -345,5 +345,17 @@ a {
 @media (prefers-reduced-motion: reduce) {
   @view-transition {
     navigation: none;
+  }
+}
+
+/* Seções seguidas com o mesmo fundo não somam os dois espaços (18/11: havia vãos de 200 a 260 px). */
+.section.wrap + .section.wrap,
+.process-section + .verticals-section {
+  padding-top: 32px;
+}
+@media (max-width: 767px) {
+  .section.wrap + .section.wrap,
+  .process-section + .verticals-section {
+    padding-top: 16px;
   }
 }

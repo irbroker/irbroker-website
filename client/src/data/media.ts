@@ -1,6 +1,6 @@
 export const media = {
   hero: {
-    src: "/media/hero-v2-poster_85d370a2.webp",
+    src: "/media/hero-v3-poster_5f517fa9.webp",
     ogSrc: "/media/og/hero.jpg",
     alt: "Vista aérea do Parque Ibirapuera e do Obelisco, em São Paulo.",
     width: 1920,
@@ -35,11 +35,11 @@ export const media = {
     height: 1080,
   },
   corporate: {
-    src: "/media/diretoria-debate_c776f516.webp", // Pexels 8141547, quadro de 4 s (v2, 12/11)
-    ogSrc: "/media/og/corporate-v2.jpg",
-    alt: "Diretoria de três executivos em discussão numa sala de reunião.",
+    src: "/media/diretoria-terno_7d1b58e0.webp", // Pexels 6950048 (Denys pediu foto mais corporativa, 17/11)
+    ogSrc: "/media/og/corporate-v3.jpg",
+    alt: "Executivos de terno conversando numa sala de diretoria.",
     width: 1920,
-    height: 1080,
+    height: 1280,
   },
   wellcare: {
     src: "/media/cuidado-colaboradora_770a2105.webp", // Pexels 5252456, quadro de 8 s (v2, 12/11)
@@ -49,20 +49,12 @@ export const media = {
     height: 1080,
   },
   forest: {
-    // Unsplash CbZh3kaPxrE (Jonathan Kemper), estampa da luva atenuada; ver media/CREDITOS.md.
-    src: "/media/luvas-plantio_7271ced6.webp",
+    // 08/12: a foto do Projeto 365 dos institucionais (Comex v29 slide 12, irbroker v19 slide 14), Pixabay 3409907, pedido do usuário.
+    src: "/media/copas-arvores_3409907.webp",
     ogSrc: "/media/og/forest.jpg",
-    alt: "Mãos com luvas de jardinagem plantando uma muda na terra.",
-    width: 1600,
-    height: 1067,
-  },
-  about: {
-    // Wikimedia Commons, "Avenida Brigadeiro Faria Lima6", Agent010, CC BY-SA 4.0 (crédito obrigatório: legenda no topo do Sobre e CREDITOS.md)
-    src: "/media/faria-lima-baleia-dia_3d793351.webp",
-    ogSrc: "/media/og/about.jpg",
-    alt: "A escultura da baleia diante das torres espelhadas da Avenida Faria Lima, em São Paulo, de dia.",
+    alt: "Copas de árvores vistas de baixo, contra o céu.",
     width: 1920,
-    height: 1080,
+    height: 1329,
   },
   contents: {
     // Quadro do clipe Pixabay 91744 (KM007_), do vídeo institucional 2026; ver media/CREDITOS.md.
@@ -72,18 +64,11 @@ export const media = {
     width: 1920,
     height: 1080,
   },
-  triggers: {
-    src: "/media/porto-distante_ba1a3e00.webp",
-    ogSrc: "/media/og/triggers.jpg",
-    alt: "Vista distante de um porto de contêineres com guindastes, montanhas e mar.",
-    width: 1200,
-    height: 1800,
-  },
 } as const;
 
 export const heroVideo = {
-  src: "/media/hero-v2-loop_85d370a2.mp4",
-  poster: "/media/hero-v2-poster_85d370a2.webp",
+  src: "/media/hero-v4-loop-1280_6cfcbaa5.mp4",
+  poster: "/media/hero-v3-poster_5f517fa9.webp",
   width: 1920,
   height: 1080,
 } as const;
@@ -98,7 +83,8 @@ export const comexVideo = {
 // Topo de cada área: cena própria, sem repetir a home nem a Comex (ver media/CREDITOS.md).
 export const areaVideos = {
   construction: { src: "/media/real-estate-v2-loop_53bc82d6.mp4", poster: "/media/real-estate-v2-poster_53bc82d6.webp", width: 1920, height: 1080 },
-  corporate: { src: "/media/corporate-v2-loop_80671d50.mp4", poster: "/media/corporate-v2-poster_80671d50.webp", width: 1920, height: 1080 },
+  corporate: { src: "/media/corporate-v5-loop_214695.mp4", poster: "/media/corporate-v5-poster_214695.webp", // 08/12 (A11): fachada de vidro, Pixabay 214695 (HeyTourist), sem pessoas posando
+    width: 1920, height: 1080 },
   wellcare: { src: "/media/wellcare-v2-loop_21b895ca.mp4", poster: "/media/wellcare-v2-poster_21b895ca.webp", width: 1920, height: 1080 },
 } as const;
 
@@ -106,7 +92,9 @@ export const brand = {
   light: "/media/irbroker-logo-branco_0c489336.webp",
   dark: "/media/irbroker-logo-escuro_e701814b.webp",
   symbol: "/media/irbroker-simbolo_bd6c0f49.webp",
+  symbolSvg: "/media/irbroker-simbolo.svg", // vetor do institucional v19 (logo do cabeçalho e do rodapé, 08/12)
   comex: "/brand/comex-broker-horizontal-escuro-metal.svg",
+  comexCartao: "/brand/comex-broker-horizontal-escuro-metal-sem-linha.svg", // cartão da Home: sem "CORRETORA DE SEGUROS", ilegível nesse tamanho (auditoria 08/12, A14)
   wellcare: "/brand/wellcare-broker-horizontal-branco.svg", // horizontal (opção A) no topo e no card, mesmo padrão da Comex (12/11)
 } as const;
 

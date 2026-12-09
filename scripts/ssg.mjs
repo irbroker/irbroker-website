@@ -6,7 +6,8 @@ const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "
 const publicDirectory = path.join(projectRoot, "dist", "public");
 const templatePath = path.join(publicDirectory, "index.html");
 const { renderPage, paths, redirects, SITE_ORIGIN } = await import("../dist/ssr/ssg.js");
-const LASTMOD = "2026-11-11";
+// lastmod do sitemap: data do build (guias usam a própria data, lida do JSON-LD do artigo).
+const BUILD_DATE = new Date().toLocaleDateString("sv-SE"); // AAAA-MM-DD no fuso local (toISOString seria UTC)
 
 function escapeHtml(value) {
   return String(value)
@@ -47,12 +48,13 @@ function injectMetadata(html, page, origin, routePath) {
   // Idempotente: se dist/public/index.html já foi processado (SSG rodado de novo), remove o que é por rota.
   let next = html
     .replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/gi, "")
-    .replace(/\s*<link\b(?=[^>]*\brel\s*=\s*["']canonical["'])[^>]*>/gi, "")
-    .replace(/\s*<meta\b(?=[^>]*\b(?:property="og:url"|name="robots"))[^>]*>/gi, "");
+    .replace(/\s*<link\b(?=[^>]*\brel\s*=\s*["'](?:canonical|alternate)["'])[^>]*>/gi, "")
+    .replace(/\s*<meta\b(?=[^>]*\b(?:property="og:url"|property="og:locale:alternate"|name="robots"))[^>]*>/gi, "")
+    .replace(/<html\b[^>]*>/i, `<html lang="${page.lang}">`);
   next = replaceTitle(next, page.title);
   next = replaceOrAppendMeta(next, "name", "description", page.description);
   if (page.noindex) next = replaceOrAppendMeta(next, "name", "robots", "noindex");
-  next = replaceOrAppendMeta(next, "property", "og:locale", "pt_BR");
+  next = replaceOrAppendMeta(next, "property", "og:locale", page.lang === "en" ? "en_US" : "pt_BR");
   next = replaceOrAppendMeta(next, "property", "og:site_name", "irbroker");
   next = replaceOrAppendMeta(next, "property", "og:type", page.ogType ?? "website");
   next = replaceOrAppendMeta(next, "property", "og:title", page.title);
@@ -71,6 +73,17 @@ function injectMetadata(html, page, origin, routePath) {
     const canonicalUrl = routePath === "/" ? origin : new URL(routePath, `${origin}/`).toString();
     next = replaceOrAppendMeta(next, "property", "og:url", canonicalUrl);
     next = replaceOrAppendCanonical(next, canonicalUrl);
+    // Versão em inglês sob /en (08/12): par pt-BR ↔ en, x-default no português.
+    const absolute = (p) => (p === "/" ? origin : new URL(p, `${origin}/`).toString());
+    const alternates = [
+      ["pt-BR", page.alternates.pt],
+      ["en", page.alternates.en],
+      ["x-default", page.alternates.pt],
+    ]
+      .map(([lang, p]) => `<link rel="alternate" hreflang="${lang}" href="${escapeHtml(absolute(p))}" />`)
+      .join("\n    ");
+    next = next.replace(/<\/head>/i, () => `    ${alternates}\n  </head>`);
+    next = replaceOrAppendMeta(next, "property", "og:locale:alternate", page.lang === "en" ? "pt_BR" : "en_US");
   }
   if (page.jsonLd) {
     const json = JSON.stringify(page.jsonLd).replace(/</g, "\\u003c");
@@ -119,16 +132,29 @@ function xmlEscape(value) {
     .replace(/'/g, "&apos;");
 }
 
+// Home = origem sem barra final (mesma forma do canonical e do JSON-LD); demais rotas = origem + caminho.
+const absoluteUrl = (origin, p) => (p === "/" ? origin : new URL(p, `${origin}/`).toString());
+
 function buildSitemap(origin) {
   const header = '<?xml version="1.0" encoding="UTF-8"?>';
   const entries = paths
-    .filter((routePath) => !routePath.includes("?") && !renderPage(routePath).noindex)
-    .map((routePath) => {
-      const url = routePath === "/" ? origin : new URL(routePath, `${origin}/`).toString();
-      return `  <url><loc>${xmlEscape(url)}</loc><lastmod>${LASTMOD}</lastmod></url>`;
+    .filter((routePath) => !routePath.includes("?"))
+    .map((routePath) => [routePath, renderPage(routePath, origin)])
+    .filter(([, page]) => !page.noindex)
+    .map(([routePath, page]) => {
+      const article = page.jsonLd?.["@graph"]?.find((node) => node["@type"] === "Article");
+      const lastmod = article?.dateModified ?? BUILD_DATE;
+      const alternates = [
+        ["pt-BR", page.alternates.pt],
+        ["en", page.alternates.en],
+        ["x-default", page.alternates.pt],
+      ]
+        .map(([lang, p]) => `\n    <xhtml:link rel="alternate" hreflang="${lang}" href="${xmlEscape(absoluteUrl(origin, p))}" />`)
+        .join("");
+      return `  <url>\n    <loc>${xmlEscape(absoluteUrl(origin, routePath))}</loc>\n    <lastmod>${lastmod}</lastmod>${alternates}\n  </url>`;
     })
     .join("\n");
-  return `${header}\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
+  return `${header}\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries}\n</urlset>\n`;
 }
 
 function buildRobots(origin) {
@@ -169,6 +195,14 @@ const notFound = renderPage("/404", origin);
 await fs.writeFile(
   path.join(publicDirectory, "404.html"),
   injectMetadata(injectBody(template, notFound.body), notFound, origin, "/404"),
+  "utf8",
+);
+// 404 em inglês (en/404.html). shortcut: a Vercel serve só o 404.html da raiz; para usar este nas rotas /en, configurar na hospedagem.
+const notFoundEn = renderPage("/en/404", origin);
+await fs.mkdir(path.join(publicDirectory, "en"), { recursive: true });
+await fs.writeFile(
+  path.join(publicDirectory, "en", "404.html"),
+  injectMetadata(injectBody(template, notFoundEn.body), notFoundEn, origin, "/en/404"),
   "utf8",
 );
 

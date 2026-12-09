@@ -22,7 +22,7 @@ export const guides: Guia[] = [
   {
     frente: "Comex Broker",
     slug: "/conteudos/seguros-obrigatorios-do-transportador",
-    imagem: { src: "/media/rodovia-aerea_44bd3e74.webp", alt: "Rodovia vista do alto, com caminhões, entre cidade e áreas verdes." },
+    imagem: { src: "/media/guia-transportador-porto_1d553c86.webp", alt: "Terminal portuário visto do alto, com contêineres empilhados e caminhões." },
     trilha: "Seguros obrigatórios do transportador",
     titulo:
       "RCTR-C, RC-DC e RC-V: os três seguros obrigatórios do transportador",
@@ -88,7 +88,7 @@ export const guides: Guia[] = [
   {
     frente: "Real Estate",
     slug: "/conteudos/seguro-do-condominio-predio-e-terceiros",
-    imagem: { src: "/media/guia-condominio_9f9ce16f.webp", alt: "Prédios residenciais de um condomínio." },
+    imagem: { src: "/media/guia-condominio-torres_5442bd81.webp", alt: "Torres comerciais de escritórios vistas da rua, com céu azul." },
     trilha: "Seguro do condomínio",
     titulo:
       "Seguro do condomínio: o prédio e os terceiros são perguntas diferentes",

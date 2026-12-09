@@ -1,6 +1,8 @@
 import { Fragment } from "react";
-import { guides, type Guia } from "../data/guides";
+import { type Guia } from "../data/guides";
 import { Breadcrumb } from "../components/SiteLayout";
+import { useDados } from "../data/idioma";
+import { formatDate, useI18n } from "../i18n";
 
 function inline(text: string) {
   return text
@@ -72,6 +74,8 @@ function MarkdownBody({ markdown }: { markdown: string }) {
 }
 
 export default function GuidePage({ guide }: { guide: Guia }) {
+  const { lang, t, l } = useI18n();
+  const { verticals, guides } = useDados();
   // O JSON-LD (Article + BreadcrumbList) vai no <head>, gerado no build por components/StructuredData.tsx.
   return (
     <div className="guide-page content-surface">
@@ -79,12 +83,13 @@ export default function GuidePage({ guide }: { guide: Guia }) {
         <header className="guide-heading">
           <Breadcrumb
             className="section-label"
-            items={[{ label: "Conteúdos", href: "/conteudos" }, { label: guide.trilha }]}
+            items={[{ label: t("Notícias e Insights", "News & Insights"), href: "/conteudos" }, { label: guide.trilha }]}
           />
           <h1>{guide.titulo}</h1>
           <p className="guide-subtitle">{guide.linhaFina}</p>
+          {(() => { const area = verticals.find(vertical => vertical.name === guide.frente); return area && <p className="guide-area">{t("Especialidade: ", "Specialty: ")}<a href={l(`/${area.slug}`)}>{area.name}</a></p>; })()}
           <p className="content-meta">
-            <time dateTime="2026-11-09">{guide.data}</time>
+            <time dateTime="2026-11-09">{formatDate(lang, guide.data)}</time>
             <span aria-hidden="true">·</span>
             <span>{guide.tempoLeitura}</span>
           </p>
@@ -92,19 +97,19 @@ export default function GuidePage({ guide }: { guide: Guia }) {
         <div className="guide-body">
           <MarkdownBody markdown={guide.corpo} />
         </div>
-        <aside className="guide-informative">
+        <div className="guide-informative">
           <p>
             <em>{guide.nota}</em>
           </p>
-        </aside>
+        </div>
         <section className="guide-sources">
-          <h2>Fontes</h2>
+          <h2>{t("Fontes", "Sources")}</h2>
           <ul>
             {guide.fontes.map(source => (
               <li key={source.url}>
                 <a href={source.url} target="_blank" rel="noopener">
                   {source.nome}
-                  <span className="sr-only"> (abre em nova aba)</span>
+                  <span className="sr-only">{t(" (abre em nova aba)", " (opens in a new tab)")}</span>
                 </a>
               </li>
             ))}
@@ -112,7 +117,7 @@ export default function GuidePage({ guide }: { guide: Guia }) {
         </section>
       </article>
       <section className="other-guides guide-reading">
-        <h2>Outros guias</h2>
+        <h2>{t("Outros guias", "Other guides")}</h2>
         <div className="guide-list">
           {guides
             .filter(other => other.slug !== guide.slug)
@@ -120,7 +125,7 @@ export default function GuidePage({ guide }: { guide: Guia }) {
               <article className="guide-list-item" key={other.slug}>
                 <p className="content-meta">{other.frente}</p>
                 <h3>
-                  <a href={other.slug}>{other.titulo}</a>
+                  <a href={l(other.slug)}>{other.titulo}</a>
                 </h3>
                 <p>{other.linhaFina}</p>
                 <p className="guide-read-time">{other.tempoLeitura}</p>
