@@ -2586,3 +2586,11 @@ main section.metodologia h2 {
 .process-section .process-line-horizontal path,
 .process-section .process-line-vertical path { stroke-width: 2; }
 .process-section .process-flow.is-desconectado .process-connector { opacity: .7; }
+/* R6 (09/12): as 5 etapas da Metodologia irbroker como caixas abaixo do texto (modelo Comex): ícone, título e descrição. */
+.diferenciais-metodo { max-width: 62ch; margin: 0 0 8px; font-size: 16px; line-height: 1.6; color: var(--graphite); }
+.diferenciais-etapas { grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 24px; }
+.diferenciais-etapas li { flex-direction: column; align-items: flex-start; gap: 0; padding: 22px 0 28px; }
+.diferenciais-etapas h4 { margin: 18px 0 8px; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: 18px; font-weight: 500; line-height: 1.3; color: var(--graphite); }
+.diferenciais-etapas p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--graphite); }
+@media (max-width: 1199px) { .diferenciais-etapas { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 32px; } }
+@media (max-width: 767px) { .diferenciais-etapas { grid-template-columns: minmax(0, 1fr); row-gap: 8px; } }
