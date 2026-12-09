@@ -275,7 +275,9 @@ const verticalDataEn: Vertical[] = [
     title: "Insurance and risk management for companies that operate globally",
     // 09/12: Paula's wording.
     intro:
-      "Comex Broker, an irbroker group company, specializes in insurance and risk management for foreign trade and international logistics operations. We structure solutions to protect goods, liabilities and operational flows across the entire supply chain, connecting shippers, importers, exporters, carriers and logistics operators from origin to final destination.",
+      "Comex Broker, an irbroker group company, specializes in insurance and risk management for foreign trade and international logistics operations.",
+    introMais:
+      "We structure solutions to protect goods, liabilities and operational flows across the entire supply chain, connecting shippers, importers, exporters, carriers and logistics operators from origin to final destination.",
     audience: [
       "Shippers, Exporters and Trading Companies",
       "Freight Forwarders, NVOCCs and Multimodal Transport Operators (MTO)",

@@ -27,6 +27,7 @@ export default function VerticalPage({ vertical }: { vertical: Vertical }) {
   const guiasTema = <section className="section wrap guias-tema"><Editorial label={t("Guias sobre o tema", "Guides on this topic")}><ul>{guides.filter(guia => guia.frente === vertical.name).map(guia => <li key={guia.slug}><a href={l(guia.slug)}><img className="guia-tema-foto" src={guia.imagem.src} srcSet={srcset(guia.imagem.src, 1280)} sizes="(max-width: 767px) 100vw, 320px" alt={guia.imagem.alt} width="1280" height="800" loading="lazy" /><strong>{guia.titulo}</strong><span>{guia.linhaFina}</span></a></li>)}</ul></Editorial></section>;
   return <div className={`vertical-page ${bridge ? `theme-${bridge}` : ''}`}>
     <Hero image={vertical.imageKey} title={vertical.title} label={vertical.name} description={vertical.intro} className="vertical-hero" brand={bridge}><Button href={`/contato?frente=${encodeURIComponent(vertical.name)}`}>{cta}</Button></Hero>
+    {vertical.introMais && <div className="wrap vertical-intro-mais"><p>{vertical.introMais}</p></div>}
     {!ponte && vertical.audience.length > 0 && <section className="section wrap audience-section"><Editorial label={t("Para quem é", "Who it is for")}><ul className="audience-list">{vertical.audience.map(item => <li key={item}>{item}</li>)}</ul></Editorial></section>}
     {vertical.solutions.length > 0 && (abas
       ? <SolucoesAbas abas={abas} rotulo={ponte ? ponte.rotulo : t('Nossas soluções', 'Our solutions')} cabecalho={ponte ? ponte.cabecalho : t('Soluções irbroker', 'irbroker solutions')} />

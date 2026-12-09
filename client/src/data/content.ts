@@ -15,6 +15,7 @@ export type Vertical = {
   tagline: string;
   title: string;
   intro?: string;
+  introMais?: string; // 2ª parte da apresentação, logo abaixo do topo (Comex, 09/12)
   audience: string[];
   /** [título, uma linha, ícone] (12/11: grade com ícones de traço). */
   solutions: [string, string, NomeIcone, string?, string?][]; // 4º e 5º: público e decisores (Corporate, 23/11)
@@ -335,7 +336,10 @@ const verticalData: Vertical[] = [
     title: "Seguros e gestão de riscos para quem opera globalmente",
     // 09/12 (usuário: "colocar a da paula"): apresentação no texto da Paula, no lugar do do Denys (D5).
     intro:
-      "A Comex Broker, empresa do grupo irbroker, é especializada em seguros e gestão de riscos para operações de comércio exterior e logística internacional. Estruturamos soluções para proteger mercadorias, responsabilidades e fluxos operacionais ao longo de toda a cadeia logística, conectando embarcadores, importadores, exportadores, transportadores e operadores logísticos da origem ao destino final.",
+      "A Comex Broker, empresa do grupo irbroker, é especializada em seguros e gestão de riscos para operações de comércio exterior e logística internacional.",
+    // 09/12 (usuário: texto da Paula "ficou muito grande" no topo → só a 1ª frase lá; a 2ª abre a seção abaixo).
+    introMais:
+      "Estruturamos soluções para proteger mercadorias, responsabilidades e fluxos operacionais ao longo de toda a cadeia logística, conectando embarcadores, importadores, exportadores, transportadores e operadores logísticos da origem ao destino final.",
     audience: [
       "Embarcadores, Exportadores e Tradings",
       "Agentes de Carga (Freight Forwarders), NVOCCs e Operadores Multimodais (OTM)",

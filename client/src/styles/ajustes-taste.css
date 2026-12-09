@@ -2597,3 +2597,7 @@ main section.metodologia h2 {
 /* R8: frase sob o título da faixa das empresas; o título perde a margem de baixo para a frase ficar colada nele. */
 .grupo-section h2:has(+ .grupo-subtitulo) { margin-bottom: 16px; }
 .grupo-subtitulo { max-width: 60ch; margin: 0 0 clamp(44px, 4vw, 64px); color: color-mix(in srgb, var(--paper) 80%, transparent); font-size: var(--t-texto, 18px); line-height: 1.6; }
+/* 09/12: 2ª frase da apresentação da Comex, no espaço entre o topo e as abas. */
+.vertical-intro-mais { padding-top: clamp(56px, 6vw, 96px); }
+.vertical-intro-mais p { max-width: 62ch; margin: 0; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-weight: 300; font-size: clamp(20px, 1.6vw, 26px); line-height: 1.5; color: var(--paper); }
+.vertical-intro-mais + .solucoes-abas { padding-top: clamp(40px, 4vw, 64px); }
