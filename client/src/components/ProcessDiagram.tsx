@@ -191,17 +191,18 @@ export default function ProcessDiagram({ steps }: { steps: string[][] }) {
 }
 
 // Seção do diagrama Empresa > irbroker > Seguradoras, título do usuário em 18/11 (antes "A seguradora emite a apólice. A irbroker trabalha do seu lado."; 18/11: o Denys pediu na Home, acima das quatro especialidades; saiu do Sobre para não repetir).
+// Rodada Denys 09/12 (D1): "Real Estate & Corporate Risk" com espaços não separáveis, nunca quebra no meio.
 // Rodada 2 de 08/12 (itens 25 e 26): o texto de abertura do slide 2 do institucional v19; o 2º parágrafo saiu.
 const PAPEIS = [
   [
     "irbroker",
-    "A irbroker é uma corretora especializada em Real Estate & Corporate Risk, dedicada a proteger o patrimônio, as operações, as responsabilidades e os resultados das empresas.",
+    "A irbroker é uma corretora especializada em Real\u00a0Estate\u00a0&\u00a0Corporate\u00a0Risk, dedicada a proteger o patrimônio, as operações, as responsabilidades e os resultados das empresas.",
   ],
 ];
 const PAPEIS_EN = [
   [
     "irbroker",
-    "irbroker is an insurance broker specialized in Real Estate & Corporate Risk, dedicated to protecting companies' assets, operations, liabilities and results.",
+    "irbroker is an insurance broker specialized in Real\u00a0Estate\u00a0&\u00a0Corporate\u00a0Risk, dedicated to protecting companies' assets, operations, liabilities and results.",
   ],
 ];
 export function ProcessSection() {

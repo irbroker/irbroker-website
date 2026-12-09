@@ -273,8 +273,9 @@ const verticalDataEn: Vertical[] = [
     name: "Comex Broker",
     tagline: "Risk management for foreign trade and logistics.",
     title: "Insurance and risk management for companies that operate globally",
+    // Denys 09/12 (D5): Denys's wording.
     intro:
-      "Comex Broker, an irbroker Group company, is an insurance broker specialized in foreign trade risk management, structuring protection for companies that operate across borders.",
+      "Comex Broker, an irbroker Group company, specializes in insurance for foreign trade. We structure international cargo insurance and carrier liability coverage for importers, exporters and logistics operators, from origin to final destination.",
     audience: [
       "Shippers, Exporters and Trading Companies",
       "Freight Forwarders, NVOCCs and Multimodal Transport Operators (MTO)",

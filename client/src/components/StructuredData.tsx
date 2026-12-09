@@ -28,6 +28,7 @@ export function structuredData(fullPath: string, origin: string, image: string) 
     logo: abs(brand.dark),
     image: abs(brand.dark),
     email: "comercial@irbroker.com.br",
+    telephone: "+55-11-2149-7244",
     areaServed: { "@type": "Country", name: en ? "Brazil" : "Brasil" },
     sameAs: [
       "https://www.instagram.com/irbroker_/",

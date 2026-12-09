@@ -593,6 +593,10 @@ export function Footer({ path = "/" }: { path?: string }) {
                   <LinkedInIcon />
                 </a>
               </div>
+              {/* Rodada Denys 09/12 (D4): telefone de atendimento do Grupo irbroker, em todas as páginas. */}
+              <a className="footer-editorial-link footer-telefone" href="tel:+551121497244">
+                <span className="sr-only">{t("Telefone: ", "Phone: ")}</span>(11) 2149-7244
+              </a>
             </div>
             <nav aria-labelledby="rodape-solucoes">
               <p id="rodape-solucoes" className="footer-titulo">

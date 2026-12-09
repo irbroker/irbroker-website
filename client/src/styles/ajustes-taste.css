@@ -2465,21 +2465,15 @@ main section.metodologia h2 {
 .numeros-grupo { padding-block: 120px; background: var(--paper); }
 .numeros-grupo-cabeca p { max-width: 52ch; }
 .numeros-grupo-cabeca h2 { margin: 0; }
-.numeros-grupo-cabeca p, .numeros-grupo-sub p { margin: 16px 0 0; color: var(--ink-soft); font-size: var(--t-texto, 18px); line-height: 1.6; }
+.numeros-grupo-cabeca p { margin: 16px 0 0; color: var(--ink-soft); font-size: var(--t-texto, 18px); line-height: 1.6; }
 .numeros-grupo .numeros-grupo-linha { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px 40px; margin-top: 56px; }
-.numeros-grupo .numeros-grupo-contents { display: contents; }
 .numeros-grupo .proof-number,
-.numeros-grupo .proof-number:nth-child(n),
-.numeros-grupo-sub { padding: 24px 0 0; border: 0 !important; border-top: 1px solid var(--graphite-a18) !important; text-align: left; }
+.numeros-grupo .proof-number:nth-child(n) { padding: 24px 0 0; border: 0 !important; border-top: 1px solid var(--graphite-a18) !important; text-align: left; }
 .numeros-grupo .proof-number strong { display: block; font-size: clamp(40px, 3.6vw, 56px); }
-.numeros-grupo .numeros-grupo-apoio .proof-number strong { font-size: clamp(34px, 2.9vw, 44px); }
 .numeros-grupo .proof-number h3 { margin: 16px 0 8px; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: 19px; font-weight: 500; }
 .numeros-grupo .proof-number p { max-width: 30ch; margin: 0; color: var(--body); font-size: 15px; line-height: 1.55; }
-.numeros-grupo-subtitulo { margin: 0; color: var(--graphite) !important; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: 22px !important; font-weight: 400; line-height: 1.3 !important; }
-.numeros-grupo-sub p + p { font-size: 15px; }
 @media (max-width: 1099px) {
   .numeros-grupo .numeros-grupo-linha { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .numeros-grupo-sub { grid-column: 1 / -1; }
 }
 @media (max-width: 767px) {
   .numeros-grupo { padding-block: 72px; }
@@ -2569,3 +2563,15 @@ main section.metodologia h2 {
 .diferenciais { padding-top: clamp(64px, 6vw, 96px) !important; padding-bottom: clamp(64px, 6vw, 96px) !important; }
 .diferenciais .metodologia-skyline { top: 24px !important; right: 0 !important; left: auto !important; bottom: auto !important; width: min(620px, 44vw) !important; height: 320px !important; z-index: 0; opacity: .55; }
 @media (max-width: 1023px) { .diferenciais .metodologia-skyline { display: none; } }
+
+/* Rodada Denys 09/12 (D1): diagrama Empresa → irbroker → Seguradoras em fundo escuro, como a faixa das empresas;
+   títulos e texto claros, linhas e pulso em ouro (no escuro o ouro passa; o bronze sumia). */
+.process-section { background: var(--graphite); color: var(--paper); }
+.process-section .process-heading h2,
+.process-section .process-node h3,
+.process-section .process-resumo-lead { color: var(--paper); }
+.process-section .process-resumo-par { color: color-mix(in srgb, var(--paper) 80%, transparent); }
+.process-section .process-connector { color: var(--accent); }
+.process-section .process-connector::after { border-color: var(--accent); }
+/* D4: telefone sob as redes, no rodapé. */
+.footer-marca .footer-telefone { display: inline-block; margin-top: 16px; }
