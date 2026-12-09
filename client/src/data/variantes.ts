@@ -5,7 +5,7 @@ const COM_VARIANTES = new Set([
   "/media/cidade-entardecer_3a141ea8.webp",
   "/media/comex-v2-poster_47c36159.webp",
   "/media/contato-sala-cidade_69546238.webp",
-  "/media/corporate-v4-poster_c58aa9c5.webp",
+  "/media/corporate-v5-poster_214695.webp",
   "/media/cuidado-colaboradora_770a2105.webp",
   "/media/diretoria-terno_7d1b58e0.webp",
   "/media/faria-lima-baleia-dia_3d793351.webp",

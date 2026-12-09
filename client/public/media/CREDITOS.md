@@ -80,3 +80,5 @@ Fotos de 26/11/2026 (relatório de ajustes, item 13): guia do transportador com 
 | wellcare-aba-protecao-beneficios.webp e -480.webp | Foto do slide 5 da v33 (Pexels 3038455, família caminhando), nat-pexels-3038455.jpg, recorte 4:5 no centro | https://www.pexels.com/photo/3038455/ | Licença Pexels |
 | wellcare-aba-saude-mental.webp e -480.webp | Foto do slide 6 da v33 (Pexels 7644142, executiva à janela), nat-pexels-7644142.jpg, recorte 4:5 no centro | https://www.pexels.com/photo/7644142/ | Licença Pexels |
 | wellcare-aba-day-health.webp e -480.webp | Foto do slide 7 da v33 (Pexels 4051518, alongamento), nat-pexels-4051518.jpg, recorte 4:5 no centro | https://www.pexels.com/photo/4051518/ | Licença Pexels |
+| corporate-v5-loop_214695.mp4 e corporate-v5-poster_214695*.webp (topo de Riscos Corporativos, 08/12) | Pixabay vídeo 214695 | HeyTourist | https://pixabay.com/videos/id-214695/ | Licença Pixabay (uso comercial livre); reduzido a 1920x1080, sem áudio |
+| frente-garantias-corporate*.webp (aba Garantias de Riscos Corporativos, 08/12) | Pexels 8815849 | — | https://www.pexels.com/photo/8815849/ | Licença Pexels (uso comercial livre); recorte 4:5 |

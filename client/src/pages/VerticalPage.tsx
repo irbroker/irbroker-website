@@ -20,7 +20,7 @@ export default function VerticalPage({ vertical }: { vertical: Vertical }) {
   // 08/12, item 56: a WellCare segue o institucional v33 (soluções dos slides 4–7 em abas).
   const ponte = bridge === 'comex' ? t(comexV29, comexV29En).perfis : bridge === 'wellcare' ? t(wellcareV33, wellcareV33En) : undefined;
   const abas: AbaSolucao[] | undefined = ponte ? ponte.abas : tabelas && vertical.solutions.filter(([titulo]) => tabelas[titulo]).map(([titulo, frase, icone, publico], i) => ({
-    titulo, frase, icone, foto: FOTOS_FRENTES[i], tabela: tabelaDaLinha(tabelas[titulo], vertical.slug, i),
+    titulo, frase, icone, foto: vertical.slug === 'corporate' && i === 0 ? 'frente-garantias-corporate' : FOTOS_FRENTES[i], tabela: tabelaDaLinha(tabelas[titulo], vertical.slug, i),
     aplicacoes: publico ? [`${t('Aplicações', 'Applications')} · ${linha}`, publico] : undefined,
   }));
   const cta = bridge ? t(`Falar com a ${vertical.name}`, `Talk to ${vertical.name}`) : t(`Falar sobre ${vertical.name}`, `Talk about ${vertical.name}`); // mesmo rótulo do convite no fim da página (18/11)
@@ -62,6 +62,7 @@ function TabelaExposicoes({ tabela, cabecalho }: { tabela: TabelaFrente; cabecal
 // 08/12, item 43 (usuário: "precisamos melhorar", "podemos colocar as imagens da apresentação, mas quero algo bem profissional"):
 // as 3 frentes dos slides 7–9 em abas; cada painel como o slide: foto alta, rótulo, frase-título, aplicações da página e tabela.
 // Os 3 painéis ficam no HTML (só os inativos escondidos), para busca e leitores de tela.
+// 08/12 (A10): na página Corporate a aba Garantias usa 'frente-garantias-corporate' (contrato), para não repetir o guindaste do Real Estate.
 const FOTOS_FRENTES = ['frente-garantias', 'frente-patrimoniais', 'frente-financeiras'];
 
 // 08/12, item 50: genérico; a Comex passa os 3 perfis dos slides 5–7 (com textos de abertura e sem aplicações).

@@ -168,8 +168,8 @@ A6 [x] [P2] Contato: caixas (formulário com moldura, cartões de e-mail com fun
 A7 [x] [P2] Contato: "Enviar mensagem" desabilitado sem dizer o que falta → habilitado + erro junto do campo. Feito 08/12: botão sempre ativo; erro junto do campo e foco no 1º inválido.
 A8 [x] [P2] Sobre: "Nossos diferenciais" (ícone + 3 cards) e Valores em 5 colunas → lista com fios, sem ícones. Feito 08/12: diferenciais e valores em lista com fios, sem ícones.
 A9 [x] [P2] Home: duas faixas de números seguidas ("em números" + "Excelência...") → uma faixa só. Feito 08/12: uma faixa, à esquerda, 7 números e os 2 textos.
-A10 [P2] Garantias com a mesma foto (guindaste) em Corporate e Real Estate → foto diferente em uma delas.
-A11 [P2] Topo do Corporate com pessoas posando em reunião (regra 29/11) → foto de arquitetura/operação.
+A10 [x] [P2] Garantias com a mesma foto (guindaste) em Corporate e Real Estate → foto diferente em uma delas.
+A11 [x] [P2] Topo do Corporate com pessoas posando em reunião (regra 29/11) → foto de arquitetura/operação.
 A12 [x] [P2] SEO: título da Home quase todo em inglês → "Corretora de seguros empresariais e imobiliários em SP | irbroker"; h1 continua o slogan. Feito 08/12 (EN: "Corporate & real estate insurance broker in São Paulo | irbroker").
 A13 [x] [P2] SEO: URL da home com e sem barra (canonical × JSON-LD) → padronizar. Feito 08/12: home sem barra final (https://www.irbroker.com.br) no canonical, sitemap, JSON-LD (url da organização) e trilha.
 A14 [x] [P3] Cartão da Comex na Home: "CORRETORA DE SEGUROS" do logo ilegível (6px) → logo sem a linha. Feito 08/12: logo da Comex sem a linha no cartão (brand/...-sem-linha.svg), nome maior.
@@ -178,3 +178,4 @@ A16 [x] [P3] Desempenho: logos e foto das árvores (858 KB) sem carga sob demand
 A17 [x] [P3] 404: seletor de idioma aponta para /404 → / e /en. [x] Feito 08/12 (só o 404): App.tsx passa "/" ao Header na 404, então o seletor leva a / e /en. "robust" no ProofBand (texto genérico) → rever. "robust" feito 08/12: "Seguros garantia estruturados para operações críticas." (EN: "Surety bonds structured for critical operations.").
 Conflitam com decisão do usuário (não mexer sem ele pedir): cano + pulso + selos dos cartões das empresas (pedido dele, slide 10); faixa de cartões mais larga que o texto em 1920 (pedido "caixas maiores"); fotos com pessoas na WellCare (saúde; julgar); "PROTECTING BUSINESS PERFORMANCE" em inglês na Home PT (institucional).
 Precisa de dado do usuário: telefone/WhatsApp oficial no JSON-LD (link atual é DDD 41).
+    A10/A11 feitos 08/12 (usuário: "vou seguir a sua recomendação"): topo do Corporate = vídeo Pixabay 214695 (fachada de vidro, sem pessoas); Garantias do Corporate = Pexels 8815849 (mãos assinando contrato); Real Estate mantém o guindaste.

@@ -91,7 +91,8 @@ export const comexVideo = {
 // Topo de cada área: cena própria, sem repetir a home nem a Comex (ver media/CREDITOS.md).
 export const areaVideos = {
   construction: { src: "/media/real-estate-v2-loop_53bc82d6.mp4", poster: "/media/real-estate-v2-poster_53bc82d6.webp", width: 1920, height: 1080 },
-  corporate: { src: "/media/corporate-v4-loop_c58aa9c5.mp4", poster: "/media/corporate-v4-poster_c58aa9c5.webp", width: 1920, height: 1080 },
+  corporate: { src: "/media/corporate-v5-loop_214695.mp4", poster: "/media/corporate-v5-poster_214695.webp", // 08/12 (A11): fachada de vidro, Pixabay 214695 (HeyTourist), sem pessoas posando
+    width: 1920, height: 1080 },
   wellcare: { src: "/media/wellcare-v2-loop_21b895ca.mp4", poster: "/media/wellcare-v2-poster_21b895ca.webp", width: 1920, height: 1080 },
 } as const;
 
