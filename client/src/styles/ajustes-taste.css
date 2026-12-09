@@ -2632,3 +2632,9 @@ main section.metodologia h2 {
 /* A skyline pontilhada ficava atrás do texto da direita no cabeçalho de duas colunas. */
 .diferenciais .metodologia-skyline { display: none; }
 @media (max-width: 767px) { .diferenciais-etapas { row-gap: 0; } .diferenciais-etapas li { padding-bottom: 28px; } }
+/* 09/12 (usuário: "dá para melhorar"): cabeçalho das linhas de negócio no mesmo desenho do "O que nos torna diferentes":
+   fio fino na largura toda acima, título e texto alinhados pelo topo, sem o fio ouro só sobre o texto. */
+.linhas-cabeca { align-items: start; padding-top: 32px; border-top: 1px solid rgba(201, 161, 90, .45); }
+.linhas-cabeca p { padding-top: 6px; border-top: 0; max-width: 54ch; }
+/* Frase da faixa das empresas como abertura (Montserrat leve, maior, clara), não como legenda cinza. */
+.grupo-subtitulo { max-width: 46ch; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-weight: 300; font-size: clamp(20px, 1.6vw, 26px); line-height: 1.45; color: var(--paper); }
