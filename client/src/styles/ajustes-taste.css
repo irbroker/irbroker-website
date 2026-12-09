@@ -752,9 +752,9 @@ h1, h2, h3, .hero-statement {
   right: 0;
   z-index: 40;
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr;
+  grid-template-columns: 1.4fr 1fr; /* 09/12: coluna Sobre removida */
   gap: 40px;
-  width: min(880px, calc(100vw - 80px));
+  width: min(640px, calc(100vw - 80px));
   padding: 32px 36px;
   color: var(--graphite);
   background: #fff;

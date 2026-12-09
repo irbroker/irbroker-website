@@ -402,6 +402,9 @@ export const verticals: Vertical[] = ORDEM.map(slug => {
 export const redirects: Record<string, string> = {
   "/transporte-de-cargas": "/comex-broker",
   "/construcao-e-imoveis": "/real-estate",
+  // Página Sobre removida em 09/12/2026.
+  "/sobre": "/",
+  "/en/sobre": "/en",
 };
 const frontAliases: Record<string, string> = {
   "Transporte de cargas": "Comex Broker",
@@ -425,7 +428,6 @@ export const routes: SiteRoute[] = [
     path: `/${vertical.slug}`,
     title: vertical.name,
   })),
-  { path: "/sobre", title: "Sobre" },
   { path: "/conteudos", title: "Notícias e Insights" },
   ...guides
     .map(guide => ({
@@ -445,7 +447,6 @@ export const routes: SiteRoute[] = [
 type PageImageKey =
   | VerticalImageKey
   | "hero"
-  | "about"
   | "comexHero"
   | "contents";
 
@@ -487,12 +488,6 @@ const metadata: Record<string, PageMeta> = {
     description:
       "Proteção para empresas, operações e ativos corporativos: garantias, riscos patrimoniais, linhas financeiras e responsabilidades.",
     imageKey: "corporate",
-  },
-  "/sobre": {
-    title: "Quem somos: Real Estate & Corporate Risk | irbroker",
-    description:
-      "Corretora especializada em Real Estate & Corporate Risk, dedicada a proteger o patrimônio, as operações, as responsabilidades e os resultados das empresas.",
-    imageKey: "about",
   },
   "/conteudos": {
     title: "Radar do mercado e guias de seguros para empresas | irbroker",

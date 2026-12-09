@@ -56,14 +56,6 @@ export const media = {
     width: 1920,
     height: 1329,
   },
-  about: {
-    // Wikimedia Commons, "Avenida Brigadeiro Faria Lima6", Agent010, CC BY-SA 4.0 (crédito obrigatório: legenda no topo do Sobre e CREDITOS.md)
-    src: "/media/faria-lima-baleia-dia_3d793351.webp",
-    ogSrc: "/media/og/about.jpg",
-    alt: "A escultura da baleia diante das torres espelhadas da Avenida Faria Lima, em São Paulo, de dia.",
-    width: 1920,
-    height: 1080,
-  },
   contents: {
     // Quadro do clipe Pixabay 91744 (KM007_), do vídeo institucional 2026; ver media/CREDITOS.md.
     src: "/media/cidade-entardecer_3a141ea8.webp",

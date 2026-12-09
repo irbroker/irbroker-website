@@ -350,7 +350,6 @@ export const routesEn: SiteRoute[] = [
     path: `/en/${vertical.slug}`,
     title: vertical.name,
   })),
-  { path: "/en/sobre", title: "About" },
   { path: "/en/conteudos", title: "News & Insights" },
   ...guidesEn
     .map(guide => ({
@@ -398,12 +397,6 @@ const metadataEn: Record<string, PageMeta> = {
     description:
       "Protection for companies, operations and corporate assets: guarantees, property risks, financial lines and liability.",
     imageKey: "corporate",
-  },
-  "/sobre": {
-    title: "About us: Real Estate & Corporate Risk | irbroker",
-    description:
-      "Broker specialized in Real Estate & Corporate Risk, dedicated to protecting companies' assets, operations, liabilities and results.",
-    imageKey: "about",
   },
   "/conteudos": {
     title: "Market news and insurance guides for companies | irbroker",
@@ -459,7 +452,5 @@ export const mediaAltEn: Record<string, string> = {
   corporate: "Executives in suits talking in a boardroom.",
   wellcare: "Healthcare professional talking with an employee by the window.",
   forest: "Tree canopies seen from below against the sky.",
-  about:
-    "The whale sculpture in front of the mirrored towers of Avenida Faria Lima, São Paulo, by day.",
   contents: "City buildings at dusk.",
 };
