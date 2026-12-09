@@ -21,6 +21,8 @@ export default function Diferenciais() {
       aria-labelledby="diferenciais-titulo"
     >
       <div className="wrap">
+        <div className="diferenciais-cabeca">
+        <div>
         <p className="diferenciais-rotulo">
           {t("O que nos torna diferentes", "What sets us apart")}
         </p>
@@ -30,12 +32,15 @@ export default function Diferenciais() {
             "More than corporate insurance. Intelligence to protect results."
           )}
         </h2>
+        </div>
         <p className="diferenciais-texto">
           {t(
             "Não enxergamos riscos de forma isolada. Conectamos exposições estratégicas, patrimoniais, operacionais, financeiras, jurídicas, tecnológicas e reputacionais para desenvolver estruturas de proteção alinhadas aos objetivos do negócio, à realidade operacional e às decisões que sustentam seu crescimento.",
             "We do not see risks in isolation. We connect strategic, property, operational, financial, legal, technological and reputational exposures to develop protection structures aligned with business objectives, operational reality and the decisions that sustain growth."
           )}
         </p>
+        </div>
+        <div className="diferenciais-metodo-cabeca">
         <h3 className="diferenciais-subtitulo">
           {t("Metodologia irbroker", "The irbroker methodology")}
         </h3>
@@ -45,6 +50,7 @@ export default function Diferenciais() {
             "Based on the principles of Enterprise Risk Management (ERM), our methodology creates a direct link between corporate risks and the organization's strategic objectives."
           )}
         </p>
+        </div>
         <ol className="diferenciais-itens diferenciais-etapas">
           {ETAPAS.map(([icone, titulo, texto, tituloEn, textoEn]) => (
             <li key={titulo}>

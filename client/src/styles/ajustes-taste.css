@@ -2601,3 +2601,34 @@ main section.metodologia h2 {
 .vertical-intro-mais { padding-top: clamp(56px, 6vw, 96px); }
 .vertical-intro-mais p { max-width: 62ch; margin: 0; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-weight: 300; font-size: clamp(20px, 1.6vw, 26px); line-height: 1.5; color: var(--paper); }
 .vertical-intro-mais + .solucoes-abas { padding-top: clamp(40px, 4vw, 64px); }
+/* 09/12 (usuário: "dá para melhorar?"): faixa mais compacta e alinhada. Cabeçalho em duas colunas (título | texto),
+   "Metodologia irbroker" com a frase de ERM ao lado, títulos das etapas com a mesma altura (descrições alinhadas)
+   e um fio contínuo ligando as 5 etapas, com o ícone sobre ele, como uma linha de processo. */
+.diferenciais-cabeca { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px clamp(40px, 5vw, 96px); align-items: end; }
+.diferenciais-cabeca .diferenciais-texto { margin: 0; max-width: 52ch; }
+.diferenciais-metodo-cabeca { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 8px clamp(40px, 5vw, 96px); align-items: baseline; margin-top: clamp(48px, 5vw, 80px); padding-top: 28px; border-top: 1px solid rgba(13, 27, 42, .28); }
+.diferenciais-metodo-cabeca .diferenciais-subtitulo { margin: 0; }
+.diferenciais-metodo-cabeca .diferenciais-metodo { margin: 0; max-width: 52ch; }
+.diferenciais-etapas { column-gap: 0; margin-top: clamp(36px, 3.5vw, 52px); }
+.diferenciais-etapas li { position: relative; padding: 0 clamp(16px, 1.6vw, 28px) 0 0; border-top: 0; }
+.diferenciais-etapas li::before { content: ''; position: absolute; top: 23px; left: 0; right: 0; height: 1px; background: rgba(13, 27, 42, .35); }
+.diferenciais-etapas li:last-child::before { right: auto; width: 46px; }
+.diferenciais-etapas .diferenciais-icone { position: relative; }
+.diferenciais-etapas h4 { margin-top: 20px; }
+@media (min-width: 1200px) { .diferenciais-etapas h4 { min-height: 2.6em; } }
+@media (max-width: 1199px) {
+  .diferenciais-etapas { row-gap: 40px; }
+  .diferenciais-etapas li::before { right: 0 !important; width: auto !important; }
+}
+@media (max-width: 899px) {
+  .diferenciais-cabeca, .diferenciais-metodo-cabeca { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 767px) {
+  .diferenciais-etapas li { padding: 0 0 8px; }
+  .diferenciais-etapas li::before { display: none; }
+  .diferenciais-etapas h4 { min-height: 0; }
+}
+.diferenciais-etapas li { padding-bottom: 32px; }
+/* A skyline pontilhada ficava atrás do texto da direita no cabeçalho de duas colunas. */
+.diferenciais .metodologia-skyline { display: none; }
+@media (max-width: 767px) { .diferenciais-etapas { row-gap: 0; } .diferenciais-etapas li { padding-bottom: 28px; } }
