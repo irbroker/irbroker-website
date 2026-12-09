@@ -5,7 +5,7 @@ import ProofBand from "../components/ProofBand";
 import { HomeRadar } from "../components/Radar";
 import Projeto365 from "../components/Projeto365";
 import { ProcessSection } from "../components/ProcessDiagram";
-import Metodologia from "../components/Metodologia";
+import Diferenciais from "../components/Diferenciais";
 import LinhasNegocio from "../components/LinhasNegocio";
 import { useI18n } from "../i18n";
 
@@ -24,7 +24,7 @@ export default function Home() {
       </Hero>
       {/* 18/11: seção 'Quando a operação evolui' removida a pedido do usuário; números ganham título próprio. */}
       <ProcessSection />
-      <Metodologia />
+      <Diferenciais />
       <LinhasNegocio />
       <Verticals />
       <ProofBand />

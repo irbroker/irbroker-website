@@ -2551,3 +2551,21 @@ main section.metodologia h2 {
 /* Sobre: o 2º parágrafo do topo continua o 1º, sob o mesmo fio ouro. */
 .about-hero .hero-description { margin-bottom: 0; }
 .about-hero .hero-description-2 { margin-top: 0; padding-top: 14px; }
+
+/* 09/12 (Denys): faixa "O que nos torna diferentes" no modelo do slide 3 da Comex v29 — texto em cima, 8 itens embaixo
+   (ícone em círculo marinho + texto, fios finos entre as linhas). Herda o fundo ouro e o skyline de .metodologia. */
+.diferenciais .wrap { position: relative; z-index: 1; display: block; }
+.diferenciais-rotulo { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--graphite); }
+.diferenciais-rotulo::before { content: ''; width: 36px; height: 1px; background: currentColor; }
+.diferenciais h2 { max-width: 24ch; margin: 0; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-weight: 300; font-size: clamp(30px, 3vw, 50px); line-height: 1.12; color: var(--graphite); text-wrap: balance; }
+.diferenciais-texto { max-width: 62ch; margin: 18px 0 0; font-size: clamp(16px, 1.2vw, 19px); line-height: 1.6; color: var(--graphite); }
+.diferenciais-subtitulo { margin: clamp(36px, 3.4vw, 52px) 0 14px; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-weight: 600; font-size: clamp(17px, 1.3vw, 20px); color: var(--graphite); }
+.diferenciais-itens { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: clamp(20px, 2vw, 32px); margin: 0; padding: 0; list-style: none; border-bottom: 1px solid rgba(13, 27, 42, .28); }
+.diferenciais-itens li { display: flex; align-items: center; gap: 14px; padding: 18px 0; border-top: 1px solid rgba(13, 27, 42, .28); font-size: clamp(15px, 1.1vw, 17px); line-height: 1.35; color: var(--graphite); }
+.diferenciais-icone { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--graphite); color: var(--accent); }
+.diferenciais-icone .solucao-icone { width: 24px; height: 24px; color: currentColor; }
+@media (max-width: 1023px) { .diferenciais-itens { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .diferenciais-itens { grid-template-columns: minmax(0, 1fr); } }
+.diferenciais { padding-top: clamp(64px, 6vw, 96px) !important; padding-bottom: clamp(64px, 6vw, 96px) !important; }
+.diferenciais .metodologia-skyline { top: 24px !important; right: 0 !important; left: auto !important; bottom: auto !important; width: min(620px, 44vw) !important; height: 320px !important; z-index: 0; opacity: .55; }
+@media (max-width: 1023px) { .diferenciais .metodologia-skyline { display: none; } }
