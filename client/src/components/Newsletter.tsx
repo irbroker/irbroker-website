@@ -36,7 +36,7 @@ export default function Newsletter({ origem }: { origem: string }) {
 
   // id="newsletter": destino do atalho Newsletter do cabeçalho (uma assinatura por página, no rodapé).
   return <div id="newsletter" className="newsletter newsletter-compacta">
-    <p className="newsletter-compacta-texto">{t('Assine a Newsletter para receber as notícias do mercado e os guias do Grupo irbroker no seu e-mail.', "Subscribe to the Newsletter to receive market news and the irbroker Group's guides by email.")}</p>
+    <p className="newsletter-compacta-texto">{t('Assine a Newsletter para receber as notícias do mercado e os guias do grupo irbroker no seu e-mail.', "Subscribe to the Newsletter to receive market news and the irbroker Group's guides by email.")}</p>
     {estado === 'ok'
       ? <p className="newsletter-ok" role="status">{t('Cadastro feito. Obrigado!', 'You are subscribed. Thank you!')}</p>
       : <form className="newsletter-form" onSubmit={enviar} onFocus={() => { if (t0.current === null) t0.current = Date.now(); }} noValidate={false}>
@@ -49,7 +49,7 @@ export default function Newsletter({ origem }: { origem: string }) {
           </div>
           <label className="newsletter-aceite">
             <input type="checkbox" name="aceite" value="on" required />
-            <span>{t('Aceito receber e-mails do Grupo irbroker. Dá para cancelar a qualquer momento.', 'I agree to receive emails from the irbroker Group. You can unsubscribe at any time.')}</span>
+            <span>{t('Aceito receber e-mails do grupo irbroker. Dá para cancelar a qualquer momento.', 'I agree to receive emails from the irbroker Group. You can unsubscribe at any time.')}</span>
           </label>
           {estado === 'erro' && <p className="newsletter-erro" role="alert">{erro}</p>}
         </form>}

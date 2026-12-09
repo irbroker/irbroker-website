@@ -32,7 +32,7 @@ export default function About() {
     <section id="historia" className="section wrap about-historia">
       <h2 className="about-title">{t('Nossa história', 'Our history')}</h2>
       <LinhaTempo etapas={historia} />
-      <p className="linha-tempo-fecho">{t('Tecnologia e inovação nos movem, sem perder a solidez e a tradição. Isso é o Grupo irbroker.', 'Technology and innovation drive us, without losing solidity and tradition. This is the irbroker Group.')}</p>
+      <p className="linha-tempo-fecho">{t('Tecnologia e inovação nos movem, sem perder a solidez e a tradição. Isso é o grupo irbroker.', 'Technology and innovation drive us, without losing solidity and tradition. This is the irbroker Group.')}</p>
     </section>
     {/* Missão e visão em faixa escura, frase grande, sem ícones (12/11). Texto refeito em 12/11 a partir do conteúdo do site, sem citar sinistro (pedido do usuário). */}
     <section id="valores" className="about-values"><div className="wrap about-values-grid">

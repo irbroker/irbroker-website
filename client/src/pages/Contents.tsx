@@ -92,7 +92,7 @@ export default function Contents({ search = "" }: { search?: string }) {
           <h1>{t("Inteligência e tendências para decisões mais seguras.", "Intelligence and trends for safer decisions.")}</h1>
           <p className="hero-description">
             {t(
-              "Guias e notícias do mercado, por especialidade do Grupo irbroker.",
+              "Guias e notícias do mercado, por especialidade do grupo irbroker.",
               "Market guides and news, by irbroker Group specialty."
             )}
           </p>

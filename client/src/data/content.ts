@@ -335,7 +335,7 @@ const verticalData: Vertical[] = [
     title: "Seguros e gestão de riscos para quem opera globalmente",
     // Rodada Denys 09/12 (D5): apresentação no texto do Denys ("precisamos ser explícitos no que fazemos"; sem "gestão").
     intro:
-      "A Comex Broker, empresa do Grupo irbroker, é especializada em seguros para o comércio exterior. Estruturamos o seguro de transporte internacional e as responsabilidades do transportador para importadores, exportadores e operadores logísticos, da origem ao destino final.",
+      "A Comex Broker, empresa do grupo irbroker, é especializada em seguros para o comércio exterior. Estruturamos o seguro de transporte internacional e as responsabilidades do transportador para importadores, exportadores e operadores logísticos, da origem ao destino final.",
     audience: [
       "Embarcadores, Exportadores e Tradings",
       "Agentes de Carga (Freight Forwarders), NVOCCs e Operadores Multimodais (OTM)",
@@ -474,7 +474,7 @@ const metadata: Record<string, PageMeta> = {
   "/wellcare": {
     title: "Plano de saúde e benefícios empresariais | WellCare Broker",
     description:
-      "Plano de saúde empresarial, odonto, vida em grupo e previdência, da escolha à renovação. WellCare Broker, empresa de benefícios do Grupo irbroker.",
+      "Plano de saúde empresarial, odonto, vida em grupo e previdência, da escolha à renovação. WellCare Broker, empresa de benefícios do grupo irbroker.",
     imageKey: "wellcare",
   },
   "/real-estate": {
@@ -498,7 +498,7 @@ const metadata: Record<string, PageMeta> = {
   "/conteudos": {
     title: "Radar do mercado e guias de seguros para empresas | irbroker",
     description:
-      "Guias e notícias de seguros para empresas: riscos corporativos, mercado imobiliário, transporte de cargas e benefícios, por especialidade do Grupo irbroker.",
+      "Guias e notícias de seguros para empresas: riscos corporativos, mercado imobiliário, transporte de cargas e benefícios, por especialidade do grupo irbroker.",
     imageKey: "contents",
   },
   "/contato": {
@@ -513,7 +513,7 @@ const metadata: Record<string, PageMeta> = {
 export const notFoundMeta: PageMeta = {
   title: "Página não encontrada | irbroker",
   description:
-    "A página procurada não existe ou mudou de endereço. Acesse a home ou uma das especialidades do Grupo irbroker.",
+    "A página procurada não existe ou mudou de endereço. Acesse a home ou uma das especialidades do grupo irbroker.",
   imageKey: "hero",
   noindex: true,
 };

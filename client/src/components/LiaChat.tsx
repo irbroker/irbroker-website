@@ -173,7 +173,7 @@ export default function LiaChat({
       falar(
         t(
           [
-            "Olá! Sou a Lia, assistente comercial do Grupo irbroker.",
+            "Olá! Sou a Lia, assistente comercial do grupo irbroker.",
             "Para eu já chegar com tudo pronto no WhatsApp, me conta rapidinho: qual é o seu nome?",
           ],
           [
@@ -365,7 +365,7 @@ export default function LiaChat({
               </p>
               <p className="lia-cargo">
                 {t(
-                  "Assistente comercial do Grupo irbroker",
+                  "Assistente comercial do grupo irbroker",
                   "Sales assistant · irbroker Group"
                 )}
               </p>
