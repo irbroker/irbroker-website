@@ -115,13 +115,16 @@ export function HomeRadar({ front }: { front?: string }) {
             {t("Ver o radar completo", "See the full radar")}
           </a>
         </div>
-        <div className="home-radar-notes">
+        {/* 08/12 (usuário: "melhorar"): cartões lado a lado com foto, empresa e data, título e chamada, como página de notícias. */}
+        <div className="home-radar-notes radar-cartoes">
           {notes.slice(0, 3).map(note => (
             <article key={note.titulo}>
-              <RadarMeta note={note} />
-              <h3>
-                <a href={l(`/conteudos#${radarId(note)}`)}>{note.titulo}</a>
-              </h3>
+              <a className="radar-cartao" href={l(`/conteudos#${radarId(note)}`)}>
+                {note.imagem && <img src={note.imagem} alt="" width="640" height="400" loading="lazy" />}
+                <RadarMeta note={note} />
+                <h3>{note.titulo}</h3>
+                <span className="radar-cartao-ler">{t("Ler a nota", "Read the note")}</span>
+              </a>
             </article>
           ))}
         </div>
