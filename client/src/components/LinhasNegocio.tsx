@@ -41,8 +41,8 @@ const REAL_ESTATE_EN = [
 
 export default function LinhasNegocio() {
   const { t } = useI18n();
-  const indice = useRef<HTMLOListElement>(null);
-  const regua = useRef<HTMLOListElement>(null);
+  const indice = useRef<HTMLUListElement>(null);
+  const regua = useRef<HTMLUListElement>(null);
   const reduzido = useReducedMotion();
   // Cada lista tem o próprio gatilho: no celular as duas ficam empilhadas, longe uma da outra.
   const indiceVisivel = useInView(indice, { once: true, amount: 0.6 });
@@ -91,12 +91,12 @@ export default function LinhasNegocio() {
                 "An organization is exposed to risks of different natures that can affect its results, its continuity and its capacity to grow."
               )}
             </p>
-            {/* 09/12 (usuário: "deixar padrão"): Corporate no mesmo desenho do Real Estate (fio, ponto, número, nome). */}
-            <ol ref={indice} className={`linha-regua${estado(indiceVisivel)}`}>
+            {/* R7 (Denys 09/12: "uso o padrão do corporate para o Real Estate"): os dois lados com a lista de traços, sem número. */}
+            <ul ref={indice} className={`linha-indice${estado(indiceVisivel)}`}>
               {t(CORPORATE, CORPORATE_EN).map(item => (
                 <li key={item}>{item}</li>
               ))}
-            </ol>
+            </ul>
           </article>
 
           <article className="linha-negocio">
@@ -115,11 +115,11 @@ export default function LinhasNegocio() {
                 "Throughout the real estate cycle, the same asset goes through different phases, involves multiple participants and is exposed to risks that can affect investments, operations, revenue and asset appreciation."
               )}
             </p>
-            <ol ref={regua} className={`linha-regua${estado(reguaVisivel)}`}>
+            <ul ref={regua} className={`linha-indice${estado(reguaVisivel)}`}>
               {t(REAL_ESTATE, REAL_ESTATE_EN).map(fase => (
                 <li key={fase}>{fase}</li>
               ))}
-            </ol>
+            </ul>
           </article>
         </div>
       </div>
