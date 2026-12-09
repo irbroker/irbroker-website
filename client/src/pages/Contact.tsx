@@ -64,6 +64,17 @@ export function errorField(error: string) {
   return ERROR_FIELDS.find(([, pattern]) => pattern.test(error))?.[0];
 }
 
+// A7 (auditoria 08/12): o botão fica sempre ativo; ao enviar com falta, cada campo mostra o que falta e o foco vai ao 1º.
+const ERRO_CAMPO: Record<string, readonly [string, string]> = {
+  nome: ["Informe seu nome.", "Enter your name."],
+  empresa: ["Informe a empresa.", "Enter your company."],
+  email: ["Informe um e-mail válido (exemplo: nome@empresa.com.br).", "Enter a valid email (e.g. name@company.com)."],
+  telefone: ["Informe o telefone no formato (11) 91234-5678.", "Enter the phone as (11) 91234-5678."],
+  frente: ["Escolha com qual empresa você quer falar.", "Choose which company you would like to talk to."],
+  mensagem: ["Escreva sua mensagem.", "Write your message."],
+  aceite: ["Para enviar, aceite a Política de privacidade.", "To send, accept the Privacy policy."],
+};
+
 // Linha curta sob cada opção de "Com qual empresa você quer falar" (12/11; rótulo do Denys em 17/11).
 const RESUMO: Record<string, string> = {
   "comex-broker": "Seguro de transporte de cargas",
@@ -91,10 +102,10 @@ export default function Contact() {
   // front guarda o nome em português (é o que vai ao n8n); a tela mostra o nome no idioma da página.
   const [front, setFront] = useState("");
   const [phone, setPhone] = useState("");
-  const [ready, setReady] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
   const [errors, setErrors] = useState<string[]>([]);
+  const [faltando, setFaltando] = useState<string[]>([]);
   const pageRef = useRef("");
   const t0Ref = useRef<number | null>(null);
   const submittingRef = useRef(false);
@@ -108,7 +119,6 @@ export default function Contact() {
       new URLSearchParams(window.location.search).get("frente")
     );
     if (requested) setFront(ptFrontName(requested));
-    setReady(true);
   }, []);
 
   useEffect(() => {
@@ -120,15 +130,36 @@ export default function Contact() {
     const ids = errorFields.flatMap((item, index) =>
       item === field ? [`contact-error-${index}`] : []
     );
+    if (faltando.includes(field)) ids.unshift(`erro-${field}`);
     return ids.length
       ? ({ "aria-invalid": true, "aria-describedby": ids.join(" ") } as const)
       : {};
   }
 
+  // Fica dentro do rótulo (aparece junto do campo), fora do nome acessível: o leitor o ouve pela descrição.
+  function erro(field: string) {
+    return faltando.includes(field) ? (
+      <span className="campo-erro" id={`erro-${field}`} aria-hidden="true">
+        {t(...ERRO_CAMPO[field])}
+      </span>
+    ) : null;
+  }
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
-    if (!form.reportValidity() || submittingRef.current) return;
+    if (submittingRef.current) return;
+    const invalidos = Array.from(form.elements).filter(
+      (el): el is HTMLInputElement =>
+        el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement
+          ? !el.validity.valid
+          : false
+    );
+    setFaltando([...new Set(invalidos.map(el => el.name))]);
+    if (invalidos.length) {
+      invalidos[0].focus();
+      return;
+    }
 
     submittingRef.current = true;
     setSubmitting(true);
@@ -218,7 +249,13 @@ export default function Contact() {
               <form
                 className="contact-form"
                 method="post"
+                noValidate
                 onSubmit={handleSubmit}
+                onInput={event => {
+                  const campo = (event.target as HTMLInputElement).name;
+                  if (faltando.includes(campo) && (event.target as HTMLInputElement).validity.valid)
+                    setFaltando(lista => lista.filter(item => item !== campo));
+                }}
                 aria-busy={submitting}
               >
                 <input
@@ -253,6 +290,7 @@ export default function Contact() {
                       maxLength={120}
                       {...invalid("nome")}
                     />
+                    {erro("nome")}
                   </label>
                   <label>
                     {t("Empresa", "Company")}
@@ -261,7 +299,9 @@ export default function Contact() {
                       autoComplete="organization"
                       required
                       maxLength={180}
+                      {...invalid("empresa")}
                     />
+                    {erro("empresa")}
                   </label>
                   <label>
                     {t("E-mail", "Email")}
@@ -273,6 +313,7 @@ export default function Contact() {
                       maxLength={254}
                       {...invalid("email")}
                     />
+                    {erro("email")}
                   </label>
                   <label>
                     {t("Telefone", "Phone")}
@@ -291,6 +332,7 @@ export default function Contact() {
                         setPhone(maskPhone(event.target.value))
                       }
                     />
+                    {erro("telefone")}
                   </label>
                 </div>
                 <fieldset className="contact-form__fieldset">
@@ -310,6 +352,7 @@ export default function Contact() {
                           checked={front === ptName}
                           onChange={event => setFront(event.target.value)}
                           required
+                          {...invalid("frente")}
                         />
                         <span
                           className="contact-option-icone"
@@ -325,6 +368,7 @@ export default function Contact() {
                       );
                     })}
                   </div>
+                  {erro("frente")}
                 </fieldset>
                 {/* Canal de retorno e newsletter (Denys, 17/11). Seguem no envio como "contato" e "newsletter". */}
                 <fieldset className="contact-form__fieldset contact-form__inline">
@@ -349,7 +393,9 @@ export default function Contact() {
                     required
                     rows={4}
                     maxLength={4000}
+                    {...invalid("mensagem")}
                   />
+                  {erro("mensagem")}
                 </label>
                 <fieldset className="contact-form__fieldset contact-form__inline">
                   <legend>{t("Gostaria de receber a nossa newsletter?", "Would you like to receive our newsletter?")}</legend>
@@ -386,6 +432,7 @@ export default function Contact() {
                     .
                   </span>
                 </label>
+                {erro("aceite")}
                 <div id="contact-errors" aria-live="polite">
                   {errors.map((error, index) => (
                     <p key={`${error}-${index}`} id={`contact-error-${index}`}>
@@ -396,7 +443,7 @@ export default function Contact() {
                 <button
                   className="button button-solid"
                   type="submit"
-                  disabled={submitting || !ready}
+                  disabled={submitting}
                   aria-describedby="contact-errors"
                 >
                   {submitting ? t("Enviando…", "Sending…") : t("Enviar mensagem", "Send message")}
@@ -425,16 +472,13 @@ export default function Contact() {
             <div>
               <p className="contato-direto-rotulo">{t("Por e-mail", "By email")}</p>
               <ul className="contato-empresas">
-                {EMAILS.map(([empresa, frentesPt, email, icone, cor], index) => {
+                {EMAILS.map(([empresa, frentesPt, email, cor], index) => {
                   const frentes = t<string>(frentesPt, EMAILS_FRENTES_EN[index]);
                   return (
                   <li
                     key={email}
                     style={{ "--marca": cor } as React.CSSProperties}
                   >
-                    <span className="contato-empresa-icone" aria-hidden="true">
-                      <IconeSolucao nome={icone} />
-                    </span>
                     <div>
                       <h3>{empresa}</h3>
                       <p>{frentes}</p>
@@ -485,21 +529,18 @@ const EMAILS = [
     "irbroker",
     "Riscos Corporativos e Real Estate",
     "comercial@irbroker.com.br",
-    "garantia",
     "var(--teal)",
   ],
   [
     "Comex Broker",
     "Seguro de transporte de cargas, internacional e nacional",
     "comercial@comexbroker.com.br",
-    "navio",
     "var(--comex-gold)",
   ],
   [
     "WellCare Broker",
     "Saúde, odonto, vida e benefícios",
     "comercial@wellcare-broker.com.br",
-    "saude",
     "var(--wellcare-blue)",
   ],
 ] as const;

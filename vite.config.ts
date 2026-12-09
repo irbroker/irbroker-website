@@ -82,7 +82,7 @@ const plugins = [
   tailwindcss(),
 ];
 
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   plugins,
   resolve: {
     alias: {
@@ -95,6 +95,18 @@ export default defineConfig({
   build: {
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,
+    // A16 (auditoria 08/12): bibliotecas em arquivos próprios, baixados em paralelo e guardados em cache entre
+    // versões do site. Só no build do navegador; o SSR da geração estática continua num arquivo.
+    rollupOptions: isSsrBuild
+      ? undefined
+      : {
+          output: {
+            manualChunks(id: string) {
+              if (!id.includes("node_modules")) return;
+              return /[\/](motion|motion-dom|motion-utils|framer-motion|lenis)[\/]/.test(id) ? "movimento" : "react";
+            },
+          },
+        },
   },
   server: {
     host: true,
@@ -103,4 +115,4 @@ export default defineConfig({
       deny: ["**/.*"],
     },
   },
-});
+}));

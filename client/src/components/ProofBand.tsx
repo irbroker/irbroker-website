@@ -8,7 +8,7 @@ import { useI18n, type Lang } from '../i18n';
 export type Numero = readonly [string, string, number, string, string, string];
 const escala: Numero[] = [
   ['+', 'R$', 15, 'bi', 'em patrimônio segurado', 'Volume total de ativos protegidos pela nossa plataforma consultiva.'],
-  ['+', 'R$', 700, 'mi', 'em garantias estruturadas', 'Portfólio robusto de seguros garantia estruturados para operações críticas.'],
+  ['+', 'R$', 700, 'mi', 'em garantias estruturadas', 'Seguros garantia estruturados para operações críticas.'],
   ['+', '', 500, 'mil m²', 'de área segurada', 'Cobertura sobre grandes complexos industriais, comerciais e logísticos.'],
   ['+', '', 20, 'anos', 'de experiência dos profissionais', 'Experiência acumulada pelos profissionais que compõem nosso time técnico.'],
 ];
@@ -20,7 +20,7 @@ const apoio: Numero[] = [
 
 const escalaEn: Numero[] = [
   ['+', 'R$', 15, 'bn', 'in insured assets', 'Total volume of assets protected through our advisory platform.'],
-  ['+', 'R$', 700, 'm', 'in structured guarantees', 'A robust portfolio of surety bonds structured for critical operations.'],
+  ['+', 'R$', 700, 'm', 'in structured guarantees', 'Surety bonds structured for critical operations.'],
   ['+', '', 500000, 'm²', 'of insured area', 'Coverage of large industrial, commercial and logistics complexes.'],
   ['+', '', 20, 'years', "of our professionals' experience", 'Experience accumulated by the professionals on our technical team.'],
 ];
@@ -69,19 +69,22 @@ export function Linha({ itens, classe }: { itens: Numero[]; classe: string }) {
 }
 
 export default function ProofBand() {
-  // 18/11: dois blocos com título e texto do usuário (escala; excelência).
+  // A9 (auditoria 08/12): uma faixa só, alinhada à esquerda, com os 7 números e os dois textos de 18/11.
+  // A 2ª linha abre com "Excelência que se mede na prática" na 1ª coluna e os 3 números nas outras três.
   const { t } = useI18n();
-  return <section className="proof-band proof-numbers">
+  return <section className="numeros-grupo" aria-labelledby="numeros-grupo-titulo">
     <div className="wrap">
-      <div className="proof-bloco">
-        <h2>{t('O grupo irbroker em números.', 'The irbroker Group in numbers.')}</h2>
-        <p className="proof-intro">{t('Experiência, capacidade técnica e relacionamento com o mercado.', 'Experience, technical capability and market relationships.')}</p>
-        <Linha itens={t(escala, escalaEn)} classe="proof-escala proof-quatro" />
+      <div className="numeros-grupo-cabeca">
+        <h2 id="numeros-grupo-titulo">{t('O grupo irbroker em números.', 'The irbroker Group in numbers.')}</h2>
+        <p>{t('Experiência, capacidade técnica e relacionamento com o mercado.', 'Experience, technical capability and market relationships.')}</p>
       </div>
-      <div className="proof-bloco">
-        <h2>{t('Excelência que se mede na prática.', 'Excellence measured in practice.')}</h2>
-        <p className="proof-intro">{t('Cada indicador abaixo é fruto de uma relação construída com rigor técnico, atendimento consultivo e resultados concretos, do primeiro contrato à renovação contínua.', 'Each indicator below is the result of relationships built on technical rigor, consultative service and concrete results, from the first contract to ongoing renewal.')}</p>
-        <Linha itens={t(apoio, apoioEn)} classe="proof-apoio proof-tres" />
+      <Linha itens={t(escala, escalaEn)} classe="numeros-grupo-linha" />
+      <div className="numeros-grupo-linha numeros-grupo-apoio">
+        <div className="numeros-grupo-sub">
+          <p className="numeros-grupo-subtitulo">{t('Excelência que se mede na prática.', 'Excellence measured in practice.')}</p>
+          <p>{t('Cada indicador abaixo é fruto de uma relação construída com rigor técnico, atendimento consultivo e resultados concretos, do primeiro contrato à renovação contínua.', 'Each indicator below is the result of relationships built on technical rigor, consultative service and concrete results, from the first contract to ongoing renewal.')}</p>
+        </div>
+        <Linha itens={t(apoio, apoioEn)} classe="numeros-grupo-contents" />
       </div>
     </div>
   </section>;

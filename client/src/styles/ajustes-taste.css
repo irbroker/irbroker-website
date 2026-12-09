@@ -395,7 +395,7 @@ main section:not(.photo-hero) h2:not(.footer-closure) {
     .guide-card,
     .guide-featured-photo,
     .radar-list > li,
-    .linha-tempo li,
+    .historia-lista > li,
     .about-valores li,
     .contact-form,
     .contato-escritorio {
@@ -2425,3 +2425,105 @@ main section.metodologia h2 {
   :is(.theme-comex, .theme-wellcare) .solucoes-abas .abas-frentes button span { white-space: normal; }
 }
 .exposicoes table:not(:has(thead)) { border-top: 1px solid var(--graphite); }
+
+/* ===== Auditoria geral 08/12 (A1, A4–A9, A15): fios finos no lugar de caixas, ícones e véus fracos ===== */
+/* A1: aviso legal do rodapé sem transparência (dava 3,7:1 no rodapé claro da WellCare); mesma cor da linha do CNPJ,
+   que já passa nos dois rodapés (escuro da irbroker/Comex, claro da WellCare). Fica discreto pelo corpo de 12px. */
+.footer-aviso { opacity: 1; color: inherit; }
+
+/* A4: Nossa história em lista editorial; fio fino acima de cada empresa, sem ícones nem linha ligando. */
+.historia-lista { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 40px; margin: 0; padding: 0; list-style: none; }
+.historia-lista > li { padding-top: 24px; border-top: 1px solid var(--line); }
+.historia-lista h3 { margin: 0 0 12px; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: 24px; font-weight: 400; }
+.historia-lista p { margin: 0; color: var(--body); font-size: 16px; line-height: 1.6; }
+.historia-itens { margin: 12px 0 0; padding-left: 18px; color: var(--body); font-size: 14px; line-height: 1.7; }
+.historia-link {
+  display: inline-block; margin-top: 14px; font-weight: 600; font-size: 15px;
+  color: color-mix(in srgb, var(--marca) 62%, #000); /* cor da marca escurecida: 4,5:1 sobre o papel */
+  text-decoration: underline; text-underline-offset: 4px;
+}
+@media (max-width: 1099px) { .historia-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; } }
+@media (max-width: 767px) { .historia-lista { grid-template-columns: minmax(0, 1fr); row-gap: 32px; } }
+
+/* A8: diferenciais em lista com fios (título à esquerda, texto à direita), sem ícones nem cartões. */
+.diferenciais-lista { margin: 48px 0 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
+.diferenciais-lista > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 16px 40px; padding: 28px 0; border-top: 1px solid var(--line); }
+.diferenciais-lista h3 { margin: 0; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: 22px; font-weight: 400; }
+.diferenciais-lista p { margin: 0; max-width: 60ch; color: var(--body); line-height: 1.6; }
+.diferenciais-lista .diferencial-numero { margin-top: 14px; }
+.diferenciais-lista .diferencial-numero strong { font-size: 40px; }
+.diferenciais-lista .diferencial-locais { margin: 12px 0 0; padding: 0; border: 0; font-weight: 600; }
+/* Valores: uma coluna, nome à esquerda e frase à direita, fio fino entre eles. */
+.about-valores ul { grid-template-columns: minmax(0, 1fr); gap: 0; border-bottom: 1px solid var(--white-a19); }
+.about-valores li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 8px 40px; align-items: baseline; padding-block: 18px; border-top: 1px solid var(--white-a19) !important; }
+.about-valores li span { margin-top: 0; }
+@media (max-width: 767px) {
+  .diferenciais-lista > li, .about-valores li { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* A9: os números da Home numa faixa só, alinhada à esquerda; fio fino acima de cada número. */
+.numeros-grupo { padding-block: 120px; background: var(--paper); }
+.numeros-grupo-cabeca p { max-width: 52ch; }
+.numeros-grupo-cabeca h2 { margin: 0; }
+.numeros-grupo-cabeca p, .numeros-grupo-sub p { margin: 16px 0 0; color: var(--ink-soft); font-size: var(--t-texto, 18px); line-height: 1.6; }
+.numeros-grupo .numeros-grupo-linha { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px 40px; margin-top: 56px; }
+.numeros-grupo .numeros-grupo-contents { display: contents; }
+.numeros-grupo .proof-number,
+.numeros-grupo .proof-number:nth-child(n),
+.numeros-grupo-sub { padding: 24px 0 0; border: 0 !important; border-top: 1px solid var(--graphite-a18) !important; text-align: left; }
+.numeros-grupo .proof-number strong { display: block; font-size: clamp(40px, 3.6vw, 56px); }
+.numeros-grupo .numeros-grupo-apoio .proof-number strong { font-size: clamp(34px, 2.9vw, 44px); }
+.numeros-grupo .proof-number h3 { margin: 16px 0 8px; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: 19px; font-weight: 500; }
+.numeros-grupo .proof-number p { max-width: 30ch; margin: 0; color: var(--body); font-size: 15px; line-height: 1.55; }
+.numeros-grupo-subtitulo { margin: 0; color: var(--graphite) !important; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: 22px !important; font-weight: 400; line-height: 1.3 !important; }
+.numeros-grupo-sub p + p { font-size: 15px; }
+@media (max-width: 1099px) {
+  .numeros-grupo .numeros-grupo-linha { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .numeros-grupo-sub { grid-column: 1 / -1; }
+}
+@media (max-width: 767px) {
+  .numeros-grupo { padding-block: 72px; }
+  .numeros-grupo .numeros-grupo-linha { gap: 32px 20px; margin-top: 40px; }
+  .numeros-grupo .proof-number strong { font-size: 32px !important; }
+  .numeros-grupo .proof-number h3 { font-size: 17px; }
+}
+
+/* A5–A7: Contato sem moldura no formulário; opções de empresa com fio de 1px e marca de escolha; erros junto do campo. */
+.contact-page .contact-form-wrap .contact-form,
+.contact-form-column .contact-form { padding: 0 !important; border: 0 !important; background: none !important; }
+.contact-form-column .contact-option {
+  position: relative;
+  padding-right: 40px !important;
+  border: 1px solid var(--field-line) !important; /* 3,9:1: contorno visível de controle */
+  background: none !important;
+}
+.contact-form-column .contact-option::after {
+  content: ''; position: absolute; top: 14px; right: 14px; width: 14px; height: 14px;
+  border: 1px solid var(--field-line); border-radius: 50%;
+}
+.contact-form-column .contact-option.is-selected {
+  border-color: var(--teal-dark) !important;
+  box-shadow: inset 0 0 0 1px var(--teal-dark) !important;
+  background: var(--white) !important;
+}
+.contact-form-column .contact-option.is-selected::after { border-color: var(--teal-dark); background: radial-gradient(circle, var(--teal-dark) 0 4px, transparent 4.5px); }
+@media (hover: hover) and (pointer: fine) { .contact-form-column .contact-option:hover { border-color: var(--teal-dark) !important; } }
+.campo-erro { display: block; margin-top: 6px; color: var(--error-dark); font-size: 14px; line-height: 1.4; }
+.contact-form [aria-invalid="true"]:not([type="radio"]):not([type="checkbox"]) { border-color: var(--error-dark) !important; }
+.contact-form__options:has([aria-invalid="true"]) .contact-option { border-color: var(--error-dark) !important; }
+/* E-mails e escritórios: sem fundo, borda ou círculo; um fio fino separa cada item. */
+.contato-empresas, .contato-escritorio { background: none !important; border: 0 !important; }
+.contato-empresas > li,
+.contato-empresas > li + li { margin-top: 0; padding: 20px 0; background: none; border: 0 !important; border-top: 1px solid var(--line) !important; }
+.contato-escritorios { gap: 0; }
+.contato-escritorio { padding: 20px 0; border-top: 1px solid var(--line) !important; }
+.contato-escritorio-tipo { padding: 0; border-radius: 0; background: none; }
+
+/* A15: celular, a trilha sobre a foto das frentes pede véu mais escuro no topo (Corporate dava 4,0:1). */
+@media (max-width: 767px) {
+  .vertical-hero .hero-shade {
+    background: linear-gradient(180deg, rgba(var(--veu), .8) 0, rgba(var(--veu), .74) 200px, rgba(var(--veu), .62) 320px, rgba(var(--veu), .6) 100%);
+  }
+}
+/* A14: cartão da Comex na Home com o logo sem "CORRETORA DE SEGUROS" (nome 35% maior no próprio SVG) e um pouco mais alto. */
+.grupo-logo.comex { height: 36px; }

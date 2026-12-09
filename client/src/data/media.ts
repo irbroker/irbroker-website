@@ -101,6 +101,7 @@ export const brand = {
   symbol: "/media/irbroker-simbolo_bd6c0f49.webp",
   symbolSvg: "/media/irbroker-simbolo.svg", // vetor do institucional v19 (logo do cabeçalho e do rodapé, 08/12)
   comex: "/brand/comex-broker-horizontal-escuro-metal.svg",
+  comexCartao: "/brand/comex-broker-horizontal-escuro-metal-sem-linha.svg", // cartão da Home: sem "CORRETORA DE SEGUROS", ilegível nesse tamanho (auditoria 08/12, A14)
   wellcare: "/brand/wellcare-broker-horizontal-branco.svg", // horizontal (opção A) no topo e no card, mesmo padrão da Comex (12/11)
 } as const;
 

@@ -881,7 +881,7 @@
 }
 .contato-empresas > li {
   display: grid;
-  grid-template-columns: 52px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 18px;
   align-items: start;
   padding: 22px 26px;
@@ -889,19 +889,6 @@
 }
 .contato-empresas > li + li {
   border-top: 1px solid var(--line);
-}
-.contato-empresa-icone {
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  border: 2px solid var(--marca);
-  --icone: var(--marca);
-}
-.contato-empresa-icone .solucao-icone {
-  width: 26px;
-  height: 26px;
 }
 .contato-empresas h3,
 .contato-escritorio h3 {
@@ -969,12 +956,7 @@
 }
 @media (max-width: 559px) {
   .contato-empresas > li {
-    grid-template-columns: 44px minmax(0, 1fr);
-    padding: 18px;
-  }
-  .contato-empresa-icone {
-    width: 44px;
-    height: 44px;
+    padding: 18px 0;
   }
 }
 

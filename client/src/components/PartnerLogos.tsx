@@ -21,8 +21,9 @@ function LogoGrid({ logos, label, gridClass }: LogoGridProps) {
             alt={logo.alt}
             width={logo.width}
             height={logo.height}
-            /* Sem loading="lazy": 31 logos de ~3 KB; a carga preguiçosa podia deixar a grade vazia. */
+            /* A16 (08/12): carga sob demanda; largura e altura fixas reservam o espaço, a grade não pula. */
             decoding="async"
+            loading="lazy"
           />
           {/* Versão colorida só aparece no hover (computador): carga preguiçosa para não pesar no celular (18/11). */}
           {logo.cor && <img className="partner-logo-cor" src={logo.cor} alt="" aria-hidden="true" width={logo.width} height={logo.height} decoding="async" loading="lazy" />}

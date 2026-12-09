@@ -1099,65 +1099,10 @@ p {
   font-size: 15px;
   line-height: 1.45;
 }
-/* Nossa história: linha do tempo em quatro etapas. */
+/* Nossa história (A4 08/12: a lista editorial fica em ajustes-taste.css). */
 .about-historia .about-title,
 .about-estrutura .about-title {
   margin-bottom: 40px;
-}
-.linha-tempo {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 32px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.linha-tempo::before {
-  content: '';
-  position: absolute;
-  top: 6px;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: var(--line);
-}
-.linha-tempo > li {
-  position: relative;
-  padding-top: 36px;
-}
-.linha-tempo > li::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  background: var(--paper);
-  border: 2px solid var(--teal);
-}
-.linha-tempo > li:last-child::before {
-  background: var(--teal);
-}
-.linha-tempo-etapa {
-  display: block;
-  margin-bottom: 8px;
-  color: var(--teal-dark);
-  font-size: 14px;
-  font-weight: 600;
-}
-.linha-tempo h3 {
-  margin: 0 0 10px;
-  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
-  font-size: 24px;
-  font-weight: 400;
-}
-.linha-tempo p {
-  margin: 0;
-  color: var(--body);
-  font-size: 16px;
-  line-height: 1.6;
 }
 .linha-tempo-fecho {
   margin: 48px 0 0;
@@ -1250,19 +1195,11 @@ p {
   border-top: 0;
 }
 @media (max-width: 1099px) {
-  .linha-tempo {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 40px;
-  }
-  .linha-tempo::before {
-    display: none;
-  }
   .about-numeros {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (max-width: 767px) {
-  .linha-tempo,
   .about-cartoes {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1288,143 +1225,6 @@ p {
   max-width: 560px;
 }
 
-/* Linha do tempo v2 (18/11): círculo com ícone na cor da marca; linha base + linha teal que se desenha. */
-.linha-tempo::before {
-  top: 28px;
-}
-.linha-tempo > li::before {
-  display: none;
-}
-.linha-tempo > li {
-  padding-top: 0;
-}
-.linha-tempo-progresso {
-  position: absolute;
-  top: 27px;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--teal) 0%, var(--teal) 50%, var(--comex-gold) 72%, var(--wellcare-blue) 100%);
-  transform-origin: left center;
-}
-.linha-tempo-no {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 58px;
-  height: 58px;
-  margin-bottom: 22px;
-  border-radius: 50%;
-  background: var(--paper);
-  border: 2px solid var(--marca);
-  --icone: var(--marca);
-}
-.linha-tempo-no .solucao-icone {
-  width: 28px;
-  height: 28px;
-}
-.linha-tempo > li:last-child .linha-tempo-no {
-  background: var(--marca);
-  --icone: #fff;
-}
-.linha-tempo-etapa {
-  color: var(--marca);
-}
-.linha-tempo > li h3 {
-  position: relative;
-  padding-bottom: 10px;
-}
-.linha-tempo > li h3::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 32px;
-  height: 2px;
-  background: var(--marca);
-}
-@media (max-width: 1099px) {
-  .linha-tempo-progresso {
-    display: none;
-  }
-}
-@media (max-width: 767px) {
-  .linha-tempo {
-    padding-left: 0;
-  }
-  .linha-tempo > li {
-    display: grid;
-    grid-template-columns: 58px minmax(0, 1fr);
-    column-gap: 18px;
-    align-items: start;
-  }
-  .linha-tempo-no {
-    grid-row: 1 / span 3;
-    margin-bottom: 0;
-  }
-  .linha-tempo > li > :not(.linha-tempo-no) {
-    grid-column: 2;
-  }
-  .linha-tempo > li:not(:last-child)::after {
-    content: '';
-    position: absolute;
-    left: 28px;
-    top: 62px;
-    bottom: -36px;
-    width: 2px;
-    background: var(--line);
-  }
-}
-/* Animação da linha do tempo: armada só no navegador (classe linha-tempo-armado) e disparada ao entrar na tela. */
-.linha-tempo-armado .linha-tempo-progresso {
-  transform: scaleX(0);
-}
-.linha-tempo-armado > li {
-  opacity: 0;
-  transform: translateY(16px);
-}
-.linha-tempo-visivel .linha-tempo-progresso {
-  transform: scaleX(1);
-  transition: transform 1600ms cubic-bezier(.16, 1, .3, 1);
-}
-.linha-tempo-visivel > li {
-  opacity: 1;
-  transform: none;
-  transition: opacity 600ms ease-out, transform 600ms ease-out;
-  transition-delay: calc(250ms + var(--ordem) * 350ms);
-}
-
-/* Etapas com etiqueta, produtos e link (18/11: substituem a seção "Como o grupo se organiza"). */
-.linha-tempo-tipo {
-  color: var(--body);
-  font-weight: 400;
-}
-.linha-tempo-itens {
-  margin: 12px 0 0;
-  padding-left: 18px;
-  color: var(--body);
-  font-size: 14px;
-  line-height: 1.7;
-}
-.linha-tempo-link {
-  display: inline-block;
-  margin-top: 14px;
-  color: var(--marca);
-  font-weight: 600;
-  font-size: 15px;
-  text-decoration: underline;
-  text-decoration-color: currentColor;
-  text-underline-offset: 4px;
-}
-/* Texto na cor da marca, escurecida para passar 4,5:1 sobre o creme (dourado e teal puros não passam). */
-.linha-tempo > li {
-  --marca-texto: color-mix(in srgb, var(--marca) 62%, #000);
-}
-.linha-tempo-etapa,
-.linha-tempo-link {
-  color: var(--marca-texto);
-}
 
 /* Diferenciais em cartões com elemento visual (18/11). */
 .about-diferenciais-grid {
