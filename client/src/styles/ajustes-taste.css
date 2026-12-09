@@ -2580,7 +2580,14 @@ main section.metodologia h2 {
 .process-section .process-connector { color: var(--accent); }
 .process-section .process-connector::after { border-color: var(--accent); }
 /* D4: telefone sob as redes, no rodapé. */
-.footer-marca .footer-telefone { display: inline-block; margin-top: 16px; }
+/* Telefone (usuário: "melhorar"): ícone em ouro, rótulo pequeno e número maior, como um contato de verdade. */
+.footer-marca .footer-telefone { display: inline-flex; align-items: center; gap: 12px; margin-top: 24px; color: var(--paper); text-decoration: none; }
+.footer-telefone svg { flex: none; width: 40px; height: 40px; padding: 10px; border: 1px solid rgba(201, 161, 90, .55); border-radius: 50%; color: var(--accent); transition: background-color 160ms ease; }
+.footer-telefone:hover svg { background: rgba(201, 161, 90, .12); }
+.footer-telefone > span { display: grid; gap: 2px; }
+.footer-telefone-rotulo { font-size: 13px; color: color-mix(in srgb, var(--paper) 65%, transparent); }
+.footer-telefone-numero { font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: 19px; font-weight: 400; letter-spacing: .01em; }
+.footer-telefone:hover .footer-telefone-numero { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
 /* R4 (09/12, usuário: "podemos deixar a cor de ouro"): no fundo escuro as linhas ficam em ouro visível, mais grossas,
    e não se apagam tanto quando as peças do símbolo se separam. */
 .process-section .process-line-horizontal path,
@@ -2592,7 +2599,7 @@ main section.metodologia h2 {
 .diferenciais-etapas li { flex-direction: column; align-items: flex-start; gap: 0; padding: 22px 0 28px; }
 .diferenciais-etapas h4 { margin: 18px 0 8px; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: 18px; font-weight: 500; line-height: 1.3; color: var(--graphite); }
 .diferenciais-etapas p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--graphite); }
-@media (max-width: 1199px) { .diferenciais-etapas { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 32px; } }
+@media (max-width: 1023px) { .diferenciais-etapas { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 32px; } }
 @media (max-width: 767px) { .diferenciais-etapas { grid-template-columns: minmax(0, 1fr); row-gap: 8px; } }
 /* R8: frase sob o título da faixa das empresas; o título perde a margem de baixo para a frase ficar colada nele. */
 .grupo-section h2:has(+ .grupo-subtitulo) { margin-bottom: 16px; }
@@ -2615,8 +2622,8 @@ main section.metodologia h2 {
 .diferenciais-etapas li:last-child::before { right: auto; width: 46px; }
 .diferenciais-etapas .diferenciais-icone { position: relative; }
 .diferenciais-etapas h4 { margin-top: 20px; }
-@media (min-width: 1200px) { .diferenciais-etapas h4 { min-height: 2.6em; } }
-@media (max-width: 1199px) {
+@media (min-width: 1024px) { .diferenciais-etapas h4 { min-height: 2.6em; } }
+@media (max-width: 1023px) {
   .diferenciais-etapas { row-gap: 40px; }
   .diferenciais-etapas li::before { right: 0 !important; width: auto !important; }
 }
@@ -2638,3 +2645,15 @@ main section.metodologia h2 {
 .linhas-cabeca p { padding-top: 6px; border-top: 0; max-width: 54ch; }
 /* Frase da faixa das empresas como abertura (Montserrat leve, maior, clara), não como legenda cinza. */
 .grupo-subtitulo { max-width: 46ch; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-weight: 300; font-size: clamp(20px, 1.6vw, 26px); line-height: 1.45; color: var(--paper); }
+/* 09/12 (Denys, print do menu: "A cor escura ficou bem melhor"): painéis do menu em marinho, texto claro, ouro nos destaques. */
+.empresa-painel, .solutions-dropdown, .menu-tudo-painel { color: var(--paper) !important; background: var(--graphite) !important; box-shadow: 0 18px 40px rgba(0, 0, 0, .35) !important; }
+:is(.empresa-painel, .solutions-dropdown, .menu-tudo-painel) a { color: var(--paper) !important; }
+:is(.empresa-painel, .solutions-dropdown, .menu-tudo-painel) :is(span, small, p):not(.menu-tudo-titulo) { color: color-mix(in srgb, var(--paper) 72%, transparent) !important; }
+:is(.empresa-painel, .solutions-dropdown, .menu-tudo-painel) :is(.menu-tudo-titulo, .empresa-painel-ver) { color: var(--accent) !important; }
+:is(.empresa-painel, .solutions-dropdown, .menu-tudo-painel) :is(li, a, div) { border-color: var(--white-a12) !important; }
+:is(.empresa-painel, .solutions-dropdown, .menu-tudo-painel) a:hover { background-color: rgba(236, 231, 223, .06) !important; }
+/* "O que nos torna diferentes" (usuário: "dá para melhorar?"): "Metodologia irbroker" e a frase de ERM juntos, sem o vão
+   à direita; descrições das etapas um pouco maiores. */
+.diferenciais-metodo-cabeca { display: block; }
+.diferenciais-metodo-cabeca .diferenciais-metodo { margin-top: 10px; max-width: 68ch; font-size: clamp(16px, 1.15vw, 18px); }
+.diferenciais-etapas p { font-size: clamp(15px, 1.05vw, 16px); }

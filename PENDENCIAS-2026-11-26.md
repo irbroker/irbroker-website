@@ -268,3 +268,4 @@ R9. [ ] Textos de apresentação — Denys (10:53/10:54):
     09/12: usuário pediu ver as duas — "colocar a do denys quero ver" → voltou o texto do Denys (revert de 7b307d8). Decisão final pendente.
     DECISÃO FINAL 09/12 (usuário, depois de comparar: "colocar a que a Paula pediu"): apresentação da Comex = texto da Paula.
     09/12 (usuário: "ficou muito grande"; escolheu "Só a 1ª frase no topo"): topo da Comex com a 1ª frase da Paula; a 2ª frase abre a página logo abaixo, antes das abas. Nenhuma palavra mudou.
+R10. [x] Menus suspensos em fundo escuro — Denys (20:52, print do menu Real Estate escuro): "A cor escura ficou bem melhor". Feito 09/12: painel da empresa, Quem somos e Menu em marinho, texto claro, títulos em ouro.
