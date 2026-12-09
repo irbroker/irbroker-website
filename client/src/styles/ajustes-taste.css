@@ -752,9 +752,9 @@ h1, h2, h3, .hero-statement {
   right: 0;
   z-index: 40;
   display: grid;
-  grid-template-columns: 1.4fr 1fr; /* 09/12: coluna Sobre removida */
+  grid-template-columns: 1.4fr 1fr 1fr;
   gap: 40px;
-  width: min(640px, calc(100vw - 80px));
+  width: min(880px, calc(100vw - 80px));
   padding: 32px 36px;
   color: var(--graphite);
   background: #fff;
@@ -2581,3 +2581,8 @@ main section.metodologia h2 {
 .process-section .process-connector::after { border-color: var(--accent); }
 /* D4: telefone sob as redes, no rodapé. */
 .footer-marca .footer-telefone { display: inline-block; margin-top: 16px; }
+/* R4 (09/12, usuário: "podemos deixar a cor de ouro"): no fundo escuro as linhas ficam em ouro visível, mais grossas,
+   e não se apagam tanto quando as peças do símbolo se separam. */
+.process-section .process-line-horizontal path,
+.process-section .process-line-vertical path { stroke-width: 2; }
+.process-section .process-flow.is-desconectado .process-connector { opacity: .7; }

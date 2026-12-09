@@ -14,16 +14,6 @@
       "source": "/construcao-e-imoveis",
       "destination": "/real-estate",
       "permanent": true
-    },
-    {
-      "source": "/sobre",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/en/sobre",
-      "destination": "/en",
-      "permanent": true
     }
   ],
   "headers": [

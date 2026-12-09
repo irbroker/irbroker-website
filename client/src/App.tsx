@@ -1,4 +1,5 @@
 import Home from "./pages/Home";
+import About from "./pages/About";
 import Contact from "./pages/Contact";
 import VerticalPage from "./pages/VerticalPage";
 import { Header, Footer } from "./components/SiteLayout";
@@ -20,6 +21,7 @@ export default function App({ path: fullPath = "/" }: { path?: string }) {
   const guide = guides.find(item => item.slug === normalized);
   const notFound = !(
     normalized === "/" ||
+    normalized === "/sobre" ||
     contact ||
     contents ||
     guide ||
@@ -38,6 +40,8 @@ export default function App({ path: fullPath = "/" }: { path?: string }) {
         <main id="conteudo" tabIndex={-1}>
           {normalized === "/" ? (
             <Home />
+          ) : normalized === "/sobre" ? (
+            <About />
           ) : contact ? (
             <Contact />
           ) : contents ? (
