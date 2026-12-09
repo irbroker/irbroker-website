@@ -707,10 +707,11 @@ export function Footer({ path = "/" }: { path?: string }) {
           </div>
 
           <div className="footer-legal">
-            {/* TODO: acrescentar " · Registro SUSEP <número>" quando o cliente fornecer o número. */}
+            {/* 08/12: registro SUSEP informado pelo usuário (242157147). */}
             <p>
               © 2026 irbroker ·{" "}
-              <span className="footer-nowrap">CNPJ 54.769.677/0001-18</span>
+              <span className="footer-nowrap">CNPJ 54.769.677/0001-18</span>{" · "}
+              <span className="footer-nowrap">{t("Registro SUSEP", "SUSEP registration")} 242157147</span>
             </p>
             <p className="footer-aviso">{avisoAceitacao}</p>
           </div>
