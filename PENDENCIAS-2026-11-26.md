@@ -264,3 +264,4 @@ R9. [ ] Textos de apresentação — Denys (10:53/10:54):
     (c) "não precisa colocar G (maiúsculo) no... A Comex Broker, é uma empresa do grupo irbroker....." → "grupo irbroker" com g minúsculo. Hoje são 20 ocorrências de "Grupo irbroker" no site (textos, rodapé, Lia, newsletter, dados do Google) e a regra de 10/11 das peças é "Grupo irbroker". A confirmar: só no texto da Comex ou no site todo (e nas peças/assinaturas)?
     (c) DECISÃO do usuário: "site todo" → "grupo irbroker" com g minúsculo em todo o site (PT; EN "An irbroker group company"). Feito 09/12.
     Título da página Comex: o Denys NÃO pediu (ele apontou "gestão" só na frase do cartão/menu e no texto de apresentação); troca seria extensão minha → mantido.
+    D5 TROCADO 09/12 (usuário: "colocar a da paula"): apresentação da Comex com o texto da Paula (11:09), literal, só "grupo irbroker" já minúsculo. Contém "gestão de riscos", que o Denys tinha pedido para evitar — decisão do usuário.
