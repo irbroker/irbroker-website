@@ -105,6 +105,9 @@ export default function Contact() {
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
   const [errors, setErrors] = useState<string[]>([]);
+  // O botão só ativa depois que a página carregou: antes disso o envio iria pelo navegador e a mensagem se perderia.
+  const [pronto, setPronto] = useState(false);
+  useEffect(() => setPronto(true), []);
   const [faltando, setFaltando] = useState<string[]>([]);
   const pageRef = useRef("");
   const t0Ref = useRef<number | null>(null);
@@ -443,7 +446,7 @@ export default function Contact() {
                 <button
                   className="button button-solid"
                   type="submit"
-                  disabled={submitting}
+                  disabled={submitting || !pronto}
                   aria-describedby="contact-errors"
                 >
                   {submitting ? t("Enviando…", "Sending…") : t("Enviar mensagem", "Send message")}
