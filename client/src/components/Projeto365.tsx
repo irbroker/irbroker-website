@@ -15,7 +15,7 @@ export default function Projeto365() {
   const { scrollYProgress } = useScroll({ target: secao, offset: ['start end', 'end start'] });
   const escala = useTransform(scrollYProgress, [0, 1], [1.18, 1]);
   const y = useTransform(scrollYProgress, [0, 1], ['-6%', '6%']);
-  return <section ref={secao} className="project-section">
+  return <section ref={secao} id="projeto-365" className="project-section">
     <div className="project-photo">
       <motion.img src={media.forest.src} srcSet={srcset(media.forest.src)} sizes="(max-width: 767px) 100vw, 50vw" alt={alt('forest')} width={media.forest.width} height={media.forest.height} loading="lazy" style={reduzido ? undefined : { scale: escala, y }} />
       <span aria-hidden="true" />

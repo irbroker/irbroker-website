@@ -179,3 +179,14 @@ A17 [x] [P3] 404: seletor de idioma aponta para /404 → / e /en. [x] Feito 08/1
 Conflitam com decisão do usuário (não mexer sem ele pedir): cano + pulso + selos dos cartões das empresas (pedido dele, slide 10); faixa de cartões mais larga que o texto em 1920 (pedido "caixas maiores"); fotos com pessoas na WellCare (saúde; julgar); "PROTECTING BUSINESS PERFORMANCE" em inglês na Home PT (institucional).
 Precisa de dado do usuário: telefone/WhatsApp oficial no JSON-LD (link atual é DDD 41).
     A10/A11 feitos 08/12 (usuário: "vou seguir a sua recomendação"): topo do Corporate = vídeo Pixabay 214695 (fachada de vidro, sem pessoas); Garantias do Corporate = Pexels 8815849 (mãos assinando contrato); Real Estate mantém o guindaste.
+
+## Revisão da página Sobre ("Visão geral") — 08/12, usuário: "revise inteira a página visão geral". Aguardando decisão.
+S1. Números do Quem somos (R$ 15 bi, R$ 700 mi, 500 mil m², 20 anos) repetem a faixa da Home → remover (mesma regra da Comex: "já tem no início").
+S2. Metodologia (5 perguntas, faixa ouro) idêntica à da Home → remover do Sobre ou trocar por uma linha com link.
+S3. Projeto 365 idêntico ao da Home → remover do Sobre.
+S4. "Nossos diferenciais": "Relacionamento de longo prazo" repete o 95% da Home; "Presença estratégica" repete os escritórios do rodapé → enxugar para o que é só do Sobre (Consultoria transparente) ou remover a seção.
+S5. "Nossa história": Real Estate e Riscos Corporativos listam as mesmas 3 frentes (Garantias, Patrimoniais, Linhas Financeiras) → tirar as listas (as frentes estão nas páginas), ficam só o texto de cada empresa e "Conhecer".
+S6. Missão/Visão/Valores: não estão no institucional v19 (texto do Denys); Visão cita "saúde e benefícios" (WellCare); Valores são palavras genéricas (apontado como cara de IA) → manter Missão e Visão (Visão como "Grupo irbroker"), Valores sai ou vira uma frase; validar com o Denys.
+S7. Topo: sem texto de apoio sob o título (as outras páginas têm, com fio ouro) e com o crédito "Foto: Agent010" visível → texto de apoio = 1ª frase do Quem somos (v19) e crédito só na janela "Créditos das imagens" (já está lá).
+S8. Quem somos: coluna da esquerda só com o rótulo "QUEM SOMOS", grande vazio → título "Quem somos" alinhado ao texto em coluna única mais larga.
+    S1–S8 feitos 08/12 (usuário: "fazer"): Sobre = topo (título + 1º parágrafo do Quem somos, fio ouro, sem crédito visível), Quem somos em coluna única, Nossa história sem as listas de frentes, Missão e Visão (Visão do Grupo, sem "saúde e benefícios"), fechamento. Saíram números, Metodologia, Diferenciais, Valores e Projeto 365 (este fica só na Home; menu "Sustentabilidade: Projeto 365" → /#projeto-365; "Missão, visão e valores" → "Missão e visão"). Validar Missão/Visão com o Denys.

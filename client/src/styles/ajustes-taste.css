@@ -2527,3 +2527,10 @@ main section.metodologia h2 {
 }
 /* A14: cartão da Comex na Home com o logo sem "CORRETORA DE SEGUROS" (nome 35% maior no próprio SVG) e um pouco mais alto. */
 .grupo-logo.comex { height: 36px; }
+/* 08/12, Sobre (S8): Quem somos em coluna única, título alinhado ao texto. */
+.about-intro { display: block; }
+.about-intro .about-title { margin-bottom: clamp(24px, 2.4vw, 36px); }
+.about-intro .about-quem-somos-texto { max-width: 70ch; }
+.about-intro .about-intro-body { display: block; }
+/* Missão e Visão (marinho) encostam no fechamento (marinho): sem somar os dois respiros. */
+.about-values { padding-bottom: clamp(24px, 2.5vw, 40px) !important; border-bottom: 1px solid rgba(236, 231, 223, .14); }
