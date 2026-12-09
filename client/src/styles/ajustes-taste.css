@@ -2548,3 +2548,6 @@ main section.metodologia h2 {
 /* nas páginas Comex e WellCare o radar fica sobre fundo escuro: título e chamada claros */
 :is(.theme-comex, .theme-wellcare) .radar-cartoes .radar-cartao h3, :is(.theme-comex, .theme-wellcare) .radar-cartao-ler { color: var(--paper); }
 .radar-cartoes .radar-cartao img { height: auto !important; aspect-ratio: 16 / 10 !important; max-height: none; }
+/* Sobre: o 2º parágrafo do topo continua o 1º, sob o mesmo fio ouro. */
+.about-hero .hero-description { margin-bottom: 0; }
+.about-hero .hero-description-2 { margin-top: 0; padding-top: 14px; }
