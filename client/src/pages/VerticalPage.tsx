@@ -20,7 +20,7 @@ export default function VerticalPage({ vertical }: { vertical: Vertical }) {
   // 08/12, item 56: a WellCare segue o institucional v33 (soluções dos slides 4–7 em abas).
   const ponte = bridge === 'comex' ? t(comexV29, comexV29En).perfis : bridge === 'wellcare' ? t(wellcareV33, wellcareV33En) : undefined;
   const abas: AbaSolucao[] | undefined = ponte ? ponte.abas : tabelas && vertical.solutions.filter(([titulo]) => tabelas[titulo]).map(([titulo, frase, icone, publico], i) => ({
-    titulo, frase, icone, foto: vertical.slug === 'corporate' && i === 0 ? 'frente-garantias-corporate' : FOTOS_FRENTES[i], tabela: tabelaDaLinha(tabelas[titulo], vertical.slug, i),
+    titulo, frase: TITULOS_FRENTES[vertical.slug]?.[i] ? t(...TITULOS_FRENTES[vertical.slug][i]) : frase, textos: TITULOS_FRENTES[vertical.slug]?.[i] ? [frase] : undefined, icone, foto: vertical.slug === 'corporate' && i === 0 ? 'frente-garantias-corporate' : FOTOS_FRENTES[i], tabela: tabelaDaLinha(tabelas[titulo], vertical.slug, i),
     aplicacoes: publico ? [`${t('Aplicações', 'Applications')} · ${linha}`, publico] : undefined,
   }));
   const cta = bridge ? t(`Falar com a ${vertical.name}`, `Talk to ${vertical.name}`) : t(`Falar sobre ${vertical.name}`, `Talk about ${vertical.name}`); // mesmo rótulo do convite no fim da página (18/11)
@@ -62,6 +62,21 @@ function TabelaExposicoes({ tabela, cabecalho }: { tabela: TabelaFrente; cabecal
 // 08/12, item 43 (usuário: "precisamos melhorar", "podemos colocar as imagens da apresentação, mas quero algo bem profissional"):
 // as 3 frentes dos slides 7–9 em abas; cada painel como o slide: foto alta, rótulo, frase-título, aplicações da página e tabela.
 // Os 3 painéis ficam no HTML (só os inativos escondidos), para busca e leitores de tela.
+// 09/12 (usuário: "aplicar"): título de cada aba próprio da página, só com os termos da linha "Aplicações" do v19;
+// a frase geral do slide fica logo abaixo, menor. Ordem: Garantias, Patrimoniais, Financeiras. A validar com o Denys.
+const TITULOS_FRENTES: Record<string, [string, string][]> = {
+  corporate: [
+    ['Garantias para contratos, fornecimento e demandas judiciais.', 'Guarantees for contracts, supply and litigation.'],
+    ['Proteção para indústrias, centros de distribuição e escritórios.', 'Protection for industries, distribution centers and offices.'],
+    ['Responsabilidades de quem presta serviços, produz e comercializa.', 'Liabilities for those who provide services, manufacture and sell.'],
+  ],
+  'real-estate': [
+    ['Garantias para incorporação, construção e locação.', 'Guarantees for development, construction and leasing.'],
+    ['Proteção para lajes corporativas, condomínios logísticos e data centers.', 'Protection for office floors, logistics parks and data centers.'],
+    ['Responsabilidades de proprietários, investidores e locadores.', 'Liabilities of owners, investors and landlords.'],
+  ],
+};
+
 // 08/12 (A10): na página Corporate a aba Garantias usa 'frente-garantias-corporate' (contrato), para não repetir o guindaste do Real Estate.
 const FOTOS_FRENTES = ['frente-garantias', 'frente-patrimoniais', 'frente-financeiras'];
 
