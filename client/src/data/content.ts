@@ -333,9 +333,9 @@ const verticalData: Vertical[] = [
     // 02/12: slogan, apresentação e públicos do institucional Comex v29 aprovado pelo Denys (slides 1, 2 e 4).
     // 08/12, item 50: título sem ponto final, como no slide 1.
     title: "Seguros e gestão de riscos para quem opera globalmente",
-    // 09/12 (usuário: "colocar a da paula"): apresentação no texto da Paula, no lugar do do Denys (D5).
+    // Rodada Denys 09/12 (D5): apresentação no texto do Denys ("precisamos ser explícitos no que fazemos"; sem "gestão").
     intro:
-      "A Comex Broker, empresa do grupo irbroker, é especializada em seguros e gestão de riscos para operações de comércio exterior e logística internacional. Estruturamos soluções para proteger mercadorias, responsabilidades e fluxos operacionais ao longo de toda a cadeia logística, conectando embarcadores, importadores, exportadores, transportadores e operadores logísticos da origem ao destino final.",
+      "A Comex Broker, empresa do grupo irbroker, é especializada em seguros para o comércio exterior. Estruturamos o seguro de transporte internacional e as responsabilidades do transportador para importadores, exportadores e operadores logísticos, da origem ao destino final.",
     audience: [
       "Embarcadores, Exportadores e Tradings",
       "Agentes de Carga (Freight Forwarders), NVOCCs e Operadores Multimodais (OTM)",

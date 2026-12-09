@@ -265,3 +265,4 @@ R9. [ ] Textos de apresentação — Denys (10:53/10:54):
     (c) DECISÃO do usuário: "site todo" → "grupo irbroker" com g minúsculo em todo o site (PT; EN "An irbroker group company"). Feito 09/12.
     Título da página Comex: o Denys NÃO pediu (ele apontou "gestão" só na frase do cartão/menu e no texto de apresentação); troca seria extensão minha → mantido.
     D5 TROCADO 09/12 (usuário: "colocar a da paula"): apresentação da Comex com o texto da Paula (11:09), literal, só "grupo irbroker" já minúsculo. Contém "gestão de riscos", que o Denys tinha pedido para evitar — decisão do usuário.
+    09/12: usuário pediu ver as duas — "colocar a do denys quero ver" → voltou o texto do Denys (revert de 7b307d8). Decisão final pendente.
