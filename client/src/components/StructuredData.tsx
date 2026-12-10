@@ -28,6 +28,7 @@ export function structuredData(fullPath: string, origin: string, image: string) 
     logo: abs(brand.dark),
     image: abs(brand.dark),
     email: "comercial@irbroker.com.br",
+    telephone: "+55-11-2149-7244",
     areaServed: { "@type": "Country", name: en ? "Brazil" : "Brasil" },
     sameAs: [
       "https://www.instagram.com/irbroker_/",
@@ -54,7 +55,7 @@ export function structuredData(fullPath: string, origin: string, image: string) 
       },
     ],
   };
-  // Empresas do Grupo irbroker: todo seguro de transporte é da Comex; saúde e benefícios, da WellCare.
+  // Empresas do grupo irbroker: todo seguro de transporte é da Comex; saúde e benefícios, da WellCare.
   // Sem telefone nem endereço próprios até serem informados.
   const comex = {
     "@type": "InsuranceAgency",
@@ -63,8 +64,8 @@ export function structuredData(fullPath: string, origin: string, image: string) 
     url: abs("/comex-broker"),
     logo: abs(brand.comex),
     description: en
-      ? "Cargo insurance and risk management, international and domestic. A Grupo irbroker company."
-      : "Seguro e gestão de riscos do transporte de cargas, internacional e nacional. Empresa do Grupo irbroker.",
+      ? "Cargo insurance and risk management, international and domestic. An irbroker group company."
+      : "Seguro e gestão de riscos do transporte de cargas, internacional e nacional. Empresa do grupo irbroker.",
     areaServed: { "@type": "Country", name: en ? "Brazil" : "Brasil" },
     parentOrganization: { "@id": orgId },
   };
@@ -74,8 +75,8 @@ export function structuredData(fullPath: string, origin: string, image: string) 
     name: "WellCare Broker",
     url: abs("/wellcare"),
     description: en
-      ? "Corporate health plans and employee benefits. A Grupo irbroker company."
-      : "Plano de saúde e benefícios empresariais. Empresa do Grupo irbroker.",
+      ? "Corporate health plans and employee benefits. An irbroker group company."
+      : "Plano de saúde e benefícios empresariais. Empresa do grupo irbroker.",
     areaServed: { "@type": "Country", name: en ? "Brazil" : "Brasil" },
     parentOrganization: { "@id": orgId },
   };

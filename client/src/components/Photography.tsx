@@ -56,6 +56,8 @@ export function Verticals() {
   return <section id="verticais" className="grupo-section">
     <div className="wrap">
       <AnimatedHeading>{t(<><strong>Integração</strong> onde o negócio exige <strong>estratégia</strong>.</>, <><strong>Integration</strong> where business demands <strong>strategy</strong>.</>)}</AnimatedHeading>
+      {/* R8 (Denys 09/12): dizer que são empresas independentes do grupo, especializadas por segmento. */}
+      <p className="grupo-subtitulo">{t('Empresas independentes do grupo irbroker, cada uma especializada no segmento que atende.', 'Independent irbroker Group companies, each specialized in the segment it serves.')}</p>
       <ul ref={grade} className={`grupo-cartoes${estado}`}>
         {verticals.map(vertical => {
           const cartao = CARTOES[vertical.slug];
@@ -68,7 +70,7 @@ export function Verticals() {
               </span>
               <span className="grupo-texto">
                 {vertical.bridge
-                  ? <img className={`grupo-logo ${vertical.bridge}`} src={vertical.bridge === 'comex' ? brand.comexCartao : brand[vertical.bridge]} alt={vertical.name} width={brandDimensions[vertical.bridge].width} height={brandDimensions[vertical.bridge].height} loading="lazy" />
+                  ? <img className={`grupo-logo ${vertical.bridge}`} src={vertical.bridge === 'comex' ? brand.comexCartao : brand.wellcareCartao} alt={vertical.name} width={brandDimensions[vertical.bridge].width} height={brandDimensions[vertical.bridge].height} loading="lazy" />
                   : <span className="grupo-marca"><img src={brand.symbolSvg} alt="" width="598" height="698" /><span>irbroker</span><span className="grupo-linha">{cartao.linha}</span><span className="sr-only"> · {vertical.name}</span></span>}
                 <span className="grupo-tagline">{vertical.tagline}</span>
               </span>

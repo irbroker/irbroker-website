@@ -271,10 +271,13 @@ const verticalDataEn: Vertical[] = [
   {
     slug: "comex-broker",
     name: "Comex Broker",
-    tagline: "Risk management for foreign trade and logistics.",
+    tagline: "Insurance solutions for the foreign trade supply chain.",
     title: "Insurance and risk management for companies that operate globally",
+    // 09/12: Paula's wording.
     intro:
-      "Comex Broker, an irbroker Group company, is an insurance broker specialized in foreign trade risk management, structuring protection for companies that operate across borders.",
+      "Comex Broker, an irbroker group company, specializes in insurance and risk management for foreign trade and international logistics operations.",
+    introMais:
+      "We structure solutions to protect goods, liabilities and operational flows across the entire supply chain, connecting shippers, importers, exporters, carriers and logistics operators from origin to final destination.",
     audience: [
       "Shippers, Exporters and Trading Companies",
       "Freight Forwarders, NVOCCs and Multimodal Transport Operators (MTO)",
@@ -306,7 +309,7 @@ const verticalDataEn: Vertical[] = [
   {
     slug: "wellcare",
     name: "WellCare Broker",
-    tagline: "Health, life, pension and corporate benefits.",
+    tagline: "Health, life, pension and corporate benefits insurance.",
     title: "Intelligence to care for people. Strategy to sustain results.",
     intro: "WellCare Broker is a consultancy specialized in corporate health, benefits and people protection.",
     audience: [],
@@ -350,6 +353,7 @@ export const routesEn: SiteRoute[] = [
     path: `/en/${vertical.slug}`,
     title: vertical.name,
   })),
+  { path: "/en/sobre", title: "About us" },
   { path: "/en/conteudos", title: "News & Insights" },
   ...guidesEn
     .map(guide => ({
@@ -397,6 +401,12 @@ const metadataEn: Record<string, PageMeta> = {
     description:
       "Protection for companies, operations and corporate assets: guarantees, property risks, financial lines and liability.",
     imageKey: "corporate",
+  },
+  "/sobre": {
+    title: "About us: Real Estate & Corporate Risk | irbroker",
+    description:
+      "Broker specialized in Real Estate & Corporate Risk, dedicated to protecting companies' assets, operations, liabilities and results.",
+    imageKey: "about",
   },
   "/conteudos": {
     title: "Market news and insurance guides for companies | irbroker",
@@ -452,5 +462,7 @@ export const mediaAltEn: Record<string, string> = {
   corporate: "Executives in suits talking in a boardroom.",
   wellcare: "Healthcare professional talking with an employee by the window.",
   forest: "Tree canopies seen from below against the sky.",
+  about:
+    "The whale sculpture in front of the mirrored towers of Avenida Faria Lima, São Paulo, by day.",
   contents: "City buildings at dusk.",
 };

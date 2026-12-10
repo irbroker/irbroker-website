@@ -1,11 +1,11 @@
 import { Button } from "../components/SiteLayout";
 import { Hero, Verticals } from "../components/Photography";
-import PartnerLogos from "../components/PartnerLogos";
+import { ClientLogos, InsurerLogos } from "../components/PartnerLogos";
 import ProofBand from "../components/ProofBand";
 import { HomeRadar } from "../components/Radar";
 import Projeto365 from "../components/Projeto365";
 import { ProcessSection } from "../components/ProcessDiagram";
-import Metodologia from "../components/Metodologia";
+import Diferenciais from "../components/Diferenciais";
 import LinhasNegocio from "../components/LinhasNegocio";
 import { useI18n } from "../i18n";
 
@@ -23,13 +23,15 @@ export default function Home() {
         {/* 08/12, item 41: sem "Falar no WhatsApp" no topo; a Lia (canto da tela) já leva ao WhatsApp com os dados da pessoa. */}
       </Hero>
       {/* 18/11: seção 'Quando a operação evolui' removida a pedido do usuário; números ganham título próprio. */}
+      {/* Rodada Denys 09/12 (D3): ordem dos prints numerados 1 a 8; Diferenciais e Radar, fora da lista, no fim. */}
       <ProcessSection />
-      <Metodologia />
-      <LinhasNegocio />
-      <Verticals />
       <ProofBand />
-      <PartnerLogos />
+      <LinhasNegocio />
+      <ClientLogos />
+      <Verticals />
+      <InsurerLogos />
       <Projeto365 />
+      <Diferenciais />
       <HomeRadar />
     </>
   );

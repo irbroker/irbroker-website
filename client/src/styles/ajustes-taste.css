@@ -4,10 +4,6 @@
    Para desfazer a rodada inteira, basta remover o @import em index.css. */
 
 /* 1. Título do topo da Home em duas linhas no computador: a medida de 840px quebrava a 1ª frase. */
-.home-hero .hero-content h1.hero-title {
-  max-width: none;
-  font-size: clamp(40px, 4.1vw, 64px);
-}
 
 /* 2. Sem sombra em texto nem vidro no cabeçalho: legibilidade fica com o véu da foto e com fundo sólido. */
 .video-hero .hero-description,
@@ -101,9 +97,6 @@
 }
 
 /* Título do diagrama em duas linhas: a medida de 22ch o partia em três. */
-.process-section .process-heading h2 {
-  max-width: 32ch;
-}
 
 /* 4. Rótulos em caixa alta espaçada viram texto normal e legível. */
 .footer-titulo,
@@ -136,9 +129,6 @@ main section:not(.photo-hero) h2:not(.footer-closure) {
 }
 
 /* Títulos das páginas internas em duas linhas no computador (a medida de 915px partia em três). */
-.vertical-hero .hero-content h1 {
-  max-width: 1120px;
-}
 /* Barra fixa do celular sem fio no topo: o fundo escuro já a separa. */
 .barra-contato {
   border-top: 0 !important;
@@ -176,16 +166,12 @@ main section:not(.photo-hero) h2:not(.footer-closure) {
 
   /* Títulos no celular: a 1ª frase do topo em destaque, a 2ª como linha de apoio; seções num corpo menor. */
   .home-hero .hero-content h1.hero-title {
-    font-size: 32px;
     letter-spacing: -.02em;
   }
   .vertical-hero .hero-content h1,
   .contact-hero h1,
   .contents-hero h1 {
     font-size: 28px;
-  }
-  main section:not(.photo-hero) h2:not(.footer-closure) {
-    font-size: 26px;
   }
 }
 
@@ -195,9 +181,6 @@ main section:not(.photo-hero) h2:not(.footer-closure) {
 }
 /* Tablet: o título de duas frases do topo e o das especialidades num corpo que mantém duas linhas por frase. */
 @media (min-width: 768px) and (max-width: 1100px) {
-  .home-hero .hero-content h1.hero-title {
-    font-size: 34px;
-  }
   .verticals-heading h2 {
     font-size: 28px !important;
   }
@@ -239,9 +222,6 @@ main section:not(.photo-hero) h2:not(.footer-closure) {
   text-align: center;
 }
 /* Com uma frase só, o título do topo volta ao corpo de destaque. */
-.home-hero .hero-content h1.hero-title {
-  font-size: clamp(40px, 4.4vw, 66px);
-}
 
 /* Os números começam longe dos painéis: seções claramente separadas. */
 .proof-numbers {
@@ -249,9 +229,6 @@ main section:not(.photo-hero) h2:not(.footer-closure) {
 }
 
 @media (max-width: 767px) {
-  .home-hero .hero-content h1.hero-title {
-    font-size: 28px;
-  }
   .hero-statement,
   .verticals-statement {
     font-size: 20px;
@@ -370,7 +347,7 @@ main section:not(.photo-hero) h2:not(.footer-closure) {
   flex-direction: column;
   align-items: flex-start;
 }
-.guide-featured-copy h2 { order: 1; font-size: clamp(28px, 2.6vw, 38px) !important; }
+.guide-featured-copy h2 { order: 1; }
 .guide-featured-copy .content-meta { order: 2; margin-top: 10px; }
 .guide-featured-copy > p:not(.content-meta) { order: 3; }
 .guide-featured-copy .button { order: 4; }
@@ -413,12 +390,6 @@ main section:not(.photo-hero) h2:not(.footer-closure) {
   }
 }
 @media (max-width: 767px) {
-  .vertical-hero .hero-content h1,
-  .contents-hero .hero-content h1,
-  .contact-hero h1,
-  .about-hero .hero-content h1 {
-    font-size: 23px !important;
-  }
 }
 .guide-featured-copy h2 {
   font-size: clamp(24px, 2.1vw, 30px) !important;
@@ -431,14 +402,6 @@ main section:not(.photo-hero) h2:not(.footer-closure) {
   margin-top: 64px;
 }
 /* Contato: cartões de empresa sem contorno fino; o selecionado ganha borda de 2px. */
-.contact-form-column .contact-option {
-  border: 0 !important;
-  background: var(--clear-band) !important;
-}
-.contact-form-column .contact-option.is-selected {
-  box-shadow: inset 0 0 0 2px var(--teal-dark) !important;
-  background: var(--white) !important;
-}
 
 /* ===== Celular nativo (26/11, skill mobile-native de Emil Kowalski) ===== */
 /* Toque sem o atraso de 300ms e sem selecionar o rótulo ao segurar; só em controles, nunca no texto. */
@@ -584,8 +547,6 @@ h1, h2, h3, .hero-statement {
 /* 13. Texto sob o diagrama: mesmas palavras; o 1º parágrafo como abertura, fio ouro antes. */
 .process-flow .process-resumo {
   white-space: normal;
-  max-width: 54ch;
-  margin-top: 72px;
 }
 .process-resumo::before,
 .proof-intro::before {
@@ -601,11 +562,8 @@ h1, h2, h3, .hero-statement {
   display: block;
 }
 .process-resumo-lead {
-  color: var(--graphite);
   font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
   font-weight: 300;
-  font-size: clamp(21px, 1.7vw, 25px);
-  line-height: 1.45;
 }
 .process-resumo-par {
   margin-top: 28px;
@@ -693,14 +651,9 @@ h1, h2, h3, .hero-statement {
   font-weight: 600;
 }
 /* Camada 2: logo + atalhos. */
-.site-header .header-inner {
-  min-height: 76px;
-}
 .header-atalhos {
   display: flex;
-  gap: 28px;
   margin-left: auto;
-  font-size: 15px;
 }
 .header-atalhos a {
   text-decoration: none;
@@ -752,9 +705,9 @@ h1, h2, h3, .hero-statement {
   right: 0;
   z-index: 40;
   display: grid;
-  grid-template-columns: 1.4fr 1fr; /* 09/12: coluna Sobre removida */
+  grid-template-columns: 1.4fr 1fr 1fr;
   gap: 40px;
-  width: min(640px, calc(100vw - 80px));
+  width: min(880px, calc(100vw - 80px));
   padding: 32px 36px;
   color: var(--graphite);
   background: #fff;
@@ -803,10 +756,6 @@ h1, h2, h3, .hero-statement {
     min-height: 64px;
   }
   /* Espaço do topo das páginas para o cabeçalho mais alto (112 → 160px). */
-  .hero-content { padding-top: 196px; }
-  .unknown-page { padding-top: 218px; }
-  .content-page-heading { padding-top: 230px; }
-  .guide-heading { padding-top: 228px; }
 }
 @media (max-width: 1100px) {
   .header-topbar-inner, .header-menu-inner { width: calc(100% - 80px); }
@@ -955,26 +904,21 @@ h1, h2, h3, .hero-statement {
 .lia-janela {
   display: flex;
   flex-direction: column;
-  width: min(360px, calc(100vw - 32px));
   max-height: min(560px, calc(100dvh - 120px));
   overflow: hidden;
   color: var(--graphite);
   background: var(--white);
   border-radius: 14px;
-  box-shadow: 0 18px 48px rgba(13, 27, 42, .28);
 }
 .lia-topo {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 14px 14px 14px 16px;
   color: var(--paper);
   background: var(--graphite);
   border-bottom: 2px solid var(--accent);
 }
 .lia-topo img {
-  width: 44px;
-  height: 44px;
   border-radius: 50%;
   object-fit: cover;
 }
@@ -984,13 +928,9 @@ h1, h2, h3, .hero-statement {
 }
 .lia-nome {
   margin: 0;
-  font-weight: 600;
-  font-size: 16px;
 }
 .lia-cargo {
   margin: 2px 0 0;
-  font-size: 13px;
-  opacity: .8;
 }
 .lia-fechar {
   width: 44px;
@@ -1006,16 +946,12 @@ h1, h2, h3, .hero-statement {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 16px;
   overflow-y: auto;
   background: var(--clear-band);
 }
 .lia-msg {
   max-width: 85%;
   margin: 0;
-  padding: 10px 14px;
-  line-height: 1.45;
   border-radius: 14px;
 }
 .lia-msg-lia {
@@ -1076,7 +1012,6 @@ h1, h2, h3, .hero-statement {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  padding: 12px;
   background: var(--white);
   border-top: 1px solid var(--line);
 }
@@ -1261,6 +1196,10 @@ h1, h2, h3, .hero-statement {
   .site-header .nav-contato::after {
     display: none;
   }
+  /* Sobre o vídeo do topo o texto ouro caía para 3:1 em quadros claros; fundo marinho garante 4,5:1 (09/12 a11y). */
+  .site-header:not(.header-scrolled):not(.header-dark) .nav-contato {
+    background: rgba(13, 27, 42, .9);
+  }
   /* Sobre fundo claro (guias, 404), ouro não passa como texto: bronze. */
   .site-header.header-dark:not(.header-scrolled) .nav-contato {
     color: var(--teal-dark);
@@ -1272,7 +1211,8 @@ h1, h2, h3, .hero-statement {
     background: var(--clear-band);
   }
   .site-header .nav-contato:hover,
-  .site-header.header-scrolled .nav-contato:hover {
+  .site-header.header-scrolled .nav-contato:hover,
+  .site-header:not(.header-scrolled):not(.header-dark) .nav-contato:hover {
     color: var(--graphite);
     background: var(--accent);
   }
@@ -1329,7 +1269,7 @@ h1, h2, h3, .hero-statement {
 }
 .home-hero .hero-content h1.hero-title {
   max-width: 13.5em;
-  font-size: clamp(34px, 3.95vw, 54px);
+  font-size: var(--t-topo);
   line-height: 1.12;
 }
 .home-hero .hero-description {
@@ -1363,40 +1303,27 @@ h1, h2, h3, .hero-statement {
 
 /* 27. O que nos torna diferentes + Metodologia irbroker (slide 4 do v19): faixa ouro, texto grafite (7,2:1). */
 .metodologia {
-  padding-block: clamp(72px, 9vw, 128px);
   overflow: hidden;
-  color: var(--graphite);
-  background: var(--accent);
 }
 .metodologia-rotulo {
   margin: 0 0 24px;
-  font-size: 13px;
   font-weight: 600;
   letter-spacing: .22em;
   text-transform: uppercase;
 }
 main section.metodologia h2 {
   max-width: none;
-  color: var(--graphite);
-  font-size: clamp(28px, 2.9vw, 40px);
 }
 .metodologia .metodologia-quebra {
   display: block;
-  color: inherit;
 }
 .metodologia-texto {
   max-width: 62ch;
   margin: 32px 0 0;
-  font-size: 19px;
   line-height: 1.6;
-}
-.metodologia-texto strong {
-  font-weight: 600;
 }
 .metodologia-skyline {
   justify-self: end;
-  width: 100%;
-  max-width: 460px;
   height: auto;
 }
 main section.metodologia .metodologia-titulo {
@@ -1484,7 +1411,6 @@ main section.metodologia .metodologia-titulo {
 /* 08/12: Newsletter em linha própria no rodapé: frase à esquerda, campo e botão à direita. */
 .footer-newsletter {
   padding-block: 32px;
-  border-top: 1px solid var(--footer-rule, var(--white-a12));
 }
 .footer-newsletter .newsletter-compacta {
   display: grid;
@@ -1516,8 +1442,6 @@ main section.metodologia .metodologia-titulo {
   position: relative;
   isolation: isolate;
   padding-block: clamp(88px, 10vw, 144px);
-  color: var(--paper);
-  background: var(--graphite);
 }
 .metodologia-intro {
   max-width: 760px;
@@ -1537,12 +1461,8 @@ main section.metodologia .metodologia-titulo {
 }
 main section.metodologia h2 {
   color: var(--paper);
-  font-size: clamp(32px, 3.4vw, 50px);
   line-height: 1.15;
   letter-spacing: -.02em;
-}
-.metodologia .metodologia-quebra {
-  color: var(--accent);
 }
 .metodologia-texto {
   color: var(--on-dark-lead);
@@ -1556,13 +1476,8 @@ main section.metodologia h2 {
 .metodologia-skyline {
   position: absolute;
   z-index: -1;
-  top: clamp(40px, 6vw, 88px);
-  right: max(-40px, calc(50% - 50vw));
-  width: min(52vw, 760px);
   aspect-ratio: 540 / 440;
   max-width: none;
-  background: var(--accent);
-  opacity: .28;
   -webkit-mask: url('/media/skyline-sp-pontilhado.svg') right top / contain no-repeat;
   mask: url('/media/skyline-sp-pontilhado.svg') right top / contain no-repeat;
 }
@@ -1594,9 +1509,6 @@ main section.metodologia h2 {
 .metodologia .metodologia-titulo {
   margin-top: clamp(48px, 5vw, 72px) !important;
 }
-.metodologia-so-etapas .metodologia-titulo {
-  margin-top: 0 !important;
-}
 .footer-newsletter {
   border-top: 0;
   padding-top: 8px;
@@ -1606,13 +1518,7 @@ main section.metodologia h2 {
    Editorial: pergunta grande à esquerda, o que a irbroker faz à direita, fio ouro entre as linhas. Sem ícones, sem diagrama. */
 .metodologia-grade {
   display: grid;
-  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
   gap: clamp(40px, 6vw, 96px);
-  align-items: start;
-}
-.metodologia-intro {
-  position: sticky;
-  top: 112px;
 }
 .metodologia-so-etapas .metodologia-titulo {
   margin-top: 0 !important;
@@ -1626,31 +1532,22 @@ main section.metodologia h2 {
 }
 .metodologia-perguntas > div {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: 12px 32px;
-  padding-block: 28px;
   border-bottom: 1px solid var(--white-a19);
 }
 .metodologia-perguntas dt {
   color: var(--paper);
   font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
   font-weight: 300;
-  font-size: clamp(20px, 1.7vw, 26px);
   line-height: 1.3;
   letter-spacing: -.01em;
 }
 .metodologia-perguntas dd {
   margin: 0;
-  color: var(--on-dark-lead);
-  font-size: 17px;
-  line-height: 1.55;
 }
 @media (max-width: 1023px) {
-  .metodologia-grade { grid-template-columns: minmax(0, 1fr); }
-  .metodologia-intro { position: static; }
 }
 @media (max-width: 767px) {
-  .metodologia-perguntas > div { grid-template-columns: minmax(0, 1fr); padding-block: 22px; }
+  .metodologia-perguntas > div { padding-block: 22px; }
   .metodologia-perguntas dt { font-size: 21px; }
   .metodologia-perguntas dd { font-size: 16px; }
 }
@@ -1665,7 +1562,6 @@ main section.metodologia h2 {
   left: 0;
   right: 0;
   height: 1px;
-  background: var(--accent);
   transform-origin: left;
 }
 .metodologia-linha-q:not(:first-child)::before { opacity: .55; }
@@ -1696,9 +1592,6 @@ main section.metodologia h2,
   color: var(--graphite);
   font-weight: 400;
 }
-.metodologia-perguntas dd {
-  color: var(--graphite-soft);
-}
 .metodologia-perguntas > div {
   border-bottom-color: rgba(13, 27, 42, .22);
 }
@@ -1710,7 +1603,6 @@ main section.metodologia h2,
 }
 .metodologia-skyline {
   background: var(--graphite) !important;
-  opacity: .12 !important;
 }
 
 /* 08/12 · Menu no modelo da Howden: barra ouro de 3px na base da linha do menu ao passar o mouse e na página atual. */
@@ -1737,22 +1629,16 @@ main section.metodologia h2,
 /* ===== 08/12 · Diagrama Empresa → irbroker → Seguradoras refeito (usuário: "melhorar isso tudo") =====
    Linhas longas e firmes em bronze, símbolo maior, nomes com mais presença, texto como abertura, sem ornamento;
    animação disparada (não presa à rolagem) e um pulso ouro que percorre as linhas depois de montado. */
-.process-section .process-heading h2 {
-  max-width: 30ch;
-  font-size: clamp(30px, 3vw, 46px);
-}
 .process-diagram {
   grid-template-columns: minmax(140px, auto) minmax(80px, 1fr) auto minmax(80px, 1fr) minmax(140px, auto);
   column-gap: clamp(20px, 3vw, 40px);
   margin-top: clamp(56px, 6vw, 88px);
 }
 .process-node h3 {
-  font-size: clamp(30px, 2.8vw, 44px);
   white-space: nowrap;
 }
 .process-symbol img,
 .process-symbol-pecas {
-  width: clamp(110px, 10vw, 150px);
   height: auto;
   aspect-ratio: 598 / 698;
 }
@@ -1789,12 +1675,10 @@ main section.metodologia h2,
   display: none;
 }
 .process-flow .process-resumo {
-  max-width: 46ch;
   margin-top: clamp(48px, 5vw, 72px);
 }
 .process-resumo-lead {
   color: var(--graphite);
-  font-size: clamp(21px, 1.8vw, 27px);
   line-height: 1.45;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1826,15 +1710,11 @@ main section.metodologia h2,
 /* 08/12 · Metodologia em tela larga (usuário: "dá para melhorar?"): título no topo, perguntas em uma linha,
    respostas com peso parecido, skyline sob o título (sai de trás da lista, onde parecia sujeira no ouro). */
 .metodologia-grade {
-  grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr);
   align-items: start;
 }
 .metodologia-intro {
   position: sticky;
   top: 120px;
-}
-main section.metodologia h2 {
-  font-size: clamp(32px, 3.2vw, 60px);
 }
 .metodologia-perguntas > div {
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
@@ -1842,12 +1722,8 @@ main section.metodologia h2 {
   padding-block: clamp(24px, 2.2vw, 36px);
   align-items: baseline;
 }
-.metodologia-perguntas dt {
-  font-size: clamp(21px, 1.75vw, 34px);
-}
 .metodologia-perguntas dd {
   color: var(--graphite);
-  font-size: clamp(16px, 1.1vw, 21px);
   line-height: 1.5;
 }
 .metodologia-skyline {
@@ -1861,7 +1737,6 @@ main section.metodologia h2 {
   mask-position: left bottom !important;
 }
 @media (max-width: 1023px) {
-  .metodologia-grade { grid-template-columns: minmax(0, 1fr); }
   .metodologia-intro { position: static; }
   .metodologia-skyline { width: 90vw !important; opacity: .08 !important; }
 }
@@ -1902,9 +1777,6 @@ main section.metodologia h2 {
   width: auto;
   height: 30px;
 }
-.vertical-panel .panel-shade {
-  background: linear-gradient(0deg, rgba(13, 27, 42, .9) 0%, rgba(13, 27, 42, .6) 32%, rgba(13, 27, 42, .1) 62%, rgba(13, 27, 42, .35) 100%) !important;
-}
 .vertical-panel .panel-photo {
   transition: transform 900ms cubic-bezier(.33, 1, .68, 1);
 }
@@ -1927,31 +1799,28 @@ main section.metodologia h2 {
 /* ===== 08/12 · Duas linhas de negócio (slide 5 do v19) =====
    Fundo claro alternando com a faixa ouro; duas colunas com fio vertical; Corporate como índice 3×2 (dimensões sem
    ordem), Real Estate como régua do ciclo imobiliário (fases em sequência) que se desenha ao aparecer. */
-.linhas-negocio { padding-block: clamp(88px, 9vw, 140px); }
-.linhas-cabeca { max-width: 860px; }
-.linhas-cabeca h2 { max-width: none; font-size: clamp(30px, 2.9vw, 50px); }
-.linhas-cabeca p { margin: 24px 0 0; color: var(--ink-soft); font-size: clamp(17px, 1.2vw, 20px); line-height: 1.65; }
-.linhas-cabeca strong { color: var(--graphite); font-weight: 600; }
+.linhas-negocio { padding-block: var(--espaco-secao); }
+.linhas-cabeca h2 { max-width: none; }
+.linhas-cabeca p { line-height: 1.65; }
+.linhas-cabeca strong { font-weight: 600; }
 .linhas-grade {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   margin-top: clamp(56px, 6vw, 88px);
-  border-top: 1px solid var(--line);
 }
 .linha-negocio { padding: clamp(36px, 3.5vw, 56px) clamp(28px, 4vw, 64px) 0 0; }
 .linha-negocio + .linha-negocio { padding-left: clamp(28px, 4vw, 64px); padding-right: 0; border-left: 1px solid var(--line); }
-.linha-rotulo { margin: 0 0 18px; color: var(--teal-dark); font-size: 13px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+.linha-rotulo { margin: 0 0 18px; font-size: 13px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
 .linha-negocio h3 { margin: 0; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-weight: 300; font-size: clamp(22px, 1.9vw, 32px); line-height: 1.25; }
-.linha-texto { margin: 16px 0 0; max-width: 52ch; color: var(--ink-soft); font-size: clamp(16px, 1.05vw, 18px); line-height: 1.6; }
+.linha-texto { margin: 16px 0 0; max-width: 52ch; font-size: clamp(16px, 1.05vw, 18px); line-height: 1.6; }
 /* Corporate: índice de dimensões. */
 .linha-indice { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 24px; margin: 40px 0 0; padding: 0; list-style: none; }
-.linha-indice li { padding: 18px 0; border-top: 1px solid var(--accent); font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: clamp(16px, 1.2vw, 21px); color: var(--graphite); }
+.linha-indice li { padding: 18px 0; border-top: 1px solid var(--accent); font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; color: var(--graphite); }
 /* Real Estate: régua do ciclo. */
-.linha-regua { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 40px 0 0; padding: 0; list-style: none; counter-reset: fase; }
+.linha-regua { position: relative; display: grid; margin: 40px 0 0; padding: 0; list-style: none; counter-reset: fase; }
 .linha-regua::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--accent); transform-origin: left; }
-.linha-regua li { position: relative; padding-top: 22px; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: clamp(13px, .95vw, 16px); color: var(--graphite); counter-increment: fase; }
-.linha-regua li::before { content: ''; position: absolute; top: -5px; left: 0; width: 1px; height: 12px; background: var(--graphite); }
-.linha-regua li::after { content: '0' counter(fase); position: absolute; top: -26px; left: 0; color: var(--teal-dark); font-size: 12px; letter-spacing: .08em; }
+.linha-regua li { position: relative; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; color: var(--graphite); counter-increment: fase; }
+.linha-regua li::before { content: ''; position: absolute; left: 0; width: 1px; height: 12px; background: var(--graphite); }
 /* Animação ao aparecer. */
 .linha-regua.is-armada::before { transform: scaleX(0); }
 .linha-regua.is-armada li, .linha-indice.is-armada li { opacity: 0; transform: translateY(10px); }
@@ -1966,7 +1835,6 @@ main section.metodologia h2 {
 @media (max-width: 1023px) {
   .linhas-grade { grid-template-columns: minmax(0, 1fr); }
   .linha-negocio, .linha-negocio + .linha-negocio { padding: 36px 0 0; border-left: 0; }
-  .linha-negocio + .linha-negocio { margin-top: 36px; border-top: 1px solid var(--line); }
 }
 @media (max-width: 767px) {
   .linha-indice { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1982,10 +1850,8 @@ main section.metodologia h2 {
 .linha-regua::before { display: none; }
 .linha-regua li { padding-top: 18px; border-top: 2px solid var(--accent); font-size: clamp(15px, 1.05vw, 18px); }
 .linha-regua li::before { top: -7px; }
-.linha-regua li::after { top: -28px; }
 .linha-regua.is-armada li { opacity: 0; transform: translateY(10px); }
 .linha-indice li { font-size: clamp(15px, 1.05vw, 18px); overflow-wrap: anywhere; }
-.linha-indice, .linha-regua { margin-top: 48px; }
 
 /* ===== 08/12 · Linhas de negócio refeitas (usuário: "precisa melhorar e muito") =====
    Faixa marinho; dois blocos com foto grande no topo (fotos do institucional), conteúdo embaixo, itens em 2 colunas. */
@@ -1995,7 +1861,7 @@ main section.metodologia h2 {
 .linhas-cabeca strong { color: var(--accent); }
 .linhas-grade { gap: clamp(24px, 3vw, 48px); border-top: 0; }
 .linha-negocio, .linha-negocio + .linha-negocio { padding: 0; border-left: 0; }
-.linha-foto { overflow: hidden; aspect-ratio: 16 / 10; margin-bottom: clamp(28px, 2.6vw, 40px); }
+.linha-foto { overflow: hidden; }
 .linha-foto img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 900ms cubic-bezier(.33, 1, .68, 1); }
 @media (hover: hover) and (pointer: fine) { .linha-negocio:hover .linha-foto img { transform: scale(1.04); } }
 .linha-rotulo { color: var(--accent); }
@@ -2045,7 +1911,6 @@ main section.metodologia h2 {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   gap: clamp(32px, 5vw, 96px);
-  align-items: end;
   max-width: none;
 }
 .linhas-cabeca h2 {
@@ -2054,8 +1919,6 @@ main section.metodologia h2 {
 }
 .linhas-cabeca p {
   margin: 0;
-  padding-top: 24px;
-  border-top: 1px solid var(--accent);
   font-size: clamp(17px, 1.25vw, 21px);
 }
 @media (max-width: 1023px) {
@@ -2119,7 +1982,7 @@ main section.metodologia h2 {
 
 /* 08/12, item 30: seção das 4 empresas como o slide 10 da v19. Faixa marinho; "cano" ouro ligando os cartões (linha + ponto +
    haste por cartão); Corporate e Real Estate em destaque (borda e texto ouro); Comex e WellCare com borda discreta. */
-.grupo-section { padding: clamp(80px, 8vw, 128px) 0; background: var(--graphite); color: var(--paper); }
+.grupo-section { padding: var(--espaco-secao) 0; background: var(--graphite); color: var(--paper); }
 .grupo-section h2 { color: var(--paper); margin: 0 0 clamp(44px, 4vw, 64px); }
 .grupo-cartoes { --gap: clamp(16px, 1.8vw, 28px); --cano: 40px; position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); margin: 0; padding: var(--cano) 0 0; list-style: none; }
 /* fio horizontal: do centro do 1º ao centro do último cartão */
@@ -2201,9 +2064,9 @@ main section.metodologia h2 {
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   .grupo-cartoes { --x0: calc((100% - 3 * var(--gap)) / 8); }
   .grupo-cartoes::after { content: ''; position: absolute; top: -4px; left: var(--x0); width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: #F6E2B4; box-shadow: 0 0 14px 5px rgba(221, 187, 118, .75); opacity: 0; pointer-events: none; }
-  .grupo-cartoes.is-visivel.em-tela::after { animation: grupo-pulso 6s 1.4s infinite cubic-bezier(.45, 0, .55, 1); }
-  .grupo-cartoes.is-visivel.em-tela .grupo-cartao::before { animation: grupo-haste 6s infinite; }
-  .grupo-cartoes.is-visivel.em-tela .grupo-icone { animation: grupo-icone 6s infinite; }
+  .grupo-cartoes.is-visivel.em-tela::after { animation: grupo-pulso 6s 1.4s 2 cubic-bezier(.45, 0, .55, 1); } /* 09/12: 2 ciclos e para (WCAG 2.2.2) */
+  .grupo-cartoes.is-visivel.em-tela .grupo-cartao::before { animation: grupo-haste 6s 2; }
+  .grupo-cartoes.is-visivel.em-tela .grupo-icone { animation: grupo-icone 6s 2; }
   /* o pulso passa pelo cartão i em 0,8 s × i (o trajeto todo leva 40% de 6 s) */
   .grupo-cartoes .grupo-cartao:nth-child(1) { --t: 1.4s; }
   .grupo-cartoes .grupo-cartao:nth-child(2) { --t: 2.2s; }
@@ -2269,7 +2132,7 @@ main section.metodologia h2 {
 /* ===== Rodada 5 de 08/12 (itens 43–48) ===== */
 /* 44: aviso de aceitação no rodapé, em linha discreta sob o CNPJ. */
 .footer-legal { flex-wrap: wrap; }
-.footer-aviso { flex-basis: 100%; margin: 4px 0 0; font-size: 12px; opacity: .7; }
+.footer-aviso { flex-basis: 100%; margin: 4px 0 0; font-size: 12px; }
 /* 47: texto sob o título no topo das frentes ("o texto está bom", só a apresentação): maior, Montserrat leve,
    fio ouro à esquerda, largura que quebra em linhas equilibradas, mais respiro do título. */
 .vertical-hero .hero-content h1 { max-width: 26ch; text-wrap: balance; }
@@ -2301,8 +2164,8 @@ main section.metodologia h2 {
 .painel-foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .painel-rotulo { margin: 0 0 16px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--teal-dark); }
 .painel-texto h2 { margin: 0; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-weight: 300; font-size: clamp(28px, 2.6vw, 44px); line-height: 1.15; text-wrap: balance; color: var(--graphite); }
-.painel-aplicacoes { margin: 28px 0 36px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.6; color: var(--ink-soft); }
-.painel-aplicacoes > span:first-child { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--teal-dark); }
+.painel-aplicacoes { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); line-height: 1.6; }
+.painel-aplicacoes > span:first-child { display: block; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--teal-dark); }
 .painel-aplicacoes .solucao-item { white-space: nowrap; }
 /* tabela: a solução vem depois de uma seta fina em bronze (exposição → solução), sem o fio vertical */
 .painel-frente .exposicoes td + td, .painel-frente .exposicoes th + th { border-left: 0; padding-left: 34px; position: relative; }
@@ -2324,9 +2187,10 @@ main section.metodologia h2 {
 }
 /* 08/12 (usuário: "aqui a mesma fonte da página inicial" / "as mesmas fontes e componentes daqui"): título do topo das frentes
    no mesmo tamanho do título da Home; o texto do topo da Home ganhou o estilo do das frentes (regra acima, fio ouro). */
-.vertical-hero .hero-content h1 { font-size: clamp(34px, 3.95vw, 54px); line-height: 1.12; letter-spacing: -.02em; }
-@media (max-width: 1023px) { .vertical-hero .hero-content h1 { font-size: 40px; } }
-@media (max-width: 767px) { .vertical-hero .hero-content h1 { font-size: 30px; } }
+/* 09/12 (grupo 3, item 2): Conteúdos no mesmo título de topo das frentes (antes 46px, as demais 54px). */
+:is(.vertical-hero, .contents-hero) .hero-content h1 { font-size: var(--t-topo); line-height: 1.12; letter-spacing: -.02em; }
+@media (max-width: 1023px) { :is(.vertical-hero, .contents-hero) .hero-content h1 { font-size: 40px; } }
+@media (max-width: 767px) { :is(.vertical-hero, .contents-hero) .hero-content h1 { font-size: 30px; } }
 /* 08/12 (usuário: "melhorar" as abas): 3 colunas iguais na largura toda, número + ícone + nome, barra ouro em cima da ativa
    (como o menu do site), fio fino separando as colunas. No celular continuam roláveis. */
 @media (min-width: 768px) {
@@ -2335,15 +2199,21 @@ main section.metodologia h2 {
   .solucoes-abas .abas-frentes button + button { border-left: 1px solid var(--line); }
   .solucoes-abas .abas-frentes button::before { content: ''; position: absolute; top: -1px; left: 0; right: 0; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 300ms cubic-bezier(.33, 1, .68, 1); }
   .solucoes-abas .abas-frentes button[aria-selected="true"]::before { transform: scaleX(1); }
+  /* 09/12: troca automática. A barra cheia vira trilho e a barra de tempo enche por cima; o fim avança a aba (VerticalPage). */
+  .solucoes-abas.is-auto .abas-frentes button[aria-selected="true"]::before { opacity: .3; }
+  .solucoes-abas .aba-tempo { position: absolute; top: -1px; left: 0; right: 0; height: 3px; background: var(--accent); transform-origin: left; animation: aba-tempo 8s linear both; pointer-events: none; }
   .solucoes-abas .abas-frentes button[aria-selected="true"] { background: rgba(13, 27, 42, .035); }
 }
 .solucoes-abas .aba-numero { font-size: 12px; letter-spacing: .1em; color: var(--teal-dark); }
 @media (prefers-reduced-motion: reduce) { .solucoes-abas .abas-frentes button::before { transition: none; } }
+@keyframes aba-tempo { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.abas-auto { display: block; margin: -28px 0 28px auto; padding: 4px 0; border: 0; background: none; color: inherit; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--accent); cursor: pointer; opacity: .8; }
+@media (hover: hover) and (pointer: fine) { .abas-auto:hover { opacity: 1; } }
 
 /* ===== 08/12, item 50: página Comex no texto do institucional v29 (componente ComexV29 + abas por perfil) =====
-   Relatório de consultoria na identidade Comex: rótulo Cinzel ouro, título leve, fios finos, sem caixas nem ícones em círculo.
+   Relatório de consultoria na identidade Comex: rótulo ouro (Montserrat desde 09/12), título leve, fios finos, sem caixas nem ícones em círculo.
    Faixas: tecnologia e diagnóstico no marinho; rota e números claros (.comex-claro, em marcas.css); perfis no marinho. */
-.comex-rotulo { margin: 0 0 18px; font-family: 'Cinzel', serif; font-size: 14px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.comex-rotulo { margin: 0 0 18px; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: 14px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
 .comex-secao h2 { max-width: 26ch; margin: 0; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-weight: 300; text-wrap: balance; }
 .comex-texto, .comex-textos p { max-width: 62ch; margin-top: 24px; font-size: clamp(17px, 1.25vw, 20px); line-height: 1.6; color: var(--body); text-wrap: pretty; }
 .comex-textos p + p { margin-top: 16px; }
@@ -2367,12 +2237,14 @@ main section.metodologia h2 {
 /* slides 5–7: as abas da irbroker no marinho da Comex */
 .theme-comex .solucoes-abas { --graphite: var(--paper); --ink-soft: var(--body); --teal-dark: var(--accent); }
 .theme-comex .solucoes-abas .abas-frentes button[aria-selected="true"] { background: rgba(236, 231, 223, .05); }
-.theme-comex .painel-rotulo { font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: .14em; color: var(--accent); }
+.theme-comex .painel-rotulo { font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: 13px; letter-spacing: .14em; color: var(--accent); }
 /* 08/12, item 56: as mesmas abas no azul-noite da WellCare (ciano de destaque, Figtree; sem a pedra da irbroker) */
 .theme-wellcare .solucoes-abas { --graphite: var(--white); --ink-soft: var(--body); --teal-dark: var(--accent); }
 .theme-wellcare .solucoes-abas .abas-frentes button { font-family: 'Figtree', sans-serif; }
 .theme-wellcare .solucoes-abas .abas-frentes button[aria-selected="true"] { background: rgba(255, 255, 255, .05); }
 .theme-wellcare .painel-texto h2 { font-family: 'Figtree', sans-serif; font-weight: 300; letter-spacing: -.01em; }
+/* 09/12 (grupo 3, item 3): h3 da WellCare também em Figtree (o do Radar ficava em Montserrat). */
+.theme-wellcare main h3, .theme-wellcare .radar-cartoes .radar-cartao h3 { font-family: 'Figtree', sans-serif; }
 /* tabelas de uma coluna (listas dos slides 5–7 da v33) e mais de uma tabela por aba */
 .exposicoes-uma th:first-child { width: auto; }
 .exposicoes-uma td { color: var(--graphite); font-weight: 500; }
@@ -2416,13 +2288,13 @@ main section.metodologia h2 {
   .comex-itens { grid-template-columns: minmax(0, 1fr); }
   .comex-itens li { padding: 16px 0 18px; }
 }
-/* Celular: os nomes dos perfis da Comex são longos; as abas empilham (sem rolagem lateral nem nome cortado). */
+/* Celular: as abas empilham em todas as frentes (09/12: antes só Comex/WellCare; Corporate e Real Estate saíam da tela a 320px). */
 @media (max-width: 767px) {
-  :is(.theme-comex, .theme-wellcare) .solucoes-abas .abas-frentes { flex-direction: column; gap: 0; overflow: visible; border-top: 1px solid var(--line); }
-  :is(.theme-comex, .theme-wellcare) .solucoes-abas .abas-frentes button { padding: 14px 0; margin: 0; border-bottom: 1px solid var(--line); text-align: left; }
-  :is(.theme-comex, .theme-wellcare) .solucoes-abas .abas-frentes button:last-child { border-bottom-color: transparent; }
-  :is(.theme-comex, .theme-wellcare) .solucoes-abas .abas-frentes button[aria-selected="true"] { border-bottom: 2px solid var(--accent); }
-  :is(.theme-comex, .theme-wellcare) .solucoes-abas .abas-frentes button span { white-space: normal; }
+  .solucoes-abas .abas-frentes { flex-direction: column; gap: 0; overflow: visible; border-top: 1px solid var(--line); }
+  .solucoes-abas .abas-frentes button { padding: 14px 0; margin: 0; border-bottom: 1px solid var(--line); text-align: left; }
+  .solucoes-abas .abas-frentes button:last-child { border-bottom-color: transparent; }
+  .solucoes-abas .abas-frentes button[aria-selected="true"] { border-bottom: 2px solid var(--accent); }
+  .solucoes-abas .abas-frentes button span { white-space: normal; }
 }
 .exposicoes table:not(:has(thead)) { border-top: 1px solid var(--graphite); }
 
@@ -2462,7 +2334,7 @@ main section.metodologia h2 {
 }
 
 /* A9: os números da Home numa faixa só, alinhada à esquerda; fio fino acima de cada número. */
-.numeros-grupo { padding-block: 120px; background: var(--paper); }
+.numeros-grupo { padding-block: var(--espaco-secao); background: var(--paper); }
 .numeros-grupo-cabeca p { max-width: 52ch; }
 .numeros-grupo-cabeca h2 { margin: 0; }
 .numeros-grupo-cabeca p, .numeros-grupo-sub p { margin: 16px 0 0; color: var(--ink-soft); font-size: var(--t-texto, 18px); line-height: 1.6; }
@@ -2473,7 +2345,7 @@ main section.metodologia h2 {
 .numeros-grupo-sub { padding: 24px 0 0; border: 0 !important; border-top: 1px solid var(--graphite-a18) !important; text-align: left; }
 .numeros-grupo .proof-number strong { display: block; font-size: clamp(40px, 3.6vw, 56px); }
 .numeros-grupo .numeros-grupo-apoio .proof-number strong { font-size: clamp(34px, 2.9vw, 44px); }
-.numeros-grupo .proof-number h3 { margin: 16px 0 8px; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: 19px; font-weight: 500; }
+.numeros-grupo .proof-number h3 { margin: 16px 0 8px; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: var(--t-subtitulo); font-weight: 500; } /* 09/12 grupo 3: h3 pequeno único (números, radar, metodologia) */
 .numeros-grupo .proof-number p { max-width: 30ch; margin: 0; color: var(--body); font-size: 15px; line-height: 1.55; }
 .numeros-grupo-subtitulo { margin: 0; color: var(--graphite) !important; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: 22px !important; font-weight: 400; line-height: 1.3 !important; }
 .numeros-grupo-sub p + p { font-size: 15px; }
@@ -2482,7 +2354,7 @@ main section.metodologia h2 {
   .numeros-grupo-sub { grid-column: 1 / -1; }
 }
 @media (max-width: 767px) {
-  .numeros-grupo { padding-block: 72px; }
+  .numeros-grupo { padding-block: var(--espaco-secao); }
   .numeros-grupo .numeros-grupo-linha { gap: 32px 20px; margin-top: 40px; }
   .numeros-grupo .proof-number strong { font-size: 32px !important; }
   .numeros-grupo .proof-number h3 { font-size: 17px; }
@@ -2540,14 +2412,182 @@ main section.metodologia h2 {
 .radar-cartao { display: flex; flex-direction: column; gap: 12px; height: 100%; padding-top: 18px; border-top: 1px solid var(--line); color: inherit; text-decoration: none; }
 .radar-cartao img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 6px; }
 .radar-cartoes .content-meta { margin: 0; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--teal-dark); }
-.radar-cartoes .radar-cartao h3 { margin: 0; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-weight: 400; font-size: clamp(17px, 1.3vw, 21px); line-height: 1.35; color: var(--graphite); text-wrap: pretty; }
+.radar-cartoes .radar-cartao h3 { margin: 0; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-weight: 500; font-size: var(--t-subtitulo); line-height: 1.35; color: var(--graphite); text-wrap: pretty; }
 .radar-cartao-ler { margin-top: auto; padding-top: 6px; font-size: 14px; color: var(--graphite); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
 @media (hover: hover) and (pointer: fine) { .radar-cartao:hover h3 { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; } }
 .radar-cartao:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 @media (max-width: 900px) { .radar-cartoes { grid-template-columns: minmax(0, 1fr); } .radar-cartao img { aspect-ratio: 16 / 9; } }
-/* nas páginas Comex e WellCare o radar fica sobre fundo escuro: título e chamada claros */
-:is(.theme-comex, .theme-wellcare) .radar-cartoes .radar-cartao h3, :is(.theme-comex, .theme-wellcare) .radar-cartao-ler { color: var(--paper); }
 .radar-cartoes .radar-cartao img { height: auto !important; aspect-ratio: 16 / 10 !important; max-height: none; }
 /* Sobre: o 2º parágrafo do topo continua o 1º, sob o mesmo fio ouro. */
 .about-hero .hero-description { margin-bottom: 0; }
 .about-hero .hero-description-2 { margin-top: 0; padding-top: 14px; }
+
+/* 09/12 (Denys): faixa "O que nos torna diferentes" no modelo do slide 3 da Comex v29 — texto em cima, 8 itens embaixo
+   (ícone em círculo marinho + texto, fios finos entre as linhas). Herda o fundo ouro e o skyline de .metodologia. */
+.diferenciais .wrap { position: relative; z-index: 1; display: block; }
+.diferenciais-rotulo { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--graphite); }
+.diferenciais-rotulo::before { content: ''; width: 36px; height: 1px; background: currentColor; }
+.diferenciais h2 { margin: 0; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-weight: 300; font-size: clamp(30px, 3vw, 50px); line-height: 1.12; color: var(--graphite); text-wrap: balance; }
+.diferenciais-texto { max-width: 62ch; margin: 18px 0 0; font-size: clamp(16px, 1.2vw, 19px); line-height: 1.6; color: var(--graphite); }
+.diferenciais-subtitulo { margin: clamp(36px, 3.4vw, 52px) 0 14px; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-weight: 500; font-size: var(--t-subtitulo); color: var(--graphite); }
+.diferenciais-itens { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: clamp(20px, 2vw, 32px); margin: 0; padding: 0; list-style: none; border-bottom: 1px solid rgba(13, 27, 42, .28); }
+.diferenciais-itens li { display: flex; align-items: center; gap: 14px; padding: 18px 0; border-top: 1px solid rgba(13, 27, 42, .28); font-size: clamp(15px, 1.1vw, 17px); line-height: 1.35; color: var(--graphite); }
+.diferenciais-icone { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--graphite); color: var(--accent); }
+.diferenciais-icone .solucao-icone { width: 24px; height: 24px; color: currentColor; }
+@media (max-width: 1023px) { .diferenciais-itens { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .diferenciais-itens { grid-template-columns: minmax(0, 1fr); } }
+.diferenciais { padding-top: var(--espaco-secao) !important; padding-bottom: var(--espaco-secao) !important; }
+.diferenciais .metodologia-skyline { top: 24px !important; right: 0 !important; left: auto !important; bottom: auto !important; width: min(620px, 44vw) !important; height: 320px !important; z-index: 0; opacity: .55; }
+@media (max-width: 1023px) { .diferenciais .metodologia-skyline { display: none; } }
+
+/* Rodada Denys 09/12 (D1): diagrama Empresa → irbroker → Seguradoras em fundo escuro, como a faixa das empresas;
+   títulos e texto claros, linhas e pulso em ouro (no escuro o ouro passa; o bronze sumia). */
+.process-section { background: var(--graphite); color: var(--paper); }
+.process-section .process-heading h2,
+.process-section .process-node h3,
+.process-section .process-resumo-lead { color: var(--paper); }
+.process-section .process-resumo-par { color: color-mix(in srgb, var(--paper) 80%, transparent); }
+.process-section .process-connector { color: var(--accent); }
+.process-section .process-connector::after { border-color: var(--accent); }
+/* D4: telefone sob as redes, no rodapé. */
+/* Telefone (usuário: "melhorar"): ícone em ouro, rótulo pequeno e número maior, como um contato de verdade. */
+.footer-marca .footer-telefone { display: inline-flex; align-items: center; color: var(--paper); text-decoration: none; }
+.footer-telefone svg { flex: none; color: var(--accent); transition: background-color 160ms ease; }
+.footer-telefone > span { display: grid; gap: 2px; }
+.footer-telefone-rotulo { font-size: 13px; color: color-mix(in srgb, var(--paper) 65%, transparent); }
+.footer-telefone-numero { font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-weight: 400; letter-spacing: .01em; }
+.footer-telefone:hover .footer-telefone-numero { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
+/* R4 (09/12, usuário: "podemos deixar a cor de ouro"): no fundo escuro as linhas ficam em ouro visível, mais grossas,
+   e não se apagam tanto quando as peças do símbolo se separam. */
+.process-section .process-line-horizontal path,
+.process-section .process-line-vertical path { stroke-width: 2; }
+.process-section .process-flow.is-desconectado .process-connector { opacity: .7; }
+/* R6 (09/12): as 5 etapas da Metodologia irbroker como caixas abaixo do texto (modelo Comex): ícone, título e descrição. */
+.diferenciais-metodo { max-width: 62ch; margin: 0 0 8px; font-size: 16px; line-height: 1.6; color: var(--graphite); }
+.diferenciais-etapas { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.diferenciais-etapas li { flex-direction: column; align-items: flex-start; gap: 0; }
+.diferenciais-etapas h4 { margin: 18px 0 8px; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: 18px; font-weight: 500; line-height: 1.3; color: var(--graphite); }
+.diferenciais-etapas p { margin: 0; line-height: 1.55; color: var(--graphite); }
+@media (max-width: 1023px) { .diferenciais-etapas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 767px) { .diferenciais-etapas { grid-template-columns: minmax(0, 1fr); } }
+/* R8: frase sob o título da faixa das empresas; o título perde a margem de baixo para a frase ficar colada nele. */
+.grupo-section h2:has(+ .grupo-subtitulo) { margin-bottom: 16px; }
+.grupo-subtitulo { margin: 0 0 clamp(44px, 4vw, 64px); }
+/* 09/12: 2ª frase da apresentação da Comex, no espaço entre o topo e as abas. */
+.vertical-intro-mais { padding-top: clamp(56px, 6vw, 96px); }
+.vertical-intro-mais p { max-width: 62ch; margin: 0; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-weight: 300; font-size: clamp(20px, 1.6vw, 26px); line-height: 1.5; color: var(--paper); }
+.vertical-intro-mais + .solucoes-abas { padding-top: clamp(40px, 4vw, 64px); }
+/* 09/12 (usuário: "dá para melhorar?"): faixa mais compacta e alinhada. Cabeçalho em duas colunas (título | texto),
+   "Metodologia irbroker" com a frase de ERM ao lado, títulos das etapas com a mesma altura (descrições alinhadas)
+   e um fio contínuo ligando as 5 etapas, com o ícone sobre ele, como uma linha de processo. */
+.diferenciais-cabeca { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px clamp(40px, 5vw, 96px); align-items: end; }
+.diferenciais-cabeca .diferenciais-texto { margin: 0; max-width: 52ch; }
+.diferenciais-metodo-cabeca { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 8px clamp(40px, 5vw, 96px); align-items: baseline; margin-top: clamp(48px, 5vw, 80px); padding-top: 28px; border-top: 1px solid rgba(13, 27, 42, .28); }
+.diferenciais-metodo-cabeca .diferenciais-subtitulo { margin: 0; }
+.diferenciais-metodo-cabeca .diferenciais-metodo { margin: 0; }
+.diferenciais-etapas { column-gap: 0; margin-top: clamp(36px, 3.5vw, 52px); }
+.diferenciais-etapas li { position: relative; padding: 0 clamp(16px, 1.6vw, 28px) 0 0; border-top: 0; }
+.diferenciais-etapas li::before { content: ''; position: absolute; top: 23px; left: 0; right: 0; height: 1px; background: rgba(13, 27, 42, .35); }
+.diferenciais-etapas li:last-child::before { right: auto; width: 46px; }
+.diferenciais-etapas .diferenciais-icone { position: relative; }
+.diferenciais-etapas h4 { margin-top: 20px; }
+@media (min-width: 1024px) { .diferenciais-etapas h4 { min-height: 2.6em; } }
+@media (max-width: 1023px) {
+  .diferenciais-etapas { row-gap: 40px; }
+  .diferenciais-etapas li::before { right: 0 !important; width: auto !important; }
+}
+@media (max-width: 899px) {
+  .diferenciais-cabeca, .diferenciais-metodo-cabeca { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 767px) {
+  .diferenciais-etapas li { padding: 0 0 8px; }
+  .diferenciais-etapas li::before { display: none; }
+  .diferenciais-etapas h4 { min-height: 0; }
+}
+.diferenciais-etapas li { padding-bottom: 32px; }
+/* A skyline pontilhada ficava atrás do texto da direita no cabeçalho de duas colunas. */
+.diferenciais .metodologia-skyline { display: none; }
+@media (max-width: 767px) { .diferenciais-etapas { row-gap: 0; } .diferenciais-etapas li { padding-bottom: 28px; } }
+/* 09/12 (usuário: "dá para melhorar"): cabeçalho das linhas de negócio no mesmo desenho do "O que nos torna diferentes":
+   fio fino na largura toda acima, título e texto alinhados pelo topo, sem o fio ouro só sobre o texto. */
+.linhas-cabeca { align-items: start; padding-top: 32px; border-top: 1px solid rgba(201, 161, 90, .45); }
+.linhas-cabeca p { padding-top: 6px; border-top: 0; max-width: 54ch; }
+/* Frase da faixa das empresas como abertura (Montserrat leve, maior, clara), não como legenda cinza. */
+.grupo-subtitulo { max-width: 46ch; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-weight: 300; font-size: clamp(20px, 1.6vw, 26px); line-height: 1.45; color: var(--paper); }
+/* 09/12 (Denys, print do menu: "A cor escura ficou bem melhor"): painéis do menu em marinho, texto claro, ouro nos destaques. */
+.empresa-painel, .solutions-dropdown, .menu-tudo-painel { color: var(--paper) !important; background: var(--graphite) !important; box-shadow: 0 18px 40px rgba(0, 0, 0, .35) !important; }
+:is(.empresa-painel, .solutions-dropdown, .menu-tudo-painel) a { color: var(--paper) !important; }
+:is(.empresa-painel, .solutions-dropdown, .menu-tudo-painel) :is(span, small, p):not(.menu-tudo-titulo) { color: color-mix(in srgb, var(--paper) 72%, transparent) !important; }
+:is(.empresa-painel, .solutions-dropdown, .menu-tudo-painel) :is(.menu-tudo-titulo, .empresa-painel-ver) { color: var(--accent) !important; }
+:is(.empresa-painel, .solutions-dropdown, .menu-tudo-painel) :is(li, a, div) { border-color: var(--white-a12) !important; }
+:is(.empresa-painel, .solutions-dropdown, .menu-tudo-painel) a:hover { background-color: rgba(236, 231, 223, .06) !important; }
+/* "O que nos torna diferentes" (usuário: "dá para melhorar?"): "Metodologia irbroker" e a frase de ERM juntos, sem o vão
+   à direita; descrições das etapas um pouco maiores. */
+.diferenciais-metodo-cabeca { display: block; }
+.diferenciais-metodo-cabeca .diferenciais-metodo { margin-top: 10px; max-width: 68ch; font-size: clamp(16px, 1.15vw, 18px); }
+.diferenciais-etapas p { font-size: clamp(15px, 1.05vw, 16px); }
+/* 09/12 (usuário: "dá para melhorar?"): aba das soluções com hierarquia mais clara — frase de abertura maior e escura,
+   aplicações em texto legível (16px, grafite), rótulos curtos. */
+.painel-texto h2 + .painel-intro { margin-top: 24px; font-size: clamp(18px, 1.35vw, 21px); line-height: 1.5; color: var(--graphite); }
+.painel-aplicacoes { margin: 32px 0 40px; padding: 18px 0; font-size: 16px; color: var(--graphite); }
+.painel-aplicacoes > span:first-child { margin-bottom: 8px; }
+:is(.theme-comex, .theme-wellcare) .painel-texto h2 + .painel-intro { color: inherit; }
+:is(.theme-comex, .theme-wellcare) .painel-aplicacoes { color: inherit; }
+/* Missão e Visão (09/12): textos longos, então corpo menor que a frase curta de antes e medida da coluna inteira;
+   Valores na largura toda, nome à esquerda e frase à direita. */
+.about-values-text { max-width: none !important; font-size: clamp(20px, 1.7vw, 26px) !important; line-height: 1.45 !important; }
+.about-values .about-valores .about-values-label { margin-bottom: 22px; }
+/* 09/12 (usuário: "precisamos melhorar"): Valores em grade 3 × 2 em vez de lista comprida; nome acima da frase,
+   fio fino no topo com um traço ouro curto, texto legível. Sem caixas (regra do grupo). */
+.about-values .about-valores ul { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: clamp(36px, 3.5vw, 56px) clamp(28px, 3vw, 56px) !important; border-bottom: 0 !important; }
+.about-values .about-valores li { display: block !important; position: relative; padding: 28px 0 0 !important; border-top: 1px solid var(--white-a19) !important; }
+.about-values .about-valores li::before { content: ''; position: absolute; top: -1px; left: 0; width: 40px; height: 2px; background: var(--accent); }
+.about-values .about-valores strong { font-size: clamp(20px, 1.5vw, 23px); line-height: 1.3; }
+.about-values .about-valores span { margin-top: 12px !important; max-width: 40ch; font-size: 17px; line-height: 1.6; opacity: .82; }
+@media (max-width: 1023px) { .about-values .about-valores ul { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+@media (max-width: 640px) { .about-values .about-valores ul { grid-template-columns: minmax(0, 1fr) !important; gap: 32px !important; } }
+/* 09/12 (usuário: "dá para melhorar?"): Missão, Visão e Valores com o mesmo rótulo (ouro, médio) — antes Missão e Visão
+   saíam enormes e Valores pequeno; fio fino acima de Missão e Visão; menos vão até os Valores. */
+.about-values .about-values-label { margin: 0 0 18px !important; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif !important; font-size: var(--t-bloco) !important; font-weight: 300 !important; letter-spacing: 0 !important; line-height: 1.2 !important; color: var(--accent) !important; } /* 09/12 (grupo 3, item 1): título maior que o texto (era 22px contra 24px) */
+.about-values .about-values-grid { row-gap: clamp(56px, 5vw, 80px) !important; }
+.about-values .about-values-grid > article:not(.about-valores) { padding-top: 28px !important; border-top: 1px solid var(--white-a19) !important; }
+.about-values .about-valores { margin-top: 0 !important; }
+/* 09/12 (usuário: "meio apagado"): no topo do Quem somos a foto da baleia é clara e cheia de detalhe atrás do texto.
+   Véu marinho mais denso só à esquerda (atrás do texto) e texto branco com sombra suave. */
+.about-hero .hero-shade { background: linear-gradient(90deg, rgba(13, 27, 42, .92) 0%, rgba(13, 27, 42, .82) 38%, rgba(13, 27, 42, .35) 70%, rgba(13, 27, 42, .15) 100%) !important; }
+.about-hero .hero-description { color: #fff !important; opacity: 1 !important; text-shadow: 0 1px 2px rgba(13, 27, 42, .6); }
+/* 09/12 (usuário: "dá para melhorar?"): janela da Lia mais acabada, no tom do site.
+   Contorno fino (some menos no fundo escuro), cabeçalho com anel ouro na foto e fio ouro de 1 px,
+   balões com sombra leve e texto um pouco maior, campo com foco em ouro. */
+.lia-janela { width: min(380px, calc(100vw - 32px)); border: 1px solid rgba(236, 231, 223, .14); box-shadow: 0 24px 60px rgba(0, 0, 0, .45); }
+.lia-topo { padding: 16px 12px 16px 18px; border-bottom-width: 1px; }
+.lia-topo img { width: 46px; height: 46px; box-shadow: 0 0 0 2px var(--graphite), 0 0 0 3px var(--accent); }
+.lia-nome { font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: 17px; font-weight: 500; }
+.lia-cargo { font-size: 13px; opacity: .72; }
+.lia-conversa { gap: 10px; padding: 20px 16px; }
+.lia-msg { padding: 12px 16px; font-size: 15.5px; line-height: 1.5; }
+.lia-msg-lia, .lia-digitando { box-shadow: 0 1px 2px rgba(13, 27, 42, .08); }
+.lia-form { padding: 12px 12px 14px; }
+.lia-form input { border-color: rgba(13, 27, 42, .22); transition: border-color 160ms ease, box-shadow 160ms ease; }
+.lia-form input:focus { border-color: var(--accent); } /* anel de foco vem do :focus-visible global (ouro + marinho), 09/12 a11y */
+.lia-form button[type="submit"] { transition: filter 160ms ease, transform 160ms ease; }
+@media (hover: hover) and (pointer: fine) { .lia-form button[type="submit"]:not(:disabled):hover { filter: brightness(1.06); transform: translateX(1px); } }
+/* Título em duas linhas fixas (uma frase em cada, como a Paula mandou): ele ocupa a largura toda e o texto vem abaixo,
+   à direita, alinhado com a coluna da frase de ERM. */
+.diferenciais h2 { max-width: none; }
+@media (min-width: 900px) {
+  .diferenciais-cabeca > div { grid-column: 1 / -1; }
+  .diferenciais-cabeca .diferenciais-texto { grid-column: 2; }
+}
+
+/* 09/12 (usuário: "melhorar", 2ª vez): telefone na mesma linha das redes, no mesmo traço fino dos ícones sociais
+   (sem círculo), separado por um fio vertical; número em destaque, rótulo "Atendimento" só para leitor de tela. */
+.footer-marca { display: flex; flex-wrap: wrap; align-items: center; column-gap: 20px; }
+.footer-marca > a.footer-editorial-legal-brand { flex-basis: 100%; }
+.footer-marca .footer-telefone { margin-top: 20px; padding-left: 20px; border-left: 1px solid var(--white-a19); gap: 10px; }
+.footer-telefone svg { width: 22px; height: 22px; padding: 0; border: 0; border-radius: 0; }
+.footer-telefone:hover svg { background: none; }
+.footer-telefone-rotulo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.footer-telefone-numero { font-size: 18px; }
+.footer-marca { row-gap: 0; }
+.footer-marca { align-content: flex-start; } /* as linhas do flex não se esticam até a altura das colunas vizinhas */

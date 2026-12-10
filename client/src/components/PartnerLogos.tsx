@@ -33,28 +33,27 @@ function LogoGrid({ logos, label, gridClass }: LogoGridProps) {
   );
 }
 
-export default function PartnerLogos() {
+// Rodada Denys 09/12 (D3): clientes e seguradoras viraram duas seções, porque na ordem da Home a faixa
+// "Integração" fica entre elas.
+export function ClientLogos() {
   const { t } = useI18n();
   return (
     <section className="partners-section wrap">
-      {/* Clientes antes das seguradoras (pedido do usuário, 18/11). */}
       <Editorial className="logo-band">
         <AnimatedHeading>{t("Empresas que confiam na nossa expertise.", "Companies that trust our expertise.")}</AnimatedHeading>
-        <LogoGrid
-          logos={clientLogos}
-          label={t("Clientes", "Clients")}
-          gridClass="grid-clients"
-        />
+        <LogoGrid logos={clientLogos} label={t("Clientes", "Clients")} gridClass="grid-clients" />
       </Editorial>
+    </section>
+  );
+}
+
+export function InsurerLogos() {
+  const { t } = useI18n();
+  return (
+    <section className="partners-section wrap">
       <Editorial className="logo-band">
-        <AnimatedHeading>
-          {t("Acesso às principais seguradoras do mercado.", "Access to the leading insurers in the market.")}
-        </AnimatedHeading>
-        <LogoGrid
-          logos={insurerLogos}
-          label={t("Seguradoras parceiras", "Partner insurers")}
-          gridClass="grid-insurers"
-        />
+        <AnimatedHeading>{t("Acesso às principais seguradoras do mercado.", "Access to the leading insurers in the market.")}</AnimatedHeading>
+        <LogoGrid logos={insurerLogos} label={t("Seguradoras parceiras", "Partner insurers")} gridClass="grid-insurers" />
       </Editorial>
     </section>
   );

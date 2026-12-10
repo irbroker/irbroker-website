@@ -56,6 +56,14 @@ export const media = {
     width: 1920,
     height: 1329,
   },
+  about: {
+    // Wikimedia Commons, "Avenida Brigadeiro Faria Lima6", Agent010, CC BY-SA 4.0 (crédito obrigatório: legenda no topo do Sobre e CREDITOS.md)
+    src: "/media/faria-lima-baleia-dia_3d793351.webp",
+    ogSrc: "/media/og/about.jpg",
+    alt: "A escultura da baleia diante das torres espelhadas da Avenida Faria Lima, em São Paulo, de dia.",
+    width: 1920,
+    height: 1080,
+  },
   contents: {
     // Quadro do clipe Pixabay 91744 (KM007_), do vídeo institucional 2026; ver media/CREDITOS.md.
     src: "/media/cidade-entardecer_3a141ea8.webp",
@@ -93,9 +101,10 @@ export const brand = {
   dark: "/media/irbroker-logo-escuro_e701814b.webp",
   symbol: "/media/irbroker-simbolo_bd6c0f49.webp",
   symbolSvg: "/media/irbroker-simbolo.svg", // vetor do institucional v19 (logo do cabeçalho e do rodapé, 08/12)
-  comex: "/brand/comex-broker-horizontal-escuro-metal.svg",
-  comexCartao: "/brand/comex-broker-horizontal-escuro-metal-sem-linha.svg", // cartão da Home: sem "CORRETORA DE SEGUROS", ilegível nesse tamanho (auditoria 08/12, A14)
-  wellcare: "/brand/wellcare-broker-horizontal-branco.svg", // horizontal (opção A) no topo e no card, mesmo padrão da Comex (12/11)
+  comex: "/brand/comex-broker-horizontal-escuro-claro-sub.svg", // 09/12: o mesmo logo do institucional Comex v29 ("por que o logo não é o mesmo do institucional?")
+  comexCartao: "/brand/comex-broker-horizontal-escuro-claro-sub.svg", // cartão da Home: o mesmo do institucional (slide 10 da v19 usa este)
+  wellcare: "/brand/wellcare-broker-horizontal-cor.svg", // 09/12: degradê do institucional WellCare v33 em tamanho grande (topo da página)
+  wellcareCartao: "/brand/wellcare-broker-horizontal-branco.svg", // em tamanho pequeno o v33 usa o branco: o degradê embola as letras abaixo de ~150 px
 } as const;
 
 export const brandDimensions = {

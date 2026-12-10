@@ -184,14 +184,12 @@
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
-  gap: 14px;
   line-height: 1;
   color: inherit;
   text-decoration: none;
 }
 .marca-simbolo {
   width: auto;
-  height: 58px; /* 02/12 Paula: logo maior (era 46) */
 }
 .marca-texto {
   display: flex;
@@ -201,7 +199,6 @@
 .marca-nome {
   /* 18/11: "irbroker" sempre minúsculo (regra da marca). 08/12 (rodada 2, item 18): Jost regular, como no institucional v19. */
   font-family: 'Jost', 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
-  font-size: 40px;
   font-weight: 400;
   letter-spacing: 0;
   text-transform: lowercase;
@@ -220,12 +217,6 @@
 }
 
 @media (max-width: 767px) {
-  .marca-simbolo {
-    height: 44px;
-  }
-  .marca-nome {
-    font-size: 28px;
-  }
   .marca-linha {
     font-size: 9px;
   }
@@ -289,14 +280,11 @@
   background-color: transparent;
 }
 .site-header .header-inner {
-  min-height: var(--header-height);
   transition: min-height 200ms ease, border-color 200ms ease;
 }
 /* Rolagem (18/11): grafite translúcido com desfoque, no lugar do branco que o Denys não aprovou. */
 .site-header.header-scrolled {
   background-color: color-mix(in srgb, var(--graphite) 90%, transparent);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  backdrop-filter: blur(14px) saturate(140%);
   color: var(--paper);
   box-shadow: 0 1px 0 rgba(255, 255, 255, .06);
 }
@@ -326,9 +314,6 @@
   }
   .site-header.header-scrolled {
     --header-height: 64px;
-  }
-  .site-header .header-inner {
-    min-height: var(--header-height);
   }
   .site-header.menu-open {
     inset: 0;

@@ -5,28 +5,30 @@ import { useI18n, type Lang } from '../i18n';
 // [mais, unidade antes, valor, unidade depois, título, descrição]. Textos do usuário (18/11).
 // Rodada 2 de 08/12 (item 28b): os 4 números do slide 3 do institucional v19, com o texto e a ordem da v19;
 // os 3 números extras do site ficam (decisão do usuário: "NÃO" para tirar).
+// Rodada Denys 09/12 (D2): só os textos que o Denys mandou mudam, no formato "+ de" (o "de" no tamanho da unidade);
+// +50 contratos vira + de 150. O resto da faixa fica (usuário: "os demais textos mantêm").
 export type Numero = readonly [string, string, number, string, string, string];
 const escala: Numero[] = [
-  ['+', 'R$', 15, 'bi', 'em patrimônio segurado', 'Volume total de ativos protegidos pela nossa plataforma consultiva.'],
-  ['+', 'R$', 700, 'mi', 'em garantias estruturadas', 'Seguros garantia estruturados para operações críticas.'],
-  ['+', '', 500, 'mil m²', 'de área segurada', 'Cobertura sobre grandes complexos industriais, comerciais e logísticos.'],
+  ['+ de', 'R$', 15, 'bi', 'em patrimônio segurado', 'Ativos imobiliários e corporativos protegidos.'],
+  ['+ de', 'R$', 700, 'mi', 'em garantias estruturadas', 'Seguros Garantia estruturados para operações complexas.'],
+  ['+ de', '', 500, 'mil m²', 'de área segurada', 'Edifícios corporativos, complexos industriais e centros logísticos.'],
   ['+', '', 20, 'anos', 'de experiência dos profissionais', 'Experiência acumulada pelos profissionais que compõem nosso time técnico.'],
 ];
 const apoio: Numero[] = [
   ['', '', 95, '%', 'Taxa de renovação', 'Clientes que renovam seus contratos, confirmando a confiança na nossa gestão.'],
-  ['+', '', 50, '', 'Contratos ativos', 'Contratos de benefícios em vida e saúde sob gestão consultiva irbroker.'],
+  ['+ de', '', 150, '', 'Contratos ativos em benefícios corporativos', 'Saúde, odontológico e vida em grupo sob gestão consultiva.'],
   ['+', '', 20, '', 'Parceiras estratégicas', 'Seguradoras e resseguradoras do mais alto nível conectadas à nossa plataforma.'],
 ];
 
 const escalaEn: Numero[] = [
-  ['+', 'R$', 15, 'bn', 'in insured assets', 'Total volume of assets protected through our advisory platform.'],
-  ['+', 'R$', 700, 'm', 'in structured guarantees', 'Surety bonds structured for critical operations.'],
-  ['+', '', 500000, 'm²', 'of insured area', 'Coverage of large industrial, commercial and logistics complexes.'],
+  ['+', 'R$', 15, 'bn', 'in insured assets', 'Real estate and corporate assets protected.'],
+  ['+', 'R$', 700, 'm', 'in structured guarantees', 'Surety bonds structured for complex operations.'],
+  ['+', '', 500000, 'm²', 'of insured area', 'Corporate buildings, industrial complexes and logistics centers.'],
   ['+', '', 20, 'years', "of our professionals' experience", 'Experience accumulated by the professionals on our technical team.'],
 ];
 const apoioEn: Numero[] = [
   ['', '', 95, '%', 'Renewal rate', 'Clients who renew their contracts, confirming their trust in our management.'],
-  ['+', '', 50, '', 'Active contracts', 'Life and health benefits contracts under irbroker advisory management.'],
+  ['+', '', 150, '', 'Active corporate benefits contracts', 'Health, dental and group life under advisory management.'],
   ['+', '', 20, '', 'Strategic partners', 'Top-tier insurers and reinsurers connected to our platform.'],
 ];
 const LOCALE: Record<Lang, string> = { pt: 'pt-BR', en: 'en-US' };
@@ -57,8 +59,9 @@ export function Linha({ itens, classe }: { itens: Numero[]; classe: string }) {
   return <div className={`proof-number-row ${classe}`}>{itens.map(([mais, antes, valor, depois, titulo, texto]) => <div className="proof-number" key={titulo}>
     <strong>
       {/* Leitor de tela lê o valor final; o número animado fica oculto para ele. */}
-      <span className="sr-only">{`${mais}${antes ? antes + ' ' : ''}${valor.toLocaleString(LOCALE[lang])}${depois === '%' ? '%' : depois ? ' ' + depois : ''}`}</span>
-      {mais && <span className="proof-sinal" aria-hidden="true">{mais}</span>}
+      <span className="sr-only">{`${mais}${mais.includes(' ') ? ' ' : ''}${antes ? antes + ' ' : ''}${valor.toLocaleString(LOCALE[lang])}${depois === '%' ? '%' : depois ? ' ' + depois : ''}`}</span>
+      {mais && <span className="proof-sinal" aria-hidden="true">{mais.split(' ')[0]}</span>}
+      {mais.includes(' ') && <span className="proof-sinal proof-unidade" aria-hidden="true">&nbsp;{mais.slice(mais.indexOf(' ') + 1)}&nbsp;</span>}
       {antes && <span className="proof-sinal proof-unidade" aria-hidden="true">{antes}&nbsp;</span>}
       <span aria-hidden="true"><Contador valor={valor} /></span>
       {depois && <span className={`proof-sinal${depois === '%' ? '' : ' proof-unidade'}`} aria-hidden="true">{depois === '%' ? '%' : <>&nbsp;{depois}</>}</span>}

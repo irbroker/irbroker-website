@@ -38,10 +38,6 @@
   align-items: center;
   justify-content: center;
   gap: 9px;
-  padding: 10px 15px;
-  background: var(--graphite);
-  color: var(--paper);
-  border: 1px solid var(--steel);
   font-size: 15px;
   line-height: 1.5;
 }
@@ -50,8 +46,6 @@
   display: none !important;
 }
 .whatsapp-link .whatsapp-icon {
-  width: 18px;
-  height: 18px;
   flex: 0 0 18px;
 }
 @media (hover: hover) and (pointer: fine) { .whatsapp-link:hover {
@@ -181,18 +175,12 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
   color: var(--footer-paper);
 }
 .footer-social-link svg {
   display: block;
-  width: 20px;
-  height: 20px;
 }
-@media (hover: hover) and (pointer: fine) { .footer-social-link:hover {
-  color: var(--yellow);
-} }
+@media (hover: hover) and (pointer: fine) { }
 
 .footer-legal {
   display: flex;
@@ -200,7 +188,6 @@
   gap: 12px;
   padding: 14px 0 18px;
   color: var(--footer-muted);
-  font-size: 15px;
   line-height: 1.5;
 }
 .footer-nowrap {
@@ -210,12 +197,6 @@
   display: inline-flex;
   flex: 0 0 auto;
 }
-.footer-editorial-legal-brand .marca-simbolo {
-  height: 32px;
-}
-.footer-editorial-legal-brand .marca-nome {
-  font-size: 20px;
-}
 .footer-editorial-legal-brand .marca-linha {
   font-size: 7px;
 }
@@ -223,6 +204,9 @@
 /* Sublinhado amarelo no hover e no foco. */
 .footer-editorial-link {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px; /* alvo mínimo de toque WCAG 2.5.8 (09/12) */
   text-decoration: none;
 }
 .footer-editorial-link::after {
@@ -476,9 +460,6 @@
 .footer-closure + .footer-colunas,
 .footer-grid + .footer-colunas {
   margin-top: 0;
-}
-.footer-marca .footer-social {
-  margin: 20px 0 0 -12px;
 }
 .footer-titulo {
   margin: 0 0 16px;

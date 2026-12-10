@@ -15,6 +15,7 @@ export type Vertical = {
   tagline: string;
   title: string;
   intro?: string;
+  introMais?: string; // 2ª parte da apresentação, logo abaixo do topo (Comex, 09/12)
   audience: string[];
   /** [título, uma linha, ícone] (12/11: grade com ícones de traço). */
   solutions: [string, string, NomeIcone, string?, string?][]; // 4º e 5º: público e decisores (Corporate, 23/11)
@@ -329,12 +330,16 @@ const verticalData: Vertical[] = [
     slug: "comex-broker",
     name: "Comex Broker",
     // Textos do usuário (18/11); "internacional e nacional" na ordem da regra de 12/11.
-    tagline: "Gestão de riscos para comércio exterior e logística.",
+    tagline: "Soluções de seguros para a cadeia logística do comércio exterior.", // R8 (Denys 09/12): explícito, sem "gestão"
     // 02/12: slogan, apresentação e públicos do institucional Comex v29 aprovado pelo Denys (slides 1, 2 e 4).
     // 08/12, item 50: título sem ponto final, como no slide 1.
     title: "Seguros e gestão de riscos para quem opera globalmente",
+    // 09/12 (usuário: "colocar a da paula"): apresentação no texto da Paula, no lugar do do Denys (D5).
     intro:
-      "A Comex Broker, empresa do Grupo irbroker, é uma corretora de seguros especializada na gestão de riscos do comércio exterior que estrutura soluções de proteção para empresas que operam além das fronteiras.",
+      "A Comex Broker, empresa do grupo irbroker, é especializada em seguros e gestão de riscos para operações de comércio exterior e logística internacional.",
+    // 09/12 (usuário: texto da Paula "ficou muito grande" no topo → só a 1ª frase lá; a 2ª abre a seção abaixo).
+    introMais:
+      "Estruturamos soluções para proteger mercadorias, responsabilidades e fluxos operacionais ao longo de toda a cadeia logística, conectando embarcadores, importadores, exportadores, transportadores e operadores logísticos da origem ao destino final.",
     audience: [
       "Embarcadores, Exportadores e Tradings",
       "Agentes de Carga (Freight Forwarders), NVOCCs e Operadores Multimodais (OTM)",
@@ -370,7 +375,7 @@ const verticalData: Vertical[] = [
     name: "WellCare Broker",
     // 08/12, item 56: textos do institucional WellCare v33 (não validado formalmente): tagline do cartão do slide 8,
     // título do slide 1, intro da 1ª frase do slide 2.
-    tagline: "Saúde, vida, previdência e benefícios corporativos.",
+    tagline: "Seguro saúde, vida, previdência e benefícios corporativos.", // R8 (Denys 09/12)
     title: "Inteligência para cuidar de pessoas. Estratégia para sustentar resultados.",
     intro: "A WellCare Broker é uma consultoria especializada em saúde corporativa, benefícios e proteção de pessoas.",
     // 08/12, item 56: sem "Para quem é", como no Real Estate (item 52).
@@ -402,9 +407,6 @@ export const verticals: Vertical[] = ORDEM.map(slug => {
 export const redirects: Record<string, string> = {
   "/transporte-de-cargas": "/comex-broker",
   "/construcao-e-imoveis": "/real-estate",
-  // Página Sobre removida em 09/12/2026.
-  "/sobre": "/",
-  "/en/sobre": "/en",
 };
 const frontAliases: Record<string, string> = {
   "Transporte de cargas": "Comex Broker",
@@ -428,6 +430,7 @@ export const routes: SiteRoute[] = [
     path: `/${vertical.slug}`,
     title: vertical.name,
   })),
+  { path: "/sobre", title: "Quem somos" },
   { path: "/conteudos", title: "Notícias e Insights" },
   ...guides
     .map(guide => ({
@@ -447,6 +450,7 @@ export const routes: SiteRoute[] = [
 type PageImageKey =
   | VerticalImageKey
   | "hero"
+  | "about"
   | "comexHero"
   | "contents";
 
@@ -474,7 +478,7 @@ const metadata: Record<string, PageMeta> = {
   "/wellcare": {
     title: "Plano de saúde e benefícios empresariais | WellCare Broker",
     description:
-      "Plano de saúde empresarial, odonto, vida em grupo e previdência, da escolha à renovação. WellCare Broker, empresa de benefícios do Grupo irbroker.",
+      "Plano de saúde empresarial, odonto, vida em grupo e previdência, da escolha à renovação. WellCare Broker, empresa de benefícios do grupo irbroker.",
     imageKey: "wellcare",
   },
   "/real-estate": {
@@ -489,10 +493,16 @@ const metadata: Record<string, PageMeta> = {
       "Proteção para empresas, operações e ativos corporativos: garantias, riscos patrimoniais, linhas financeiras e responsabilidades.",
     imageKey: "corporate",
   },
+  "/sobre": {
+    title: "Quem somos: Real Estate & Corporate Risk | irbroker",
+    description:
+      "Corretora especializada em Real Estate & Corporate Risk, dedicada a proteger o patrimônio, as operações, as responsabilidades e os resultados das empresas.",
+    imageKey: "about",
+  },
   "/conteudos": {
     title: "Radar do mercado e guias de seguros para empresas | irbroker",
     description:
-      "Guias e notícias de seguros para empresas: riscos corporativos, mercado imobiliário, transporte de cargas e benefícios, por especialidade do Grupo irbroker.",
+      "Guias e notícias de seguros para empresas: riscos corporativos, mercado imobiliário, transporte de cargas e benefícios, por especialidade do grupo irbroker.",
     imageKey: "contents",
   },
   "/contato": {
@@ -507,7 +517,7 @@ const metadata: Record<string, PageMeta> = {
 export const notFoundMeta: PageMeta = {
   title: "Página não encontrada | irbroker",
   description:
-    "A página procurada não existe ou mudou de endereço. Acesse a home ou uma das especialidades do Grupo irbroker.",
+    "A página procurada não existe ou mudou de endereço. Acesse a home ou uma das especialidades do grupo irbroker.",
   imageKey: "hero",
   noindex: true,
 };

@@ -36,6 +36,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.irbroker.com.br/wellcare" />
   </url>
   <url>
+    <loc>https://www.irbroker.com.br/sobre</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.irbroker.com.br/sobre" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.irbroker.com.br/en/sobre" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.irbroker.com.br/sobre" />
+  </url>
+  <url>
     <loc>https://www.irbroker.com.br/conteudos</loc>
     <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.irbroker.com.br/conteudos" />
@@ -111,6 +118,13 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.irbroker.com.br/wellcare" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.irbroker.com.br/en/wellcare" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.irbroker.com.br/wellcare" />
+  </url>
+  <url>
+    <loc>https://www.irbroker.com.br/en/sobre</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.irbroker.com.br/sobre" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.irbroker.com.br/en/sobre" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.irbroker.com.br/sobre" />
   </url>
   <url>
     <loc>https://www.irbroker.com.br/en/conteudos</loc>

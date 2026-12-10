@@ -62,8 +62,8 @@ export default function LiaChat({
   const reduzido = useRef(false);
   const janela = useRef<HTMLElement>(null);
 
-  // Rodada 2 de 08/12 (item 20): ao passar da primeira tela, no computador a janela abre sozinha uma vez por visita
-  // (se a pessoa fechar, não volta); no celular só aparece o balão de convite, para não cobrir a tela.
+  // Rodada 2 de 08/12 (item 20) revista em 09/12: ao passar da primeira tela aparece o balão de convite (computador e
+  // celular); a janela só abre quando a pessoa clica, para não cobrir o conteúdo.
   const focar = useRef(true);
   useEffect(() => {
     reduzido.current = window.matchMedia(
@@ -82,10 +82,7 @@ export default function LiaChat({
       document.removeEventListener("scroll", rolou, true);
       if (sessionStorage.getItem(chave)) return;
       sessionStorage.setItem(chave, "1");
-      if (desktop.matches) {
-        focar.current = false; // abre sem tirar o foco nem a rolagem de quem está lendo
-        setAberta(true);
-      } else setConvite(true);
+      setConvite(true); // 09/12 (a11y): só o balão; a janela aberta sozinha cobria botões em foco (WCAG 2.4.11)
     }
     document.addEventListener("scroll", rolou, {
       capture: true,
@@ -115,15 +112,11 @@ export default function LiaChat({
       sessionStorage.getItem("lia-reaberta")
     )
       return;
-    const desktop = window.matchMedia("(min-width: 768px)").matches;
     function reabrir() {
       parar();
       if (sessionStorage.getItem("lia-reaberta")) return;
       sessionStorage.setItem("lia-reaberta", "1");
-      if (desktop) {
-        focar.current = false;
-        setAberta(true);
-      } else setConvite(true);
+      setConvite(true);
     }
     function rolou() {
       const site = document.querySelector(".site");
@@ -173,7 +166,7 @@ export default function LiaChat({
       falar(
         t(
           [
-            "Olá! Sou a Lia, assistente comercial do Grupo irbroker.",
+            "Olá! Sou a Lia, assistente comercial do grupo irbroker.",
             "Para eu já chegar com tudo pronto no WhatsApp, me conta rapidinho: qual é o seu nome?",
           ],
           [
@@ -184,7 +177,13 @@ export default function LiaChat({
       );
     }
     function esc(event: KeyboardEvent) {
-      if (event.key === "Escape") fechar();
+      // Só com o foco na Lia: o Esc do menu ou de um modal não deve fechar o chat junto (09/12 a11y).
+      const foco = document.activeElement;
+      if (
+        event.key === "Escape" &&
+        (janela.current?.contains(foco) || foco === botao.current)
+      )
+        fechar();
     }
     document.addEventListener("keydown", esc);
     return () => document.removeEventListener("keydown", esc);
@@ -365,7 +364,7 @@ export default function LiaChat({
               </p>
               <p className="lia-cargo">
                 {t(
-                  "Assistente comercial do Grupo irbroker",
+                  "Assistente comercial do grupo irbroker",
                   "Sales assistant · irbroker Group"
                 )}
               </p>

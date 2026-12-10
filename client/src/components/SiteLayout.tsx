@@ -16,7 +16,7 @@ export function Header({
   const { t, l } = useI18n();
   const { verticals } = useDados();
   const [mobileOpen, setMobileOpen] = useState(false);
-  // "tudo": menus por clique; "empresa:<slug>": painel da empresa (mouse ou foco).
+  // "sobre" e "tudo": menus por clique; "empresa:<slug>": painel da empresa (mouse ou foco).
   const [menuAberto, setMenuAberto] = useState<string | null>(null);
   const solutionsOpen = menuAberto !== null;
   const [headerScrolled, setHeaderScrolled] = useState(false);
@@ -237,6 +237,31 @@ export function Header({
             >
               {t("Notícias e Insights", "News & Insights")}
             </a>
+            {/* Sobre com subtópicos, no modelo da WTW (Denys, 17/11). */}
+            {/* Rodada Denys 09/12 (R2): a página volta como "Quem somos" (Denys: "Não encontrei, quem somos?"). */}
+            <div className="solutions-nav">
+              <button
+                className="nav-link solutions-toggle"
+                aria-expanded={menuAberto === "sobre"}
+                aria-controls="sobre-navigation"
+                aria-current={path === "/sobre" ? "page" : undefined}
+                onClick={() =>
+                  setMenuAberto(menuAberto === "sobre" ? null : "sobre")
+                }
+              >
+                {t("Quem somos", "About us")}
+                <span className="chevron" aria-hidden="true" />
+              </button>
+              {menuAberto === "sobre" && (
+                <div id="sobre-navigation" className="solutions-dropdown">
+                  {SOBRE_LINKS.map(([rotulo, rotuloEn, href]) => (
+                    <a key={href} href={l(href)}>
+                      {t(rotulo, rotuloEn)}
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
             <a
               className="nav-link nav-contato"
               href={l("/contato")}
@@ -274,6 +299,14 @@ export function Header({
                     >
                       {vertical.name}
                       <span>{t(MENU_ESPECIALIDADE, MENU_ESPECIALIDADE_EN)[vertical.slug]}</span>
+                    </a>
+                  ))}
+                </div>
+                <div>
+                  <p className="menu-tudo-titulo">{t("Quem somos", "About us")}</p>
+                  {SOBRE_LINKS.map(([rotulo, rotuloEn, href]) => (
+                    <a key={href} href={l(href)}>
+                      {t(rotulo, rotuloEn)}
                     </a>
                   ))}
                 </div>
@@ -593,6 +626,14 @@ export function Footer({ path = "/" }: { path?: string }) {
                   <LinkedInIcon />
                 </a>
               </div>
+              {/* Rodada Denys 09/12 (D4): telefone de atendimento do grupo irbroker, em todas as páginas. */}
+              <a className="footer-telefone" href="tel:+551121497244">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" /></svg>
+                <span>
+                  <span className="footer-telefone-rotulo">{t("Atendimento", "Customer service")}</span>
+                  <span className="footer-telefone-numero">(11) 2149-7244</span>
+                </span>
+              </a>
             </div>
             <nav aria-labelledby="rodape-solucoes">
               <p id="rodape-solucoes" className="footer-titulo">
@@ -616,6 +657,11 @@ export function Footer({ path = "/" }: { path?: string }) {
                 {t("Institucional", "Company")}
               </p>
               <ul>
+                <li>
+                  <a className="footer-editorial-link" href={l("/sobre")}>
+                    {t("Quem somos", "About us")}
+                  </a>
+                </li>
                 <li>
                   <a className="footer-editorial-link" href={l("/conteudos")}>
                     {t("Notícias e Insights", "News & Insights")}
@@ -719,12 +765,20 @@ export function Footer({ path = "/" }: { path?: string }) {
           ×
         </button>
         <h2 id="image-credits-title">{t("Créditos das imagens", "Image credits")}</h2>
+        <p>{t("Os links abrem em nova aba.", "Links open in a new tab.")}</p>
         <p>
           {t("Torres da Avenida Faria Lima (Real Estate): ", "Avenida Faria Lima towers (Real Estate): ")}
           <a href="https://commons.wikimedia.org/wiki/File:Avenida_Faria_Lima_-_S%C3%A3o_Paulo_01.jpg" target="_blank" rel="noopener noreferrer">Mauro Cateb</a>
           {t(", Wikimedia Commons, licença ", ", Wikimedia Commons, license ")}
           <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
           {t("; recortada e com tratamento de cor.", "; cropped and color-graded.")}
+        </p>
+        <p>
+          {t("Baleia diante das torres da Faria Lima (Quem somos): ", "Whale sculpture on Faria Lima (About us): ")}
+          <a href="https://commons.wikimedia.org/wiki/File:Avenida_Brigadeiro_Faria_Lima6.jpg" target="_blank" rel="noopener noreferrer">Agent010</a>
+          {t(", Wikimedia Commons, licença ", ", Wikimedia Commons, license ")}
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+          {t("; redimensionada e recortada.", "; resized and cropped.")}
         </p>
         <p>{t("Demais fotos e vídeos: Pexels, Pixabay e Unsplash, sob as licenças de cada banco.", "Other photos and videos: Pexels, Pixabay and Unsplash, under each library's license.")}</p>
       </dialog>
@@ -804,3 +858,8 @@ export function SeletorIdioma({ path }: { path: string }) {
   );
 }
 
+const SOBRE_LINKS = [
+  ["Visão geral", "Overview", "/sobre"],
+  ["Missão, visão e valores", "Mission, vision and values", "/sobre#valores"], // 09/12: Nossa história saiu
+  ["Sustentabilidade: Projeto 365", "Sustainability: Project 365", "/#projeto-365"], // 08/12: o Projeto 365 fica só na Home
+] as const;

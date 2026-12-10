@@ -24,7 +24,7 @@ export default function Projeto365() {
       {/* Rodada 2 de 08/12 (item 28e): rótulo, título e texto do slide 13 do institucional v19. */}
       <p className="project-rotulo">{t('Nossos compromissos · Projeto 365', 'Our commitments · Project 365')}</p>
       <h2>{t('Cada apólice, uma árvore.', 'Each policy, one tree.')}</h2>
-      <p>{t('Para cada apólice emitida, o Grupo irbroker planta uma árvore em nome do cliente.', 'For every policy issued, the irbroker Group plants a tree on behalf of the client.')}</p>
+      <p>{t('Para cada apólice emitida, o grupo irbroker planta uma árvore em nome do cliente.', 'For every policy issued, the irbroker Group plants a tree on behalf of the client.')}</p>
     </div>
   </section>;
 }
