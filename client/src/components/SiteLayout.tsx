@@ -765,6 +765,7 @@ export function Footer({ path = "/" }: { path?: string }) {
           ×
         </button>
         <h2 id="image-credits-title">{t("Créditos das imagens", "Image credits")}</h2>
+        <p>{t("Os links abrem em nova aba.", "Links open in a new tab.")}</p>
         <p>
           {t("Torres da Avenida Faria Lima (Real Estate): ", "Avenida Faria Lima towers (Real Estate): ")}
           <a href="https://commons.wikimedia.org/wiki/File:Avenida_Faria_Lima_-_S%C3%A3o_Paulo_01.jpg" target="_blank" rel="noopener noreferrer">Mauro Cateb</a>

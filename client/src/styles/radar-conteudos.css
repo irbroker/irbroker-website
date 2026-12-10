@@ -193,7 +193,7 @@
   border-top: 1px solid var(--graphite-a18);
 }
 .home-radar {
-  padding: 72px 0;
+  padding: var(--espaco-faixa) 0;
   border-top: 1px solid var(--graphite-a18);
 }
 .home-radar-heading {
@@ -353,7 +353,7 @@
     margin-top: 56px;
   }
   .home-radar {
-    padding-block: 50px;
+    padding-block: var(--espaco-faixa);
   }
   .home-radar-heading {
     align-items: start;
@@ -546,7 +546,6 @@
 }
 /* Destaque: o guia mais recente, maior, antes da lista (12/11: com foto, decisão do usuário que substitui a de 09/11). */
 .guide-featured {
-  max-width: 760px;
   padding-bottom: 56px;
   margin-bottom: 8px;
   border-bottom: 1px solid var(--line);
@@ -583,8 +582,6 @@
     font-size: 17px;
   }
   .guide-featured {
-    grid-template-columns: 1fr;
-    gap: 24px;
     padding-bottom: 40px;
   }
   .guide-featured + .contents-guides {

@@ -194,11 +194,9 @@ p {
 }
 .project-copy h2 {
   margin-top: 18px;
-  font-size: clamp(44px, 4.6vw, 68px);
   font-weight: 300;
   line-height: 1.05;
   letter-spacing: -.02em;
-  max-width: 14ch;
 }
 .project-copy > p:last-child {
   margin-top: 26px;
@@ -257,7 +255,6 @@ p {
   flex: none;
 }
 .about-intro {
-  display: grid;
   grid-template-columns: 1fr 1.6fr;
   gap: 64px;
 }
@@ -357,7 +354,7 @@ p {
 .about-values {
   background: var(--graphite);
   color: var(--paper);
-  padding-block: 120px;
+  padding-block: var(--espaco-secao);
 }
 .about-values-grid {
   display: grid;
@@ -371,18 +368,10 @@ p {
 .about-values-label {
   margin: 0 0 22px;
   color: var(--accent);
-  font-family: 'Source Sans 3', sans-serif;
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: .02em;
 }
 .about-values-text {
   margin: 0;
-  max-width: 30ch;
   font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
-  font-size: clamp(26px, 2.4vw, 34px);
-  font-weight: 300;
-  line-height: 1.3;
   letter-spacing: -.01em;
 }
 
@@ -458,7 +447,7 @@ p {
     font-size: 16px;
   }
   .about-values {
-    padding-block: 72px;
+    padding-block: var(--espaco-secao);
   }
   .about-intro,
   .about-values-grid {
@@ -515,9 +504,6 @@ p {
 .trigger-copy .trigger-list p {
   max-width: 520px;
 }
-.process-section {
-  background: var(--paper);
-}
 .process-heading {
   display: flex;
   align-items: start;
@@ -529,9 +515,7 @@ p {
 }
 .process-diagram {
   display: grid;
-  grid-template-columns: 1fr 100px 1fr 100px 1fr;
   align-items: center;
-  margin-top: 64px;
 }
 .process-node {
   display: flex;
@@ -541,7 +525,6 @@ p {
 }
 .process-node h3 {
   font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
-  font-size: 38px;
   font-weight: 300;
 }
 .process-symbol img {
@@ -671,8 +654,6 @@ p {
 }
 .process-connector {
   background: none;
-  color: var(--accent); /* linha teal, desenhada pela animação (12/11) */
-  height: 2px;
 }
 .process-connector::after {
   display: none;
@@ -738,9 +719,6 @@ p {
     min-height: 72px;
     width: 100%;
   }
-  .process-node h3 {
-    font-size: 31px;
-  }
   .process-symbol {
     min-height: 120px;
   }
@@ -777,7 +755,6 @@ p {
   position: absolute;
   inset: 0;
   opacity: 0;
-  transition: opacity 400ms cubic-bezier(.16, 1, .3, 1);
 }
 .trigger-photo-swap.is-active {
   z-index: 2;
@@ -958,8 +935,6 @@ p {
 /* Nossos diferenciais (Sobre, 17/11): quatro colunas com fio no topo, como o método. */
 .about-diferenciais-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 32px;
   margin-top: 48px;
 }
 .about-diferenciais-grid article {
@@ -978,10 +953,9 @@ p {
   line-height: 1.6;
 }
 @media (max-width: 1099px) {
-  .about-diferenciais-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 767px) {
-  .about-diferenciais-grid { grid-template-columns: 1fr; gap: 8px; margin-top: 32px; }
+  .about-diferenciais-grid { gap: 8px; margin-top: 32px; }
 }
 
 /* Valores (17/11): ocupam a largura toda abaixo de Missão e Visão, em cinco colunas curtas. */
@@ -990,8 +964,6 @@ p {
 }
 .about-valores ul {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 32px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -999,7 +971,6 @@ p {
 .about-valores strong {
   display: block;
   font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
-  font-size: 20px;
   font-weight: 400;
 }
 .about-valores span {
@@ -1042,9 +1013,7 @@ p {
   list-style: none;
 }
 .guias-tema a {
-  display: grid;
   gap: 6px;
-  padding-block: 20px;
   border-top: 1px solid var(--line);
   color: inherit;
   text-decoration: none;
@@ -1077,7 +1046,6 @@ p {
 /* Quem somos: texto curto + quatro números. */
 .about-numeros {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 24px;
   margin: 40px 0 0;
 }
@@ -1189,7 +1157,6 @@ p {
 }
 .about-valores li {
   padding-top: 18px;
-  border-top: 1px solid var(--white-a19);
 }
 .about-values article.about-valores {
   border-top: 0;
@@ -1235,8 +1202,6 @@ p {
   flex-direction: column;
   padding: 32px 30px 30px;
   background: #fff;
-  border: 1px solid var(--line);
-  border-top: 3px solid var(--teal);
 }
 .about-diferenciais-grid .diferencial {
   padding-top: 32px;
@@ -1281,7 +1246,6 @@ p {
   gap: 8px;
   margin: 18px 0 0;
   padding: 16px 0 0;
-  border-top: 1px solid var(--line);
   list-style: none;
   font-size: 15px;
   font-weight: 600;
@@ -1299,7 +1263,6 @@ p {
 }
 /* Revelar em sequência (componente Revelar). */
 .revelar-armado > * {
-  opacity: 0;
   transform: translateY(18px);
 }
 .revelar-visivel > * {
@@ -1334,7 +1297,6 @@ p {
   text-align: center;
 }
 .process-section .process-heading h2 {
-  max-width: 22ch;
   margin-inline: auto;
 }
 .process-legenda {
@@ -1354,8 +1316,6 @@ p {
   white-space: nowrap;
 }
 .process-flow .process-resumo {
-  max-width: 58ch;
-  margin-top: 64px;
   color: var(--ink-soft, var(--graphite));
   font-size: 20px;
   line-height: 1.6;
@@ -1367,7 +1327,6 @@ p {
   }
   .process-flow .process-resumo {
     font-size: 17px;
-    margin-top: 32px;
   }
 }
 .process-diagram .process-node:not(.process-symbol) {
@@ -1383,17 +1342,13 @@ p {
 /* 23/11: Riscos Corporativos com "Para quem é" dentro de cada solução. Sem rótulos: o público vem
    abaixo de um filete e os decisores em seguida, menores e na cor de destaque. */
 .solution-grid .solucao-publico {
-  margin-top: 16px;
-  padding-top: 14px;
   border-top: 1px solid var(--line);
   font-size: 15px;
   color: var(--ink-soft);
   max-width: none; /* o filete acompanha a largura do cartão */
 }
 .solution-grid .solucao-decisores {
-  margin-top: 6px;
   font-size: 14px;
-  font-weight: 600;
   color: var(--teal-dark);
 }
 /* 08/12 (v19): rótulos "Aplicações" e "Soluções irbroker" acima das listas de cada frente. */
