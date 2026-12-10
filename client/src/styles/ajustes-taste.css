@@ -2664,6 +2664,9 @@ main section.metodologia h2 {
 .painel-aplicacoes > span:first-child { margin-bottom: 8px; }
 :is(.theme-comex, .theme-wellcare) .painel-texto h2 + .painel-intro { color: inherit; }
 :is(.theme-comex, .theme-wellcare) .painel-aplicacoes { color: inherit; }
-/* Visão nova do Denys (09/12): uma coluna só, frase com medida maior (antes ficava espremida na metade esquerda). */
-.about-values-grid { grid-template-columns: minmax(0, 1fr) !important; }
-.about-values-text { max-width: 54ch !important; }
+/* Missão e Visão (09/12): textos longos, então corpo menor que a frase curta de antes e medida da coluna inteira;
+   Valores na largura toda, nome à esquerda e frase à direita. */
+.about-values-text { max-width: none !important; font-size: clamp(20px, 1.7vw, 26px) !important; line-height: 1.45 !important; }
+.about-values .about-valores { margin-top: clamp(24px, 3vw, 48px); }
+.about-values .about-valores .about-values-label { font-size: 20px !important; margin-bottom: 22px; }
+.about-values .about-valores span { font-size: 17px; }

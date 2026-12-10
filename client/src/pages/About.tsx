@@ -20,6 +20,24 @@ const HISTORIA_EN = [
 ] as const;
 
 
+// Valores sugeridos pela Paula (09/12), palavra por palavra.
+const VALORES: [string, string][] = [
+  ['Integridade', 'Atuamos com ética, transparência e responsabilidade, fortalecendo relações de confiança com clientes, parceiros e colaboradores.'],
+  ['Excelência', 'Buscamos os mais altos padrões de qualidade técnica, serviço e gestão, promovendo a melhoria contínua em tudo o que fazemos.'],
+  ['Inovação', 'Transformamos conhecimento, tecnologia e dados em soluções que ampliam a proteção, a eficiência e a competitividade de nossos clientes.'],
+  ['Colaboração', 'Valorizamos o trabalho em equipe, a diversidade de perspectivas e a construção conjunta de soluções que geram resultados sustentáveis.'],
+  ['Compromisso com o Cliente', 'Colocamos as necessidades e objetivos de nossos clientes no centro de nossas decisões, atuando de forma próxima, consultiva e orientada a resultados.'],
+  ['Conhecimento e Desenvolvimento', 'Investimos continuamente na evolução de nossas pessoas, fortalecendo a capacidade técnica, a inovação e a geração de valor para o mercado.'],
+];
+const VALORES_EN: [string, string][] = [
+  ['Integrity', 'We act with ethics, transparency and responsibility, strengthening relationships of trust with clients, partners and employees.'],
+  ['Excellence', 'We pursue the highest standards of technical quality, service and management, promoting continuous improvement in everything we do.'],
+  ['Innovation', "We turn knowledge, technology and data into solutions that expand our clients' protection, efficiency and competitiveness."],
+  ['Collaboration', 'We value teamwork, diverse perspectives and building solutions together that deliver sustainable results.'],
+  ['Client commitment', "We put our clients' needs and goals at the center of our decisions, working closely, consultatively and with a focus on results."],
+  ['Knowledge and development', 'We continuously invest in our people, strengthening technical capability, innovation and value creation for the market.'],
+];
+
 export default function About() {
   const { t, l } = useI18n();
   const historia = t<readonly (typeof HISTORIA[number] | typeof HISTORIA_EN[number])[]>(HISTORIA, HISTORIA_EN).map(etapa => ({ ...etapa, href: l(etapa.href) }));
@@ -35,8 +53,11 @@ export default function About() {
       <p className="linha-tempo-fecho">{t('Tecnologia e inovação nos movem, sem perder a solidez e a tradição. Isso é o grupo irbroker.', 'Technology and innovation drive us, without losing solidity and tradition. This is the irbroker Group.')}</p>
     </section>
     {/* Missão e visão em faixa escura, frase grande, sem ícones (12/11). Texto refeito em 12/11 a partir do conteúdo do site, sem citar sinistro (pedido do usuário). */}
+    {/* 09/12: Missão e Valores da Paula ("texto mais corporativo"); Visão do Denys (19:57). Usuário: "a visão mantém a que o Denys pediu, segue a sugestão da Paula". */}
     <section id="valores" className="about-values"><div className="wrap about-values-grid">
-      <article><h2 className="about-values-label">{t('Visão', 'Vision')}</h2><p className="about-values-text">{/* Visão do Denys (09/12, 19:57), palavra por palavra; o termo não quebra no meio (regra do D1). */}{t('Ser a referência em seguros para Real\u00a0Estate\u00a0&\u00a0Riscos\u00a0Corporativos no Brasil: a primeira escolha de investidores imobiliários e de líderes de empresas com operações complexas, reconhecida pela visão estratégica e por relacionamentos duradouros.', 'To be the benchmark in Real\u00a0Estate\u00a0&\u00a0Corporate\u00a0Risk insurance in Brazil: the first choice of real estate investors and leaders of companies with complex operations, recognized for strategic vision and lasting relationships.')}</p></article>
+      <article><h2 className="about-values-label">{t('Missão', 'Mission')}</h2><p className="about-values-text">{t('Proteger o patrimônio, as operações e a continuidade dos negócios de nossos clientes por meio de soluções estratégicas em gestão de riscos, seguros corporativos e inteligência para tomada de decisão.', "To protect our clients' assets, operations and business continuity through strategic solutions in risk management, corporate insurance and decision-making intelligence.")}</p></article>
+      <article><h2 className="about-values-label">{t('Visão', 'Vision')}</h2><p className="about-values-text">{t('Ser a referência em seguros para Real\u00a0Estate\u00a0&\u00a0Riscos\u00a0Corporativos no Brasil: a primeira escolha de investidores imobiliários e de líderes de empresas com operações complexas, reconhecida pela visão estratégica e por relacionamentos duradouros.', 'To be the benchmark in Real\u00a0Estate\u00a0&\u00a0Corporate\u00a0Risk insurance in Brazil: the first choice of real estate investors and leaders of companies with complex operations, recognized for strategic vision and lasting relationships.')}</p></article>
+      <article className="about-valores"><h2 className="about-values-label">{t('Valores', 'Values')}</h2><ul>{t(VALORES, VALORES_EN).map(([nome, texto]) => <li key={nome}><strong>{nome}</strong><span>{texto}</span></li>)}</ul></article>
     </div></section>
   </>;
 }
