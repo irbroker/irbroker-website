@@ -1,4 +1,4 @@
-import { Fragment, useRef, useState, type KeyboardEvent } from 'react';
+import { Fragment, useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { Hero } from '../components/Photography';
 import { Button, Editorial } from '../components/SiteLayout';
 import { comexV29, exposicoesV19, tabelaDaLinha, wellcareV33, type AbaSolucao, type TabelaFrente, type Vertical } from '../data/content';
@@ -83,21 +83,46 @@ const FOTOS_FRENTES = ['frente-garantias', 'frente-patrimoniais', 'frente-financ
 
 // 08/12, item 50: genérico; a Comex passa os 3 perfis dos slides 5–7 (com textos de abertura e sem aplicações).
 function SolucoesAbas({ abas: frentes, rotulo, cabecalho }: { abas: AbaSolucao[]; rotulo: string; cabecalho: string }) {
+  const { t } = useI18n();
   const [ativa, setAtiva] = useState(0);
   const abas = useRef<(HTMLButtonElement | null)[]>([]);
+  // 09/12 (usuário escolheu a opção 2: "quem entra no site não sabe que tem que clicar"): no computador as abas trocam
+  // sozinhas, com uma barra de tempo na aba ativa (o fim da animação avança). Pausa com o mouse ou o foco na seção, para
+  // de vez no primeiro clique/tecla, tem botão de pausa (WCAG 2.2.2) e não roda com movimento reduzido nem no celular.
+  const secao = useRef<HTMLElement>(null);
+  const [auto, setAuto] = useState(false);
+  const [emTela, setEmTela] = useState(false);
+  const [pausado, setPausado] = useState(false);
+  useEffect(() => {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 768px) and (prefers-reduced-motion: no-preference)').matches) return;
+    setAuto(true);
+    const el = secao.current;
+    if (!el) return;
+    const observador = new IntersectionObserver(([e]) => setEmTela(e.isIntersecting), { threshold: 0.4 });
+    observador.observe(el);
+    return () => observador.disconnect();
+  }, []);
+  const rodando = auto && emTela && !pausado;
+  function escolher(i: number) {
+    setAuto(false);
+    setAtiva(i);
+  }
   function teclas(evento: KeyboardEvent<HTMLDivElement>) {
     const destino = { ArrowRight: ativa + 1, ArrowLeft: ativa - 1, Home: 0, End: frentes.length - 1 }[evento.key];
     if (destino === undefined) return;
     evento.preventDefault();
     const nova = (destino + frentes.length) % frentes.length;
-    setAtiva(nova);
+    escolher(nova);
     abas.current[nova]?.focus();
   }
-  return <section id="solucoes" className="section solutions-section solucoes-abas">
+  return <section ref={secao} id="solucoes" className={`section solutions-section solucoes-abas${auto ? ' is-auto' : ''}`} onMouseEnter={() => setPausado(true)} onMouseLeave={() => setPausado(false)} onFocus={() => setPausado(true)} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setPausado(false); }}>
     <div className="wrap">
       <div className="abas-frentes" role="tablist" aria-label={rotulo} onKeyDown={teclas}>
-        {frentes.map(({ titulo, icone }, i) => <button key={titulo} ref={el => { abas.current[i] = el; }} type="button" role="tab" id={`aba-frente-${i}`} aria-selected={i === ativa} aria-controls={`painel-frente-${i}`} tabIndex={i === ativa ? 0 : -1} onClick={() => setAtiva(i)}><span className="aba-numero">{String(i + 1).padStart(2, '0')}</span><IconeSolucao nome={icone} /><span className="aba-nome">{titulo}</span></button>)}
+        {frentes.map(({ titulo, icone }, i) => <button key={titulo} ref={el => { abas.current[i] = el; }} type="button" role="tab" id={`aba-frente-${i}`} aria-selected={i === ativa} aria-controls={`painel-frente-${i}`} tabIndex={i === ativa ? 0 : -1} onClick={() => escolher(i)}><span className="aba-numero">{String(i + 1).padStart(2, '0')}</span><IconeSolucao nome={icone} /><span className="aba-nome">{titulo}</span>
+          {auto && i === ativa && emTela && <span key={ativa} className="aba-tempo" aria-hidden="true" style={{ animationPlayState: rodando ? 'running' : 'paused' }} onAnimationEnd={() => setAtiva(a => (a + 1) % frentes.length)} />}
+        </button>)}
       </div>
+      {auto && <button type="button" className="abas-auto" onClick={() => setAuto(false)}>{t('Pausar troca automática', 'Pause auto-rotation')}</button>}
       {frentes.map(({ titulo, frase, foto, textos, aplicacoes, tabela }, i) => <div key={titulo} className="painel-frente" role="tabpanel" id={`painel-frente-${i}`} aria-labelledby={`aba-frente-${i}`} hidden={i !== ativa}>
         <div className="painel-foto"><img src={`/media/${foto}.webp`} srcSet={`/media/${foto}-480.webp 480w, /media/${foto}.webp 880w`} sizes="(max-width: 1023px) 100vw, 36vw" alt="" width="880" height="1100" loading="lazy" /></div>
         <div className="painel-texto">

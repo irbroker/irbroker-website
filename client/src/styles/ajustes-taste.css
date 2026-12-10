@@ -2199,10 +2199,16 @@ main section.metodologia h2 {
   .solucoes-abas .abas-frentes button + button { border-left: 1px solid var(--line); }
   .solucoes-abas .abas-frentes button::before { content: ''; position: absolute; top: -1px; left: 0; right: 0; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 300ms cubic-bezier(.33, 1, .68, 1); }
   .solucoes-abas .abas-frentes button[aria-selected="true"]::before { transform: scaleX(1); }
+  /* 09/12: troca automática. A barra cheia vira trilho e a barra de tempo enche por cima; o fim avança a aba (VerticalPage). */
+  .solucoes-abas.is-auto .abas-frentes button[aria-selected="true"]::before { opacity: .3; }
+  .solucoes-abas .aba-tempo { position: absolute; top: -1px; left: 0; right: 0; height: 3px; background: var(--accent); transform-origin: left; animation: aba-tempo 8s linear both; pointer-events: none; }
   .solucoes-abas .abas-frentes button[aria-selected="true"] { background: rgba(13, 27, 42, .035); }
 }
 .solucoes-abas .aba-numero { font-size: 12px; letter-spacing: .1em; color: var(--teal-dark); }
 @media (prefers-reduced-motion: reduce) { .solucoes-abas .abas-frentes button::before { transition: none; } }
+@keyframes aba-tempo { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.abas-auto { display: block; margin: -28px 0 28px auto; padding: 4px 0; border: 0; background: none; color: inherit; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--accent); cursor: pointer; opacity: .8; }
+@media (hover: hover) and (pointer: fine) { .abas-auto:hover { opacity: 1; } }
 
 /* ===== 08/12, item 50: página Comex no texto do institucional v29 (componente ComexV29 + abas por perfil) =====
    Relatório de consultoria na identidade Comex: rótulo ouro (Montserrat desde 09/12), título leve, fios finos, sem caixas nem ícones em círculo.
