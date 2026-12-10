@@ -2705,3 +2705,21 @@ main section.metodologia h2 {
 .lia-form input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(201, 161, 90, .25); }
 .lia-form button[type="submit"] { transition: filter 160ms ease, transform 160ms ease; }
 @media (hover: hover) and (pointer: fine) { .lia-form button[type="submit"]:not(:disabled):hover { filter: brightness(1.06); transform: translateX(1px); } }
+/* Título em duas linhas fixas (uma frase em cada, como a Paula mandou): ele ocupa a largura toda e o texto vem abaixo,
+   à direita, alinhado com a coluna da frase de ERM. */
+.diferenciais h2 { max-width: none; }
+@media (min-width: 900px) {
+  .diferenciais-cabeca > div { grid-column: 1 / -1; }
+  .diferenciais-cabeca .diferenciais-texto { grid-column: 2; }
+}
+
+/* 09/12 (usuário: "melhorar", 2ª vez): telefone na mesma linha das redes, no mesmo traço fino dos ícones sociais
+   (sem círculo), separado por um fio vertical; número em destaque, rótulo "Atendimento" só para leitor de tela. */
+.footer-marca { display: flex; flex-wrap: wrap; align-items: center; column-gap: 20px; }
+.footer-marca > a.footer-editorial-legal-brand { flex-basis: 100%; }
+.footer-marca .footer-telefone { margin-top: 20px; padding-left: 20px; border-left: 1px solid var(--white-a19); gap: 10px; }
+.footer-telefone svg { width: 22px; height: 22px; padding: 0; border: 0; border-radius: 0; }
+.footer-telefone:hover svg { background: none; }
+.footer-telefone-rotulo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.footer-telefone-numero { font-size: 18px; }
+.footer-marca { row-gap: 0; }

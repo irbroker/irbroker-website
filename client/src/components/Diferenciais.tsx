@@ -27,9 +27,10 @@ export default function Diferenciais() {
           {t("O que nos torna diferentes", "What sets us apart")}
         </p>
         <h2 id="diferenciais-titulo">
+          {/* Duas linhas, uma frase em cada, como a Paula mandou. */}
           {t(
-            "Mais do que seguros corporativos. Inteligência para proteger resultados.",
-            "More than corporate insurance. Intelligence to protect results."
+            <>Mais do que seguros corporativos.<br />Inteligência para proteger resultados.</>,
+            <>More than corporate insurance.<br />Intelligence to protect results.</>
           )}
         </h2>
         </div>
