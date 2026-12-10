@@ -89,16 +89,17 @@ function SolucoesAbas({ abas: frentes, rotulo, cabecalho }: { abas: AbaSolucao[]
   // 09/12 (usuário escolheu a opção 2: "quem entra no site não sabe que tem que clicar"): no computador as abas trocam
   // sozinhas, com uma barra de tempo na aba ativa (o fim da animação avança). Pausa com o mouse ou o foco na seção, para
   // de vez no primeiro clique/tecla, tem botão de pausa (WCAG 2.2.2) e não roda com movimento reduzido nem no celular.
-  const secao = useRef<HTMLElement>(null);
+  const lista = useRef<HTMLDivElement>(null);
   const [auto, setAuto] = useState(false);
   const [emTela, setEmTela] = useState(false);
   const [pausado, setPausado] = useState(false);
   useEffect(() => {
     if (!window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 768px) and (prefers-reduced-motion: no-preference)').matches) return;
     setAuto(true);
-    const el = secao.current;
+    // Observa a fileira de abas (não a seção, que passa de 1.100px e raramente fica 40% visível): roda com as abas inteiras na tela.
+    const el = lista.current;
     if (!el) return;
-    const observador = new IntersectionObserver(([e]) => setEmTela(e.isIntersecting), { threshold: 0.4 });
+    const observador = new IntersectionObserver(([e]) => setEmTela(e.intersectionRatio >= 0.99), { threshold: [0, 0.99] });
     observador.observe(el);
     return () => observador.disconnect();
   }, []);
@@ -115,9 +116,9 @@ function SolucoesAbas({ abas: frentes, rotulo, cabecalho }: { abas: AbaSolucao[]
     escolher(nova);
     abas.current[nova]?.focus();
   }
-  return <section ref={secao} id="solucoes" className={`section solutions-section solucoes-abas${auto ? ' is-auto' : ''}`} onMouseEnter={() => setPausado(true)} onMouseLeave={() => setPausado(false)} onFocus={() => setPausado(true)} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setPausado(false); }}>
+  return <section id="solucoes" className={`section solutions-section solucoes-abas${auto ? ' is-auto' : ''}`} onMouseEnter={() => setPausado(true)} onMouseLeave={() => setPausado(false)} onFocus={() => setPausado(true)} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setPausado(false); }}>
     <div className="wrap">
-      <div className="abas-frentes" role="tablist" aria-label={rotulo} onKeyDown={teclas}>
+      <div ref={lista} className="abas-frentes" role="tablist" aria-label={rotulo} onKeyDown={teclas}>
         {frentes.map(({ titulo, icone }, i) => <button key={titulo} ref={el => { abas.current[i] = el; }} type="button" role="tab" id={`aba-frente-${i}`} aria-selected={i === ativa} aria-controls={`painel-frente-${i}`} tabIndex={i === ativa ? 0 : -1} onClick={() => escolher(i)}><span className="aba-numero">{String(i + 1).padStart(2, '0')}</span><IconeSolucao nome={icone} /><span className="aba-nome">{titulo}</span>
           {auto && i === ativa && emTela && <span key={ativa} className="aba-tempo" aria-hidden="true" style={{ animationPlayState: rodando ? 'running' : 'paused' }} onAnimationEnd={() => setAtiva(a => (a + 1) % frentes.length)} />}
         </button>)}
