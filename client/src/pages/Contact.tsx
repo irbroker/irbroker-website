@@ -173,6 +173,8 @@ export default function Contact() {
     formData.forEach((value, key) =>
       body.append(key, typeof value === "string" ? value : value.name)
     );
+    // N9: o rótulo virou "Corporate", mas o n8n continua recebendo "Riscos Corporativos" (roteamento dos contatos).
+    if (body.get("frente") === "Corporate") body.set("frente", "Riscos Corporativos");
     body.set("pagina", pageRef.current);
     body.set("t0", t0Ref.current === null ? "" : String(t0Ref.current));
 
@@ -530,7 +532,7 @@ export default function Contact() {
 const EMAILS = [
   [
     "irbroker",
-    "Riscos Corporativos e Real Estate",
+    "Corporate e Real Estate",
     "comercial@irbroker.com.br",
     "var(--teal)",
   ],
@@ -572,7 +574,7 @@ const ESCRITORIOS = [
 ] as const;
 
 const EMAILS_FRENTES_EN = [
-  "Corporate Risks and Real Estate",
+  "Corporate and Real Estate",
   "Cargo insurance, international and domestic",
   "Health, dental, life and benefits",
 ];

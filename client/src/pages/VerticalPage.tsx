@@ -73,7 +73,7 @@ const TITULOS_FRENTES: Record<string, [string, string][]> = {
   ],
   'real-estate': [
     ['Garantias para incorporação, construção e locação.', 'Guarantees for development, construction and leasing.'],
-    ['Proteção para lajes corporativas, condomínios logísticos e data centers.', 'Protection for office floors, logistics parks and data centers.'],
+    ['Proteção para edifícios corporativos, condomínios logísticos e data centers.', 'Protection for corporate buildings, logistics parks and data centers.'], // N7 Denys 10/12
     ['Responsabilidades de proprietários, investidores e locadores.', 'Liabilities of owners, investors and landlords.'],
   ],
 };

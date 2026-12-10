@@ -76,7 +76,7 @@ export const exposicoesV19: Record<string, TabelaFrente> = {
       [["Interrupção das operações"], "Lucros Cessantes"],
       [["Equipamentos críticos"], "Seguro de Equipamentos"],
       [["Escritórios corporativos"], "Empresarial"],
-      [["Incêndio e eventos naturais", "Lajes comerciais", "Condomínios logísticos", "Centros de distribuição", "Galpões e armazéns"], "Property"],
+      [["Incêndio e eventos naturais", "Edifícios corporativos", "Condomínios logísticos", "Centros de distribuição", "Galpões e armazéns"], "Property"],
       [["Data Centers"], "Programas Patrimoniais Especializados"],
     ],
     nota: "E programas patrimoniais especializados para ativos e operações de maior complexidade.",
@@ -275,7 +275,7 @@ const verticalData: Vertical[] = [
         "Riscos Patrimoniais",
         "Proteção para os ativos que sustentam o negócio.",
         "predio",
-        "Lajes Corporativas · Condomínios Logísticos · Galpões · Data Centers · Ativos Geradores de Renda",
+        "Edifícios Corporativos · Condomínios Logísticos · Galpões · Data Centers · Ativos Geradores de Renda",
         "Programas Patrimoniais · Lucros Cessantes · Seguro de Equipamentos · Empresarial · Property · Programas Patrimoniais Especializados",
       ],
       [
@@ -290,7 +290,7 @@ const verticalData: Vertical[] = [
   },
   {
     slug: "corporate",
-    name: "Riscos Corporativos",
+    name: "Corporate", // N9 (Denys 10/12): "Riscos Corporativos = Corporate", como Real Estate
     // Textos do usuário (18/11).
     // 02/12: textos do institucional irbroker v10 (Corporate + Real Estate, slides 4, 6–9). Só texto; layout e fotos iguais.
     tagline: "Gestão de riscos corporativos e operações.",
@@ -412,6 +412,7 @@ const frontAliases: Record<string, string> = {
   "Transporte de cargas": "Comex Broker",
   "Construção e imóveis": "Real Estate",
   WellCare: "WellCare Broker",
+  "Riscos Corporativos": "Corporate",
 };
 /** Nome da frente vindo de ?frente= (aceita os nomes antigos); "" se não for uma frente. */
 export function frontName(value: string | null): string {
@@ -490,7 +491,7 @@ const metadata: Record<string, PageMeta> = {
   "/corporate": {
     title: "Seguro garantia, patrimonial e D&O para empresas | irbroker",
     description:
-      "Proteção para empresas, operações e ativos corporativos: garantias, riscos patrimoniais, linhas financeiras e responsabilidades.",
+      "Proteção para operações e ativos corporativos: garantias, riscos patrimoniais, linhas financeiras e responsabilidades.",
     imageKey: "corporate",
   },
   "/sobre": {

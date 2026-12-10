@@ -196,13 +196,13 @@ export default function ProcessDiagram({ steps }: { steps: string[][] }) {
 const PAPEIS = [
   [
     "irbroker",
-    "A irbroker é uma corretora especializada em Real\u00a0Estate\u00a0&\u00a0Corporate\u00a0Risk, dedicada a proteger o patrimônio, as operações, as responsabilidades e os resultados das empresas.",
+    "A irbroker é uma corretora especializada em Real\u00a0Estate\u00a0&\u00a0Riscos\u00a0Corporativos, dedicada a proteger o patrimônio, as operações, as responsabilidades e os resultados de investidores imobiliários e empresas.", // N10 Denys 10/12
   ],
 ];
 const PAPEIS_EN = [
   [
     "irbroker",
-    "irbroker is an insurance broker specialized in Real\u00a0Estate\u00a0&\u00a0Corporate\u00a0Risk, dedicated to protecting companies' assets, operations, liabilities and results.",
+    "irbroker is an insurance broker specialized in Real\u00a0Estate\u00a0&\u00a0Corporate\u00a0Risk, dedicated to protecting the assets, operations, liabilities and results of real estate investors and companies.",
   ],
 ];
 export function ProcessSection() {

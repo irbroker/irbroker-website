@@ -38,7 +38,7 @@ export const exposicoesV19En: Record<string, TabelaFrente> = {
       [["Business interruption"], "Business Interruption"],
       [["Critical equipment"], "Equipment Insurance"],
       [["Corporate offices"], "Commercial Package"],
-      [["Fire and natural events", "Commercial office floors", "Logistics parks", "Distribution centers", "Warehouses and storage facilities"], "Property"],
+      [["Fire and natural events", "Corporate buildings", "Logistics parks", "Distribution centers", "Warehouses and storage facilities"], "Property"],
       [["Data Centers"], "Specialized Property Programs"],
     ],
     nota: "And specialized property programs for more complex assets and operations.",
@@ -203,7 +203,7 @@ export const comexV29En: ComexV29 = {
 const verticalDataEn: Vertical[] = [
   {
     slug: "corporate",
-    name: "Corporate Risks",
+    name: "Corporate",
     tagline: "Corporate risk and operations management.",
     title: "Structured solutions for different risk profiles.",
     intro:
@@ -255,7 +255,7 @@ const verticalDataEn: Vertical[] = [
         "Property Risks",
         "Protection for the assets that sustain the business.",
         "predio",
-        "Corporate Office Floors · Logistics Parks · Warehouses · Data Centers · Income-Generating Assets",
+        "Corporate Buildings · Logistics Parks · Warehouses · Data Centers · Income-Generating Assets",
         "Property Programs · Business Interruption · Equipment Insurance · Commercial Package · Property · Specialized Property Programs",
       ],
       [
@@ -399,7 +399,7 @@ const metadataEn: Record<string, PageMeta> = {
   "/corporate": {
     title: "Surety, property and D&O insurance for companies | irbroker",
     description:
-      "Protection for companies, operations and corporate assets: guarantees, property risks, financial lines and liability.",
+      "Protection for operations and corporate assets: guarantees, property risks, financial lines and liability.",
     imageKey: "corporate",
   },
   "/sobre": {

@@ -2575,10 +2575,9 @@ main section.metodologia h2 {
 /* Título em duas linhas fixas (uma frase em cada, como a Paula mandou): ele ocupa a largura toda e o texto vem abaixo,
    à direita, alinhado com a coluna da frase de ERM. */
 .diferenciais h2 { max-width: none; }
-@media (min-width: 900px) {
-  .diferenciais-cabeca > div { grid-column: 1 / -1; }
-  .diferenciais-cabeca .diferenciais-texto { grid-column: 2; }
-}
+/* N6 (Denys 10/12: "ficou estranho o texto alocado na direita"): o texto vem logo abaixo do título, alinhado à esquerda. */
+.diferenciais-cabeca { grid-template-columns: minmax(0, 1fr); align-items: start; }
+.diferenciais-cabeca .diferenciais-texto { max-width: 62ch; }
 
 /* 09/12 (usuário: "melhorar", 2ª vez): telefone na mesma linha das redes, no mesmo traço fino dos ícones sociais
    (sem círculo), separado por um fio vertical; número em destaque, rótulo "Atendimento" só para leitor de tela. */
@@ -2591,3 +2590,20 @@ main section.metodologia h2 {
 .footer-telefone-numero { font-size: 18px; }
 .footer-marca { row-gap: 0; }
 .footer-marca { align-content: flex-start; } /* as linhas do flex não se esticam até a altura das colunas vizinhas */
+
+/* N1 (Denys 10/12): assinatura abaixo do título, ao lado do fio ouro, no lugar da frase de apoio. */
+.home-hero .hero-description.hero-assinatura {
+  max-width: none;
+  white-space: nowrap; /* uma linha, como na montagem do Denys */
+  margin-bottom: 0;
+  padding-block: 4px;
+  font-family: 'Jost', 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: .24em;
+  line-height: 1.4;
+  color: var(--teal-light); /* ouro claro: o ouro padrão caía para 4,3:1 na cena da WellCare (13px pede 4,5:1) */
+}
+@media (max-width: 767px) {
+  .home-hero .hero-description.hero-assinatura { font-size: 11px; letter-spacing: .2em; }
+}

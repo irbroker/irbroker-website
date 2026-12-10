@@ -63,13 +63,13 @@ export default function LinhasNegocio() {
           </h2>
           <p>
             {t(
-              "A gestão de riscos corporativos exige conhecimento especializado sobre as características e exposições de cada segmento. Por isso estruturamos nossa atuação em ",
+              "A gestão de riscos corporativos exige conhecimento especializado sobre as características e exposições de cada segmento. Por isso, estruturamos nossa atuação em ", /* N3 Denys 10/12 */
               "Corporate risk management requires specialized knowledge of each segment's characteristics and exposures. That is why we organized our work into "
             )}
-            <strong>{t("duas linhas de negócio", "two business lines")}</strong>
+            <strong>{t("duas verticais de negócio", "two business verticals")}</strong>
             {t(
-              " que compartilham a mesma visão consultiva e metodologia de gestão de riscos.",
-              " that share the same advisory approach and risk management methodology."
+              " que compartilham a mesma visão consultiva e a mesma metodologia de gestão de riscos.",
+              " that share the same advisory approach and the same risk management methodology."
             )}
           </p>
         </div>
@@ -81,8 +81,8 @@ export default function LinhasNegocio() {
             <p className="linha-rotulo">Corporate</p>
             <h3>
               {t(
-                "Proteção para empresas, operações e ativos corporativos.",
-                "Protection for companies, operations and corporate assets."
+                "Proteção para operações e ativos corporativos.", /* N2 Denys 10/12 */
+                "Protection for operations and corporate assets."
               )}
             </h3>
             <p className="linha-texto">
