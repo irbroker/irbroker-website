@@ -36,7 +36,7 @@ export default function About() {
     </section>
     {/* Missão e visão em faixa escura, frase grande, sem ícones (12/11). Texto refeito em 12/11 a partir do conteúdo do site, sem citar sinistro (pedido do usuário). */}
     <section id="valores" className="about-values"><div className="wrap about-values-grid">
-      <article><h2 className="about-values-label">{t('Visão', 'Vision')}</h2><p className="about-values-text">{t('Ser referência nacional em corretagem de seguros, reconhecida pela excelência técnica e pelo relacionamento consultivo de longo prazo.', 'To be a national benchmark in insurance brokerage, recognized for technical excellence and long-term consultative relationships.')}</p></article>
+      <article><h2 className="about-values-label">{t('Visão', 'Vision')}</h2><p className="about-values-text">{/* Visão do Denys (09/12, 19:57), palavra por palavra; o termo não quebra no meio (regra do D1). */}{t('Ser a referência em seguros para Real\u00a0Estate\u00a0&\u00a0Riscos\u00a0Corporativos no Brasil: a primeira escolha de investidores imobiliários e de líderes de empresas com operações complexas, reconhecida pela visão estratégica e por relacionamentos duradouros.', 'To be the benchmark in Real\u00a0Estate\u00a0&\u00a0Corporate\u00a0Risk insurance in Brazil: the first choice of real estate investors and leaders of companies with complex operations, recognized for strategic vision and lasting relationships.')}</p></article>
     </div></section>
   </>;
 }
