@@ -223,3 +223,9 @@
   z-index: -1;
   background: var(--clear-band);
 }
+
+/* 09/12 (usuário: "tem que ser azul como os demais"): o cabeçalho da WellCare usa o marinho do grupo, não o grafite da paleta WellCare. */
+.site-wellcare .site-header {
+  --graphite: #0D1B2A;
+  --graphite-soft: #1E293B;
+}
