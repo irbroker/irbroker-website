@@ -24,9 +24,9 @@ export function Hero({ image = 'hero', title, label, description, children, clas
     <div className="wrap hero-content">
       {!home && label && <Breadcrumb className="hero-kicker" items={[{ label: t('Soluções', 'Solutions') }, { label }]} />}
       {verticalBrand && <div className={`bridge-wordmark ${verticalBrand}`}><img className="bridge-logo" src={brand[verticalBrand]} alt={label} width={brandDimensions[verticalBrand].width} height={brandDimensions[verticalBrand].height} /></div>}
-      {/* Rodada 2 de 08/12 (item 24): assinatura da marca, só na Home, como na capa do institucional. */}
-      {home && <p className="hero-assinatura" lang="en">PROTECTING BUSINESS PERFORMANCE</p>}
       {home ? <HeroTitle title={title} /> : <h1>{title}</h1>}
+      {/* N1 (Denys 10/12, montagem): a assinatura da marca desce para baixo do título, no lugar da frase de apoio, com o fio ouro. */}
+      {home && <p className="hero-description hero-assinatura" lang="en">PROTECTING BUSINESS PERFORMANCE</p>}
       {description && <p className="hero-description">{description}</p>}
       {children && <div className="hero-actions">{children}</div>}
     </div>
@@ -55,9 +55,10 @@ export function Verticals() {
 
   return <section id="verticais" className="grupo-section">
     <div className="wrap">
-      <AnimatedHeading>{t(<><strong>Integração</strong> onde o negócio exige <strong>estratégia</strong>.</>, <><strong>Integration</strong> where business demands <strong>strategy</strong>.</>)}</AnimatedHeading>
+      {/* N5 (Denys 10/12): título e subtítulo dele; "grupo irbroker" minúsculo pela regra da marca. */}
+      <AnimatedHeading>{t(<><strong>Especialização</strong> em cada segmento. Integração na <strong>estratégia</strong>.</>, <><strong>Specialization</strong> in every segment. Integration in <strong>strategy</strong>.</>)}</AnimatedHeading>
       {/* R8 (Denys 09/12): dizer que são empresas independentes do grupo, especializadas por segmento. */}
-      <p className="grupo-subtitulo">{t('Empresas independentes do grupo irbroker, cada uma especializada no segmento que atende.', 'Independent irbroker Group companies, each specialized in the segment it serves.')}</p>
+      <p className="grupo-subtitulo">{t('Empresas independentes do grupo irbroker, cada uma dedicada ao seu mercado e unidas pela mesma visão consultiva.', 'Independent irbroker Group companies, each dedicated to its market and united by the same advisory approach.')}</p>
       <ul ref={grade} className={`grupo-cartoes${estado}`}>
         {verticals.map(vertical => {
           const cartao = CARTOES[vertical.slug];

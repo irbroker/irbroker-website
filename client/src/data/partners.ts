@@ -47,7 +47,6 @@ export const clientLogos: PartnerLogo[] = [
   { src: '/media/client-19-r8_431d1eb6.webp', cor: '/media/client-19-cor_de24eaa4.webp', alt: 'Seneca Evercore', width: 320, height: 128 },
   { src: '/media/client-20-r8_498a4586.webp', cor: '/media/client-20-cor_37c6e3e2.webp', alt: 'Banco Safra', width: 320, height: 128, escala: 1.35 },
   { src: '/media/client-21-r8_dae22785.webp', cor: '/media/client-21-cor_4d782a14.webp', alt: 'Prevent Senior', width: 320, height: 128 },
-  { src: '/media/client-22-r8_1d5cf973.webp', cor: '/media/client-22-cor_302f5357.webp', alt: 'O Boticário', width: 320, height: 128 },
   { src: '/media/client-23-r8_907e1cce.webp', cor: '/media/client-23-cor_86e3cf6e.webp', alt: 'Indeed', width: 320, height: 128 },
   { src: '/media/client-24-r8_032ae55f.webp', cor: '/media/client-24-cor_8d1092d7.webp', alt: 'Tractian', width: 320, height: 128, escala: 0.85 },
   // Aguardando confirmação do Denys (17/11): { src: '/media/client-25-r8_fe2ef5b6.webp', cor: '/media/client-25-cor_99f585aa.webp', alt: 'Snap-on', width: 320, height: 128, escala: 0.85 },

@@ -3,13 +3,13 @@ import { motion, useMotionValue } from 'motion/react';
 import { heroVideo, comexVideo } from '../data/media';
 import { useI18n } from '../i18n';
 
-// Cenas do vídeo da Home na ordem do montar_loop.py ("hero-v4", 18/11: Riscos Corporativos = sala de diretoria com vista): uma por área, 2,6 s cada.
+// Cenas do vídeo da Home na ordem do montar_loop.py ("hero-v5", 10/12: Corporate = foto do topo do Contato, pedido do Denys): uma por área, 2,6 s cada.
 export const videoScenes = [
   { start: 0, end: 2.2, name: 'São Paulo', href: '/' },
   { start: 2.2, end: 4.8, name: 'Comex Broker', href: '/comex-broker' },
   { start: 4.8, end: 7.4, name: 'WellCare Broker', href: '/wellcare' },
   { start: 7.4, end: 10, name: 'Real Estate', href: '/real-estate' },
-  { start: 10, end: 12.6, name: 'Riscos Corporativos', href: '/corporate' },
+  { start: 10, end: 12.6, name: 'Corporate', href: '/corporate' },
 ] as const;
 const FIM_DAS_CENAS = videoScenes[videoScenes.length - 1].end; // depois daqui o vídeo funde de volta na abertura
 
@@ -86,6 +86,6 @@ export default function HeroVideo({ kind = 'home', video: area }: { kind?: 'home
   return <>
     <video ref={video} className="hero-video" autoPlay muted loop playsInline preload="metadata" poster={asset.poster} src={asset.src} width={asset.width} height={asset.height} aria-hidden="true" tabIndex={-1} onPause={() => setPaused(true)} onPlay={() => setPaused(false)} onError={() => setFailed(true)} />
     <button className="video-toggle" type="button" aria-label={paused ? t('Retomar vídeo', 'Play video') : t('Pausar vídeo', 'Pause video')} onClick={togglePlayback}><span className={paused ? 'video-play-icon' : 'video-pause-icon'} aria-hidden="true">{!paused && <><i /><i /></>}</span></button>
-    {kind === 'home' && <div className="video-caption"><p>{t('grupo irbroker', 'irbroker Group')}</p>{sceneIndex !== 0 && <div className="video-caption-name"><motion.a href={l(scene.href)} tabIndex={-1} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: .3 }}>{scene.name === 'Riscos Corporativos' ? t(scene.name, 'Corporate Risks') : scene.name}</motion.a></div>}<div className="video-caption-track" aria-hidden="true"><motion.span style={{ scaleX: progress, transformOrigin: 'left' }} /></div></div>}
+    {kind === 'home' && <div className="video-caption"><p>{t('grupo irbroker', 'irbroker Group')}</p>{sceneIndex !== 0 && <div className="video-caption-name"><motion.a href={l(scene.href)} tabIndex={-1} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: .3 }}>{scene.name}</motion.a></div>}<div className="video-caption-track" aria-hidden="true"><motion.span style={{ scaleX: progress, transformOrigin: 'left' }} /></div></div>}
   </>;
 }

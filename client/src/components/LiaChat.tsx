@@ -16,7 +16,7 @@ const ASSUNTOS = [
 
 // Rótulo em inglês de cada assunto; o valor enviado ao n8n segue em português.
 const ASSUNTOS_EN: Record<string, string> = {
-  "Riscos Corporativos": "Corporate Risks",
+  "Riscos Corporativos": "Corporate",
   "Real Estate": "Real Estate",
   "Comex Broker": "Comex Broker",
   "WellCare Broker": "WellCare Broker",
@@ -41,8 +41,9 @@ export default function LiaChat({
   suppressed?: boolean;
 }) {
   const { t } = useI18n();
+  // N9 (Denys 10/12): na tela "Corporate"; o valor enviado ao n8n continua "Riscos Corporativos".
   const nomeAssunto = (assunto: string) =>
-    t(assunto, ASSUNTOS_EN[assunto] ?? assunto);
+    t(assunto === "Riscos Corporativos" ? "Corporate" : assunto, ASSUNTOS_EN[assunto] ?? assunto);
   const [aberta, setAberta] = useState(false);
   const [convite, setConvite] = useState(false);
   const [mensagens, setMensagens] = useState<Mensagem[]>([]);
@@ -276,7 +277,7 @@ export default function LiaChat({
         falar(
           t(
             [
-              `Anotado. Você está na página de ${dados.assunto}.`,
+              `Anotado. Você está na página de ${nomeAssunto(dados.assunto)}.`,
               "E qual é o seu celular com DDD? É por ele que eu continuo a conversa.",
             ],
             [
@@ -332,7 +333,7 @@ export default function LiaChat({
 
   const textoWhatsApp = encodeURIComponent(
     t(
-      `Olá, Lia! Sou ${dados.nome}, da ${dados.empresa}. Quero falar sobre ${dados.assunto}. (Vim pelo site da irbroker.)`,
+      `Olá, Lia! Sou ${dados.nome}, da ${dados.empresa}. Quero falar sobre ${nomeAssunto(dados.assunto)}. (Vim pelo site da irbroker.)`,
       `Hello, Lia! I'm ${dados.nome}, from ${dados.empresa}. I'd like to talk about ${nomeAssunto(dados.assunto)}. (I came from the irbroker website.)`
     )
   );

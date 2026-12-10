@@ -40,7 +40,7 @@ export const radarEn: RadarNote[] = [
     ],
   },
   {
-    frente: "Corporate Risks",
+    frente: "Corporate",
     data: "19/08/2026",
     imagem: "/media/radar-norma_6d23d579.webp",
     titulo:
@@ -78,7 +78,7 @@ export const radarEn: RadarNote[] = [
     ],
   },
   {
-    frente: "Corporate Risks",
+    frente: "Corporate",
     data: "10/06/2026",
     imagem: "/media/radar-tcu_19f43e5a.webp",
     titulo:
