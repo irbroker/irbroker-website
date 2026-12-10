@@ -657,7 +657,7 @@
 .contact-form-column .contact-form textarea:focus {
   border-color: var(--teal-dark);
   background: var(--white);
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--graphite); /* ouro sobre a pedra dava 1,9:1; marinho passa de 3:1 (09/12 a11y) */
   outline-offset: 0;
 }
 .contact-form-column .contact-form__options {

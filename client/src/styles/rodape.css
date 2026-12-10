@@ -223,6 +223,9 @@
 /* Sublinhado amarelo no hover e no foco. */
 .footer-editorial-link {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px; /* alvo mínimo de toque WCAG 2.5.8 (09/12) */
   text-decoration: none;
 }
 .footer-editorial-link::after {

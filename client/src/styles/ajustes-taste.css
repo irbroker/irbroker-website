@@ -1261,6 +1261,10 @@ h1, h2, h3, .hero-statement {
   .site-header .nav-contato::after {
     display: none;
   }
+  /* Sobre o vídeo do topo o texto ouro caía para 3:1 em quadros claros; fundo marinho garante 4,5:1 (09/12 a11y). */
+  .site-header:not(.header-scrolled):not(.header-dark) .nav-contato {
+    background: rgba(13, 27, 42, .9);
+  }
   /* Sobre fundo claro (guias, 404), ouro não passa como texto: bronze. */
   .site-header.header-dark:not(.header-scrolled) .nav-contato {
     color: var(--teal-dark);
@@ -1272,7 +1276,8 @@ h1, h2, h3, .hero-statement {
     background: var(--clear-band);
   }
   .site-header .nav-contato:hover,
-  .site-header.header-scrolled .nav-contato:hover {
+  .site-header.header-scrolled .nav-contato:hover,
+  .site-header:not(.header-scrolled):not(.header-dark) .nav-contato:hover {
     color: var(--graphite);
     background: var(--accent);
   }
@@ -2545,8 +2550,6 @@ main section.metodologia h2 {
 @media (hover: hover) and (pointer: fine) { .radar-cartao:hover h3 { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; } }
 .radar-cartao:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 @media (max-width: 900px) { .radar-cartoes { grid-template-columns: minmax(0, 1fr); } .radar-cartao img { aspect-ratio: 16 / 9; } }
-/* nas páginas Comex e WellCare o radar fica sobre fundo escuro: título e chamada claros */
-:is(.theme-comex, .theme-wellcare) .radar-cartoes .radar-cartao h3, :is(.theme-comex, .theme-wellcare) .radar-cartao-ler { color: var(--paper); }
 .radar-cartoes .radar-cartao img { height: auto !important; aspect-ratio: 16 / 10 !important; max-height: none; }
 /* Sobre: o 2º parágrafo do topo continua o 1º, sob o mesmo fio ouro. */
 .about-hero .hero-description { margin-bottom: 0; }
@@ -2702,7 +2705,7 @@ main section.metodologia h2 {
 .lia-msg-lia, .lia-digitando { box-shadow: 0 1px 2px rgba(13, 27, 42, .08); }
 .lia-form { padding: 12px 12px 14px; }
 .lia-form input { border-color: rgba(13, 27, 42, .22); transition: border-color 160ms ease, box-shadow 160ms ease; }
-.lia-form input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(201, 161, 90, .25); }
+.lia-form input:focus { border-color: var(--accent); } /* anel de foco vem do :focus-visible global (ouro + marinho), 09/12 a11y */
 .lia-form button[type="submit"] { transition: filter 160ms ease, transform 160ms ease; }
 @media (hover: hover) and (pointer: fine) { .lia-form button[type="submit"]:not(:disabled):hover { filter: brightness(1.06); transform: translateX(1px); } }
 /* Título em duas linhas fixas (uma frase em cada, como a Paula mandou): ele ocupa a largura toda e o texto vem abaixo,
@@ -2723,3 +2726,4 @@ main section.metodologia h2 {
 .footer-telefone-rotulo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .footer-telefone-numero { font-size: 18px; }
 .footer-marca { row-gap: 0; }
+.footer-marca { align-content: flex-start; } /* as linhas do flex não se esticam até a altura das colunas vizinhas */
