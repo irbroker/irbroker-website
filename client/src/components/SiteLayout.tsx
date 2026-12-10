@@ -859,7 +859,6 @@ export function SeletorIdioma({ path }: { path: string }) {
 
 const SOBRE_LINKS = [
   ["Visão geral", "Overview", "/sobre"],
-  ["Nossa história", "Our history", "/sobre#historia"],
-  ["Visão", "Vision", "/sobre#valores"],
+  ["Missão, visão e valores", "Mission, vision and values", "/sobre#valores"], // 09/12: Nossa história saiu
   ["Sustentabilidade: Projeto 365", "Sustainability: Project 365", "/#projeto-365"], // 08/12: o Projeto 365 fica só na Home
 ] as const;
