@@ -23,9 +23,7 @@ export default function Diferenciais() {
       <div className="wrap">
         <div className="diferenciais-cabeca">
         <div>
-        <p className="diferenciais-rotulo">
-          {t("O que nos torna diferentes", "What sets us apart")}
-        </p>
+        {/* 09/12 (usuário: "remover isso"): sem o rótulo "O que nos torna diferentes". */}
         <h2 id="diferenciais-titulo">
           {/* Duas linhas, uma frase em cada, como a Paula mandou. */}
           {t(
