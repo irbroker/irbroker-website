@@ -78,3 +78,8 @@ Entram no **Pacote 2** (decisão):
 - Y. Proteção dos formulários no n8n (limite por IP, campo-armadilha, tempo de preenchimento, origem) — não verificado do lado do n8n.
 
 Segurança ok: sem chaves no código, `pnpm audit --prod` limpo, sem `dangerouslySetInnerHTML`, `.env` ignorado, links externos com `noopener`, campo-armadilha nos formulários.
+
+## Andamento (09/12)
+- Feito (commit 9061ee1): Pacote 1 itens 1, 2, 6, 7 (Esc), 11 (rodapé 24px), 18, 20 (X-Frame-Options + CSP básica; CSP completa a testar na prévia). Rebuild feito.
+- Feito: 21 e parte de V/W — Missão/Visão/Valores 34 px, h1 de Conteúdos 54 px, h3 pequenos num estilo só, h3 da WellCare em Figtree. Jost MANTIDA (é a fonte do logo "irbroker", v19) — o item W estava errado. Diagrama da Home mantido em 40 px (pedido de 08/12).
+- Pendente: Pacote 1 itens 3, 4, 5, 7 (avatar da Lia), 8, 9, 10, 11 (menu mobile 44 px), 12–17, 19; Pacote 2 (A–U, X, Y); V itens 4–5 (escala fechada e limpeza do CSS); Cinzel na Comex (todos os títulos ou só os de seção).
