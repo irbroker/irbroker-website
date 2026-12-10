@@ -2685,3 +2685,7 @@ main section.metodologia h2 {
 .about-values .about-values-grid { row-gap: clamp(56px, 5vw, 80px) !important; }
 .about-values .about-values-grid > article:not(.about-valores) { padding-top: 28px !important; border-top: 1px solid var(--white-a19) !important; }
 .about-values .about-valores { margin-top: 0 !important; }
+/* 09/12 (usuário: "meio apagado"): no topo do Quem somos a foto da baleia é clara e cheia de detalhe atrás do texto.
+   Véu marinho mais denso só à esquerda (atrás do texto) e texto branco com sombra suave. */
+.about-hero .hero-shade { background: linear-gradient(90deg, rgba(13, 27, 42, .92) 0%, rgba(13, 27, 42, .82) 38%, rgba(13, 27, 42, .35) 70%, rgba(13, 27, 42, .15) 100%) !important; }
+.about-hero .hero-description { color: #fff !important; opacity: 1 !important; text-shadow: 0 1px 2px rgba(13, 27, 42, .6); }
