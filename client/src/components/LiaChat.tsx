@@ -186,7 +186,11 @@ export default function LiaChat({
     function esc(event: KeyboardEvent) {
       // Só com o foco na Lia: o Esc do menu ou de um modal não deve fechar o chat junto (09/12 a11y).
       const foco = document.activeElement;
-      if (event.key === "Escape" && (janela.current?.contains(foco) || foco === botao.current)) fechar();
+      if (
+        event.key === "Escape" &&
+        (janela.current?.contains(foco) || foco === botao.current)
+      )
+        fechar();
     }
     document.addEventListener("keydown", esc);
     return () => document.removeEventListener("keydown", esc);

@@ -2329,9 +2329,10 @@ main section.metodologia h2 {
 }
 /* 08/12 (usuário: "aqui a mesma fonte da página inicial" / "as mesmas fontes e componentes daqui"): título do topo das frentes
    no mesmo tamanho do título da Home; o texto do topo da Home ganhou o estilo do das frentes (regra acima, fio ouro). */
-.vertical-hero .hero-content h1 { font-size: clamp(34px, 3.95vw, 54px); line-height: 1.12; letter-spacing: -.02em; }
-@media (max-width: 1023px) { .vertical-hero .hero-content h1 { font-size: 40px; } }
-@media (max-width: 767px) { .vertical-hero .hero-content h1 { font-size: 30px; } }
+/* 09/12 (grupo 3, item 2): Conteúdos no mesmo título de topo das frentes (antes 46px, as demais 54px). */
+:is(.vertical-hero, .contents-hero) .hero-content h1 { font-size: clamp(34px, 3.95vw, 54px); line-height: 1.12; letter-spacing: -.02em; }
+@media (max-width: 1023px) { :is(.vertical-hero, .contents-hero) .hero-content h1 { font-size: 40px; } }
+@media (max-width: 767px) { :is(.vertical-hero, .contents-hero) .hero-content h1 { font-size: 30px; } }
 /* 08/12 (usuário: "melhorar" as abas): 3 colunas iguais na largura toda, número + ícone + nome, barra ouro em cima da ativa
    (como o menu do site), fio fino separando as colunas. No celular continuam roláveis. */
 @media (min-width: 768px) {
@@ -2378,6 +2379,8 @@ main section.metodologia h2 {
 .theme-wellcare .solucoes-abas .abas-frentes button { font-family: 'Figtree', sans-serif; }
 .theme-wellcare .solucoes-abas .abas-frentes button[aria-selected="true"] { background: rgba(255, 255, 255, .05); }
 .theme-wellcare .painel-texto h2 { font-family: 'Figtree', sans-serif; font-weight: 300; letter-spacing: -.01em; }
+/* 09/12 (grupo 3, item 3): h3 da WellCare também em Figtree (o do Radar ficava em Montserrat). */
+.theme-wellcare main h3, .theme-wellcare .radar-cartoes .radar-cartao h3 { font-family: 'Figtree', sans-serif; }
 /* tabelas de uma coluna (listas dos slides 5–7 da v33) e mais de uma tabela por aba */
 .exposicoes-uma th:first-child { width: auto; }
 .exposicoes-uma td { color: var(--graphite); font-weight: 500; }
@@ -2478,7 +2481,7 @@ main section.metodologia h2 {
 .numeros-grupo-sub { padding: 24px 0 0; border: 0 !important; border-top: 1px solid var(--graphite-a18) !important; text-align: left; }
 .numeros-grupo .proof-number strong { display: block; font-size: clamp(40px, 3.6vw, 56px); }
 .numeros-grupo .numeros-grupo-apoio .proof-number strong { font-size: clamp(34px, 2.9vw, 44px); }
-.numeros-grupo .proof-number h3 { margin: 16px 0 8px; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: 19px; font-weight: 500; }
+.numeros-grupo .proof-number h3 { margin: 16px 0 8px; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: clamp(17px, 1.3vw, 20px); font-weight: 500; } /* 09/12 grupo 3: h3 pequeno único (números, radar, metodologia) */
 .numeros-grupo .proof-number p { max-width: 30ch; margin: 0; color: var(--body); font-size: 15px; line-height: 1.55; }
 .numeros-grupo-subtitulo { margin: 0; color: var(--graphite) !important; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: 22px !important; font-weight: 400; line-height: 1.3 !important; }
 .numeros-grupo-sub p + p { font-size: 15px; }
@@ -2545,7 +2548,7 @@ main section.metodologia h2 {
 .radar-cartao { display: flex; flex-direction: column; gap: 12px; height: 100%; padding-top: 18px; border-top: 1px solid var(--line); color: inherit; text-decoration: none; }
 .radar-cartao img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 6px; }
 .radar-cartoes .content-meta { margin: 0; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--teal-dark); }
-.radar-cartoes .radar-cartao h3 { margin: 0; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-weight: 400; font-size: clamp(17px, 1.3vw, 21px); line-height: 1.35; color: var(--graphite); text-wrap: pretty; }
+.radar-cartoes .radar-cartao h3 { margin: 0; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-weight: 500; font-size: clamp(17px, 1.3vw, 20px); line-height: 1.35; color: var(--graphite); text-wrap: pretty; }
 .radar-cartao-ler { margin-top: auto; padding-top: 6px; font-size: 14px; color: var(--graphite); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
 @media (hover: hover) and (pointer: fine) { .radar-cartao:hover h3 { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; } }
 .radar-cartao:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
@@ -2562,7 +2565,7 @@ main section.metodologia h2 {
 .diferenciais-rotulo::before { content: ''; width: 36px; height: 1px; background: currentColor; }
 .diferenciais h2 { max-width: 24ch; margin: 0; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-weight: 300; font-size: clamp(30px, 3vw, 50px); line-height: 1.12; color: var(--graphite); text-wrap: balance; }
 .diferenciais-texto { max-width: 62ch; margin: 18px 0 0; font-size: clamp(16px, 1.2vw, 19px); line-height: 1.6; color: var(--graphite); }
-.diferenciais-subtitulo { margin: clamp(36px, 3.4vw, 52px) 0 14px; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-weight: 600; font-size: clamp(17px, 1.3vw, 20px); color: var(--graphite); }
+.diferenciais-subtitulo { margin: clamp(36px, 3.4vw, 52px) 0 14px; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-weight: 500; font-size: clamp(17px, 1.3vw, 20px); color: var(--graphite); }
 .diferenciais-itens { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: clamp(20px, 2vw, 32px); margin: 0; padding: 0; list-style: none; border-bottom: 1px solid rgba(13, 27, 42, .28); }
 .diferenciais-itens li { display: flex; align-items: center; gap: 14px; padding: 18px 0; border-top: 1px solid rgba(13, 27, 42, .28); font-size: clamp(15px, 1.1vw, 17px); line-height: 1.35; color: var(--graphite); }
 .diferenciais-icone { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--graphite); color: var(--accent); }
@@ -2671,7 +2674,7 @@ main section.metodologia h2 {
    Valores na largura toda, nome à esquerda e frase à direita. */
 .about-values-text { max-width: none !important; font-size: clamp(20px, 1.7vw, 26px) !important; line-height: 1.45 !important; }
 .about-values .about-valores { margin-top: clamp(24px, 3vw, 48px); }
-.about-values .about-valores .about-values-label { font-size: 20px !important; margin-bottom: 22px; }
+.about-values .about-valores .about-values-label { margin-bottom: 22px; }
 .about-values .about-valores span { font-size: 17px; }
 /* 09/12 (usuário: "precisamos melhorar"): Valores em grade 3 × 2 em vez de lista comprida; nome acima da frase,
    fio fino no topo com um traço ouro curto, texto legível. Sem caixas (regra do grupo). */
@@ -2684,7 +2687,7 @@ main section.metodologia h2 {
 @media (max-width: 640px) { .about-values .about-valores ul { grid-template-columns: minmax(0, 1fr) !important; gap: 32px !important; } }
 /* 09/12 (usuário: "dá para melhorar?"): Missão, Visão e Valores com o mesmo rótulo (ouro, médio) — antes Missão e Visão
    saíam enormes e Valores pequeno; fio fino acima de Missão e Visão; menos vão até os Valores. */
-.about-values .about-values-label { margin: 0 0 18px !important; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif !important; font-size: 22px !important; font-weight: 400 !important; letter-spacing: 0 !important; line-height: 1.3 !important; color: var(--accent) !important; }
+.about-values .about-values-label { margin: 0 0 18px !important; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif !important; font-size: clamp(26px, 2.4vw, 34px) !important; font-weight: 300 !important; letter-spacing: 0 !important; line-height: 1.2 !important; color: var(--accent) !important; } /* 09/12 (grupo 3, item 1): título maior que o texto (era 22px contra 24px) */
 .about-values .about-values-grid { row-gap: clamp(56px, 5vw, 80px) !important; }
 .about-values .about-values-grid > article:not(.about-valores) { padding-top: 28px !important; border-top: 1px solid var(--white-a19) !important; }
 .about-values .about-valores { margin-top: 0 !important; }
