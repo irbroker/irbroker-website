@@ -1,5 +1,5 @@
 /* Escala tipográfica única (18/11): 7 níveis, o mesmo tamanho e peso para a mesma função em todas as páginas.
-   Carregada por último no index.css para valer sobre as regras antigas. Fontes de marca (Cinzel na Comex,
+   Carregada por último no index.css para valer sobre as regras antigas. Fontes de marca (
    Figtree na WellCare) e o logo continuam com as famílias próprias; aqui só tamanho, peso e entrelinha. */
 :root {
   --t-destaque: clamp(42px, 4.7vw, 64px);
@@ -44,10 +44,6 @@ main h2,
   font-size: var(--t-secao);
   font-weight: 300;
   line-height: 1.18;
-}
-.theme-comex .editorial-label,
-.theme-comex .front-radar h2 {
-  font-size: clamp(24px, 2.2vw, 32px); /* Cinzel em caixa alta pesa mais: um pouco menor para o mesmo peso visual */
 }
 
 /* 4. Título de cartão: especialidades, diferenciais, soluções, notícias, etapas, casos. */

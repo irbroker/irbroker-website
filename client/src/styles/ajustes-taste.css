@@ -2205,9 +2205,9 @@ main section.metodologia h2 {
 @media (prefers-reduced-motion: reduce) { .solucoes-abas .abas-frentes button::before { transition: none; } }
 
 /* ===== 08/12, item 50: página Comex no texto do institucional v29 (componente ComexV29 + abas por perfil) =====
-   Relatório de consultoria na identidade Comex: rótulo Cinzel ouro, título leve, fios finos, sem caixas nem ícones em círculo.
+   Relatório de consultoria na identidade Comex: rótulo ouro (Montserrat desde 09/12), título leve, fios finos, sem caixas nem ícones em círculo.
    Faixas: tecnologia e diagnóstico no marinho; rota e números claros (.comex-claro, em marcas.css); perfis no marinho. */
-.comex-rotulo { margin: 0 0 18px; font-family: 'Cinzel', serif; font-size: 14px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.comex-rotulo { margin: 0 0 18px; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: 14px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
 .comex-secao h2 { max-width: 26ch; margin: 0; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-weight: 300; text-wrap: balance; }
 .comex-texto, .comex-textos p { max-width: 62ch; margin-top: 24px; font-size: clamp(17px, 1.25vw, 20px); line-height: 1.6; color: var(--body); text-wrap: pretty; }
 .comex-textos p + p { margin-top: 16px; }
@@ -2231,7 +2231,7 @@ main section.metodologia h2 {
 /* slides 5–7: as abas da irbroker no marinho da Comex */
 .theme-comex .solucoes-abas { --graphite: var(--paper); --ink-soft: var(--body); --teal-dark: var(--accent); }
 .theme-comex .solucoes-abas .abas-frentes button[aria-selected="true"] { background: rgba(236, 231, 223, .05); }
-.theme-comex .painel-rotulo { font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: .14em; color: var(--accent); }
+.theme-comex .painel-rotulo { font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: 13px; letter-spacing: .14em; color: var(--accent); }
 /* 08/12, item 56: as mesmas abas no azul-noite da WellCare (ciano de destaque, Figtree; sem a pedra da irbroker) */
 .theme-wellcare .solucoes-abas { --graphite: var(--white); --ink-soft: var(--body); --teal-dark: var(--accent); }
 .theme-wellcare .solucoes-abas .abas-frentes button { font-family: 'Figtree', sans-serif; }
