@@ -62,3 +62,19 @@ Fotografia real e local; tabelas "exposição → solução" (melhor componente,
 
 ## Não verificado
 Leitor de tela real; geração estática oficial (grava no projeto); velocidade em produção; envio real do formulário; versão em inglês com capturas. A frente de UX usou só a skill impeccable (as outras três da lista não rodaram).
+
+## Complemento — 2ª rodada (tipografia, padronização, segurança; skills: ecc:design-system, impeccable + detector, hallmark, web-design-guidelines, ecc:security-review, seo-audit)
+
+Entram no **Pacote 1** (sem decisão de conteúdo):
+- 18. Botão "Contato" sobre o vídeo do topo com contraste 3,05–5,11:1 (Home, ouro) e 3,3:1 (WellCare, ciano) com o cabeçalho transparente → fundo marinho translúcido no botão.
+- 19. Títulos com palavra sozinha na última linha (Home, Comex) → `text-wrap: balance` onde faltar.
+- 20. Cabeçalhos de segurança no `vercel.json`: `Content-Security-Policy` (próprio site, fontes, n8n.syravel.com) e `X-Frame-Options: DENY` / `frame-ancestors 'none'`.
+- 21. /sobre com hierarquia invertida (h2 de 20–22 px menor que o texto de 24 px) → rótulos Missão/Visão/Valores e textos na escala certa.
+
+Entram no **Pacote 2** (decisão):
+- V. Design system: 152 tamanhos de fonte e 99 espaçamentos diferentes, escala `--t-*` quase não usada, `ajustes-taste.css` com 2.725 linhas e 105 `!important`, 9 pontos de quebra. Proposta: escala fechada de 6–7 tamanhos + tokens `--space-*` + consolidar o CSS (mudança grande, sem mexer no visual aprovado, com comparação de capturas antes/depois).
+- W. 5ª fonte (Jost) carregada só para um rótulo; h3 em Montserrat no meio da Figtree na WellCare.
+- X. Slogan "PROTECTING BUSINESS PERFORMANCE" em caixa alta espaçada (é o slogan da marca: manter?).
+- Y. Proteção dos formulários no n8n (limite por IP, campo-armadilha, tempo de preenchimento, origem) — não verificado do lado do n8n.
+
+Segurança ok: sem chaves no código, `pnpm audit --prod` limpo, sem `dangerouslySetInnerHTML`, `.env` ignorado, links externos com `noopener`, campo-armadilha nos formulários.
