@@ -2689,3 +2689,19 @@ main section.metodologia h2 {
    Véu marinho mais denso só à esquerda (atrás do texto) e texto branco com sombra suave. */
 .about-hero .hero-shade { background: linear-gradient(90deg, rgba(13, 27, 42, .92) 0%, rgba(13, 27, 42, .82) 38%, rgba(13, 27, 42, .35) 70%, rgba(13, 27, 42, .15) 100%) !important; }
 .about-hero .hero-description { color: #fff !important; opacity: 1 !important; text-shadow: 0 1px 2px rgba(13, 27, 42, .6); }
+/* 09/12 (usuário: "dá para melhorar?"): janela da Lia mais acabada, no tom do site.
+   Contorno fino (some menos no fundo escuro), cabeçalho com anel ouro na foto e fio ouro de 1 px,
+   balões com sombra leve e texto um pouco maior, campo com foco em ouro. */
+.lia-janela { width: min(380px, calc(100vw - 32px)); border: 1px solid rgba(236, 231, 223, .14); box-shadow: 0 24px 60px rgba(0, 0, 0, .45); }
+.lia-topo { padding: 16px 12px 16px 18px; border-bottom-width: 1px; }
+.lia-topo img { width: 46px; height: 46px; box-shadow: 0 0 0 2px var(--graphite), 0 0 0 3px var(--accent); }
+.lia-nome { font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: 17px; font-weight: 500; }
+.lia-cargo { font-size: 13px; opacity: .72; }
+.lia-conversa { gap: 10px; padding: 20px 16px; }
+.lia-msg { padding: 12px 16px; font-size: 15.5px; line-height: 1.5; }
+.lia-msg-lia, .lia-digitando { box-shadow: 0 1px 2px rgba(13, 27, 42, .08); }
+.lia-form { padding: 12px 12px 14px; }
+.lia-form input { border-color: rgba(13, 27, 42, .22); transition: border-color 160ms ease, box-shadow 160ms ease; }
+.lia-form input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(201, 161, 90, .25); }
+.lia-form button[type="submit"] { transition: filter 160ms ease, transform 160ms ease; }
+@media (hover: hover) and (pointer: fine) { .lia-form button[type="submit"]:not(:disabled):hover { filter: brightness(1.06); transform: translateX(1px); } }
