@@ -101,7 +101,7 @@ function SolucoesAbas({ abas: frentes, rotulo, cabecalho }: { abas: AbaSolucao[]
       {frentes.map(({ titulo, frase, foto, textos, aplicacoes, tabela }, i) => <div key={titulo} className="painel-frente" role="tabpanel" id={`painel-frente-${i}`} aria-labelledby={`aba-frente-${i}`} hidden={i !== ativa}>
         <div className="painel-foto"><img src={`/media/${foto}.webp`} srcSet={`/media/${foto}-480.webp 480w, /media/${foto}.webp 880w`} sizes="(max-width: 1023px) 100vw, 36vw" alt="" width="880" height="1100" loading="lazy" /></div>
         <div className="painel-texto">
-          <p className="painel-rotulo">{rotulo} · {titulo}</p>
+          {/* 09/12 (usuário: "dá para melhorar?"): rótulo só com o nome da frente; "Nossas soluções" já está na aba. */}<p className="painel-rotulo">{titulo}</p>
           <h2>{frase}</h2>
           {textos?.map(texto => <p key={texto} className="painel-intro">{texto}</p>)}
           {aplicacoes && <p className="painel-aplicacoes"><span>{aplicacoes[0]}</span>{itensSolucao(aplicacoes[1])}</p>}

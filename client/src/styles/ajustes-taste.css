@@ -2657,3 +2657,10 @@ main section.metodologia h2 {
 .diferenciais-metodo-cabeca { display: block; }
 .diferenciais-metodo-cabeca .diferenciais-metodo { margin-top: 10px; max-width: 68ch; font-size: clamp(16px, 1.15vw, 18px); }
 .diferenciais-etapas p { font-size: clamp(15px, 1.05vw, 16px); }
+/* 09/12 (usuário: "dá para melhorar?"): aba das soluções com hierarquia mais clara — frase de abertura maior e escura,
+   aplicações em texto legível (16px, grafite), rótulos curtos. */
+.painel-texto h2 + .painel-intro { margin-top: 24px; font-size: clamp(18px, 1.35vw, 21px); line-height: 1.5; color: var(--graphite); }
+.painel-aplicacoes { margin: 32px 0 40px; padding: 18px 0; font-size: 16px; color: var(--graphite); }
+.painel-aplicacoes > span:first-child { margin-bottom: 8px; }
+:is(.theme-comex, .theme-wellcare) .painel-texto h2 + .painel-intro { color: inherit; }
+:is(.theme-comex, .theme-wellcare) .painel-aplicacoes { color: inherit; }
