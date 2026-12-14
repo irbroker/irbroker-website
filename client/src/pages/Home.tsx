@@ -15,7 +15,7 @@ export default function Home() {
     <>
       <Hero
         // Rodada 2 de 08/12 (itens 23 e 28a): as duas frases do slide 1 do institucional v19, no mesmo corpo.
-        title={t("Todo negócio relevante carrega risco.\nEstruturá-lo é a estratégia", "Every significant business carries risk.\nStructuring it is the strategy.")}
+        title={t("Todo negócio relevante carrega risco.\nEstruturá-lo é a estratégia.", "Every significant business carries risk.\nStructuring it is the strategy.")}
         className="home-hero"
       >
         <Button>{t("Falar com um especialista", "Talk to a specialist")}</Button>
