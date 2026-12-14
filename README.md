@@ -13,3 +13,12 @@ Start with the Webdev skill's default-template guide. Platform login, storage, p
 
 Platform configuration is readable and editable through `webdev.config`. Default settings are initial values, not enforced constraints. The agent may modify the files, commands and configuration or follow the flexible guide for another stack.
 
+
+## Fluxo de deploy
+
+**Produção:** para enviar uma alteração para produção, abra um Pull Request apontando para a branch `main`. A `main` é protegida: o merge exige a aprovação dos code owners (`.github/CODEOWNERS`).
+
+**Staging:** a branch `staging` está liberada para push direto. As atualizações podem ser vistas em:
+https://irbroker-website-git-staging-irb-roker.vercel.app/
+
+**Bypass:** as contas `irbroker` e `rribeiro97` podem fazer bypass da regra de proteção da `main` (merge sem a aprovação de code owners). Use apenas em emergências.
